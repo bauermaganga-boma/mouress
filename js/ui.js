@@ -1,6 +1,7 @@
 // Composants d'interface : fonctions qui renvoient du HTML (données échappées).
 import { esc } from './util.js';
 import { imgSrc } from './data.js';
+import { isEn } from './i18n.js';
 
 const P = {
   rig: '<path d="M12 3 6 21M12 3l6 18M8.5 14h7M10 9h4M4 21h16M12 3v3"/>',
@@ -60,10 +61,13 @@ export function bar(percent, tone = '') {
 
 /** Figure illustrée (question ou cours) ; clic = zoom. Renvoie '' si le chemin est invalide. */
 export function figure(img, alt, cls = '') {
-  const src = imgSrc(img);
-  if (!src) return '';
-  return `<figure class="qfig ${cls}"><button type="button" class="qfig-btn" data-zoom="${esc(src)}" data-alt="${esc(alt || '')}" aria-label="Agrandir l'image : ${esc(alt || 'illustration')}">
-    <img src="${esc(src)}" alt="${esc(alt || '')}" loading="lazy" decoding="async">
+  const orig = imgSrc(img);
+  if (!orig) return '';
+  const en = isEn() && /\.svg$/i.test(orig) ? orig.replace(/\.svg$/i, '.en.svg') : '';
+  const src = en || orig;
+  const fb = en ? ` data-fb="${esc(orig)}"` : '';
+  return `<figure class="qfig ${cls}"><button type="button" class="qfig-btn" data-zoom="${esc(src)}"${fb} data-alt="${esc(alt || '')}" aria-label="Agrandir l'image : ${esc(alt || 'illustration')}">
+    <img src="${esc(src)}"${fb} alt="${esc(alt || '')}" loading="lazy" decoding="async">
     <span class="qfig-zoom">${icon('zoom', 16)} Agrandir</span></button></figure>`;
 }
 

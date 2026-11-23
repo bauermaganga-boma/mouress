@@ -1,6 +1,6 @@
 // Chargement des données de contenu (profils, cours, questions).
 
-import { isEn } from './i18n.js';
+import { isEn, registerTerms } from './i18n.js';
 
 let profilesPromise = null;
 const contentCache = new Map();
@@ -27,6 +27,31 @@ export async function getProfile(id) {
   return d.profiles.find((p) => p.id === id) || null;
 }
 
+/** Variante anglaise facultative data/content/<id>.en.json : { themes:{fr:en}, modules:{id:{title,body,keyPoints,imgAlt}}, questions:{id:{q,choices,explain,imgAlt,refs}} }.
+ *  Les identifiants (thèmes, ids, positions des réponses) restent ceux du français : seuls les textes affichés changent. */
+async function mergeEnglish(id, j) {
+  let en = null;
+  try { const r = await fetch('data/content/' + id + '.en.json'); if (r.ok) en = await r.json(); } catch { /* pas de version anglaise */ }
+  if (!en || typeof en !== 'object') return;
+  registerTerms(en.themes);
+  const str = (v) => (typeof v === 'string' && v.trim() ? v : null);
+  for (const m of j.modules) {
+    const t = en.modules && en.modules[m.id]; if (!t) continue;
+    if (str(t.title)) m.title = t.title;
+    if (str(t.body)) m.body = t.body;
+    if (Array.isArray(t.keyPoints) && t.keyPoints.length === (m.keyPoints || []).length) m.keyPoints = t.keyPoints;
+    if (str(t.imgAlt)) m.imgAlt = t.imgAlt;
+  }
+  for (const q of j.questions) {
+    const t = en.questions && en.questions[q.id]; if (!t) continue;
+    if (str(t.q)) q.q = t.q;
+    if (Array.isArray(t.choices) && t.choices.length === q.choices.length && t.choices.every((c) => str(c))) q.choices = t.choices;
+    if (str(t.explain)) q.explain = t.explain;
+    if (str(t.imgAlt)) q.imgAlt = t.imgAlt;
+    if (Array.isArray(t.refs) && Array.isArray(q.refs)) q.refs = q.refs.map((r, i) => ({ ...r, ...(t.refs[i] && typeof t.refs[i] === 'object' ? { doc: str(t.refs[i].doc) || r.doc, art: r.art ? (str(t.refs[i].art) || r.art) : r.art, note: r.note ? (str(t.refs[i].note) || r.note) : r.note } : {}) }));
+  }
+}
+
 /** Renvoie le contenu du profil, ou null s'il n'existe pas encore (« Contenu bientôt disponible »). */
 export function loadContent(id) {
   if (!/^[\w-]+$/.test(id)) return Promise.resolve(null);
@@ -40,6 +65,7 @@ export function loadContent(id) {
         j.questions = j.questions.filter((q) => q && Array.isArray(q.choices) && q.choices.length >= 2 && Number.isInteger(q.answer));
         // variante anglaise facultative : q.en = { q, choices, explain } (mêmes positions de réponse), affichée si l'interface est en anglais
         if (isEn()) j.questions = j.questions.map((q) => (q.en && Array.isArray(q.en.choices) && q.en.choices.length === q.choices.length ? { ...q, q: q.en.q || q.q, choices: q.en.choices, explain: q.en.explain || q.explain } : q));
+        if (isEn()) await mergeEnglish(id, j);
         return j;
       } catch { return null; }
     }).catch(() => null));

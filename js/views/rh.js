@@ -84,7 +84,7 @@ function sessionHead({ s, profile, data }) {
 }
 
 function addPeopleForm(s) {
-  return `<a class="btn btn-outline btn-sm" href="#/rh/inviter?session=${esc(s.id)}">${icon('plus', 14)} Ajouter des Pass (${esc(fmtMoney(passPrice(s.level)))} / personne)</a>`;
+  return `<a class="btn btn-outline btn-sm" href="#/rh/inviter?session=${esc(s.id)}">${icon('plus', 14)} Ajouter des Pass</a>`;
 }
 function bindAddForm() { /* l'ajout passe par la page d'achat de Pass */ }
 

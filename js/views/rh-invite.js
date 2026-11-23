@@ -83,8 +83,7 @@ export async function invite(ctx, root, helpers) {
     const q = norm($('#p-q').value); const dm = $('#p-d').value; const lv = $('#p-l').value;
     const list = pool.filter((p) => (!dm || p.domains.includes(dm)) && (!lv || p.level === lv) && (!q || norm(`${p.name} ${p.desc}`).includes(q)));
     box.innerHTML = list.map((p) => `<label class="poste-opt"><input type="radio" name="poste" value="${esc(p.id)}" ${p.id === profileId ? 'checked' : ''}>
-      <span class="poste-body"><strong>${esc(p.name)}</strong><span class="xs muted">${esc(levelOf(data, p.level)?.name || '')} · ${esc(branchOf(data, p.branch)?.name || '')}</span>${available(p.id) ? '' : '<span class="badge badge-warn">Bientôt disponible</span>'}</span>
-      <span class="poste-price">${esc(fmtMoney(passPrice(p.level)))}</span></label>`).join('') || '<p class="muted small">Aucun poste ne correspond.</p>';
+      <span class="poste-body"><strong>${esc(p.name)}</strong><span class="xs muted">${esc(levelOf(data, p.level)?.name || '')} · ${esc(branchOf(data, p.branch)?.name || '')}</span>${available(p.id) ? '' : '<span class="badge badge-warn">Bientôt disponible</span>'}</span></label>`).join('') || '<p class="muted small">Aucun poste ne correspond.</p>';
   };
 
   const sync = () => {

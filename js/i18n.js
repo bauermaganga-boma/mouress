@@ -10,6 +10,9 @@ export function setLang(l) { try { localStorage.setItem(KEY, l === 'en' ? 'en' :
 
 const PAT = (PATTERNS || []).map(([r, t]) => { try { return [new RegExp(r), t]; } catch { return null; } }).filter(Boolean);
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
+/** Termes traduits fournis par les fichiers de contenu (thèmes) : clé = texte français normalisé. */
+const TERMS = new Map();
+export function registerTerms(map) { for (const [k, v] of Object.entries(map || {})) if (typeof k === 'string' && typeof v === 'string' && k.trim() && v.trim()) TERMS.set(norm(k), v.trim()); }
 
 /** Traduit une chaîne (en conservant les espaces de début et de fin). Renvoie la chaîne d'origine si rien ne correspond. */
 export function tr(s) {
@@ -17,6 +20,8 @@ export function tr(s) {
   const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
   const core = norm(m[2]);
   if (!core) return s;
+  const term = TERMS.get(core);
+  if (term !== undefined) return m[1] + term + m[3];
   const hit = EXACT[core];
   if (hit !== undefined) return m[1] + hit + m[3];
   for (const [re, t] of PAT) if (re.test(core)) return m[1] + core.replace(re, t) + m[3];

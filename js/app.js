@@ -185,6 +185,7 @@ function setupGlobalHandlers() {
     if (z) {
       const dlg = document.getElementById('lightbox');
       const img = document.getElementById('lightbox-img');
+      delete img.dataset.fb; delete img.dataset.fbDone; if (z.dataset.fb) img.dataset.fb = z.dataset.fb;
       img.src = z.dataset.zoom; img.alt = z.dataset.alt || '';
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
       return;
@@ -232,3 +233,6 @@ async function boot() {
   registerSW();
 }
 boot();
+
+// data-fb-listener : une variante anglaise de schéma (.en.svg) absente retombe sur l'original français
+document.addEventListener('error', (e) => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset && t.dataset.fb && !t.dataset.fbDone) { t.dataset.fbDone = '1'; t.src = t.dataset.fb; } }, true);
