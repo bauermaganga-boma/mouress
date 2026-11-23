@@ -1,0 +1,534 @@
+{
+ "themes": {
+  "GMAO et ordres de travail": "CMMS and work orders",
+  "Préventif, correctif et conditionnel": "Preventive, corrective and condition-based maintenance",
+  "Indicateurs de maintenance": "Maintenance indicators",
+  "Arrêts programmés et chemin critique": "Turnarounds and critical path",
+  "Pièces de rechange et approvisionnement": "Spare parts and procurement"
+ },
+ "modules": {
+  "m1": {
+   "title": "CMMS, work orders and job preparation",
+   "body": "The **CMMS** (computerized maintenance management system) is the information system that structures maintenance work; SAP PM, Maximo and Infor EAM are examples. Its foundation is the **technical structure**: a hierarchy of site, unit, system and equipment (the \"functional locations\" and equipment records of SAP PM) to which maintenance plans, bills of materials, failure history and costs are linked. An incomplete structure, or one full of duplicates, makes any analysis unusable.\n\nWork follows a simple chain. A **request** or **notification** reports an anomaly or a need; it is qualified, prioritized and, if accepted, turned into a **work order (WO)**. The WO is the central document: it describes the task, the equipment, the task list (operating routine), the resources, the estimated duration, and the parts and permits required. It is prepared, planned, scheduled, executed, technically closed, then financially settled.\n\n**Job preparation** is the core of the planner's role. A WO is \"ready to plan\" when the task list is written, the parts are reserved and available, the tooling and lifting equipment identified, the permits anticipated, and the trades and hours estimated. A poorly prepared WO wastes the technician's time, who ends up waiting for a part, scaffolding or a signature.\n\nThe **priority** of a WO is decided according to personnel safety, the environment, the impact on production and the criticality of the equipment, not according to how insistent the requester is. A clear priority code, paired with a target deadline, prevents the law of the strongest.\n\n**Closure** must not be sacrificed. The technician records the actual hours, the parts consumed and above all the **failure, cause and action codes** with a usable comment. Without them, the history allows neither a reliable MTBF calculation nor an analysis of repeat failures: an \"N/A\" comment is lost data.\n\nFinally, data quality is a collective discipline. Duplicate equipment records, vague failure codes, WOs forgotten for months: all of this artificially inflates the backlog and distorts the indicators. The planner is the guardian of this discipline: he or she follows up, cleans and regularly audits open WOs, cancels obsolete ones, and checks that work discovered during execution goes through a notification or a supplementary WO, assessed before being added to the schedule.",
+   "keyPoints": [
+    "The WO describes, authorizes and records an intervention; the notification triggers it.",
+    "A WO that is ready to plan has a task list, reserved parts, tooling, permits and estimated hours.",
+    "Failure, cause and action codes entered at closure feed reliability analysis.",
+    "Audit open WOs regularly to keep a realistic backlog."
+   ],
+   "imgAlt": "Gantt chart illustrating the planning of work orders"
+  },
+  "m2": {
+   "title": "Preventive, corrective and condition-based maintenance, and criticality",
+   "body": "Maintenance strategies fall into a few families. **Corrective** maintenance takes place after a failure: either unplanned (emergency) or planned, when the failure is tolerated and the repair is organized. **Time-based preventive** maintenance is carried out at fixed intervals of time, running hours or cycles, regardless of the condition of the equipment: an oil change every 500 h, monthly lubrication. **Condition-based** (predictive) maintenance triggers action when a measurement crosses a threshold: vibration, oil analysis, thermography, wall thickness. **Improvement** maintenance modifies the equipment to eliminate a cause of failure or to make servicing easier.\n\nThe choice is not made at random. The **RCM** (reliability-centered maintenance) approach asks, for each function: which failures, with what consequences (safety, environment, production, cost), and which task is technically feasible and cost-effective. For equipment that is non-critical, inexpensive and harmless if it fails, the right strategy may be to **run to failure**. For critical equipment, detection or replacement tasks are sought.\n\n**Criticality** is often calculated as severity × probability, using a 5 × 5 risk matrix. Highly critical equipment receives an enhanced preventive plan, dedicated spare parts and a higher WO priority.\n\nThe bathtub curve is a reminder that the failure rate is not always increasing: infant mortality failures at start-up, a useful life with a roughly constant rate, then wear-out. Systematically replacing a part whose failures are random does not improve reliability and may reintroduce infant mortality failures (reassembly error, defective new part). Time-based replacement is mainly justified when wear is predictable.\n\nIn condition-based maintenance, the **P-F interval** is the time between the moment a degradation becomes detectable (point P) and the functional failure (point F). The inspection frequency must be clearly shorter than this interval; half of it is often used.\n\nA classic trap: endlessly postponing \"non-urgent\" preventive WOs in order to deal with emergencies. In the short term the team appears efficient; in the medium term failures increase, hence emergencies, so preventive work is postponed even more: this is the reactive spiral. The planner protects preventive work in the weekly schedule.",
+   "keyPoints": [
+    "Time-based: fixed interval; condition-based: measured threshold; corrective: after failure.",
+    "RCM: the strategy depends on the consequences of failure, including \"run to failure\".",
+    "Criticality = severity × probability, to prioritize plans and parts.",
+    "Condition-based inspection interval: at most half of the P-F interval."
+   ],
+   "imgAlt": "Risk matrix used to assess equipment criticality"
+  },
+  "m3": {
+   "title": "Indicators: MTBF, MTTR, backlog, schedule compliance",
+   "body": "Indicators are there to manage performance, not to decorate dashboards. **MTBF** (mean time between failures) is calculated as operating time divided by the number of failures. **MTTR** (mean time to repair) is the total repair time divided by the number of failures; it measures how quickly equipment is returned to service and depends on preparation, parts availability and maintainability. **Inherent availability** equals MTBF / (MTBF + MTTR). Example: 3,000 h of operation, 4 failures and 60 h of cumulative repair time give MTBF = 750 h and MTTR = 15 h.\n\n**Backlog** is the volume of work identified but not yet completed, in hours or in weeks of workload. A distinction is made between **ready** backlog (prepared WOs, parts available) and **not-ready** backlog (waiting for parts, permits or a shutdown). It is converted into weeks: backlog hours divided by actual weekly capacity, which equals the number of technicians multiplied by their truly productive hours, not by their hours of attendance. A ready backlog of a few weeks (a commonly cited order of magnitude is two to four) makes it possible to optimize scheduling; if it is too low, crews run out of prepared work; if it is too high, jobs age and reliability deteriorates.\n\n**Schedule compliance** compares the scheduled WOs completed in the period with the WOs on the schedule. Unscheduled emergencies do not count in the numerator: they do, however, explain a low rate. The **percentage of planned maintenance** measures the share of hours spent on planned work.\n\n**Wrench time** is the share of the day during which the technician is actually working on the equipment. Waiting for parts, tools, permits or scaffolding and unnecessary travel reduce it: preparation is the main lever.\n\n**Pareto** analysis ranks the causes of downtime in decreasing order: a few items of equipment account for the majority of lost hours, and that is where action should be taken first.\n\nBeware of bias. An indicator only makes sense if its definition remains stable: excluding minor failures from the MTBF calculation in order to \"improve\" the figure is cosmetic. Always cross-check several indicators, because a falling MTTR while the MTBF drops may signal botched repairs. Before drawing conclusions about a drop in schedule compliance, look at the share of emergencies, the quality of the estimates and the freeze of the weekly schedule.",
+   "keyPoints": [
+    "MTBF = operating time / number of failures; MTTR = repair time / number of failures.",
+    "Backlog in weeks = backlog hours / actual weekly capacity.",
+    "Schedule compliance = scheduled WOs completed / scheduled WOs.",
+    "A stable indicator definition is essential to compare performance over time."
+   ],
+   "imgAlt": "Pareto-type cumulative curve"
+  },
+  "m4": {
+   "title": "Turnarounds, critical path and resource conflicts",
+   "body": "A **turnaround** (planned shutdown) is a planned stop of the facility, carried out to perform work that is impossible while running: statutory inspections, overhauls, replacements. It is costly: each day of shutdown means lost production revenue. Preparation therefore starts several months ahead, with the **scope freeze**, the ordering of long-lead parts, and the booking of contractors and lifting equipment.\n\nThe **Gantt chart** represents tasks as bars on a time axis, with dependency links and milestones (events of zero duration). It is complemented by the calculation of the **critical path**: the sequence of tasks where any delay delays the end of the project. For each task, the early start, early finish and late finish are calculated, along with the **total float** = late finish − early finish. A critical task has zero float. Example: A (2 d) precedes B (1 d) and C (2 d); D (3 d) follows B; E (4 d) follows C; F (2 d) follows D and E. The path A-C-E-F lasts 10 days; A-B-D-F, 8 days: B and D have 2 days of float.\n\n**Resource conflicts** are the daily bread of the turnaround planner: two tasks need the same welder, the same crane, the same scaffolding. The rule: serve critical tasks first; shift non-critical tasks within their float (leveling); if the resource is lacking on the critical path, compare the options (second resource, subcontracting, shift work, resequencing) by weighing their cost against the cost of one day of shutdown. Accelerating a critical task (**crashing**) is only worthwhile if the days gained multiplied by the daily cost exceed the extra cost, and if the path remains critical.\n\nDuring execution, progress is tracked against the plan: the **S-curve** and the schedule performance index (SPI = actual progress / planned progress; below 1, it is a delay). A daily coordination meeting, formal handling of additional work discovered when equipment is opened, and rigorous management of permits and simultaneous operations keep the turnaround on course.\n\nLong-lead parts and special tooling must be on site before the start: a part missing on the critical path directly extends the turnaround. Finally, the **lessons learned** review closes the turnaround: deviations, causes and actual durations are used to refine the estimates for the next one.",
+   "keyPoints": [
+    "Critical path = sequence of tasks with no float; it sets the project duration.",
+    "Total float = late finish − early finish.",
+    "Resource conflict: serve the critical task, shift the non-critical one within its float.",
+    "Crashing is worthwhile if (days gained × daily cost) > extra cost."
+   ],
+   "imgAlt": "Gantt chart of a turnaround showing the critical path"
+  },
+  "m5": {
+   "title": "Spare parts and procurement",
+   "body": "Spare parts tie up capital and protect availability: the planner seeks a balance between the risk of stock-out and the cost of holding stock. The first step is the **catalog**: a single, standardized description per item avoids duplicates (the same part under three references) and unnecessary orders.\n\nItems are classified in several ways. **ABC analysis** classifies by annual consumption value: a small share of the references (A, for example 10 to 20%) accounts for most of the value (about 70 to 80%), while a large share (C) weighs very little. A items are monitored closely; C items are simplified, with a small stock and automatic replenishment. **Criticality** classification is added to this: a part that is rarely consumed, very expensive, with a long lead time, and whose absence stops production (turbine rotor, transformer) is a **strategic** or \"insurance\" part, justified by risk and not by consumption.\n\nFor consumable items, stock is managed by **reorder point**: reorder point = average consumption × replenishment lead time + safety stock. Example: 2 gaskets per week, a 6-week lead time, a safety stock of 4: an order is placed when stock falls to 16. The safety stock covers variability in consumption and lead time.\n\n**Reservation** links parts to the WO: it guarantees their availability on the planned date, prevents them from being consumed elsewhere and allows the cost to be charged correctly. A WO that is ready to plan has its parts reserved. For a turnaround, long-lead parts are ordered very early.\n\nThe warehouse **service level** = requests served immediately / total requests. It is tracked together with turnover and the value of slow-moving stock. Stock that has not moved for years is not necessarily useless if it is a strategic part, but the rest must be sorted, revalued, sold or written off, and the catalog updated.\n\nIn the event of a stock-out, the first options are interchangeability with other equipment, formal borrowing, refurbishment or express delivery. Cannibalization of other equipment is a last resort only: authorized, recorded and regularized by a replacement order.",
+   "keyPoints": [
+    "Standardized catalog: one part, one reference.",
+    "ABC: close monitoring of A items; criticality: strategic parts justified by risk.",
+    "Reorder point = consumption × lead time + safety stock.",
+    "Stock-out: interchangeability, borrowing, refurbishment, express delivery; recorded cannibalization as a last resort."
+   ],
+   "imgAlt": "ABC curve of spare parts"
+  }
+ },
+ "questions": {
+  "planif-maintenance-001": {
+   "q": "In a CMMS, what is a work order (WO)?",
+   "choices": [
+    "The list of parts in stock with their prices, locations and reorder thresholds",
+    "The annual contract signed with a subcontractor, with its rates, lead times and penalties",
+    "The document that describes, authorizes and records an intervention: task, equipment, resources, duration, costs",
+    "The schedule of leave and shifts of the maintenance team for the current year"
+   ],
+   "explain": "The WO is the central document of the CMMS: it carries all the information about an intervention, from preparation to closure. The other options describe different documents or data."
+  },
+  "planif-maintenance-002": {
+   "q": "In SAP PM, what is the document called by which an operator reports an anomaly before an order is created?",
+   "choices": [
+    "An inspection task list, which describes the operations to be performed repetitively",
+    "A warehouse issue slip, which authorizes the withdrawal of parts from stock",
+    "An equipment bill of materials, which lists the associated components and parts",
+    "A maintenance notification, created by the operator before the order"
+   ],
+   "explain": "The notification reports the anomaly or the need; after qualification and prioritization, it may lead to a WO. The task list describes the operations, the bill of materials the parts."
+  },
+  "planif-maintenance-003": {
+   "q": "What is the purpose of the technical structure (site, unit, system, equipment) of a CMMS?",
+   "choices": [
+    "To replace the company's organization chart in order to name those responsible for each unit",
+    "To store supplier invoices for parts and services by equipment",
+    "To link plans, parts, failure history and costs to each item of equipment so they can be analyzed",
+    "To define the shift hours and on-call duties of the technicians in each unit"
+   ],
+   "explain": "The technical hierarchy makes it possible to allocate costs and failures at the right level and to exploit the history. It describes neither staff organization nor supplier accounting."
+  },
+  "planif-maintenance-004": {
+   "q": "A technician closes his WOs with only the comment \"N/A\", with no cause or action code. Why is this a problem for reliability?",
+   "choices": [
+    "The software then refuses to generate new preventive plans for the equipment concerned",
+    "The technician's hours are automatically cancelled when the WO is closed",
+    "The history becomes unusable: no reliable MTBF and no way to spot repeat failures",
+    "The WO can no longer be reopened in the event of a warranty claim against the supplier"
+   ],
+   "explain": "Failure, cause and action codes are the raw material of reliability analysis. Without them, the history does not allow action on recurring causes."
+  },
+  "planif-maintenance-005": {
+   "q": "Four WOs are open: (1) gas leak on a flange in a process area; (2) burnt-out light bulb in an office; (3) duty pump of a cooling circuit failed, its standby pump running normally; (4) painting of a handrail on the schedule for three months. Which one is handled first?",
+   "imgAlt": "5-by-5 risk matrix crossing severity and probability, from green (low) to red (high)",
+   "choices": [
+    "The light bulb: it is the quickest to fix and the most visible to staff",
+    "The painting: it is the oldest WO on the schedule and is already planned",
+    "The gas leak on the flange: risk to people and the facility",
+    "The duty pump: a failed pump takes precedence over any other open WO"
+   ],
+   "explain": "Priority is set first according to the safety of people and the environment, then the impact on production. A gas leak comes before everything else; the pump has a standby, and the light bulb and painting present no risk."
+  },
+  "planif-maintenance-006": {
+   "q": "What makes a WO \"ready to plan\"?",
+   "choices": [
+    "Task list written, parts reserved, tooling and lifting identified, permits anticipated, hours estimated",
+    "An equipment number, the description of the anomaly and the date requested by the site operator",
+    "The verbal agreement of the crew leader and an estimate in days, without task detail",
+    "The signature of the site manager and an overall budget approved for the intervention"
+   ],
+   "explain": "A WO is ready when nothing will prevent the technician from working without waiting once it is scheduled. Without a task list, parts or permits, scheduling is illusory."
+  },
+  "planif-maintenance-007": {
+   "q": "A WO on a reinjection pump has been \"waiting for parts\" for 60 days although the part was announced within three weeks. What does the planner do first?",
+   "choices": [
+    "Cancel the WO to clean up the backlog, even if it has to be recreated when the ordered part arrives",
+    "Reschedule it for the following week with the same missing parts and the same assigned crew",
+    "Wait: the warehouse will eventually deliver the part and the WO will restart by itself afterwards",
+    "Chase procurement, look for an alternative and move the WO out of the ready backlog"
+   ],
+   "explain": "A blocked WO must be handled actively: the cause of the delay is identified, solutions are sought, and the WO is classified as \"not ready\" so as not to distort the ready backlog or the schedule."
+  },
+  "planif-maintenance-008": {
+   "q": "During the overhaul of a pump, the technician discovers an unplanned defect on the coupling. What is the correct practice?",
+   "choices": [
+    "Issue a notification or a supplementary WO that assesses the work (safety, priority, parts)",
+    "Fix the defect without recording anything, since the equipment is already open and available",
+    "Close the initial WO and deal with the defect only when a failure occurs on the coupling",
+    "Add the extra hours to the initial WO without reporting it, to keep the schedule intact"
+   ],
+   "explain": "Additional work must be recorded and assessed: this protects safety, costs and the reliability of the schedule, and feeds the equipment history."
+  },
+  "planif-maintenance-009": {
+   "q": "Why must the planner regularly audit WOs that have been open for several months?",
+   "choices": [
+    "To increase the number of open WOs shown on the dashboard and justify staffing levels",
+    "To close or cancel obsolete WOs, otherwise the backlog is overstated and the indicators are distorted",
+    "Because old WOs are systematically the most urgent and the most critical on the site",
+    "Because the CMMS automatically deletes WOs older than 30 days with no action"
+   ],
+   "explain": "Forgotten or outdated WOs inflate the backlog and give a false picture of the real workload. A regular audit keeps the data reliable."
+  },
+  "planif-maintenance-010": {
+   "q": "An engine oil is changed every 500 running hours, regardless of its condition. What type of maintenance is this?",
+   "choices": [
+    "Condition-based: intervention triggered by the measurement of a condition or threshold",
+    "Time-based preventive: intervention at a fixed interval, regardless of condition",
+    "Deferred corrective: intervention after the failure, planned according to availability",
+    "Improvement: modification of the equipment to reduce the frequency of failures"
+   ],
+   "explain": "An action at a fixed interval of hours, independent of the measured condition, is time-based preventive maintenance."
+  },
+  "planif-maintenance-011": {
+   "q": "Replacing a gasket made of a standard material with one made of another material to eliminate repeated leaks is which type of maintenance?",
+   "choices": [
+    "Time-based preventive: replacing the gasket at a fixed interval, like for like",
+    "Improvement: changing the material to eliminate the cause of the leaks",
+    "Emergency corrective: immediate replacement of the gasket after each leak observed",
+    "Condition-based: replacing the gasket when a leak threshold is measured"
+   ],
+   "explain": "Modifying the equipment to eliminate a cause of failure is improvement maintenance."
+  },
+  "planif-maintenance-012": {
+   "q": "A compressor runs 20 hours a day. Its plan calls for an inspection every 500 running hours. Every how many days must it be scheduled?",
+   "choices": [
+    "Every 21 days: 500 h ÷ 24 h, continuous running",
+    "Every 50 days: 500 h ÷ 10 h per day",
+    "Every 10 days: 500 h ÷ 50 h per day",
+    "Every 25 days: 500 h ÷ 20 h of running per day"
+   ],
+   "explain": "The interval is expressed in running hours: 500 h / 20 h per day = 25 days. Counting 24 h per day would be an error."
+  },
+  "planif-maintenance-013": {
+   "q": "A non-critical, inexpensive tank agitator that is harmless if it fails can be replaced in two hours with stock available. According to the RCM approach, which strategy is most appropriate?",
+   "choices": [
+    "Run it to failure, then replace it (planned corrective)",
+    "Replace it systematically every month, before any possible failure",
+    "Monitor it continuously with vibration sensors and an automatic alarm",
+    "Install an identical standby unit, ready to start in the event of failure"
+   ],
+   "explain": "When the consequences of failure are low and the repair is inexpensive, RCM accepts running to failure: any other strategy would cost more than the failure."
+  },
+  "planif-maintenance-014": {
+   "q": "An electronic control component suffers random failures, with a roughly constant failure rate. What should be thought of replacing it systematically every two years?",
+   "choices": [
+    "It does not improve reliability and may introduce infant mortality failures (installation)",
+    "It guarantees increasing reliability, since the installed part is always new and tested",
+    "It is essential, because the failure rate increases with the age of the electronic component",
+    "It completely eliminates random failures of the electronic control of the system concerned"
+   ],
+   "explain": "If the failure rate is constant, age plays no role: changing the part does not reduce the risk and may even reintroduce infant mortality failures."
+  },
+  "planif-maintenance-015": {
+   "q": "An item of equipment has a severity of 5 (total production shutdown) and a probability of failure of 4, on scales from 1 to 5. The site defines criticality = severity × probability, with \"highly critical\" starting at 15. What is the conclusion?",
+   "imgAlt": "5-by-5 risk matrix crossing severity and probability, from green (low) to red (high)",
+   "choices": [
+    "Criticality 9: low-criticality equipment, no need for an enhanced preventive plan",
+    "Criticality 20, but with no consequence for the equipment's maintenance plan",
+    "Criticality 20: highly critical, it justifies an enhanced preventive plan and dedicated parts",
+    "Criticality 1.25: negligible equipment, to be handled by corrective maintenance"
+   ],
+   "explain": "5 × 4 = 20, above the threshold of 15: the equipment is highly critical. Criticality is used to calibrate the preventive plan, WO priority and spare parts."
+  },
+  "planif-maintenance-016": {
+   "q": "The vibration of a pump bearing rises from 2.1 to 4.8 mm/s in three weeks; the site's alarm threshold is 7.1 mm/s. What does the planner do?",
+   "choices": [
+    "Do nothing until the 7.1 mm/s alarm threshold is reached by the pump concerned",
+    "Stop the pump immediately without analysis, the increase being judged dangerous",
+    "Replace the entire pump tomorrow with a new pump taken from the warehouse",
+    "Schedule the intervention at the next suitable window, parts reserved, closer measurements"
+   ],
+   "explain": "A rapid upward trend justifies acting early: the intervention is prepared and planned before the alarm, with tighter monitoring. Waiting for the alarm exposes the plant to an unplanned failure."
+  },
+  "planif-maintenance-017": {
+   "q": "A defect detectable by thermography has a P-F interval of three weeks. Which inspection interval is most suitable?",
+   "choices": [
+    "Six weeks, to limit the inspection costs of the equipment concerned",
+    "About half of the P-F interval, i.e. 10 days or less",
+    "Three months, following the usual quarterly thermography schedule",
+    "One year, taking advantage of the unit's annual shutdown to check everything"
+   ],
+   "explain": "To detect the degradation before the failure, the inspection frequency must be shorter than the P-F interval; half of it is generally used."
+  },
+  "planif-maintenance-018": {
+   "q": "A team postpones \"non-urgent\" preventive WOs every month in order to handle emergencies. What is the typical consequence?",
+   "choices": [
+    "Schedule compliance rises durably, for lack of non-urgent WOs",
+    "Failures increase, and so do emergencies: this is the reactive spiral",
+    "Maintenance cost falls steadily, as there are fewer interventions",
+    "Reliability improves, because there are fewer interventions on the equipment"
+   ],
+   "explain": "Neglecting preventive work increases future failures, hence the emergency workload, which pushes out preventive work even more. It must be protected in the schedule."
+  },
+  "planif-maintenance-019": {
+   "q": "What does MTTR measure?",
+   "choices": [
+    "The mean time between two consecutive failures of the same equipment",
+    "The mean time to repair (return to service) per failure",
+    "The mean delivery time of a part ordered from the supplier",
+    "The total time a WO is open, from creation to closure"
+   ],
+   "explain": "MTTR = total repair time / number of failures. MTBF, by contrast, measures the mean time between failures."
+  },
+  "planif-maintenance-020": {
+   "q": "What does the maintenance backlog represent?",
+   "choices": [
+    "The volume of work identified but not completed, in hours or in weeks of workload",
+    "The number of failures in the past month across all equipment on the site",
+    "The overtime hours worked by the team over the period",
+    "The stock of spare parts tied up for upcoming interventions"
+   ],
+   "explain": "The backlog is the pending workload. A distinction is made between ready (prepared) backlog and not-ready backlog."
+  },
+  "planif-maintenance-021": {
+   "q": "A compressor has operated for 3,000 effective hours, suffered 4 failures and accumulated 60 hours of repair. What are its MTBF and MTTR?",
+   "imgAlt": "Gas compressor at an oil facility",
+   "choices": [
+    "MTBF = 750 h; MTTR = 15 h: 3,000 ÷ 4 and 60 ÷ 4 failures",
+    "MTBF = 15 h; MTTR = 750 h: values swapped",
+    "MTBF = 735 h; MTTR = 15 h: repair time deducted from operating time",
+    "MTBF = 3,000 h; MTTR = 60 h: totals not divided"
+   ],
+   "explain": "MTBF = 3,000 / 4 = 750 h; MTTR = 60 / 4 = 15 h. Since the 3,000 h are already operating hours, the 60 h are not subtracted to obtain 735 h."
+  },
+  "planif-maintenance-022": {
+   "q": "The ready backlog is 2,400 hours. The team has 8 technicians, each providing 30 truly productive hours per week. How many weeks of work does the backlog represent?",
+   "choices": [
+    "7.5 weeks: 2,400 ÷ (8 × 40), attendance counted",
+    "80 weeks: 2,400 ÷ 30, a single technician",
+    "300 weeks: 2,400 ÷ 8, without hours per week",
+    "10 weeks: 2,400 h ÷ (8 technicians × 30 h)"
+   ],
+   "explain": "Actual capacity = 8 × 30 = 240 h per week; 2,400 / 240 = 10 weeks. Counting attendance hours (40 h) overestimates the capacity."
+  },
+  "planif-maintenance-023": {
+   "q": "80 WOs are on the schedule for the week. During the week, 62 of them are closed and 14 unscheduled emergency WOs are also completed. What is the schedule compliance rate?",
+   "choices": [
+    "77.5%: 62 WOs closed ÷ 80 WOs scheduled",
+    "95%: (62 + 14) ÷ 80, unscheduled emergencies counted",
+    "82%: 62 ÷ 76, base reduced to the WOs closed",
+    "17.5%: 14 ÷ 80, only the emergencies relative to the schedule"
+   ],
+   "explain": "Rate = scheduled WOs completed / scheduled WOs = 62 / 80 = 77.5%. Unscheduled emergencies do not count in the numerator (95% would wrongly count them)."
+  },
+  "planif-maintenance-024": {
+   "q": "Which factor most directly reduces a technician's wrench time?",
+   "choices": [
+    "A high number of WOs in the backlog, which scatters the crews' attention",
+    "Waiting for parts, tools, permits or scaffolding caused by poor preparation",
+    "The use of a CMMS, whose data entry takes up part of the working time",
+    "The presence of a planner in the team, who imposes administrative tasks"
+   ],
+   "explain": "Wrench time falls when the technician waits or travels without working: preparation (parts, tools, permits) is the main lever to increase it."
+  },
+  "planif-maintenance-025": {
+   "q": "In one month, schedule compliance drops from 90% to 65% while the backlog is stable. Which analytical approach is most appropriate?",
+   "choices": [
+    "Penalize the crews: the schedule is no longer being followed and discipline must be restored",
+    "Reduce the schedule to 10 WOs to get back to a compliance rate of 90%",
+    "Examine unscheduled emergencies, the reliability of the estimates and the schedule freeze",
+    "Ignore the drop: only the backlog matters for judging the site's maintenance performance"
+   ],
+   "explain": "An indicator is not read in isolation: a drop in compliance may come from emergencies, wrong estimates or a schedule changed mid-week. The cause is sought before acting."
+  },
+  "planif-maintenance-026": {
+   "q": "A manager raises the MTBF of a fleet from 400 to 520 h by excluding failures of less than one hour from the calculation. What should be thought of this?",
+   "choices": [
+    "It is legitimate: minor failures of less than one hour do not matter for the reliability of the fleet",
+    "It is a real improvement of 30%, validated by the new fleet calculation",
+    "The indicator is biased: without a constant definition, the change does not reflect real reliability",
+    "The MTBF of a fleet is fixed, as its definition cannot be adjusted during the year"
+   ],
+   "explain": "Changing the calculation rule makes before and after incomparable. To measure progress, the indicator definition must remain stable (or be recalculated over the whole period)."
+  },
+  "planif-maintenance-027": {
+   "q": "Over one month, downtime totals 100 h: P-101 for 42 h, C-201 for 28 h, V-310 for 12 h, other equipment 18 h. Which items of equipment account for 70% of the lost hours?",
+   "imgAlt": "Cumulative ABC curve: a few references (A) account for most of the value consumed",
+   "choices": [
+    "P-101 and C-201: 42 h + 28 h = 70 h, i.e. 70%",
+    "P-101 and V-310: 42 h + 12 h = 54 h",
+    "C-201 and V-310: 28 h + 12 h = 40 h",
+    "V-310 and the other equipment: 12 h + 18 h = 30 h"
+   ],
+   "explain": "42 + 28 = 70 h out of 100 h, i.e. 70%: this is the Pareto principle. The other combinations give 54 h, 40 h and 30 h."
+  },
+  "planif-maintenance-028": {
+   "q": "On the Gantt chart of a turnaround, a diamond placed at the end of the task \"draining and inerting\" represents...",
+   "imgAlt": "Gantt chart of a turnaround: task bars on a time axis, dependency links and diamond-shaped milestones",
+   "choices": [
+    "A milestone: an event of zero duration marking a key stage",
+    "A two-day task, symbolized by a diamond on the timeline",
+    "A confirmed delay on the critical path, shown by a red diamond",
+    "An overloaded resource, flagged by a diamond on the task line"
+   ],
+   "explain": "A diamond is the symbol of a milestone, an event of zero duration that marks an important stage (here the end of the make-safe work)."
+  },
+  "planif-maintenance-029": {
+   "q": "Why are the long-lead parts of a turnaround ordered several months in advance?",
+   "choices": [
+    "To obtain a better price through a bulk order at the beginning of the year",
+    "Because the warehouse refuses orders placed less than three months before the shutdown",
+    "Because parts must age in stock before being fitted to the equipment",
+    "A part missing on the critical path directly extends the duration of the turnaround"
+   ],
+   "explain": "The cost of a day of shutdown is high: a delivery lead time that is not anticipated translates into extra days of shutdown."
+  },
+  "planif-maintenance-030": {
+   "q": "Turnaround tasks: A make-safe (2 d); B opening the exchanger (1 d) and C removing the relief valves (2 d) after A; D bundle inspection (3 d) after B; E relief valve overhaul (4 d) after C; F closing up and testing (2 d) after D and E. What are the minimum duration and the critical path?",
+   "imgAlt": "Gantt chart of a turnaround: task bars on a time axis, dependency links and diamond-shaped milestones",
+   "choices": [
+    "8 days; A-B-D-F: 2 + 1 + 3 + 2, shortest branch retained",
+    "14 days; all tasks follow one another with no parallel work",
+    "10 days; A-C-E-F: 2 + 2 + 4 + 2 days on the longest branch",
+    "12 days; A-C-E-F plus two days of float for contingencies"
+   ],
+   "explain": "A-C-E-F = 2 + 2 + 4 + 2 = 10 days; A-B-D-F = 2 + 1 + 3 + 2 = 8 days. The longest path is critical and sets the duration. B and D have 2 days of float."
+  },
+  "planif-maintenance-031": {
+   "q": "In the same turnaround (A 2 d; B 1 d and C 2 d after A; D 3 d after B; E 4 d after C; F 2 d after D and E), by how many days can inspection D slip without delaying the end of the turnaround?",
+   "imgAlt": "Gantt chart of a turnaround: task bars on a time axis, dependency links and diamond-shaped milestones",
+   "choices": [
+    "2 days: A-B-D lasts 6 days, A-C-E lasts 8 days",
+    "0 days: D is on the critical path of the turnaround",
+    "4 days: difference between the duration of E and that of D",
+    "1 day: difference between D (3 days) and B (1 day)"
+   ],
+   "explain": "Branch B-D: 1 + 3 = 4 days; branch C-E: 2 + 4 = 6 days. The 2-day gap is the float of B and D: D can slip by 2 days without affecting the end."
+  },
+  "planif-maintenance-032": {
+   "q": "On day 4, two tasks each require the only two certified welders on the site: T1 is on the critical path (3 days), T2 has 5 days of float (2 days of work). What does the planner decide?",
+   "imgAlt": "Gantt chart of a turnaround: task bars on a time axis, dependency links and diamond-shaped milestones",
+   "choices": [
+    "Delay T1 so that T2 starts on time, despite its critical status",
+    "Assign a single welder to each task to keep everything in parallel",
+    "Urgently call a subcontractor for both tasks, without cost analysis",
+    "Keep T1 at its earliest start and shift T2 within its 5-day float, after T1"
+   ],
+   "explain": "Resource leveling consists of using the float of non-critical tasks: T2 can wait without delaying the turnaround, T1 cannot."
+  },
+  "planif-maintenance-033": {
+   "q": "Two critical 1-day tasks need the facility's only 100-tonne crane on the same day. Which approach is most rigorous?",
+   "imgAlt": "Crane lifting a heavy load on an industrial site",
+   "choices": [
+    "Resequence by default: no cost needs to be calculated, as a one-day shift is acceptable",
+    "Have both loads lifted together with the same crane, under the lifting supervisor's watch",
+    "Move one of the two tasks to the end of the turnaround without analyzing the impact on the critical path",
+    "Compare hiring a second crane with resequencing, weighing each cost against the cost of a day of shutdown"
+   ],
+   "explain": "On the critical path, a resource conflict costs days of shutdown. The options (second resource, resequencing) are costed and the least expensive is chosen, while respecting lifting rules."
+  },
+  "planif-maintenance-034": {
+   "q": "Accelerating a critical task by 2 days costs 6 million FCFA in extra cost. One day of shutdown costs 15 million FCFA in lost production, and the path will remain critical. What should be decided?",
+   "choices": [
+    "Do not accelerate: an extra cost is never justified within an approved turnaround budget",
+    "Accelerate only if the extra cost is zero for the turnaround budget",
+    "Accelerate a non-critical task instead, as its acceleration cost is lower",
+    "Accelerate: the gain of 2 days is worth 30 million for 6 million of extra cost"
+   ],
+   "explain": "Gain = 2 × 15 = 30 million FCFA against an extra cost of 6 million: the operation is worthwhile. Accelerating a non-critical task would not shorten the turnaround."
+  },
+  "planif-maintenance-035": {
+   "q": "A task X has an early start on day 5, an early finish on day 8 and a late finish on day 12. What is its total float?",
+   "imgAlt": "Gantt chart of a turnaround: task bars on a time axis, dependency links and diamond-shaped milestones",
+   "choices": [
+    "0 days: the task is assumed to be on the critical path",
+    "4 days: late finish (12) − early finish (8)",
+    "3 days: task duration, early finish (8) − start (5)",
+    "7 days: late finish (12) − early start (5)"
+   ],
+   "explain": "Total float = late finish − early finish = 12 − 8 = 4 days. The duration of 3 days (8 − 5) is not the float."
+  },
+  "planif-maintenance-036": {
+   "q": "On day 6 of a 20-day turnaround, actual progress is 24% whereas the plan called for 30%. What is the SPI and what does it mean?",
+   "imgAlt": "Gantt chart of a turnaround: task bars on a time axis, dependency links and diamond-shaped milestones",
+   "choices": [
+    "SPI = 1.25: the turnaround is 25% ahead, plan and actual inverted",
+    "SPI = 6: a delay of 6 percentage points of progress against the plan",
+    "SPI = 0.8: the turnaround is progressing at 80% of the planned pace, hence behind",
+    "SPI = 0.8: the turnaround is 20% ahead of the plan, the value being below 1"
+   ],
+   "explain": "SPI = actual progress / planned progress = 24 / 30 = 0.8. Below 1: a delay, which calls for an analysis of deviations on the critical path and a recovery plan."
+  },
+  "planif-maintenance-037": {
+   "q": "What is the purpose of reserving a part against a WO?",
+   "imgAlt": "Spare parts warehouse with shelving",
+   "choices": [
+    "To lower its purchase price through a volume commitment to the supplier",
+    "To return it to the supplier if the intervention concerned is delayed",
+    "To remove it from the company's assets as soon as the WO is opened",
+    "To guarantee its availability on the planned date and prevent it from being consumed elsewhere"
+   ],
+   "explain": "Reservation blocks the quantity for the WO, ensures availability at the time of execution and allows the cost to be charged to the right job."
+  },
+  "planif-maintenance-038": {
+   "q": "Why is a catalog of items with standardized descriptions useful?",
+   "choices": [
+    "It avoids duplicates (the same part under several references) and makes searches and orders easier",
+    "It removes the need for any safety stock, as the standardized description guarantees availability",
+    "It automatically increases the service level, without any change to the warehouse's stock policy",
+    "It replaces the annual inventory, as the catalog is updated with every movement"
+   ],
+   "explain": "A single reference per part avoids duplicated stock and ordering errors. It does not remove the need for safety stock or for inventory counts."
+  },
+  "planif-maintenance-039": {
+   "q": "An ABC curve gives: A = 10% of references for 70% of the value consumed; B = 20% for 20%; C = 70% for 10%. Which policy is most consistent?",
+   "imgAlt": "Cumulative ABC curve: a few references (A) account for most of the value consumed",
+   "choices": [
+    "The same monitoring for all references, to ensure equal treatment of items",
+    "Close monitoring of C items because they are the most numerous, and light management of A items",
+    "Close monitoring and frequent reviews of A items; simple, automated management of C items",
+    "Remove A items from stock because they are expensive, and order them on demand"
+   ],
+   "explain": "Management effort is concentrated where the value is: a few A references account for most of the capital. C items, numerous but inexpensive, are simplified."
+  },
+  "planif-maintenance-040": {
+   "q": "A pump consumes 2 gaskets per week, the replenishment lead time is 6 weeks and the safety stock is 4 gaskets. What is the reorder point?",
+   "choices": [
+    "12 gaskets: 2 × 6, safety stock forgotten",
+    "10 gaskets: 2 × 3 + 4, 3-week lead time used",
+    "24 gaskets: 2 × 6 × 2, safety stock doubled by mistake",
+    "16 gaskets: 2 × 6 weeks + 4 of safety stock"
+   ],
+   "explain": "Reorder point = consumption × lead time + safety stock = 2 × 6 + 4 = 16. Forgetting the safety stock gives 12."
+  },
+  "planif-maintenance-041": {
+   "q": "What is a strategic (insurance) spare part?",
+   "choices": [
+    "A consumable part used every week, stored in large quantities in the warehouse",
+    "A part that is rarely consumed, expensive, with a long lead time, and whose absence can stop production",
+    "A part systematically bought at the lowest price, with no availability criterion",
+    "A part received as a donation from another site, kept without tracking or valuation"
+   ],
+   "explain": "Holding it in stock is justified by risk (impact and lead time) and not by consumption, for example a turbine rotor."
+  },
+  "planif-maintenance-042": {
+   "q": "Out of 200 requests to the warehouse during a month, 188 were served immediately. What is the service level?",
+   "imgAlt": "Spare parts warehouse with shelving",
+   "choices": [
+    "88%: 188 ÷ 214, wrong request base",
+    "94%: 188 requests served ÷ 200 requests",
+    "6%: 12 ÷ 200, stock-out rate, not service level",
+    "98%: 196 ÷ 200, two extra requests served"
+   ],
+   "explain": "Service level = 188 / 200 = 94%."
+  },
+  "planif-maintenance-043": {
+   "q": "An injection pump fails; the part is out of stock and the supplier announces 12 weeks. Which sequence of options is most professional?",
+   "imgAlt": "Offshore oil platform at sea",
+   "choices": [
+    "Immediately cannibalize the pump of another unit, without declaring it, to save time on returning to service",
+    "Check interchangeability, borrowing or refurbishment, then express delivery; recorded cannibalization only",
+    "Wait for the part to be delivered without changing anything in operations or the maintenance schedule",
+    "Stop production and order a new pump without prior analysis of the options or lead times"
+   ],
+   "explain": "Solutions that do not weaken other equipment are exhausted first. Cannibalization, a last resort, must be authorized, recorded and compensated by a replacement order."
+  },
+  "planif-maintenance-044": {
+   "q": "A standard bearing consumed 40 times a year can be delivered in 3 days by a local supplier. A rotor worth 120 million FCFA has a 40-week lead time and an expected failure every 15 years. Which stock policy should be applied?",
+   "imgAlt": "Spare parts warehouse with shelving",
+   "choices": [
+    "The same method for both items: stock calculated on the average annual consumption of each",
+    "No rotor in stock because it is consumed too little, and a large stock of bearings in the local warehouse",
+    "Bearing: stock at the reorder point; rotor: risk-based decision (insurance, pooling)",
+    "Several precautionary rotors in the warehouse and no bearings, although they can be delivered in three days"
+   ],
+   "explain": "The bearing is managed by consumption; the rotor requires a risk analysis (impact, lead time, probability, cost): its consumption alone is not enough to decide."
+  },
+  "planif-maintenance-045": {
+   "q": "20% of the value of the stock has seen no movement for five years. What should be done?",
+   "choices": [
+    "Sort by criticality: keep the justified strategic parts, sell or write off the rest",
+    "Throw everything away immediately to free up space and reduce the stock value on the annual balance sheet",
+    "Keep everything: a part may always be useful one day, even with no movement for five years",
+    "Sell everything at any price before the end of the financial year to clean up the balance sheet"
+   ],
+   "explain": "Slow-moving stock is not necessarily useless (insurance parts), but it must be analyzed. Throwing away or keeping without sorting wastes capital or loses protection."
+  }
+ }
+}

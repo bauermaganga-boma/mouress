@@ -1,0 +1,537 @@
+{
+ "themes": {
+  "Séparation et traitement": "Separation and Treatment",
+  "Pompes et compresseurs": "Pumps and Compressors",
+  "Tête de puits et puits": "Wellhead and Wells",
+  "Sécurité, ESD et torche": "Safety, ESD and Flare",
+  "Conduite et instrumentation": "Operations and Instrumentation"
+ },
+ "modules": {
+  "m1": {
+   "title": "The Production Separator: Gas, Oil, Water",
+   "body": "The fluid arriving from the well through the flowline is never clean: it is a mixture of oil, associated gas, formation water and sometimes sand. The **separator** (production separator, or test separator when used for the well test) is the first treatment equipment. It separates the phases by density difference: the flow is slowed down, the fluid stays long enough to stratify, the gas goes to the top, the oil to the middle, the water to the bottom.\n\nIn a **three-phase** separator, the fluid passes an inlet deflector, the oil spills over the **weir** into the oil compartment and the water is drawn off underneath. At the gas outlet, the **mist extractor** (demister) catches the droplets. Three loops run continuously: **pressure** (PIC), **oil level** (LIC) and **oil/water interface level**.\n\nA worked example from a shift. A field produces 12,000 BLPD of liquid (≈ 1,908 m³/d) at 25% water cut: that is 9,000 BOPD (≈ 1,431 m³/d) of oil and 3,000 BWPD (≈ 477 m³/d) of water. If the BSW of the exported oil must stay below 0.5%, the tolerated residual water is only about 45 BWPD. The slightest interface problem shows up immediately at the LACT unit.\n\nThe **residence time** equals liquid volume ÷ flow rate. A vessel holding 200 bbl (≈ 31.8 m³) and receiving 7,200 BLPD (300 bbl/h) keeps the liquid for 40 min; if a well is opened and the inlet goes to 10,800 BLPD (450 bbl/h), only 26.7 min remain: less time to settle, hence dirtier crude. **Slugs** make the level rise sharply and can flood the gas line (carry-over); **foam** and **emulsions** disturb level readings and are handled with antifoam, demulsifier, heat and settling time.\n\nSeparation is done in stages (HP, MP, LP). Example pressure profile: HP 15 bar (218 psi), MP 5 bar (73 psi), LP 1.5 bar (22 psi). The pressure is let down in steps to release the light ends before the tank: without the LP stage, the crude degasses at the tank vents. On shift, compare the **sight glass** and the LIC in the control room; any discrepancy points to a faulty sensor or a plugged impulse line.\n\n**On site**\n- Start of shift: compare the level, interface and pressure read at the separator with the control room; record the discrepancies in the daily report.\n- The LAHH is never inhibited without written authorization; a level in manual is monitored visually, with the sight glass in view.\n- Gas noise in the liquid line or liquid in the gas line: you report it immediately.\n\n**Vocabulary**\n- test separator = separator used for well testing\n- weir = overflow plate setting the oil level\n- mist extractor = demister\n- slug = plug of liquid\n- carry-over = liquid entrained into the gas line\n- foam / antifoam = foam / foam-breaking chemical\n- demulsifier = emulsion-breaking chemical\n- residence time = liquid volume ÷ flow rate",
+   "keyPoints": [
+    "Gas at the top, oil in the middle, water at the bottom; monitor the PIC, LIC and interface level.",
+    "Residence time = volume ÷ flow rate: 200 bbl at 7,200 BLPD = 40 min, but only 26.7 min at 10,800 BLPD (1,717 m³/d).",
+    "Target export BSW < 0.5%: an interface problem or an emulsion shows up at the LACT unit.",
+    "Foam: antifoam and lower flow rate; emulsion: demulsifier, heat, time."
+   ],
+   "imgAlt": "Diagram of a three-phase separator with gas, oil and water"
+  },
+  "m2": {
+   "title": "Centrifugal Pumps and Compressors in Operation",
+   "body": "The **centrifugal pump** is the workhorse of the facility: export pumps, booster, water injection, circulation. Its **H-Q curve** gives the head as a function of flow: the more you open, the more the flow increases and the more the head drops. The **operating point** is the intersection with the system curve. Example: an export pump delivering 60 m³/h (≈ 377 bbl/h, i.e. 1,440 m³/d ≈ 9,057 BLPD) at 40 m of head develops only 55 m with the discharge valve closed.\n\n**Start-up**: suction open, casing primed (vent opened then closed again), lube oil under pressure, discharge almost closed, start, then progressive opening of the discharge. Never run dry: the mechanical seal is cooled by the pumped liquid and is destroyed within seconds without it. Discharge closed for too long: the pump heats up, hence the **minimum flow line**.\n\n**Cavitation** occurs when the suction pressure falls below the vapor pressure: gravel noise, trembling discharge gauge needle, falling flow. You need **NPSHa > NPSHr**. Example: NPSHr 5 m, NPSHa 6 m; a clogged suction strainer adding 1.5 m of pressure loss brings the NPSHa down to 4.5 m: the pump cavitates. Classic causes: tank level too low, plugged strainer, half-closed suction valve, crude too hot.\n\nOn rounds, a bearing at 95 °C (203 °F) when it normally runs at 60 °C (140 °F), with noise and a burning smell, means you must switch to the standby pump and shut down. A **positive displacement pump** (piston, diaphragm, demulsifier dosing pump) is never started with the discharge closed: the pressure rises until rupture or until the PSV lifts.\n\nThe centrifugal gas **compressor** (e.g. 3 MMscfd ≈ 84,951 Sm³/d) has **surge** as its main hazard: at too low a flow, the gas flows back in cycles and vibrations soar. The **anti-surge valve** recycles the discharge back to the suction. The **suction scrubber** protects the machine from liquid: its level is part of the round.\n\n**On site**\n- Before start-up: alignment checked, vent closed after priming, lube oil under pressure, permissives satisfied, standby pump identified.\n- Round readings: suction/discharge pressure, motor current, bearing temperature (°C and °F), vibration, seal leakage.\n- Export flow recorded in m³/h AND bbl/h (1 m³ = 6.2898 bbl) to cross-check the LACT.\n\n**Vocabulary**\n- shipping / export pump = pump sending crude to export\n- mechanical seal = shaft seal cooled by the pumped liquid\n- minimum flow line = recirculation line protecting the pump\n- priming = filling the casing with liquid\n- standby pump = spare pump ready to run\n- surge (compressor) = flow reversal at low flow\n- anti-surge valve = recycle valve protecting the compressor\n- suction scrubber = liquid knock-out vessel upstream of the compressor",
+   "keyPoints": [
+    "Centrifugal pump start-up: suction open, casing primed, discharge almost closed, then progressive opening.",
+    "Cavitation: NPSHa must stay > NPSHr (6 − 1.5 = 4.5 m < 5 m, so it cavitates); 60 m³/h = 377 bbl/h.",
+    "Positive displacement pump: never with the discharge closed; compressor: the anti-surge recycles the discharge gas.",
+    "Bearing at 95 °C (203 °F) versus the usual 60 °C: standby pump, shutdown, inspection."
+   ],
+   "imgAlt": "Characteristic curves of a centrifugal pump"
+  },
+  "m3": {
+   "title": "Wellhead and Christmas Tree",
+   "body": "The **wellhead** and the **Christmas tree** (Xmas tree) control the well at surface. From bottom to top: the **master valves** (lower and upper) that shut in the well, the **swab valve** at the top for vertical wireline access, the production **wing valve** to the flowline with the **choke**, and the **kill wing valve** on the pumping side. A master valve is never used to adjust a flow rate: only the choke adjusts.\n\nThe **choke** is read in 64ths of an inch: a 32/64\" choke is 0.5\" in diameter. Going from 32/64\" to 40/64\" increases the flow area by (40/32)² = 1.56 times, i.e. +56%. On a naturally flowing well at 3,800 BOPD (≈ 604 m³/d), closing the choke to drop to 2,500 BOPD (≈ 398 m³/d) makes the **WHP/FTHP** (wellhead pressure) **rise** and the **FLP** (flowline pressure, downstream of the choke) **fall**. The reverse happens when opening. Adjust in small steps, watching alarms and sand.\n\nTypical pressure reading: WHP 2,100 psi (≈ 145 bar), FLP 350 psi (≈ 24 bar), annulus pressure 290 psi (≈ 20 bar). An annulus that goes from 20 to 45 bar (290 to 653 psi) in 48 h with no intervention may reveal a tubing or packer leak: you **do not bleed off on your own initiative**, you report it.\n\nThe **SCSSV** (subsurface safety valve) is held open by the pressure of the hydraulic control line (e.g. 3,000 psi ≈ 207 bar); if the pressure is lost (cut hose), a spring closes the valve: it is a fail-safe.\n\nThe oil lift modes: **natural flow**, **gas lift** (the gas injected into the annulus enters the tubing through the side-pocket mandrels, e.g. 0.8 MMscfd ≈ 22,654 Sm³/d), **ESP** (electric submersible pump: falling temperature and current signal a well that is no longer flowing) and **pumpjack** (walking beam, polished rod, sucker rods, downhole pump).\n\n**On site**\n- Each well has its record sheet: choke (in 64ths), WHP, FLP, annulus, BOPD from the last test, BSW. You take readings and compare them with the previous day.\n- Well shut-in: close at the wing valve / master valve according to the ESD procedure, never at the swab.\n- Before the wireline crew arrives: WHP read, swab locked out, permit signed, area cordoned off.\n\n**Vocabulary**\n- wellhead = surface pressure-control equipment of the well\n- Xmas tree = valve assembly on top of the wellhead\n- master valve = main shut-in valve\n- choke = flow-adjusting restriction\n- FTHP / WHP = flowing tubing head pressure / wellhead pressure\n- FLP = flowline pressure\n- annulus / casing = space between tubing and casing\n- SCSSV = subsurface safety valve",
+   "keyPoints": [
+    "The choke adjusts the flow rate (in 64ths of an inch); closing it makes the WHP rise and the FLP fall; never adjust with a master valve.",
+    "3,800 → 2,500 BOPD (604 → 398 m³/d): close the choke in steps while watching WHP and FLP.",
+    "Annulus from 20 to 45 bar (290 → 653 psi) for no reason: report it, do not bleed off alone.",
+    "SCSSV = fail-safe: loss of hydraulic pressure, the valve closes."
+   ],
+   "imgAlt": "Wellhead and Christmas tree with their valves"
+  },
+  "m4": {
+   "title": "Process Safety, ESD, Flare and Toxic Gases",
+   "body": "**Process safety** relies on successive barriers: design, control (DCS), alarms, **automatic shutdowns** (PSHH, LSHH, PSLL…), **ESD**, then **PSV** and **flare**. An operator never **bypasses** or **inhibits** an LSHH or a PSHH without written authorization: if the 5,500 BOPD separator (≈ 875 m³/d) is shut down on LSHH, the lost production is 229 bbl/h (≈ 36 m³/h), but that is the price of a barrier that worked.\n\nOn the **general alarm** or at ESD: you stop your task, make safe without taking risks and go to the **muster point**. You reopen nothing, you do not \"go and have a look\".\n\n**Explosive and toxic gas.** The explosimeter reads in % of the **LEL**. Methane has an LEL of about 5% by volume: 20% of the LEL = 0.20 × 5% = 1% vol. = 10,000 ppm. **H2S** paralyzes the sense of smell at high concentration: the absence of odor proves nothing, only the portable detector is authoritative. You move away to the safe area and raise the alarm.\n\n**Work**: **PTW** (permit to work) and **LOTO** (lock-out/tag-out) go together. Isolating a pump: separate, lock off (padlock), tag, drain residual energy, **verify absence of energy**. **Hot work** requires gas testing just before and during the work, recorded on the permit. 5 × 5 risk matrix: criticality = probability × severity; 3 × 5 = 15, critical level.\n\nThe **flare** burns the gas that cannot be compressed: 8 MMscfd (≈ 226,536 Sm³/d) produces a clearly visible flame. Black smoke: incomplete combustion; burning drops: the **flare KO drum** is overflowing. A hydrocarbon fire is fought by cutting off the fuel (isolation valve) and then with an extinguisher, not with a large amount of water.\n\n**On site**\n- Line under pressure: criticality calculated before opening; e.g. pig launcher at 1,400 psi (≈ 96.5 bar) = severity 5.\n- PTW: nothing starts without a signature, a briefing and a recorded gas test.\n- Flare: watch color, flame height, pilots; any deviation is reported to the control room.\n\n**Vocabulary**\n- ESD = emergency shutdown\n- LEL = lower explosive limit\n- PTW = permit to work\n- LOTO = lock-out / tag-out\n- muster point = assembly point\n- flare KO drum = liquid knock-out vessel upstream of the flare\n- hot work = work with ignition sources (welding, grinding)\n- PSV = pressure safety valve",
+   "keyPoints": [
+    "Barriers: alarms, PSHH/LSHH, ESD, PSV, flare; an LSHH is never inhibited without authorization.",
+    "20% of the LEL of methane (5%) = 1% vol. = 10,000 ppm; H2S paralyzes the sense of smell, only the detector is authoritative.",
+    "Full LOTO: separate, lock off, drain, verify absence of energy; hot work = gas testing recorded on the permit.",
+    "Criticality = probability × severity (3 × 5 = 15, critical); black smoke = flare burning incompletely."
+   ],
+   "imgAlt": "Fire triangle: fuel, oxidizer, energy"
+  },
+  "m5": {
+   "title": "Operations, Instrumentation and Rounds",
+   "body": "Operating a field means reading figures and relating them to the process. The **P&ID** uses the ISA standard: first letter = measured variable (F flow, L level, P pressure, T temperature), following letters = function. **FE** is the primary element (orifice plate) on the line, **FT** the transmitter, **FIC** the controller in the control room, **FV** the control valve. An air-to-open valve closes on loss of instrument air.\n\nTransmitters send **4-20 mA**. 4 mA = 0%, 20 mA = 100%. For a WHP transmitter ranged 0-200 bar (0-2,901 psi): 8 mA = (8 − 4) ÷ 16 = 25% = 50 bar (725 psi). **0 mA is not a low measurement**: it is an open loop or a de-energized transmitter (fault below 3.6 mA).\n\nThe **PSV** protects the vessel: on a V-201 with MAWP 10 barg (145 psig), normal service up to 8 barg, PAH alarm at 9 barg (130.5 psig) and PSV set at 10 barg. At 9 barg, the operator must already be acting.\n\nThe **daily production report** (DPR) is filled in from the **rounds** readings: oil production in BOPD (and in m³/d), water in BWPD, gas in MMscfd (and Sm³/d), BSW, tank levels (gauging in cm then volume in bbl/m³), pressures and temperatures. Example: 12,500 BOPD = 1,988 m³/d; 2.4 MMscfd = 67,961 Sm³/d. The **GOR** links the two: 750 scf/stb ≈ 134 Sm³/Sm³.\n\n**Allocation** distributes the fiscal production (LACT unit, fiscal metering) among the wells according to the latest well tests; **shrinkage** (volume loss when the crude degasses) explains part of the differences between tanks and metering. The **shift handover** is done at the work station, with a signed logbook: open permits, inhibited alarms, equipment on standby, abnormal values.\n\n**On site**\n- Round: sight glass vs LIC, pressure vs PIC, current vs motor nameplate; any discrepancy is recorded and reported.\n- Tank gauging: level in cm × tank factor (e.g. 12 bbl/cm) = volume; also record the temperature and the BSW.\n- Before leaving: you brief your colleague on permits, inhibitions, equipment on standby, anomalies. An \"all clear\" does not replace the walk-through of the station.\n\n**Vocabulary**\n- flow element (FE) = primary flow measuring device\n- controller / indicator (FIC) = flow controller in the control room\n- daily production report = DPR\n- rounds = field inspection tour\n- fiscal metering / LACT unit = custody-transfer measurement\n- tank gauging = measuring tank level and volume\n- shift handover = transfer of information between shifts\n- shrinkage = volume loss on degassing",
+   "keyPoints": [
+    "4-20 mA: 4 mA = 0%, 20 mA = 100%; 8 mA on 0-200 bar = 50 bar (725 psi); 0 mA = open loop.",
+    "V-201 PSV at 10 barg (145 psig): PAH alarm at 9 barg, the operator acts before the relief valve.",
+    "Daily report (DPR): BOPD AND m³/d (12,500 BOPD = 1,988 m³/d), BWPD, MMscfd AND Sm³/d, BSW, tank gauging.",
+    "Shift handover at the work station: permits, inhibitions, equipment on standby; an \"all clear\" does not replace the walk-through."
+   ],
+   "imgAlt": "Simplified P&ID of a flow control loop"
+  }
+ },
+ "questions": {
+  "op-prod-001": {
+   "q": "Night shift, round on the HP separator. The field is producing 4,000 BOPD (≈ 636 m³/d). The oil level LIC reads 85% for a SP of 50%, the oil outlet LV is already at 100% and the LAHH is not yet active. What is your first action?",
+   "choices": [
+    "Inhibit the LAHH to avoid a unit shutdown while the cause is being investigated",
+    "Open the water dump wide to bring down the oil level in the separator",
+    "Check downstream (export pump, line, stuck valve) and warn the control room before the LAHH",
+    "Shut in the well inlet without telling the control room, then resume the normal round; the LAHH will do the rest"
+   ],
+   "explain": "LV already at 100% and the level rising: the restriction is downstream (4,000 BOPD × 0.159 = 636 m³/d with no outlet). You look for the cause and warn before the LAHH. Inhibiting a safety is out of the question; the water dump has no effect on the oil level."
+  },
+  "op-prod-002": {
+   "q": "On three-phase separator V-101, the oil outlet is flowing 6,000 BLPD (≈ 954 m³/d) and the BSW goes from 0.5% to 4%. On the diagram, which internal component sets the height of oil passing to the oil outlet?",
+   "imgAlt": "Three-phase separator: inlet, deflector, weir, mist extractor, gas, oil and water outlets",
+   "choices": [
+    "The weir, over which the oil spills towards its outlet",
+    "The mist extractor, located at the top on the gas side of the separator",
+    "The inlet deflector, which breaks the velocity of the incoming fluid jet",
+    "The gas outlet PCV, at the top of the separator vessel"
+   ],
+   "explain": "The weir sets the oil height: the oil passes over it, the water is drawn off underneath. At 4% BSW, 6,000 BLPD × 0.04 = 240 BWPD (≈ 38 m³/d) leave with the oil, against 30 BWPD at 0.5%. The mist extractor works on the gas side, the deflector breaks the inlet velocity."
+  },
+  "op-prod-003": {
+   "q": "You must set up the interface transmitter of the test separator before a 12 h well test (expected liquid: 2,400 BLPD, ≈ 382 m³/d). According to the diagram, between which phases is this interface located?",
+   "imgAlt": "Three-phase separator: gas at the top, oil in the middle, water at the bottom, oil/water interface marked",
+   "choices": [
+    "Between the oil (above) and the free water (below)",
+    "Between the gas (above) and the oil (below)",
+    "Between the gas (above) and the free water (below), under the mist extractor",
+    "Between the inlet device and the weir of the separator"
+   ],
+   "explain": "The oil/water interface separates the two liquids: the oil floats, the water is at the bottom. On 2,400 BLPD at 20% water, the interface handles 480 BWPD (≈ 76 m³/d). The gas/oil level is a different level, controlled by the oil outlet."
+  },
+  "op-prod-004": {
+   "q": "Night shift, test separator: the oil/water interface level keeps rising and the water dump valve is already 100% open. The liquid rate is 8,000 BLPD (≈ 1,272 m³/d). What is the immediate risk for the export crude?",
+   "choices": [
+    "Oil is pushed to the flare line, which floods the flare KO drum downstream",
+    "Free water carried over to the oil outlet: BSW goes off-spec at the LACT unit",
+    "Separator pressure collapses to zero because the water valve is wide open",
+    "The gas becomes sour and starts corroding the flare line downstream of the KO drum"
+   ],
+   "explain": "When the interface rises, water has no time left to settle and leaves with the oil. At 5,000 BOPD, a BSW of 5% means about 263 BWPD (≈ 42 m³/d) of water in the export, against 25 BWPD at the 0.5% spec. The other effects have no link with the interface level."
+  },
+  "op-prod-005": {
+   "q": "HP separator at 15 bar (218 psi) on 12,000 BLPD (≈ 1,908 m³/d): the LIC is \"hunting\" between 40 and 75%, a layer of foam is visible at the sight glass and liquid is going into the gas line (carry-over). Which action is appropriate?",
+   "choices": [
+    "Close the gas outlet to calm the foam and let the level stabilize by itself",
+    "Open the vent to atmosphere to lower the pressure and push the foam out upwards",
+    "Double the corrosion inhibitor injection to break the foam layer in the separator",
+    "Inject the specified antifoam, reduce the inlet at the choke and inform the control room"
+   ],
+   "explain": "Antifoam breaks the bubbles and the lower flow (for example from 12,000 to 9,000 BLPD, i.e. 1,908 → 1,431 m³/d) gives back residence time. Closing the gas outlet makes the pressure rise, venting to atmosphere is dangerous, corrosion inhibitor does not treat foam."
+  },
+  "op-prod-006": {
+   "q": "Vessel V-101 holds 200 bbl (≈ 31.8 m³) of liquid at constant level and receives 7,200 BLPD (≈ 1,145 m³/d). You open a well: the inlet goes to 10,800 BLPD (≈ 1,717 m³/d). What is the new residence time?",
+   "choices": [
+    "40 min: 200 bbl ÷ 300 bbl/h, i.e. the old inlet rate",
+    "About 27 min: 200 bbl ÷ 450 bbl/h = 0.44 h",
+    "33 min: arithmetic average of the two residence times (40 and 27 min)",
+    "16 min: 200 bbl ÷ 750 bbl/h, by adding the two flow rates (7,200 + 10,800 BLPD)"
+   ],
+   "explain": "Flow rate: 7,200 BLPD ÷ 24 = 300 bbl/h, then 10,800 ÷ 24 = 450 bbl/h. Residence time = volume ÷ flow rate. Before: 200 ÷ 300 = 0.67 h = 40 min. After: 200 ÷ 450 = 0.44 h = 26.7 min. Less time to settle: watch the export BSW."
+  },
+  "op-prod-007": {
+   "q": "Storage tank T-201 (5,000 bbl, ≈ 795 m³, crude at 35 °C i.e. 95 °F) is degassing: vents blowing, hydrocarbon smell, while the LP stage of the separator is out of service for maintenance. What is the most likely cause?",
+   "choices": [
+    "Crude not flashed at the LP stage: it still contains light ends that are released in the tank",
+    "Too much water in the crude, which vaporizes at the storage tank temperature",
+    "The recycle compressor heats the tank through the gas return line",
+    "Over-injected antifoam releases gases dissolved in the crude stored in the tank"
+   ],
+   "explain": "Stepwise pressure let-down (HP 15 bar, MP 5 bar, LP 1.5 bar) releases the light ends before storage. Without the LP stage, these light ends go to the tank and come out through the vents: this is shrinkage. You warn the control room and check the atmosphere around the tank before working there."
+  },
+  "op-prod-008": {
+   "q": "HP separator (60 m³ liquid capacity, ≈ 377 bbl): a slug arrives and the level jumps from 40% to 80% in 2 minutes while the pressure climbs from 18 bar (261 psi) to 21 bar (305 psi). What is the risk and what do you do?",
+   "choices": [
+    "Gas blow-by into the oil outlet: close the oil outlet and wait for the level to come back down before restarting the well",
+    "Liquid carry-over into the gas line: take the level back, reduce the inlet at the choke, call the control room",
+    "Loss of the oil/water interface: open the water dump wide and keep watching the level",
+    "No risk as long as the PSV stays closed: carry on with the normal round"
+   ],
+   "explain": "+40% of 60 m³ = 24 m³ (≈ 151 bbl) in 2 min = 12 m³/min = 720 m³/h (≈ 4,529 bbl/h) of extra liquid: the gas line and the compressor downstream are at risk. Act before the LAHH: take the level back, reduce the inlet, inform the control room. Closing the oil outlet would make the level rise even faster."
+  },
+  "op-prod-009": {
+   "q": "At the LACT unit, the export BSW rises to 8% (spec: 0.5%) on 5,000 BLPD (≈ 795 m³/d), i.e. 400 BWPD (≈ 64 m³/d) of water. The sample shows a \"mayonnaise\" at the interface. What is the most likely cause and the right approach?",
+   "choices": [
+    "Faulty interface sensor: ignore it, wait for the next lab analysis and restart the export",
+    "Separator too hot: cool the crude with water before sending it back to the tank",
+    "Stable emulsion: check the demulsifier injection, the temperature and the residence time",
+    "Excess gas in the liquid: close the gas outlet to reduce the BSW of the crude"
+   ],
+   "explain": "5,000 BLPD × 8% = 400 BWPD (≈ 64 m³/d) against 25 BWPD at the 0.5% spec: it does not pass. The mayonnaise is an emulsion that does not settle: you act on the demulsifier, the heat and the residence time, and the LACT diverts to the slop tank in the meantime. Ignoring it, cooling or closing the gas do not address the problem."
+  },
+  "op-prod-010": {
+   "q": "Export pump P-101 is delivering 60 m³/h (≈ 377 bbl/h, i.e. 1,440 m³/d) at 40 m of head. You gradually close the discharge valve to hold the flow rate. According to the H-Q curve, what do you observe?",
+   "imgAlt": "H-Q curve of a centrifugal pump: 55 m at zero flow, operating point 60 m³/h at 40 m, static head 15 m",
+   "choices": [
+    "The flow drops and the head rises towards 55 m, the zero-flow value",
+    "Flow and head drop together along the pump curve",
+    "The head falls to 0 m when the valve reaches full closure",
+    "The flow increases and the head stays at 40 m, a flat curve over the range"
+   ],
+   "explain": "The H-Q curve rises as the flow decreases and reaches 55 m at zero flow (shut-off). The pump must not be left running like this for long: the liquid heats up, hence the minimum flow line. For reference: 60 m³/h × 24 = 1,440 m³/d ≈ 9,057 BLPD."
+  },
+  "op-prod-011": {
+   "q": "You are restarting booster pump P-102 (rated 120 m³/h ≈ 755 bbl/h) after maintenance. Casing vented, tank at 80%. Which sequence do you follow?",
+   "choices": [
+    "Discharge wide open to save time, then motor start without prior priming",
+    "Suction open, casing primed, discharge almost closed, start, then progressive opening",
+    "Casing empty: the rotation of the impeller will prime the pump by itself after a few turns",
+    "Suction closed to avoid a seal leak, then start and slow opening of the suction"
+   ],
+   "explain": "A centrifugal pump is started at low power, discharge almost closed, then opened progressively up to 120 m³/h (755 bbl/h). Dry or without suction, the mechanical seal is destroyed within seconds."
+  },
+  "op-prod-012": {
+   "q": "Charge pump on the LACT skid (85 m³/h ≈ 535 bbl/h): gravel noise, discharge gauge needle shaking, flow dropping. The suction tank is almost empty. What is your diagnosis?",
+   "choices": [
+    "Dry bearing: no grease, heat and vibration on the coupling side of the pump",
+    "Impeller partly blocked by debris that came in with the crude from the tank",
+    "Mechanical seal leak, with a loss of discharge pressure at the pump outlet",
+    "Cavitation: suction pressure too low, the NPSH available is not enough for this pump"
+   ],
+   "explain": "Gravel noise, vibration and falling flow with a low suction tank point to cavitation: vapor bubbles form and collapse at the impeller eye. Raise the tank level, check the strainer, cut the flow. Rated flow: 85 m³/h = 535 bbl/h."
+  },
+  "op-prod-013": {
+   "q": "Export pump (150 m³/h ≈ 943 bbl/h): required NPSH 5 m, available NPSH 6 m with a clean strainer. The strainer clogs and adds 1.5 m of pressure loss at the suction. What will happen?",
+   "choices": [
+    "Available NPSH = 4.5 m, below the 5 m required: the pump will cavitate",
+    "Available NPSH rises to 7.5 m: no risk of cavitation on the pump",
+    "Nothing: only the discharge pressure matters for pump cavitation",
+    "The pump loses prime but the available NPSH stays at 6 m in the system"
+   ],
+   "explain": "NPSHa = 6 − 1.5 = 4.5 m < NPSHr 5 m: the pump cavitates (gravel noise, falling flow on the rated 150 m³/h). Clean the strainer to restore the margin. Suction pressure losses reduce the NPSH, they never increase it."
+  },
+  "op-prod-014": {
+   "q": "Round: grinding noise and burning smell at export pump P-101 (4,500 BOPD ≈ 716 m³/d). The coupling-side bearing is at 95 °C (203 °F) on the infrared thermometer, against 60 °C (140 °F) normally. What do you do?",
+   "choices": [
+    "Finish the round and report it to the day shift supervisor without stopping the running pump or switching to the standby pump",
+    "Spray the bearing with cold water while running to cool it and carry on with the round",
+    "Add a lot of grease while running to lower the bearing temperature",
+    "Warn the control room, switch to the standby pump, stop P-101 and have the bearing inspected"
+   ],
+   "explain": "+35 °C (from 60 to 95 °C, i.e. 140 → 203 °F) with noise and smell: failure is imminent. You switch to the standby pump to keep the 4,500 BOPD (716 m³/d) at export, then stop and inspect. Thermal shock from water or an excess of grease make things worse."
+  },
+  "op-prod-015": {
+   "q": "The export pump is at 60 m³/h (≈ 377 bbl/h) for 40 m. The supervisor asks you to partially close the discharge valve. According to the curves, where will the new operating point be?",
+   "imgAlt": "Pump curve and system curve: operating point at 60 m³/h and 40 m, zero flow at 55 m",
+   "choices": [
+    "Same flow of 60 m³/h, but head raised to 55 m on the pump curve",
+    "To the right: flow above 60 m³/h and head below 40 m on the curve",
+    "Flow of 60 m³/h and head of 15 m, by vertical movement on the graph",
+    "To the left: flow below 60 m³/h, head above 40 m"
+   ],
+   "explain": "Closing the valve makes the system more resistant: the intersection slides to the left, so less flow (less than 1,440 m³/d) and more head. The flow cannot stay at 60 m³/h."
+  },
+  "op-prod-016": {
+   "q": "Centrifugal gas compressor at low load (1.2 MMscfd ≈ 33,980 Sm³/d, machine minimum: 1.5 MMscfd): the discharge pressure oscillates, banging is heard and vibrations rise. What phenomenon is this and which protection acts?",
+   "choices": [
+    "Surge; the anti-surge valve recycles the discharge back to the suction",
+    "Cavitation; a larger suction scrubber is needed to stabilize the gas",
+    "Dry seals without oil; cut the barrier oil to stop the banging",
+    "Icing of the volute; heat the discharge gas before it enters the impeller"
+   ],
+   "explain": "1.2 MMscfd (33,980 Sm³/d) is below the minimum of 1.5 MMscfd (42,476 Sm³/d): the gas flows back in cycles, this is surge. The anti-surge valve opens the recycle to bring the flow through the machine back up."
+  },
+  "op-prod-017": {
+   "q": "A colleague wants to start the piston dosing pump for demulsifier injection (25 ppm on 5,000 BLPD, i.e. ≈ 19.9 L/d) with the discharge closed \"so as not to spray the floor\". What do you tell him?",
+   "choices": [
+    "No: a positive displacement pump delivers a fixed volume, the pressure rises until the PSV lifts or something ruptures",
+    "Yes, it will stop by itself as soon as the discharge pressure is reached in the line, with no risk for the piping",
+    "Yes, but only for ten seconds, long enough to check the dosing pump flow",
+    "No: it would lose prime immediately, like a centrifugal pump at zero flow"
+   ],
+   "explain": "Dosing: 5,000 bbl/d × 25 ppm = 0.125 bbl/d ≈ 19.9 L/d (1 bbl ≈ 159 L), a tiny flow but with no pressure limit. A positive displacement pump does not limit itself: piping or pump casing can burst. The discharge must be open before starting."
+  },
+  "op-prod-018": {
+   "q": "Transfer pump (rated 90 m³/h ≈ 566 bbl/h): no flow at the discharge, motor current dropping, pump casing heating up. What is the most likely cause?",
+   "choices": [
+    "Impeller too large for the system, which overloads the pump's electric motor",
+    "Pump lost prime (air in the casing) or running dry, with no liquid in the volute",
+    "Excess bearing lubrication, which slows the rotation of the pump shaft",
+    "Discharge valve wide open on a short system, with excessive flow"
+   ],
+   "explain": "Without liquid, the pump no longer loads (low current), delivers nothing (0 out of the rated 90 m³/h) and heats up through friction. Stop, vent, re-prime and restart following the sequence."
+  },
+  "op-prod-019": {
+   "q": "Well P-07 produces 1,500 BOPD (≈ 239 m³/d) at a WHP of 2,100 psi (≈ 145 bar). Leak on the flowline just after the choke: you must isolate the well at the tree. According to the diagram, which valves provide the main shut-off, at the bottom of the tree?",
+   "imgAlt": "Christmas tree: lower and upper master valves, swab valve at the top, production wing valve, choke, kill wing valve",
+   "choices": [
+    "The swab valve, at the top of the tree for vertical wireline access",
+    "The choke, which adjusts the flow of the production line in 64ths of an inch",
+    "The kill wing valve, on the pumping line side of the Christmas tree",
+    "The master valves (lower then upper), at the bottom of the Christmas tree"
+   ],
+   "explain": "The master valves, at the bottom of the tree, shut in the well (1,500 BOPD, 239 m³/d, WHP 2,100 psi). The swab gives vertical access, the choke adjusts the flow, the kill wing is used to pump into the well. You close according to the procedure and alert the control room."
+  },
+  "op-prod-020": {
+   "q": "The wireline crew arrives to run a gauge into well P-07 (WHP 1,200 psi ≈ 83 bar). According to the diagram, which valve gives them vertical access to the tubing, at the top of the tree?",
+   "imgAlt": "Christmas tree with swab valve at the top, master valves at the bottom",
+   "choices": [
+    "The kill wing valve, on the pumping side of the Christmas tree, on the side",
+    "The swab valve, right at the top of the Christmas tree",
+    "The lower master valve, at the bottom of the Christmas tree, on the tubing head side",
+    "The choke, on the production line to the gathering manifold"
+   ],
+   "explain": "The swab valve, at the top, opens the vertical axis for the wireline and the lubricator, under 1,200 psi (83 bar) of WHP: it is operated with the permit signed and the pressure known. The wing valves are for production and killing, not for vertical access."
+  },
+  "op-prod-021": {
+   "q": "Well P-12 is flowing at 3,800 BOPD (≈ 604 m³/d) on a 40/64\" choke. The production supervisor asks you to bring it down to 2,500 BOPD (≈ 398 m³/d). What do you operate and what does the WHP do?",
+   "choices": [
+    "Close the choke: rate and WHP both go down together, as the well is restricted",
+    "Close the choke by small steps: the rate goes down and the WHP goes up",
+    "Close the lower master valve halfway to cut the rate coming out of the well",
+    "Open the choke a little so the WHP goes up and the rate drops"
+   ],
+   "explain": "The choke sets the rate through the pressure drop. Closing it holds the well back: rate down (3,800 → 2,500 BOPD, i.e. 604 → 398 m³/d), pressure upstream of the choke (WHP) up, flowline pressure (FLP) down. Master valves are never used to throttle."
+  },
+  "op-prod-022": {
+   "q": "On a naturally flowing well at 1,800 BOPD (≈ 286 m³/d), you change the choke from 32/64\" to 36/64\". What do you normally observe after a few minutes?",
+   "choices": [
+    "The rate drops and the WHP increases, since the flow area has changed",
+    "Rate and WHP increase together, the FLP staying completely constant",
+    "The rate increases and the WHP decreases, the downstream-of-choke FLP rises a little",
+    "Nothing changes until the well is fully shut in afterwards"
+   ],
+   "explain": "Area is proportional to d²: (36/32)² = 1.27, i.e. +27% flow area. Less back-pressure: the rate rises (above 1,800 BOPD ≈ 286 m³/d), the WHP drops, the FLP rises. Open in small steps while watching sand and alarms."
+  },
+  "op-prod-023": {
+   "q": "Control room: the hydraulic control line pressure of the SCSSV on P-04 (3,000 psi ≈ 207 bar) falls to zero after a hose ruptures. The well is flowing 2,200 BOPD (≈ 350 m³/d). What does the valve do?",
+   "choices": [
+    "It closes automatically (fail-safe) and isolates the well downhole",
+    "It stays open until the control room operator gives the order",
+    "It opens fully to let the well produce without any restriction",
+    "It commands the surface choke to close through the remaining line"
+   ],
+   "explain": "The SCSSV is held open by hydraulic pressure: from 3,000 psi to zero, the spring closes it. The well (2,200 BOPD, 350 m³/d) is isolated downhole, independently of the surface: you record the production loss and inform the supervisor."
+  },
+  "op-prod-024": {
+   "q": "Night round: the annulus pressure on P-12 has gone from 20 bar (290 psi) to 45 bar (653 psi) in 48 h, with no intervention on the well, which is producing 1,100 BOPD (≈ 175 m³/d). What do you do?",
+   "choices": [
+    "Bleed it off immediately to the flare to bring it back to zero and avoid any risk before moving on to the next round",
+    "Do nothing as long as it stays below the annulus test pressure of the well",
+    "Record the values, report to the supervisor and apply the procedure, without bleeding off without agreement",
+    "Close all the tree valves and leave the area without informing the supervisor"
+   ],
+   "explain": "+25 bar (363 psi) in 48 h, i.e. ≈ 12.5 bar/day: an annulus that rises by itself may signal a tubing or packer leak, a diagnosis is needed. Bleeding off on your own initiative erases the evidence and can be dangerous."
+  },
+  "op-prod-025": {
+   "q": "ESP well: the wellhead temperature drops from 80 °C (176 °F) to 55 °C (131 °F) in one hour, the motor current falls and the rate goes from 3,000 BLPD (≈ 477 m³/d) to 600 BLPD (≈ 95 m³/d). What is the most likely cause?",
+   "imgAlt": "ESP system: variable speed drive, cable, multistage pump, protector, motor and downhole sensor",
+   "choices": [
+    "Frequency increase at the drive, which raises the speed of the downhole pump",
+    "Choke opened wide, which makes the wellhead pressure drop",
+    "Increase in flare gas flow, which cools the wellhead at surface",
+    "Drop in fluid flow (gassed, lost-prime or worn pump): the fluid cools down"
+   ],
+   "explain": "The fluid arrives hot thanks to its flow rate: from 3,000 to 600 BLPD (477 → 95 m³/d) it cools down during the slow rise, hence 80 → 55 °C. Low current = a pump that no longer loads. A higher frequency or a more open choke would increase the flow."
+  },
+  "op-prod-026": {
+   "q": "Replacement of a 3,500 BLPD ESP (≈ 557 m³/d): you are pulling the downhole string. According to the diagram, which component is located between the motor and the pump intake?",
+   "imgAlt": "ESP diagram: downhole sensor, motor, protector, intake, multistage pump",
+   "choices": [
+    "The variable speed drive (VSD), installed at surface near the wellhead",
+    "The swab valve of the wellhead, at the top of the Christmas tree",
+    "The protector (seal section), which isolates the motor from the well fluid",
+    "The production separator, installed at surface on the treatment skid"
+   ],
+   "explain": "The protector isolates the motor from the well fluid and compensates for the expansion of the motor oil. The VSD is at surface, the swab is on the tree. During the workover, 3,500 BLPD (557 m³/d) are no longer produced: the operation is prepared so as to be done right the first time."
+  },
+  "op-prod-027": {
+   "q": "Small hydrocarbon fire at export pump P-101 (crude at 60 °C ≈ 140 °F). The suction isolation valve is accessible 10 m away. According to the fire triangle, which action cuts off the fire's supply on the fuel side?",
+   "imgAlt": "Fire triangle: fuel, oxidizer, activation energy, and ways of removing each side",
+   "choices": [
+    "Spray the burning crude with a large amount of water to smother it and cool the burning pump",
+    "Open the doors of the room to ventilate and disperse the hydrocarbon vapors",
+    "Switch off the room lighting to remove any source of electrical energy in the area",
+    "Close the suction isolation valve (fuel), then attack the fire with an extinguisher"
+   ],
+   "explain": "You remove one side of the triangle: here the fuel, by cutting the supply, and you raise the alarm. Water spreads a hydrocarbon fire and opening the doors brings in oxygen. If the fire cannot be controlled, alarm and ESD."
+  },
+  "op-prod-028": {
+   "q": "On the way to the loading dock (offloading at 10,000 bbl/h ≈ 1,590 m³/h), you see a round sign with a blue background and a white helmet. What does it mean?",
+   "imgAlt": "ISO 7010 signs: red prohibition, yellow warning, blue mandatory, green safe condition",
+   "choices": [
+    "Mandatory action: a helmet must be worn in the signed area",
+    "Prohibition on wearing a helmet in the area, because of the ignition risk",
+    "Danger: risk of falling objects on the dock during operations",
+    "First aid room located in the immediate vicinity of the loading dock"
+   ],
+   "explain": "A blue circle with a white symbol = mandatory action (ISO 7010). A prohibition is a red circle with a slash, a danger a yellow triangle, a safe condition a green square. Loading at 10,000 bbl/h (1,590 m³/h) is never done without full PPE."
+  },
+  "op-prod-029": {
+   "q": "You are doing your round at the manifold when the general alarm sounds and the ESD trips on the field (12,500 BOPD ≈ 1,988 m³/d shut down). What is your first reflex?",
+   "choices": [
+    "Finish my current task, then notify the control room of the general alarm as soon as possible",
+    "Reopen the isolation valves to quickly restart production after the shutdown",
+    "Stop my task, make myself safe without taking risks and go to the muster point",
+    "Go and look at the detector that triggered the alarm to confirm the gas leak"
+   ],
+   "explain": "At the alarm, the priority is to make people safe and to be counted at the muster point. The 12,500 BOPD (1,988 m³/d) lost justify nothing: you do not reopen valves, you do not go and look at the source."
+  },
+  "op-prod-030": {
+   "q": "After a gas leak on the test header, your explosimeter reads 20% of the LEL near the separator. The LEL of methane is about 5% by volume. What concentration is that, and what do you do?",
+   "choices": [
+    "20% methane in air (the reading itself): evacuate the whole platform at once",
+    "About 1% methane in air (20% × 5%): keep away, find the source, alert the control room",
+    "5% methane in air (the LEL value): the mix is already inside the explosive range, fire team to be called",
+    "0.2% methane in air (20 ÷ 100): negligible, carry on with the round"
+   ],
+   "explain": "20% of the LEL = 0.20 × 5% = 1% by volume = 10,000 ppm of methane. That is far from the explosive range (5 to 15%), but you do not work there: remove ignition sources, locate the leak and alert the control room."
+  },
+  "op-prod-031": {
+   "q": "At well P-03 (sour gas), you smell rotten eggs and then nothing after a few seconds, while your portable H2S detector goes from the low alarm (10 ppm) to the high alarm. What do you do?",
+   "choices": [
+    "Keep working: the smell has gone, so the gas has also gone from the well",
+    "Leave the area for the safe area, raise the alarm; the absence of smell proves nothing",
+    "Go down into the neighboring pit to look for the leak and isolate it by hand",
+    "Breathe through a damp cloth and keep working until the end of the shift without informing anyone"
+   ],
+   "explain": "At high concentration (several hundred ppm), H2S paralyzes the sense of smell: you smell nothing while the danger is at its maximum. Only the detector is authoritative: you move away crosswind to the safe area, raise the alarm and do not go back to look."
+  },
+  "op-prod-032": {
+   "q": "You must replace the mechanical seal of export pump P-101 (85 m³/h ≈ 535 bbl/h). The circuit breaker is padlocked, the suction and discharge valves are closed and locked. Which step is missing before loosening anything?",
+   "imgAlt": "Lock-out in five steps: isolate, lock off, tag, verify absence of voltage, earth",
+   "choices": [
+    "Dissipate the residual energy (drain, depressurization) and verify its absence",
+    "Remove your padlock to save time during the dismantling of the seal",
+    "Restart the pump for a few seconds to test the effectiveness of the isolation",
+    "Warn the next crew by message that the lock-out is about to end"
+   ],
+   "explain": "Lock-out ends with the verification of absence of energy, after draining and depressurizing the pump casing (residual pressure, hot crude at 60 °C / 140 °F). Testing by restarting is dangerous, removing your padlock cancels the protection."
+  },
+  "op-prod-033": {
+   "q": "At night, you see burning drops falling at the base of the flare, which is burning 12 MMscfd (≈ 340,000 Sm³/d). Which equipment is probably overflowing?",
+   "choices": [
+    "The recycle compressor, which sends liquid back to the flare line",
+    "The test separator, whose gas line is connected to the main flare",
+    "The flare KO drum: liquid is carried over to the flare",
+    "The antifoam injection pump, which saturates the flare line with product"
+   ],
+   "explain": "12 MMscfd × 28,317 = 339,804 Sm³/d burned. The flare KO drum retains the liquids before the flare; if it overflows, the liquid burns in drops. Immediate alert, area to be evacuated, and the control room acts on the releases."
+  },
+  "op-prod-034": {
+   "q": "The flare (≈ 8 MMscfd, i.e. 227,000 Sm³/d) is emitting thick black smoke. What is the most likely interpretation and what do you do?",
+   "imgAlt": "Flare stack of an oil facility with flame and thick black smoke",
+   "choices": [
+    "Perfect combustion of a very lean gas: nothing to do on the flare side, normal round, no alert to raise",
+    "Incomplete combustion (rich gas, insufficient assist): you warn the control room",
+    "Excess oxygen in the gas: open the flare KO drum to vent it to atmosphere",
+    "Smoke from condensed water vapor at the flare outlet: no consequence"
+   ],
+   "explain": "Black smoke = unburned carbon, hence incomplete combustion, often a heavy gas at high flow (8 MMscfd = 226,536 Sm³/d) with insufficient assist steam. You raise the alert so that action is taken on the source of the releases and on the assist."
+  },
+  "op-prod-035": {
+   "q": "You are asked to weld a support 5 m from a separator that has contained crude. The PTW is signed but gas testing has not been done \"because there is no smell\". What do you do?",
+   "choices": [
+    "Start: no smell, so no gas near the separator or the support",
+    "Refuse to start until gas testing has been done and recorded on the permit",
+    "Start while keeping a bucket of water and a blanket within reach in case a fire breaks out",
+    "Settle for a visual check that there is no leak around the separator"
+   ],
+   "explain": "Hot work is valid only with an explosive gas measurement (in % LEL) just before and during the work, recorded on the permit. The sense of smell does not detect all gases (methane alone is odorless: 20% LEL = 1% vol. = 10,000 ppm) and the absence of a visible leak proves nothing."
+  },
+  "op-prod-036": {
+   "q": "The pig launcher is being prepared for opening at 1,400 psi (≈ 96.5 bar): severity 5 (possible fatality), probability 3 (possible). On the 5 × 5 matrix, what is the criticality and what should be done?",
+   "imgAlt": "5 × 5 risk matrix: criticality = probability × severity, levels low, medium, high and critical from 15",
+   "choices": [
+    "8: medium risk, work authorized as is with no additional measures to plan during the operation",
+    "10: high level, tolerated without action as long as the work permit is signed",
+    "15: critical, no work without additional measures (isolation, bleed-off, LOTO)",
+    "5: low, simple monitoring of the line and the pressure gauge during the work"
+   ],
+   "explain": "Criticality = probability × severity = 3 × 5 = 15, i.e. \"critical\" (15 and above). At 1,400 psi (96.5 bar), the risk must be reduced before starting: isolation, bleed-off/depressurization, lock-out, procedure."
+  },
+  "op-prod-037": {
+   "q": "A technician measures 8 mA on the loop of the WHP transmitter ranged 0-200 bar (0-2,901 psi) in 4-20 mA. What pressure is being measured?",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%",
+   "choices": [
+    "100 bar: 8 mA ÷ 16 mA × 200 bar, without subtracting the live zero of 4 mA",
+    "80 bar: 8 mA ÷ 20 mA × 200 bar, as if the scale started at 0 mA",
+    "50 bar (≈ 725 psi): (8 − 4) ÷ 16 × 200 bar",
+    "4 bar: 8 mA − 4 mA, read directly in bar without scaling"
+   ],
+   "explain": "4 mA = 0%, 20 mA = 100%: (8 − 4) ÷ 16 = 25% of 200 bar = 50 bar, i.e. 725 psi (table in the diagram: 8 mA = 25%). Classic trap: forgetting the live zero at 4 mA."
+  },
+  "op-prod-038": {
+   "q": "In the control room, the FWKO level suddenly drops to 0% (7,000 BLPD ≈ 1,113 m³/d inlet) and a technician measures 0 mA on the loop. What is the most likely hypothesis?",
+   "imgAlt": "4-20 mA loop with live zero at 4 mA and lower NAMUR fault threshold below 3.6 mA",
+   "choices": [
+    "Open loop (cut cable or de-energized transmitter): 0 mA is abnormal",
+    "The FWKO is actually empty after a rapid drain to the head tank",
+    "The level is actually very low, which gives a normal signal of 4 mA",
+    "The transmitter has been ranged 0-100 mA instead of 4-20 mA since calibration"
+   ],
+   "explain": "The live zero is at 4 mA: 0 mA, or a signal below 3.6 mA (NAMUR), is a loop fault. With 7,000 BLPD (1,113 m³/d) coming in, a truly low level would show 4 mA, not 0."
+  },
+  "op-prod-039": {
+   "q": "On the P&ID of export pump P101, the FIC 103 shows 85 m³/h (≈ 535 bbl/h). You must go and see in the field the primary element that measures the flow (the orifice plate). What tag are you looking for?",
+   "imgAlt": "Flow control P&ID: FE 103 orifice plate, FT 103, FIC 103, FV 103, LT 101, LIC 101",
+   "choices": [
+    "FIC 103, the flow controller-indicator that is installed in the control room",
+    "LT 101, the level transmitter of the separator located upstream",
+    "FV 103, the flow control valve on the discharge line",
+    "FE 103, the primary flow element installed on the line"
+   ],
+   "explain": "FE = flow element, here the orifice plate on the line, which produces the ΔP read by FT 103 (85 m³/h = 535 bbl/h at the FIC). FIC is the controller in the control room, LT a level transmitter, FV the control valve."
+  },
+  "op-prod-040": {
+   "q": "Vessel V-201 has a MAWP of 10 barg (145 psig). Normal service up to 8 barg (116 psig), PAH at 9 barg. Its pressure rises to 9 barg (≈ 130.5 psig). According to the diagram, what happens at this stage?",
+   "imgAlt": "Vessel V-201: normal service 0 to 8 barg, PAH alarm at 9 barg, PSV set at 10 barg, MAWP of 10 barg",
+   "choices": [
+    "The PSV already opens at 9 barg to protect vessel V-201 from the rise",
+    "Nothing happens, normal service going up to 10 barg without any alarm",
+    "The PSV opens at 11 barg, i.e. 10% above the MAWP of the vessel",
+    "The PAH alarm sounds; the PSV, set at 10 barg, does not open yet"
+   ],
+   "explain": "The diagram places normal service up to 8 barg (116 psig), the PAH alarm at 9 barg (130.5 psig) and the PSV at 10 barg (145 psig = MAWP). At 9 barg the operator must already be acting: check the PCV, reduce the inlet, inform the control room."
+  },
+  "op-prod-041": {
+   "q": "The LSHH on the HP separator has tripped the unit; production is 5,500 BOPD (≈ 875 m³/d). A colleague suggests bypassing it to restart faster. What is your answer?",
+   "choices": [
+    "Yes, it is only an information alarm and not a real safety of the separator itself",
+    "Yes, if it is for less than 10 minutes, just to bring the production back on line",
+    "No: a safety is not bypassed without authorization, find and fix the cause first",
+    "Yes, then open the PSV by hand to bring the separator level down quickly afterwards"
+   ],
+   "explain": "The LSHH trip protects the compressor and the flare. Lost production is 229 bbl/h (≈ 36 m³/h), but bypassing removes the last barrier: only a formal waiver with compensating measures is possible, never a bypass \"for 10 minutes\"."
+  },
+  "op-prod-042": {
+   "q": "During the round, you discover a crude leak at a 4\" flange on the separator in service (3,000 BLPD ≈ 477 m³/d, operating pressure 150 psi ≈ 10.3 bar). What is the right course of action?",
+   "choices": [
+    "Immediately retighten the bolts with a torque wrench to stop the leak",
+    "Photograph the leak and report it at the end of the shift in the shift logbook",
+    "Place an absorbent cloth on the flange and resume the round, coming back later, then note the deviation in the shift logbook at the end of the shift",
+    "Secure the area, alert the control room, apply the procedure without retightening under pressure"
+   ],
+   "explain": "A hydrocarbon leak at 150 psi (10.3 bar) is a fire and gas risk. You cordon off, alert, and the procedure decides (isolation, depressurization). Tightening under pressure can worsen the leak or create a spark."
+  },
+  "op-prod-043": {
+   "q": "Gas-lift well: production falls from 1,600 BLPD (≈ 254 m³/d) to 900 BLPD (≈ 143 m³/d) and the injection pressure at the annulus head drops from 1,200 to 950 psi (83 → 65.5 bar) for 0.8 MMscfd injected. According to the diagram, by which path does the gas reach the tubing?",
+   "imgAlt": "Gas-lift well: gas injected into the annulus, unloading and operating valves on side-pocket mandrels, packer",
+   "choices": [
+    "Directly into the production separator at surface through the gas line",
+    "Through the production choke, in the opposite direction to the flow from the well to the bottom",
+    "Through the annulus, then through the gas-lift valve (side-pocket mandrel) into the tubing",
+    "Through the packer, which lets the gas pass from the annulus to the tubing"
+   ],
+   "explain": "The gas is injected into the annulus (0.8 MMscfd = 22,654 Sm³/d), then enters the tubing through the valves on side-pocket mandrels, which lightens the fluid column. Injection pressure falling and production dropping: compression, gas-lift line or valve to be checked. The packer isolates the annulus, it lets nothing through."
+  },
+  "op-prod-044": {
+   "q": "The pumpjack on well P-21 used to deliver 120 BLPD (≈ 19 m³/d). This morning, the beam is moving but the surface flow is zero. Through which component is the motion transmitted to the downhole pump?",
+   "imgAlt": "Beam pumping unit: horsehead, walking beam, polished rod, sucker rods, downhole pump",
+   "choices": [
+    "Through an electric cable run along the tubing down to the downhole pump",
+    "Through a compressed air pipe connected to the downhole pump from surface",
+    "Through the gas-lift line injected into the annulus of the production well",
+    "Through the polished rod and the sucker rod string"
+   ],
+   "explain": "The beam pulls the polished rod, which drives the rods down to the plunger of the downhole pump. Zero flow (120 BLPD = 19 m³/d lost) despite the movement: broken rods or a failed downhole pump."
+  },
+  "op-prod-045": {
+   "q": "You take over the shift at 18:00. The field is producing 12,500 BOPD (≈ 1,988 m³/d). Your colleague leaves saying \"all good, nothing to report\". What do you ask first before he goes?",
+   "choices": [
+    "Open permits, work in progress, inhibited alarms and equipment on standby",
+    "The result of the last round, without details on permits or alarms in the log",
+    "The tank levels, the gauging sheet and the average production rate of the shift",
+    "The chemical consumption, the lubricant stock and the spare parts used this shift"
+   ],
+   "explain": "A handover transfers the real state of the plant: permits, ongoing jobs, inhibited alarms, equipment out of service. That is where shift-change accidents start. \"All good\" does not replace a walk to the panel and the shift logbook, even at 12,500 BOPD (1,988 m³/d)."
+  }
+ }
+}

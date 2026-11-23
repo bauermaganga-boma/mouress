@@ -1,0 +1,525 @@
+{
+ "themes": {
+  "Circuit de boues et hydraulique": "Mud system and hydraulics",
+  "Train de tiges et outils": "Drill string and tools",
+  "Contrôle de puits": "Well control",
+  "Manœuvres et incidents de forage": "Tripping and drilling incidents",
+  "Sécurité du plancher": "Rig floor safety"
+ },
+ "modules": {
+  "m1": {
+   "title": "The mud system and well hydraulics",
+   "body": "The **mud system** is the lifeblood of drilling. The **mud pumps** (usually triplex, with three pistons) draw mud from the active pits and discharge it at high pressure into the **rig floor manifold**, the **standpipe**, the hose and the **injection head** (top drive or kelly). The mud flows down the drill string, exits through the **bit nozzles**, then returns up the **annulus** between the drill pipe and the borehole wall, carrying the cuttings with it. At surface, it passes through the flowline, the **shale shakers**, then the degasser, the desander and the desilter, before returning to the pits.\n\nThe mud performs four functions: **lifting the cuttings**, **balancing formation pressure** through its density (this is the first barrier), **cooling and lubricating** the bit, and **forming a thin filter cake** that stabilizes the borehole wall. The driller monitors density with the **mud balance**, viscosity with the **Marsh funnel** (fresh water drains in about 26 seconds for a quarter gallon), as well as filtrate and sand content.\n\nHydrostatic pressure is calculated in field units as **P (psi) = 0.052 × density (ppg) × true vertical depth (ft)**. A 10 ppg mud therefore exerts 0.52 psi per foot. When the mud is circulating, annular pressure losses are added: the bottomhole pressure becomes higher, which is the **equivalent circulating density** (ECD). When the pumps are stopped, the ECD disappears: this is why a kick can occur during a connection.\n\nFlow rate is read in strokes per minute (spm). A triplex pump delivering 0.10 bbl per stroke at 100 spm pumps 10 bbl/min. Knowing the volume of the drill string and that of the annulus makes it possible to calculate the number of strokes needed to reach the bottom and the **lag time** of the cuttings (also called \"bottoms-up\").\n\n**Volume** monitoring is the first line of defense: the pit volume totalizer (PVT), return flow (flow-show) and the **trip tank**, a small calibrated tank used during trips. Any volume change that is not explained by an ongoing operation (transfer, addition of water or products) is suspect and must be reported immediately. The standpipe pressure (SPP) is also monitored: a slow decrease at constant pump speed points to a hole in the drill string (washout), while an increase points to plugged nozzles.",
+   "keyPoints": [
+    "The mud balances formation pressure: P (psi) = 0.052 × ppg × TVD (ft).",
+    "Pump output = volume per stroke × strokes per minute; lag time = annular volume ÷ flow rate.",
+    "When the pumps are stopped the ECD disappears: increased risk of a kick during a connection.",
+    "Any unexplained change in pit volume must be reported immediately."
+   ],
+   "imgAlt": "Diagram of a drilling rig showing the mud system"
+  },
+  "m2": {
+   "title": "Drill string, bit and drilling parameters",
+   "body": "The **drill string** transmits rotation and weight to the bit and carries the mud to the bottom. It consists, from bottom to top, of the **bit**, the **drill collars**, possibly stabilizers, a downhole motor and measurement tools (MWD), the transition **heavy-weight drill pipe** (HWDP), then the **drill pipe** up to surface. The thick, heavy drill collars provide the **weight on bit** (WOB); the lighter drill pipe is kept in **tension**, because it buckles easily in compression.\n\nThe **bit** determines the rate of penetration. The **roller cone** bit crushes the rock with its toothed or button cones; the **PDC** bit (polycrystalline diamond compact) shears it with fixed cutters, with no moving parts, and often drills faster in homogeneous formations. The bit **nozzles** direct the mud to clean the bottom of the hole.\n\nThe parameters the driller adjusts are the **WOB**, the **rotary speed** (RPM) and the mud **flow rate**; the **standpipe pressure** and the **rate of penetration** (ROP) are the result. A sudden increase in ROP, or \"drilling break\", often signals a softer or more porous formation: drilling is stopped and the flow is checked (flow check).\n\nIn the mud, steel is made lighter by **buoyancy**: the buoyancy factor equals 1 − (mud density in ppg ÷ 65.5). For 10 ppg, it is about 0.85. The weight read on the indicator (hookload) is therefore the weight of the string in the mud. The WOB is read as the **drop in weight** when the bit lands on the bottom.\n\nThe **tool joints** are sensitive points: they are made up to the specified torque, greased with a suitable grease and inspected. A **float valve** placed in the string prevents mud from flowing back up into the pipe; however, it makes reading the drill pipe pressure more difficult during a kick. The top drive **safety valve** (IBOP) and the floor valve must remain accessible, with their wrench within reach, to close off the string if mud or gas comes up inside the pipe.\n\nWhen tripping out, the pipe is racked in **stands**, often of three joints, or about 27 m. A drill string log keeps track of the length, wear and hours of each component.",
+   "keyPoints": [
+    "Drill collars = weight on bit; drill pipe kept in tension.",
+    "PDC: fixed cutters; roller cone: rotating cones. Nozzles clean the bottom of the hole.",
+    "Buoyancy factor = 1 − ppg ÷ 65.5; WOB = drop in hookload on touching bottom.",
+    "A drilling break requires stopping and performing a flow check."
+   ],
+   "imgAlt": "Diagram of a drilling rig showing the derrick, drawworks and drill string"
+  },
+  "m3": {
+   "title": "Well control: barriers, kick and shut-in",
+   "body": "**Well control** aims to prevent any uncontrolled flow of formation fluids into the well and then to surface. The **primary barrier** is the **hydrostatic pressure of the mud**, which must remain higher than the formation pore pressure. The **secondary barrier** is the **BOP** (blowout preventer). When the first barrier fails, formation fluid enters the well: this is a **kick**. If poorly managed, it becomes a blowout.\n\nThe **positive indicators** of a kick are an increase in return flow with no change in pump rate, a **pit gain** in the tanks, and a well that keeps flowing with the pumps stopped. Secondary indicators are a drilling break, a drop in pump pressure with an increase in pump speed, and gas-cut mud. During a trip, a well that does not take the expected volume at the trip tank is a warning sign.\n\nThe procedure on detection is: **stop drilling, pick up off bottom** (space out so that a tool joint is above the rotary table), **stop the pumps**, **check for flow**, then **shut in the well** with the BOP and open the side valve to the choke line. Record the **SIDPP** (shut-in drill pipe pressure), the **SICP** (shut-in casing pressure) and the **pit gain**. The SIDPP measures the difference between the formation pressure and the hydrostatic pressure of the mud in the drill pipe.\n\nThe **kill mud weight** (KMW) is calculated as: KMW = current density + SIDPP ÷ (0.052 × TVD). The kick is then circulated out using the **Driller's Method** (two circulations) or the **Wait & Weight** method (one circulation with weighted-up mud), keeping the bottomhole pressure constant by means of the choke. The **initial circulating pressure** is ICP = slow circulating rate pressure (SCR) + SIDPP.\n\nThe **BOP** comprises an annular preventer (which closes on a variety of shapes), **pipe rams**, blind rams, **shear rams**, as well as the choke and kill lines. The **accumulator unit** stores hydraulic energy, with a common working pressure of 3,000 psi. **Kick drills** (pit drill, trip drill) and function tests keep the crew ready; their frequencies are set by the drilling program and regulations, and therefore by site procedures.",
+   "keyPoints": [
+    "1st barrier: mud; 2nd barrier: BOP.",
+    "Positive indicators: pit gain, increasing returns, well flowing with pumps stopped.",
+    "Shut-in: stop, pick up off bottom, stop the pumps, flow check, shut in, record SIDPP/SICP/pit gain.",
+    "KMW = density + SIDPP ÷ (0.052 × TVD); ICP = SCR + SIDPP."
+   ],
+   "imgAlt": "Diagram of a BOP stack"
+  },
+  "m4": {
+   "title": "Trips, connections and drilling incidents",
+   "body": "A **trip** consists of pulling the drill string out of the hole or running it back in, stand by stand (several joints at a time). This is the operation during which most kicks occur, because the driller can no longer see circulation. Before pulling out, **circulate until the mud is clean**, compare the mud weight in and out, and perform a **flow check** with the pumps stopped, for the duration set by the procedure. A **slug** (heavy pill) is often pumped to empty the pipe and avoid pulling it out full of mud.\n\nDuring the trip out, the volume of steel coming out frees up space: the well must take from the **trip tank** a volume equal to the displacement of the steel pulled. Monitoring is done **stand after stand** on a trip sheet. A volume taken that is lower than the expected volume points to an influx of formation fluid; a volume that is too large, to a loss of mud. The piston effect (**swab**) when pulling out reduces bottomhole pressure; the opposite effect (**surge**) when running in increases it and can fracture the formation. Hence the need to control the **tripping speed**, especially with a plugged bit or thick mud.\n\nAt each connection, the string is suspended in the **slips** on the rotary table, then unscrewed and screwed back together with the **tongs** or the top drive pipe handler, and the torque is checked. The driller announces each movement by voice or by a standardized hand signal.\n\nCommon incidents are **stuck pipe**, **lost circulation** and leaks in the string. **Differential** sticking occurs when the string, stationary against a permeable formation, is pressed against it by the mud overbalance; it is prevented by avoiding prolonged stops without movement. **Lost circulation** shows up as a drop in the pit level and in the returns: reduce the flow rate, add a lost circulation material (LCM) and keep the hole full so as not to lose hydrostatic pressure. **Plugged nozzles** or a **hole in the string** (washout) can be read from the standpipe pressure.\n\nThe **shift handover** requires clear communication: well status, parameters, incidents, ongoing work, equipment out of service, instructions from the supervisor. Information that is not passed on is a risk for the next crew.",
+   "keyPoints": [
+    "Flow check before pulling out; heavy slug to empty the pipe.",
+    "The trip tank must take a volume equal to the displacement of the steel pulled.",
+    "Swab = drop in bottomhole pressure; surge = rise in bottomhole pressure.",
+    "Lost circulation: reduce the flow rate, plug the losses, keep the hole full."
+   ],
+   "imgAlt": "Diagram of a drilling rig showing the trip tank and drill string"
+  },
+  "m5": {
+   "title": "Rig floor safety",
+   "body": "The **rig floor** concentrates risks: suspended loads, rotating parts, heavy tubulars, pressurized mud, height and noise. The first rule is to **never stand under a suspended load** and to stay out of the marked **red zones**, where a movement of machinery or equipment can crush, shear or injure: around the rotary table, moving tongs, the pipe ramp (V-door) and the drawworks.\n\nThe **work permit** governs non-routine and high-risk work. Before any intervention on equipment, **lockout/tagout** is applied: energy isolation, personal padlock, tag, verification of zero energy. On hydraulic or pneumatic machinery (top drive, tongs), residual movements must also be bled off and blocked.\n\n**Dropped objects** are one of the most frequent accidents in drilling. Tools used at height are tethered by a lanyard, pockets are emptied, and the areas below the work are off limits. **Working at height** (the derrickman's station at the top of the derrick) requires a harness, double lanyard and fall-arrest system, and an equipment check before each use.\n\nFor **lifting**, check the **safe working load** of the slings, their condition and their certificate, guide the load with **tag lines** and follow the hand signals of a single signalman.\n\nThe minimum **personal protective equipment** is a hard hat, safety glasses, suitable gloves, safety boots, coveralls and hearing protection (generally required from 85 dB(A)). **Mud chemicals** (caustic soda, barite, additives) are handled with the protection specified in the safety data sheets.\n\n**Hydrogen sulfide (H2S)** is a toxic gas: it smells like rotten eggs at low concentrations, but at high concentrations it paralyzes the sense of smell. One must therefore never rely on smell. Fixed and portable detectors trigger the alarm; everyone must know the **muster point** and how to put on their breathing apparatus.\n\nFinally, every crew member has the **authority to stop the work** (stop work authority) in case of danger. Kick, evacuation and emergency drills complete the prevention.",
+   "keyPoints": [
+    "Never under a suspended load; stay out of the red zones during movements.",
+    "Lockout/tagout: isolate, lock, verify zero energy, bleed off residual energy.",
+    "Tether objects at height; harness and double lanyard for work at height.",
+    "H2S: do not rely on smell; alarm = breathing apparatus and muster point."
+   ],
+   "imgAlt": "Photo of an onshore drilling rig"
+  }
+ },
+ "questions": {
+  "tech-foreur-001": {
+   "q": "What is the primary role of drilling mud with respect to the formations drilled?",
+   "choices": [
+    "Continuously cool the rotary table and the rig floor motors",
+    "Permanently replace the casing by consolidating the borehole wall",
+    "Balance the pressure of the formation fluids through its weight",
+    "Supply the hydraulic power that drives the rotation of the bit"
+   ],
+   "explain": "The mud density creates the hydrostatic pressure that holds back the formation fluids: it is the primary safety barrier. The other functions (cleaning, cooling, filter cake) are real but secondary.",
+   "imgAlt": "Pressure-depth chart showing the mud hydrostatic pressure line and the pore pressure line"
+  },
+  "tech-foreur-002": {
+   "q": "In the rig diagram, the mud is drawn from the pits by the pumps. In what order does it then pass through the elements of the system?",
+   "choices": [
+    "Pumps, standpipe, injection head, drill string, bit, annulus, shakers",
+    "Pumps, annulus, bit nozzles, drill string, injection head, shale shakers, pits",
+    "Pumps, shale shakers, drill string, annulus, standpipe, bit, pits",
+    "Pumps, injection head, annulus, bit, standpipe, shale shakers, pits"
+   ],
+   "explain": "The mud goes down inside the drill pipe, exits at the bit and comes back up the annulus to the flowline and the shakers. It never comes back up inside the string during normal circulation.",
+   "imgAlt": "Rig diagram: mud pits, pumps, standpipe, injection head, drill string, bit, annulus, shale shakers"
+  },
+  "tech-foreur-003": {
+   "q": "Which instrument is used to measure mud density on the rig?",
+   "choices": [
+    "The Marsh funnel",
+    "The pH meter",
+    "The filter press",
+    "The mud balance"
+   ],
+   "explain": "The mud balance compares the mass of a volume of mud with that of a counterweight. The Marsh funnel measures viscosity, the filter press measures filtrate, and the pH meter measures alkalinity."
+  },
+  "tech-foreur-004": {
+   "q": "On the pressure-depth chart, the 12.0 ppg mud line starts at 0 psi at surface. What hydrostatic pressure is read at 5,000 ft true vertical depth? (P = 0.052 × ppg × ft)",
+   "choices": [
+    "2,600 psi (0.052 × 10 × 5,000)",
+    "3,120 psi (0.052 × 12 × 5,000)",
+    "6,240 psi (0.104 × 12.0 × 5,000)",
+    "3,600 psi (0.06 × 12 × 5,000)"
+   ],
+   "explain": "0.052 × 12.0 × 5,000 = 3,120 psi. The other values come from an incorrect density or coefficient.",
+   "imgAlt": "Pressure-depth chart: 12.0 ppg mud line from 0 psi at surface down to 5,000 ft"
+  },
+  "tech-foreur-005": {
+   "q": "A triplex pump delivers 0.10 bbl per stroke and runs at 80 strokes per minute. What is its flow rate?",
+   "choices": [
+    "8 bbl/min",
+    "0.8 bbl/min",
+    "80 bbl/min",
+    "12.5 bbl/min"
+   ],
+   "explain": "0.10 × 80 = 8 bbl/min. The result of 12.5 comes from a division by mistake (1 ÷ 0.08)."
+  },
+  "tech-foreur-006": {
+   "q": "The annular volume of a well is 640 bbl and the pump flow rate is 8 bbl/min. How long does it take for the cuttings from the bottom to reach the surface (bottoms-up)?",
+   "choices": [
+    "64 minutes",
+    "40 minutes",
+    "128 minutes",
+    "80 minutes"
+   ],
+   "explain": "Time = volume ÷ flow rate = 640 ÷ 8 = 80 minutes. This calculation is used to locate the origin of gas or cuttings observed at surface."
+  },
+  "tech-foreur-007": {
+   "q": "While drilling, the standpipe pressure slowly decreases while the pump speed is constant, with no change in pit volume or return flow. What is the most likely cause?",
+   "choices": [
+    "Plugged bit nozzles",
+    "A hole in the drill string (washout)",
+    "Mud that has become heavier and more viscous",
+    "A blocked pump discharge valve"
+   ],
+   "explain": "A hole in the string bypasses the nozzles: the pressure loss decreases. Plugging or a heavier mud would, on the contrary, make the pressure rise."
+  },
+  "tech-foreur-008": {
+   "q": "With the pumps stopped during a connection, the bottomhole pressure drops compared with circulation. Why can a kick then occur or get worse?",
+   "choices": [
+    "The mud density drops as soon as pumping stops, because the solids dissolve",
+    "The formation pressure rises when pumping stops, since there is no circulation to contain it",
+    "The ECD disappears: the bottom falls back to the hydrostatic pressure alone, which is too low",
+    "The bit lifts off the bottom when pumping stops and releases the formation fluids"
+   ],
+   "explain": "During circulation, the bottomhole pressure comprises the hydrostatic pressure plus the annular pressure losses. When pumping stops, only the hydrostatic pressure remains: if the margin is small, formation fluid enters. The well must therefore be monitored during connections.",
+   "imgAlt": "Pressure-depth chart with the pore pressure line and those of the static mud and the ECD"
+  },
+  "tech-foreur-009": {
+   "q": "Which element of the drill string provides the weight on bit (WOB)?",
+   "choices": [
+    "The drill pipe",
+    "The mud hose (rotary hose)",
+    "The stabilizers",
+    "The drill collars"
+   ],
+   "explain": "The thick, heavy drill collars provide the weight. The drill pipe is kept in tension so that it does not buckle."
+  },
+  "tech-foreur-010": {
+   "q": "In the rig diagram, which equipment winds the drilling line to raise and lower the drill string?",
+   "choices": [
+    "The rotary table on the rig floor",
+    "The drawworks",
+    "The triplex mud pump",
+    "The discharge standpipe"
+   ],
+   "explain": "The drawworks winds the line that runs through the crown block and the traveling block: it is what raises and lowers the string.",
+   "imgAlt": "Rig diagram: derrick, crown block and traveling block, line, drawworks, rotary table"
+  },
+  "tech-foreur-011": {
+   "q": "What does PDC stand for in the context of a bit?",
+   "choices": [
+    "Roller cone bit with milled teeth, whose cones roll on the bottom",
+    "Coring bit, taking rock samples continuously",
+    "Bit with fixed polycrystalline diamond cutters, with no cones",
+    "Reamer bit used after cementing, to re-drill the hole"
+   ],
+   "explain": "PDC stands for Polycrystalline Diamond Compact. There are no moving parts: the rock is sheared by fixed cutters, often faster in homogeneous formations."
+  },
+  "tech-foreur-012": {
+   "q": "The drill string weighs 100,000 lb in air and the mud has a density of 12 ppg. What is its approximate weight in the mud (buoyancy factor = 1 − ppg ÷ 65.5)?",
+   "choices": [
+    "About 81,700 lb",
+    "About 88,000 lb by simply subtracting 12%",
+    "About 72,000 lb by applying the factor twice",
+    "100,000 lb: the mud does not change the weight"
+   ],
+   "explain": "Factor = 1 − 12 ÷ 65.5 ≈ 0.817, or 81,700 lb. Simply subtracting 12% (88,000 lb) is a common mistake."
+  },
+  "tech-foreur-013": {
+   "q": "With the bit off bottom, the hookload is 180,000 lb. Once the bit is set down and rotation is established, it falls to 160,000 lb. What weight is applied on the bit?",
+   "choices": [
+    "340,000 lb",
+    "20,000 lb",
+    "160,000 lb",
+    "180,000 lb"
+   ],
+   "explain": "The WOB is the drop in the weight read on the indicator: 180,000 − 160,000 = 20,000 lb."
+  },
+  "tech-foreur-014": {
+   "q": "What is the purpose of the float valve placed in the drill string?",
+   "choices": [
+    "To increase the mud flow passing through the bit nozzles",
+    "To continuously measure the weight applied on the downhole tool",
+    "To prevent mud and fluids from flowing back up into the pipe",
+    "To protect the rotary table from heating of the string"
+   ],
+   "explain": "The valve only lets the mud pass downward. It prevents mud flowback during connections, but makes reading the SIDPP more difficult in the event of a kick."
+  },
+  "tech-foreur-015": {
+   "q": "Why is the drill pipe kept in tension rather than in compression?",
+   "choices": [
+    "It buckles easily in compression; the weight on bit comes from the drill collars",
+    "It resists tension poorly, which requires keeping it in compression",
+    "Mud circulates better in compressed pipe than in pipe under tension",
+    "This reduces the equivalent circulating density and annular losses"
+   ],
+   "explain": "A long, thin tube bends under compression. The neutral point is therefore placed in the drill collars and the drill pipe remains in tension."
+  },
+  "tech-foreur-016": {
+   "q": "While drilling, the rate of penetration suddenly rises from 3 to 12 m/h with no change in parameters (drilling break). What is the right reaction?",
+   "choices": [
+    "Increase the weight on bit to take advantage of the soft formation",
+    "Speed up the pumps to clean the hole faster than usual",
+    "Note the time and continue drilling to the end of the joint",
+    "Stop drilling, pick up off bottom and perform a flow check"
+   ],
+   "explain": "A drilling break can signal a porous formation containing fluids. First check that the well is not flowing before continuing."
+  },
+  "tech-foreur-017": {
+   "q": "The string is experiencing stick-slip: the surface torque oscillates strongly. Which adjustment generally reduces this phenomenon?",
+   "choices": [
+    "Increase the weight on bit and reduce the rotary speed",
+    "Decrease mud circulation and keep the drilling parameters",
+    "Reduce the weight on bit and/or increase the rotary speed",
+    "Increase the mud density to damp the oscillations of the string"
+   ],
+   "explain": "Stick-slip is the bit alternately sticking and releasing. It is reduced by lowering the WOB and increasing the rotary speed, following the supervisor's advice."
+  },
+  "tech-foreur-018": {
+   "q": "What is the primary well control barrier during drilling?",
+   "choices": [
+    "The hydrostatic pressure of the mud",
+    "The closed blowout preventer (BOP)",
+    "The wellhead and its side valves",
+    "The cemented surface casing"
+   ],
+   "explain": "The mud continuously balances the formation pressure. The BOP is the secondary barrier, activated when the first one fails.",
+   "imgAlt": "Pressure-depth chart: mud hydrostatic pressure higher than pore pressure"
+  },
+  "tech-foreur-019": {
+   "q": "Which of these signs is a positive indicator of a kick?",
+   "choices": [
+    "A drop in mud temperature measured at the reserve pit",
+    "Increased noise from the electric motors of the mud pumps",
+    "A change in the nitrogen precharge pressure of the accumulators",
+    "A pit gain with no addition or transfer"
+   ],
+   "explain": "An unexplained gain in the pits shows that formation fluid is entering the well. The other signs have no direct link."
+  },
+  "tech-foreur-020": {
+   "q": "On the BOP stack (annular preventer at the top, then pipe rams, blind rams and shear rams), what distinctive feature does the annular preventer have?",
+   "choices": [
+    "It shears the drill string to completely close the well",
+    "Its elastomer element closes around a variety of shapes and diameters",
+    "It closes on a single pipe diameter, determined by its rams",
+    "It is used to inject kill mud into the shut-in well"
+   ],
+   "explain": "The elastomer element of the annular conforms to pipe, tools or the kelly. Pipe rams are dedicated to one diameter, and shear rams cut the string.",
+   "imgAlt": "Diagram of a BOP stack: annular preventer, pipe rams, blind and shear rams, choke and kill lines"
+  },
+  "tech-foreur-021": {
+   "q": "SIDPP = 300 psi, current mud 9.5 ppg, true vertical depth 6,000 ft. What is the kill mud weight (KMW)?",
+   "choices": [
+    "About 10.5 ppg (9.5 + 0.96)",
+    "About 9.8 ppg (9.5 + 300 ÷ 1,000)",
+    "About 10.0 ppg (9.5 + 0.5)",
+    "About 12.5 ppg (9.5 + 3.0)"
+   ],
+   "explain": "KMW = 9.5 + 300 ÷ (0.052 × 6,000) = 9.5 + 0.96 ≈ 10.5 ppg. The bottomhole pressure is thus restored.",
+   "imgAlt": "Pressure-depth chart: pore pressure higher than the 9.5 ppg mud line at 6,000 ft"
+  },
+  "tech-foreur-022": {
+   "q": "The slow circulating rate pressure (SCR) at 30 strokes/min is 600 psi and the SIDPP is 400 psi. What is the initial circulating pressure (ICP)?",
+   "choices": [
+    "600 psi (SCR alone)",
+    "400 psi (SIDPP alone)",
+    "1,600 psi (SCR × 2 + SIDPP)",
+    "1,000 psi (SCR + SIDPP)"
+   ],
+   "explain": "ICP = SCR + SIDPP = 600 + 400 = 1,000 psi. It keeps the bottomhole pressure constant at the start of the kill."
+  },
+  "tech-foreur-023": {
+   "q": "On the BOP stack, a kick is detected while drilling. What is the correct order of the first actions?",
+   "choices": [
+    "Increase the pump rate to flush out the kick, then shut in the well",
+    "Stop, pick up the tool, shut down the pumps, check for flow, then shut in",
+    "Finish the current joint to secure the string, then shut in the well",
+    "Circulate a bottoms-up to measure the gain, then shut in the well"
+   ],
+   "explain": "Quick shut-in limits the volume of the kick. The tool is picked up so that the tool joint is above the table and the rams can close on pipe.",
+   "imgAlt": "Diagram of a BOP stack with annular preventer and pipe rams"
+  },
+  "tech-foreur-024": {
+   "q": "On the chart, the pore pressure is 4,900 psi at 10,000 ft (0.49 psi/ft) and the 9.0 ppg mud exerts 0.468 psi/ft. What is the situation at this depth?",
+   "choices": [
+    "Mud overbalanced by about 220 psi: risk of differential sticking",
+    "Almost exact balance: the mud and the formation counterbalance each other",
+    "Underbalanced by about 220 psi: formation fluid can enter the well",
+    "Underbalanced by about 4,680 psi: the mud no longer holds anything back"
+   ],
+   "explain": "Hydrostatic = 0.052 × 9.0 × 10,000 = 4,680 psi, lower than the formation's 4,900 psi: an underbalance of 220 psi, so a kick is possible.",
+   "imgAlt": "Pressure-depth chart: pore pressure of 4,900 psi and mud pressure of 4,680 psi at 10,000 ft"
+  },
+  "tech-foreur-025": {
+   "q": "A float valve is in the string. After shutting in the well, the standpipe gauge reads 0 psi and the SICP is 350 psi. What should be done to read the SIDPP?",
+   "choices": [
+    "Assume the SIDPP is zero and rely on the SICP value alone",
+    "Reopen the well and let the fluid flow to measure the kick flow rate",
+    "Pump quickly up to 1,000 psi then read the pressure at the standpipe",
+    "Pump very slowly in steps and read the pressure when the valve opens"
+   ],
+   "explain": "The valve blocks pressure transmission: pump slowly until it opens and record the pressure without exceeding it. Pumping fast would distort the reading and load the well."
+  },
+  "tech-foreur-026": {
+   "q": "Casing shoe at 6,000 ft true vertical depth, leak-off test equivalent to 12.5 ppg, mud of 9.5 ppg. What is the MAASP (maximum allowable annular surface pressure)?",
+   "choices": [
+    "3,900 psi",
+    "936 psi",
+    "2,964 psi",
+    "312 psi"
+   ],
+   "explain": "MAASP = 0.052 × (12.5 − 9.5) × 6,000 = 936 psi. Beyond that, there is a risk of fracturing the shoe.",
+   "imgAlt": "Pressure-depth chart: shoe at 6,000 ft, leak-off test 12.5 ppg equivalent, mud 9.5 ppg"
+  },
+  "tech-foreur-027": {
+   "q": "While drilling, the pits gain 4 bbl in ten minutes at constant pump speed and the return flow increases. No transfer has been made. What is the hypothesis and the first action?",
+   "choices": [
+    "Faulty level sensor: continue drilling normally and recalibrate the sensor at shift change",
+    "Mud too light with no consequence: increase the pump rate to displace it faster",
+    "Probable kick: stop drilling, pick up off bottom, stop the pumps, check for flow",
+    "Minor, harmless gain: reduce the weight on bit and monitor the pits for an hour"
+   ],
+   "explain": "A pit gain and increasing returns are positive indicators. Any unexplained gain is a kick until proven otherwise: secure first, diagnose afterward.",
+   "imgAlt": "Rig diagram: mud pits with volume totalizer, return flowline, pumps and drill string"
+  },
+  "tech-foreur-028": {
+   "q": "What is the role of the trip tank?",
+   "choices": [
+    "To measure the volume of mud entering or leaving the well during a trip",
+    "To store the heavy kill mud near the flowline",
+    "To separate gas from the return mud before it reaches the shakers",
+    "To prepare the cement slurry before cementing operations"
+   ],
+   "explain": "The trip tank is a small calibrated tank. It shows whether the well takes the expected volume when pulling out or returns the right volume when running in."
+  },
+  "tech-foreur-029": {
+   "q": "Why is a heavy slug often pumped before pulling out?",
+   "choices": [
+    "To cool the bit before the string is pulled",
+    "To pull the pipe out dry without spilling mud on the rig floor",
+    "To increase the tripping speed and save trip time",
+    "To calibrate the weight indicator before pulling out"
+   ],
+   "explain": "The heavy slug lowers the mud level inside the pipe, which therefore comes out without mud. It is cleaner and safer on the rig floor."
+  },
+  "tech-foreur-030": {
+   "q": "With the pumps stopped before pulling out, the driller performs a flow check. What is being verified?",
+   "choices": [
+    "That the pump discharge pressure remains stable when stopped",
+    "That the bit is clean and the nozzles are not plugged",
+    "That the well is not flowing: the return at the flowline must be zero",
+    "That the weight on bit remains stable while the pumps are stopped"
+   ],
+   "explain": "The flow check, with the pumps stopped, confirms that the well is stable before the string is pulled. A return that continues is a kick."
+  },
+  "tech-foreur-031": {
+   "q": "5 stands of 92 ft are pulled out. The steel displacement is 0.0075 bbl/ft. What volume of mud must the well take?",
+   "choices": [
+    "About 3.45 bbl (460 × 0.0075)",
+    "About 0.35 bbl (460 × 0.00075)",
+    "About 34.5 bbl (460 × 0.075)",
+    "About 6.9 bbl (920 × 0.0075)"
+   ],
+   "explain": "5 × 92 = 460 ft; 460 × 0.0075 = 3.45 bbl. The trip tank must drop by this amount.",
+   "imgAlt": "Rig diagram with trip tank connected to the annulus by a fill-up line"
+  },
+  "tech-foreur-032": {
+   "q": "After pulling 10 stands, the trip tank has dropped by only 2.0 bbl instead of the expected 6.9 bbl (920 ft of steel × 0.0075 bbl/ft). What should be done?",
+   "choices": [
+    "Assume a simple trip tank calibration fault and speed up the trip",
+    "Continuously add water to the trip tank to make up the difference",
+    "Continue normally: a discrepancy of this kind is common during fast tripping",
+    "Stop the trip, perform a flow check, shut in the well if it is flowing"
+   ],
+   "explain": "The well is taking less than the volume of steel pulled: formation fluid has probably entered through swabbing. Stop and check without delay."
+  },
+  "tech-foreur-033": {
+   "q": "What does the piston effect (swab) cause when the string is pulled out?",
+   "choices": [
+    "A rise in bottomhole pressure, which risks fracturing the formation",
+    "Noticeable heating of the mud in the annulus, opposite the bit",
+    "A drop in bottomhole pressure, which can allow formation fluid to enter",
+    "Accelerated wear of the slips and elevators on the rig floor"
+   ],
+   "explain": "When pulling out, the string sucks like a piston and reduces the bottomhole pressure. The opposite effect (surge) when running in makes it rise."
+  },
+  "tech-foreur-034": {
+   "q": "The pit levels drop by 20 bbl in 30 minutes and the returns decrease: partial lost circulation. What is the appropriate action?",
+   "choices": [
+    "Reduce the flow rate, add LCM and keep the hole full while monitoring the level",
+    "Stop circulating and let the well empty itself to limit mud losses",
+    "Increase the pump rate to make up for the volume lost from the pits",
+    "Immediately weight up the mud to better hold back the formation fluids"
+   ],
+   "explain": "The well must stay full to maintain hydrostatic pressure. Weighting up would worsen the losses by increasing the pressure on the formation."
+  },
+  "tech-foreur-035": {
+   "q": "After each connection, a gas peak appears when the bottoms-up mud arrives. What does this phenomenon suggest?",
+   "choices": [
+    "The bit is worn and must be replaced on the next trip",
+    "The mud is too heavy: it causes losses and releases gas",
+    "The degasser is too efficient and releases the gas trapped in the mud",
+    "The bottomhole pressure is close to the pore pressure: gas enters when pumping stops"
+   ],
+   "explain": "During the connection the ECD disappears and gas enters. The signal calls for close monitoring and for re-evaluating the mud weight with the supervisor."
+  },
+  "tech-foreur-036": {
+   "q": "While pulling out, the string shows an overpull at the same point every time. What is the right course of action?",
+   "choices": [
+    "Pull harder beyond the limit until the point is cleared",
+    "Respect the pull limit, run back in, circulate and ream the section",
+    "Stop the pumps and wait for the point to free itself",
+    "Increase the tripping speed to get past the point by momentum"
+   ],
+   "explain": "An overpull indicates a tight spot. Forcing it risks sticking or breaking the string. Work according to the procedure and the authorized limit."
+  },
+  "tech-foreur-037": {
+   "q": "What must everyone do with regard to a suspended load on the rig floor?",
+   "choices": [
+    "Never walk or stand under the load, even briefly",
+    "Walk quickly under the load when it is close to the ground",
+    "Stay underneath as long as the load is stationary and properly slung",
+    "Stand there wearing a hard hat and glasses to hook it up"
+   ],
+   "explain": "A suspended load can fall at any time. The only protection is never to stand underneath.",
+   "imgAlt": "Photo of an onshore drilling rig"
+  },
+  "tech-foreur-038": {
+   "q": "What does a red zone designate on the rig floor?",
+   "choices": [
+    "A storage area for flammable products on the rig floor",
+    "An area equipped with the defibrillator and the first aid kit",
+    "The muster point in case of an alarm on the rig floor",
+    "A hazardous area where equipment movement can cause injury"
+   ],
+   "explain": "Red zones are marked around the tongs, the rotary table and moving loads: nobody enters them while movement is under way.",
+   "imgAlt": "Photo of an onshore drilling rig"
+  },
+  "tech-foreur-039": {
+   "q": "You smell the rotten-egg odor of H2S, then nothing after a few minutes. What should be concluded?",
+   "choices": [
+    "The gas has dissipated and the danger is now over for everyone",
+    "Stay vigilant: the sense of smell can be paralyzed, rely on the detectors",
+    "Remove the breathing apparatus to better smell any residual gas",
+    "Move closer to the source of the smell to locate it precisely"
+   ],
+   "explain": "H2S paralyzes the sense of smell at high concentration. The disappearance of the odor does not mean the absence of gas: detectors, alarm and evacuation take priority."
+  },
+  "tech-foreur-040": {
+   "q": "What is the purpose of lockout/tagout before work on the top drive?",
+   "choices": [
+    "To reduce the rotary speed to 10% for the duration of the work",
+    "To avoid mud losses through the seals when the machine is stopped",
+    "To isolate and lock out the energy sources, then check the remaining residual energy",
+    "To record the machine shutdown time and the operator's name"
+   ],
+   "explain": "Lockout/tagout prevents any restart or unexpected movement: personal padlock, tag, verification, bleeding off of hydraulic and pneumatic energy."
+  },
+  "tech-foreur-041": {
+   "q": "What equipment is required for working at height at the top of the derrick?",
+   "choices": [
+    "A simple work-positioning belt with no dedicated anchor point",
+    "A hard hat alone: the harness is optional below 30 meters",
+    "A rope connected to a colleague who stays on the ground",
+    "A harness, a double lanyard and a fall-arrest system"
+   ],
+   "explain": "Work at height requires a harness with a double lanyard allowing the worker to stay attached at all times, and an equipment check before use."
+  },
+  "tech-foreur-042": {
+   "q": "What are tag lines used for during a lift?",
+   "choices": [
+    "To increase the lifting capacity of the sling used",
+    "To guide the load from a distance, without placing hands under it",
+    "To replace the signalman for the whole duration of the operation",
+    "To tie the load to the rotary table during a break"
+   ],
+   "explain": "The load is guided from a distance with ropes, which avoids having hands or body between the load and a structure.",
+   "imgAlt": "Photo of an onshore drilling rig"
+  },
+  "tech-foreur-043": {
+   "q": "During drilling, the H2S alarm sounds. What are the crew's first actions?",
+   "choices": [
+    "Hold your breath and run to the source to close the valve",
+    "Continue working until the end of the joint being drilled",
+    "Stop, put on the breathing apparatus and go to the upwind point",
+    "Remove the fixed detectors to check their calibration in peace"
+   ],
+   "explain": "The alarm requires stopping, respiratory protection and mustering at the designated point, avoiding downwind areas. Site procedures specify the details.",
+   "imgAlt": "Photo of an onshore drilling rig"
+  },
+  "tech-foreur-044": {
+   "q": "A tool falls from the top of the derrick without injuring anyone. What is the right course of action?",
+   "choices": [
+    "Secure the area, report the dropped object and analyze its cause",
+    "Report nothing since there was no injury or property damage",
+    "Quietly retrieve the tool and immediately resume normal work",
+    "Wait for the shift handover to tell the day supervisor"
+   ],
+   "explain": "A dropped object is a near miss with a high severity potential. Reporting it makes it possible to correct the cause (tethering, restricted area) before someone is injured."
+  }
+ }
+}

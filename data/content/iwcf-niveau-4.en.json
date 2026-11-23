@@ -1,0 +1,1510 @@
+{
+ "themes": {
+  "Pressions et hydrostatique": "Pressure and Hydrostatics",
+  "Pressions de formation, fracturation, LOT et MAASP": "Formation Pressures, Fracturing, LOT and MAASP",
+  "Comportement du gaz et migration": "Gas Behaviour and Migration",
+  "Détection du kick et fermeture du puits": "Kick Detection and Well Shut-in",
+  "Équipements de contrôle : BOP, accumulateur, manifold de duses": "Control Equipment: BOP, Accumulator, Choke Manifold",
+  "Tests de pression, maintenance et dysfonctionnements": "Pressure Testing, Maintenance and Malfunctions",
+  "Méthodes de contrôle et feuille de contrôle (kill sheet)": "Well Control Methods and the Kill Sheet",
+  "Barrières et situations particulières": "Barriers and Special Situations",
+  "Rôle du superviseur, décisions et interventions de puits": "Role of the Supervisor, Decisions and Well Interventions"
+ },
+ "modules": {
+  "m1": {
+   "title": "Pressure and Hydrostatics",
+   "body": "**Hydrostatic pressure** is the pressure exerted by a column of fluid at rest. It is the basis of **primary control**: the mud must give a **bottom hole pressure** (**BHP**) at the bottom that is higher than the **formation pressure**, without fracturing the rock. The allowable range is called the **drilling window**.\n\n**Formulas to know**\n- Field units: P (psi) = 0.052 × MW (ppg) × TVD (ft)\n- Metric units: P (bar) = MW (sg or kg/l) × TVD (m) × 0.0981\n- Pressure gradient: psi/ft = 0.052 × MW (ppg); bar/m = 0.0981 × MW (sg)\n- Equivalent mud weight (**EMW**): EMW (ppg) = P / (0.052 × TVD)\n\nOnly the **true vertical depth** (**TVD**) matters, never the **measured depth** (**MD**): in a deviated well, MD overestimates the pressure. With several fluids stacked on top of each other, the hydrostatic pressures of each section are added together.\n\n**The U-tube**. The drill string and the annulus are two columns connected at the bottom. At equilibrium, BHP = hydrostatic + surface pressure. With the well shut in after a kick, you read:\n- the **SIDPP** (*shut-in drill pipe pressure*), the shut-in pressure at the top of the drill pipe;\n- the **SICP** (*shut-in casing pressure*), the shut-in annulus pressure.\n\nThe drill pipe contains mud of known weight, with no **influx**. The SIDPP is therefore used to calculate:\n- Formation pressure = hydrostatic + SIDPP\n- Kill mud weight (**KMW**) = MW + SIDPP / (0.052 × TVD)\n\nIn general SICP > SIDPP, because the influx, being lighter than the mud, lightens the annular column.\n\n**Worked example.** MW = 10.2 ppg, TVD = 9,500 ft, SIDPP = 480 psi.\n- Hydrostatic = 0.052 × 10.2 × 9,500 = 5,038.8 psi\n- BHP = 5,038.8 + 480 = 5,518.8 psi (≈ 5,519 psi)\n- KMW = 10.2 + 480 / (0.052 × 9,500) = 10.2 + 480 / 494 = 11.17 ppg, rounded up to 11.2 ppg\n\n**In the field**\n- Always use TVD and check the units before any calculation.\n- For formation pressure, read the SIDPP, not the SICP.\n- A falling level or a lightened mud reduces the BHP: keep the hole full.\n\n> **Key terms**\n> - hydrostatic pressure = pressure exerted by a static column of fluid\n> - bottom hole pressure (BHP) = pressure at the bottom of the well\n> - formation (pore) pressure = pressure of the fluids in the rock pores\n> - true vertical depth (TVD) = vertical depth used in all pressure calculations\n> - mud weight (MW) = density of the drilling fluid\n> - shut-in drill pipe pressure (SIDPP) = shut-in pressure read on the drill pipe\n> - shut-in casing pressure (SICP) = shut-in pressure read on the annulus\n> - kick = unwanted entry of formation fluid into the well\n> - kill mud weight (KMW) = mud weight needed to balance formation pressure",
+   "keyPoints": [
+    "Hydrostatics: P (psi) = 0.052 × MW (ppg) × TVD (ft); P (bar) = MW (sg) × TVD (m) × 0.0981.",
+    "Only TVD matters, never MD; with several fluids, add up the sections.",
+    "BHP = hydrostatic + shut-in pressure; formation pressure = hydrostatic + SIDPP.",
+    "KMW = MW + SIDPP / (0.052 × TVD); SICP > SIDPP when a light influx is in the annulus."
+   ],
+   "imgAlt": "U-tube diagram of a shut-in well: drill string column and annular column connected at the bottom, showing SIDPP, SICP and BHP equal to hydrostatic plus shut-in pressure"
+  },
+  "m2": {
+   "title": "Formation Pressures, Fracturing, LOT and MAASP",
+   "body": "**Formation pressure** is the pressure of the fluids in the pores. It is **normal** if it follows the formation water gradient (0.433 to 0.465 psi/ft), **abnormal** (overpressure) if it exceeds it, and **subnormal** if it is lower. The **fracture pressure** is the pressure at which the rock fails: the mud weight must stay between the two, within the **drilling window**.\n\nThe weak point of the well is generally the **casing shoe**. Its strength is measured by a **leak-off test** (**LOT**): after drilling out the shoe and 3 to 6 m (10 to 20 ft) of new formation, the well is closed in and pumped at a low, constant rate in small volume increments. The pressure / volume plot is a straight line; the **leak-off point** is where it departs from the straight line. The test is then stopped. The **FIT** (*formation integrity test*) stops at a target pressure without reaching leak-off.\n\n**Formulas (field units)**\n- Pressure at the shoe at leak-off = surface pressure (LOT) + 0.052 × test MW × shoe TVD\n- Maximum allowable mud weight = test MW + LOT pressure / (0.052 × shoe TVD)\n- **MAASP** (*maximum allowable annular surface pressure*) = (maximum allowable MW − current MW) × 0.052 × shoe TVD\n- In metric units, replace 0.052 with 0.0981 (weights in sg, TVD in m, pressures in bar).\n\nThe MAASP **decreases** as the mud is weighted up: it must be recalculated with the kill mud weight (KMW). Exceeding the fracture pressure at the shoe exposes the well to lost circulation, or even an underground blowout.\n\n**Worked example.** Shoe at 5,000 ft TVD; LOT: 1,150 psi at surface with 10.0 ppg; current mud 11.5 ppg.\n- Hydrostatic at the shoe (test) = 0.052 × 10.0 × 5,000 = 2,600 psi\n- Fracture pressure at the shoe = 1,150 + 2,600 = 3,750 psi\n- Maximum allowable mud weight = 10.0 + 1,150 / 260 = 14.42 ppg\n- MAASP = (14.42 − 11.5) × 260 = 760 psi, i.e. 1,150 − 390 = 760 psi\n\n**In the field**\n- Record the test mud weight together with the LOT result: without it, the figure is useless.\n- Recalculate the MAASP every time the mud weight changes.\n- Never exceed the allowable pressure at the shoe while controlling the well.\n\n> **Key terms**\n> - casing shoe = bottom of the casing string, usually the weakest point\n> - leak-off test (LOT) = test to find the pressure at which the formation starts to take fluid\n> - fracture pressure = pressure at which the formation fractures\n> - overpressure (abnormal pressure) = pore pressure above the normal gradient\n> - drilling window = range between pore pressure and fracture pressure\n> - maximum allowable mud weight = highest mud weight the shoe can withstand\n> - MAASP = maximum allowable annular surface pressure\n> - lost circulation = loss of drilling fluid into the formation\n> - mud weight (MW) = density of the drilling fluid",
+   "keyPoints": [
+    "Normal pressure: 0.433 to 0.465 psi/ft; above that = overpressure.",
+    "LOT: stop at the leak-off point; pressure at the shoe = surface pressure + hydrostatic of the test mud.",
+    "Maximum MW = test MW + LOT pressure / (0.052 × shoe TVD); MAASP = (maximum MW − current MW) × 0.052 × shoe TVD.",
+    "The MAASP decreases as mud weight increases; recalculate it with the KMW."
+   ],
+   "imgAlt": "Leak-off test plot: pressure versus volume pumped, a straight line of constant slope then the leak-off point, with the MAASP formulas"
+  },
+  "m3": {
+   "title": "Gas Behaviour and Migration",
+   "body": "Gas is the most dangerous fluid in a **kick**: very light (≈ 0.10 psi/ft), compressible and able to **migrate** to surface. Gas obeys **Boyle's law**: P1 × V1 = P2 × V2, using **absolute pressures** (gauge pressure + 14.7 psi) and neglecting temperature and the Z-factor.\n\n**Expansion**. When gas rises in an open well, the pressure falls and the volume increases, very slowly at the bottom but sharply near the surface. In **oil-based mud** (**OBM**), the gas dissolves and only comes out of solution near the surface: the **pit gain** is masked for longer.\n\n**Migration in a shut-in well**. If the gas cannot expand, it keeps its bottom hole pressure: BHP, SIDPP and SICP all increase by the same amount, which is the hydrostatic pressure of the migration height:\n- ΔP (psi) = 0.052 × MW (ppg) × migrated height (ft)\n- ΔP (bar) = 0.0981 × MW (sg) × migrated height (m)\n\nLetting the gas migrate without acting risks exceeding the **MAASP**, the fracture pressure at the shoe or the pressure rating of the equipment. Migration is managed with the **volumetric method**: the SICP is allowed to rise by a safety margin, then a volume of mud is bled off to keep the BHP constant.\n- Volume to bleed = ΔP / (0.052 × MW) × annular capacity\n\n**Type of influx.** Height = gain / annular capacity. Influx gradient = mud gradient − (SICP − SIDPP) / height. Reference values: gas 0.1 to 0.25; oil 0.3 to 0.4; salt water 0.45 to 0.5 psi/ft.\n\n**Worked example.** Shut-in well, MW 10.0 ppg, gas migrating at 600 ft/h.\n- Rise = 0.052 × 10.0 × 600 = 312 psi/h\n- If the margin before MAASP is 800 psi, there are 800 / 312 = 2.56 h left, i.e. about 2 h 34 min\n- Boyle: 2 bbl at 5,400 psi absolute brought down to 900 psi absolute gives 2 × 5,400 / 900 = 12 bbl\n\n**In the field**\n- A shut-in well whose SIDPP and SICP rise together: suspect gas migration.\n- Carry out a flow check before any trip after gas has been circulated through.\n- Never let the gas migrate without a plan: volumetric method or circulating to kill.\n\n> **Key terms**\n> - gas migration = rise of gas through the mud column\n> - gas expansion = increase in gas volume as pressure falls\n> - Boyle's law = P1 × V1 = P2 × V2\n> - shut-in well = well closed at surface by the BOP\n> - pit gain = increase in mud pit volume\n> - volumetric method = bleeding mud at the choke to manage migration\n> - oil-based mud (OBM) = mud with oil as the continuous phase\n> - annular capacity = volume per unit length of annulus\n> - influx (kick fluid) = formation fluid that has entered the well\n> - pressure rating = maximum working pressure of the equipment",
+   "keyPoints": [
+    "Boyle: P1 × V1 = P2 × V2 in absolute pressures; gas expands mostly near the surface.",
+    "Shut-in well: BHP, SIDPP and SICP rise together by 0.052 × MW × migrated height.",
+    "Do not let it migrate: risk of exceeding the MAASP, the fracture pressure at the shoe or the equipment pressure rating.",
+    "Volumetric method: bleed ΔP / (0.052 × MW) × annular capacity; in OBM, dissolved gas masks the gain."
+   ],
+   "imgAlt": "Shut-in well with a gas bubble migrating in three stages toward the surface, with BHP, SIDPP and SICP increasing at each stage"
+  },
+  "m4": {
+   "title": "Kick Detection and Well Shut-in",
+   "body": "A **kick** is an unwanted entry of formation fluids into the well: the formation pressure exceeds the hydrostatic pressure of the mud. Detected early, it can be handled with a small volume; detected late, it becomes a **blowout**. The supervisor must therefore know the **kick indicators** and act without delay.\n\n**While drilling**\n- **Positive** indicators: increase in **return flow** at constant pump rate, **pit gain**, well flowing with the pumps off.\n- **Warning** indicators: **drilling break** (sudden increase in ROP), drop in pump pressure with an increase in pump strokes (SPM), drop in hook load, gas-cut mud.\n\n**While tripping**: the **trip tank** takes less volume than the steel pulled out, or returns more than the steel run in; the well flows with the pumps off. **Swabbing** (piston effect) can cause the kick; **surging** (pressure surge when running in) can cause losses.\n\n**Shutting in the well**: the **soft shut-in** closes the BOP with the choke and the **HCR** valve open, then closes the choke; the **hard shut-in** closes the BOP with the choke already closed. The hard shut-in is faster but generates a water hammer. The method used is the one in the site programme.\n\n**Procedure while drilling**: stop rotation, **space out** (lift the bit off bottom, with the tool joint clear of the rams), stop the pumps, **flow check**, if positive close the well in, alert, record the pressures. **While tripping**: set the string in the slips, install the **FOSV** (*full opening safety valve*) and close it, shut in the well, reconnect the top drive, open the FOSV, then read the pressures.\n\n**Reading the pressures**: once stabilised, record the **SIDPP**, the **SICP** and the pit gain. The stabilisation time is short in a permeable formation and longer in a low-permeability one. SIDPP = formation pressure − hydrostatic pressure of the mud in the string.\n\n*Numerical example*: TVD 9,000 ft, mud 10.5 ppg, SIDPP 480 psi. Hydrostatic = 0.052 × 10.5 × 9,000 = 4,914 psi; formation pressure = 4,914 + 480 = 5,394 psi.\n\n**Trapped pressure**: residual pressure locked in the well (for example after the pumps are stopped) that distorts the SIDPP. Bleed the drill pipe in small volumes (about 1/4 bbl) through the choke, until the pressure stops falling. If the pressure rises steadily after stabilisation, suspect gas migration.\n\n**In the field**\n- At the slightest doubt, flow check; at the slightest positive flow check, shut in: never \"one last metre\".\n- Record the gain and the pressures before deciding on the kill circulation.\n- Do not exceed the MAASP by letting the pressures rise.\n\n> **Key terms**\n> - kick = unwanted entry of formation fluid into the well\n> - pit gain = increase in mud pit volume\n> - trip tank = small tank used to monitor hole fill-up and displacement during trips\n> - flow check = observation of the well with the pumps off to see whether it flows\n> - soft / hard shut-in = closing the well with the choke open / closed\n> - SIDPP / SICP = stabilised shut-in pressures on drill pipe / casing\n> - trapped pressure = residual pressure that distorts the SIDPP\n> - space out = positioning the string so that no tool joint is across the rams\n> - FOSV = full opening safety valve",
+   "keyPoints": [
+    "Positive indicators: increased return flow at constant pump rate, pit gain, well flowing with the pumps off; the drilling break is a warning sign.",
+    "While tripping, compare the trip tank volume with the steel pulled or run: any discrepancy calls for a flow check.",
+    "Soft shut-in = choke open when closing; hard shut-in = choke closed; procedure: space out, pumps off, flow check, shut-in.",
+    "Formation pressure = SIDPP + hydrostatic in the drill pipe; trapped pressure is bled in small volumes down to the true SIDPP."
+   ],
+   "imgAlt": "Diagram of kick warning signs while drilling and tripping: return flow, pit gain, drilling break, trip tank, well flowing"
+  },
+  "m5": {
+   "title": "Control Equipment: BOP, Accumulator, Choke Manifold",
+   "body": "The **BOP stack** is the secondary well control barrier. From top to bottom you generally find the **annular preventer**, then the **rams**: pipe rams, variable bore rams (VBR), blind rams and shear rams, with side outlets to the **choke line** and the **kill line**.\n\n- **Annular**: an elastomer element that deforms and seals on any shape of tubular, or on an open hole as a last resort; it also allows **stripping**.\n- **Pipe rams**: seal on the pipe body of the intended diameter, never on a tool joint or on an open hole.\n- **Blind rams**: close an open hole (no tubular).\n- **Shear rams**: shear the tubular within their certified capabilities, then seal; last barrier. Check the shearing capacity and the closing pressure required.\n- **Closing ratio**: ratio of the areas of the closing piston; well pressure helps keep the rams closed.\n\n**Accumulator / closing unit**: bladder bottles store hydraulic fluid under pressure using a **nitrogen** cushion only. Usual values: precharge of about 1,000 psi, working pressure of about 3,000 psi, minimum remaining pressure of about 1,200 psi. The **regulators** bring the manifold pressure down from about 3,000 psi to the ram closing pressure (typical value 1,500 psi); the annular has its own regulator. Electric and pneumatic **pumps** recharge the unit.\n\n*Usable volume* by Boyle's law (P₁V₁ = P₂V₂): 10 gal bottle, precharge 1,000 psi, working 3,000 psi, minimum 1,200 psi. Gas at 3,000 psi: 10 × 1,000 ÷ 3,000 = 3.33 gal; at 1,200 psi: 10 × 1,000 ÷ 1,200 = 8.33 gal. Usable volume = 8.33 − 3.33 = **5.0 gal** per bottle. The total volume must cover the closing functions with a safety factor set by the programme.\n\n**Choke manifold**: it receives the returns from the choke line and directs them to the remotely operated hydraulic **choke** or to the manual back-up choke, then to the **mud-gas separator** (MGS) and the **flare**. The **HCR** (*hydraulic control remote*) valves on the choke line are opened and closed from the control panel or the unit.\n\nThe **diverter** is not a BOP: it does not close the well under pressure but diverts shallow gas away from the rig floor through large-diameter lines.\n\n**In the field**\n- Know the position of every valve on the manifold: a wrong lineup costs you a shut-in.\n- Check the accumulator pressure and the oil level before every critical phase.\n\n> **Key terms**\n> - annular preventer = BOP element that seals on any shape of tubular\n> - pipe rams = rams that seal around a pipe body\n> - blind / shear rams = rams that close an open hole / cut the pipe and seal\n> - accumulator / closing unit = stored hydraulic energy for closing the BOP\n> - precharge = initial nitrogen pressure in the bottles\n> - choke manifold = valves and chokes that control the returns from the well\n> - mud-gas separator (MGS) = vessel that separates gas from the returning mud\n> - choke line / kill line = lines for returns from / pumping into the well\n> - flare line = line carrying gas to the flare",
+   "keyPoints": [
+    "The annular seals on several shapes; pipe rams on the pipe body; blind rams on an open hole; shear rams cut then seal.",
+    "Accumulator: nitrogen only, precharge ~1,000 psi, working ~3,000 psi; usable volume by Boyle with the minimum remaining pressure.",
+    "Choke manifold: remote choke, manual back-up choke, HCR valves, MGS then flare line.",
+    "The diverter diverts shallow gas and does not close the well; the kill line is for pumping, the choke line for returns."
+   ],
+   "imgAlt": "Cross-sections of an annular preventer, pipe rams and blind / shear rams"
+  },
+  "m6": {
+   "title": "Pressure Testing, Maintenance and Malfunctions",
+   "body": "Well control equipment is a barrier only if its condition is **proven**. **Pressure tests** and **function tests** provide that proof, at the frequency set by the programme and the site regulations.\n\n**When to test**\n- when the BOP is installed on the wellhead;\n- before drilling out below a new casing string;\n- after any disconnection or repair of a component;\n- at the maximum interval set by the programme.\n\n**How to test**: test first at **low pressure**, typical value 200 to 300 psi, to detect elastomer leaks, then at **high pressure** as per the programme, in stabilised steps. The test is carried out through a **test plug** or a **cup tester**, with the outlet valve open to detect a plug leak. **Acceptance criterion**: stable pressure for the specified duration (typically 5 minutes), no visible leak, recorded on a chart. The test pressure never exceeds the limit of the casing or of the weakest component: if the programme limits the test to 70% of the burst resistance of a 6,000 psi casing, the maximum is 0.70 × 6,000 = **4,200 psi**.\n\n**Function tests** open and close each BOP from each control station, recording the **closing times** and the accumulator pressure drop. The **choke line** and the **manifold** are tested at the prescribed pressure.\n\n**Maintenance**: check the bottle precharge with nitrogen, the hydraulic oil, filters, seals, flanges and gauge calibration. Keep a log.\n\n**Common failures and actions**\n- **Flange leak**: depressurise, repair, retest; never tighten under pressure.\n- **Under-charged bottles**: isolate, bleed off, recharge with nitrogen, recalculate the usable volume.\n- **Plugged choke**: switch to the back-up choke, clean it, check the mud.\n- **Diverging gauges**: compare against a calibrated gauge, correct before continuing.\n- **Accumulator pump that does not start**: switch to the back-up pump, repair the pressure switch.\n\n*Trip tank monitoring*: each stand pulled removes 93 ft × 0.0075 bbl/ft = about 0.70 bbl of steel; over 30 stands, 20.9 bbl. If the **trip tank** gives less, the well has taken fluid: stop, flow check.\n\n**In the field**\n- A test that drops is a failed test until the cause is found.\n- Record closing times, pressures and defects on the test report.\n\n> **Key terms**\n> - pressure test = test that proves the pressure integrity of equipment\n> - function test = opening and closing of each BOP component\n> - low / high pressure = the two pressure stages of a BOP test\n> - test plug = tool that isolates the well during the test\n> - leak = loss of pressure through a seal or connection\n> - closing time = time taken by a BOP to close\n> - plugged choke = choke blocked by debris\n> - pressure gauge = instrument that measures pressure\n> - burst pressure = pressure at which a tubular fails by bursting",
+   "keyPoints": [
+    "Test at installation, before drilling out below a casing string, after any repair and at the programme interval.",
+    "Low-pressure test first, then high pressure; pass = stable pressure, no leak, recorded.",
+    "Test pressure does not exceed the limit of the weakest component or casing.",
+    "Failures: flange leak, under-charged bottles, plugged choke, diverging gauges: deal with them before continuing."
+   ],
+   "imgAlt": "BOP stack with annular, pipe rams, blind and shear rams, choke and kill lines"
+  },
+  "m7": {
+   "title": "Well Control Methods and the Kill Sheet",
+   "body": "Once the well is shut in, the aim of well control is to circulate out the **kick** while keeping the **bottom hole pressure (BHP)** constant and just above the formation pressure. The drill pipe pressure (DPP) is read and the **choke** is adjusted; the annulus pressure follows.\n\n**The methods**\n- **Driller's method**: two circulations. The first circulates the kick out with the original mud, at constant ICP; the second switches to the kill mud (**KMW**), with the pressure dropping from ICP to FCP.\n- **Wait and Weight method**: a single circulation, after the KMW has been prepared; the DPP follows the pressure step-down chart. Maximum annulus pressure is generally lower.\n- **Volumetric method** and **lubricate and bleed**: where circulation is not possible, volume is bled off while the gas migrates, or mud is pumped in to bleed off gas.\n- **Bullheading**: forcing the kick back into the formation, limited by the fracture pressure at the shoe. **Reverse circulation**: during interventions, the fluid goes down the annulus.\n\n**Kill sheet**\n- KMW = MW + SIDPP / (0.052 × TVD) (ppg, psi, ft); in metric: MW (sg) + SIDPP / (0.0981 × TVD) (bar, m).\n- **Initial circulating pressure (ICP)** = SIDPP + **SCR** (slow circulation rate pressure).\n- **Final circulating pressure (FCP)** = SCR × KMW / MW.\n- **Strokes** surface to bit = internal volume of the string / pump output (bbl/stk).\n- Pressure drop per stroke = (ICP − FCP) / strokes surface to bit.\n\n**Numerical example**: MW 10.5 ppg, TVD 10,000 ft, SIDPP 520 psi, SCR 800 psi at 30 spm, string 150 bbl, pump 0.1 bbl/stk. 0.052 × 10,000 = 520; KMW = 10.5 + 520/520 = **11.5 ppg**. ICP = 520 + 800 = **1,320 psi**. FCP = 800 × 11.5 / 10.5 = **876 psi**. Strokes = 150 / 0.1 = **1,500 stk**. Drop = (1,320 − 876) / 1,500 × 100 = **29.6 psi per 100 stk**.\n\n**Incidents**: plugged choke = DPP and casing pressure rise together; plugged bit nozzle = DPP rises alone; washout = DPP falls, casing pressure unchanged.\n\n**In the field**\n- Use TVD, never MD.\n- Do not change the pump rate without resetting the DPP.\n\n> **Key terms**\n> - kick = unwanted entry of formation fluid into the well\n> - Driller's method = two-circulation kill method\n> - Wait and Weight method = one-circulation kill method\n> - kill sheet = worksheet of kill calculations\n> - kill mud weight (KMW) = mud weight needed to balance formation pressure\n> - slow circulation rate (SCR) = reduced pump rate used for killing\n> - ICP = initial circulating pressure\n> - FCP = final circulating pressure\n> - choke = adjustable restriction used to control well pressure\n> - pressure step-down chart = schedule of drill pipe pressure against strokes",
+   "keyPoints": [
+    "KMW = MW + SIDPP/(0.052×TVD); ICP = SIDPP + SCR; FCP = SCR × KMW/MW.",
+    "Driller's method: 2 circulations; Wait and Weight: 1 circulation with the KMW prepared.",
+    "Keep BHP constant: read the DPP, adjust the choke; TVD only.",
+    "Volumetric method, lubricate and bleed, bullheading: cases where circulation is not possible.",
+    "Plugged choke, plugged nozzle, washout: each has a different pressure signature."
+   ],
+   "imgAlt": "Kill sheet template with boxes and formulas for KMW, ICP, FCP and strokes"
+  },
+  "m8": {
+   "title": "Barriers and Special Situations",
+   "body": "The fundamental principle is that of the **two well barriers**, independent and verified. While drilling, the **primary barrier** is the hydrostatic pressure of the mud; the **secondary barrier** is the assembly of BOP (blowout preventer), wellhead, casing and cement. If one is lost (barrier failure), it is restored before continuing. The tests: BOP pressure test, **leak-off test (LOT)** and FIT.\n\n**MAASP** (*maximum allowable annular surface pressure*) = (fracture EMW − MW) × 0.052 × shoe TVD. It decreases as the mud is weighted up.\n\n**Trips**: **swab** (piston effect) reduces the BHP, **surge** increases it. **Trip margin** = swab pressure / (0.052 × TVD) in ppg. On the **trip tank**, theoretical volume = length pulled × displacement; a fill-up deficit indicates a kick: **flow check**, then shut in.\n\n**Special situations**\n- **Trip gas** and **migration**: with the well shut in, the gas rises without expanding and the pressure rises everywhere; speed = ΔP / (0.052 × MW) in ft/h.\n- **Horizontal well**: only TVD counts for the KMW.\n- **Shallow gas / diverter**: weak shoe, divert away from the installation without closing the well.\n- **H2S**: detectors, breathing apparatus (SCBA), wind, muster.\n- **HPHT**: narrow window; gas soluble in OBM, late detection.\n- **Lost circulation**: the level drops and the primary barrier weakens.\n\n**Numerical example**: shoe 6,000 ft TVD, LOT 14.0 ppg EMW, mud 10.5 ppg. MAASP = (14.0 − 10.5) × 0.052 × 6,000 = 3.5 × 312 = **1,092 psi**. With an 11.5 ppg mud: (14.0 − 11.5) × 312 = **780 psi**.\n\n**In the field**\n- No drilling without two tested barriers.\n- Flow check at the slightest doubt while tripping.\n\n> **Key terms**\n> - primary barrier = hydrostatic pressure of the mud\n> - secondary barrier = BOP, wellhead, casing and cement\n> - barrier failure = loss of one of the two barriers\n> - leak-off test (LOT) = test of the formation strength at the shoe\n> - MAASP = maximum allowable annular surface pressure\n> - swab = pressure reduction caused by pulling pipe\n> - surge = pressure increase caused by running pipe\n> - trip margin = extra mud weight to offset swab pressure\n> - trip tank = small tank used to monitor trips\n> - diverter = system that routes shallow gas away from the rig",
+   "keyPoints": [
+    "Two independent, tested barriers; restore before continuing.",
+    "MAASP = (fracture EMW − MW) × 0.052 × shoe TVD.",
+    "Trip margin = swab/(0.052×TVD); the trip tank reveals kicks while tripping.",
+    "Shallow gas: diverter, do not close the well; H2S: SCBA, wind, muster.",
+    "Horizontal well: TVD for the KMW; HPHT: gas soluble in OBM."
+   ],
+   "imgAlt": "Diagram of the BOP (blowout preventer) assembly with annular preventer, rams and choke and kill lines"
+  },
+  "m9": {
+   "title": "Role of the Supervisor, Decisions and Well Interventions",
+   "body": "The **well control supervisor** carries the decision: at the slightest doubt, **flow check** then **shut-in**. The supervisor organises the crew: the driller closes the well, the derrickman prepares the mud, the mud engineer weights up the mud, and every member of the team has the authority to **stop the work** (*stop work authority*).\n\n**Documents and preparation**: kill sheet prepared with SCR, volumes and MAASP; **kick drills** to measure reaction time; daily report and **near miss** report. After shut-in, inform the company man and the base with SIDPP, SICP, **pit gain**, MW and depth. Human factors: fatigue, production pressure, normalisation of deviance.\n\n**Influx**: height = gain / annular capacity; gradient = MW × 0.052 − (SICP − SIDPP) / height. Less than 0.25 psi/ft indicates gas.\n\n**Well interventions**\n- **Wireline**: lubricator, **stuffing box** and **wireline BOP** that closes on the wire.\n- **Coiled tubing (CT)**: quad BOP (blind, shear, slip, pipe). **Snubbing**: tripping under pressure; if the pressure force exceeds the weight of the string, it is **pipe light**.\n- **Workover**: kill by **reverse circulation** or **bullheading**; two tested barriers (plug, BPV, SSSV) before removing the tree.\n\n**Numerical example**: WHP 3,000 psi, tubing OD 2.875 in. Area = π/4 × 2.875² = 6.492 in². Force = 3,000 × 6.492 = **19,475 lbf**. If the string weighs 12,000 lbf in the well, the force is lower: pipe heavy, gravity is enough. If it weighs only 8,000 lbf: pipe light, snubbing is required.\n\n**In the field**\n- Inform early, never deviate from the shut-in procedure.\n- Test the intervention stack before opening the well.\n\n> **Key terms**\n> - well control supervisor = person who makes the well control decisions\n> - kick drill = rehearsal to measure the crew's reaction time\n> - pit gain = increase in mud pit volume\n> - stop work authority = right of anyone on the crew to stop the job\n> - company man = operator's representative on site\n> - stuffing box = seal around the wireline at the top of the lubricator\n> - wireline BOP = BOP that closes on the wireline\n> - coiled tubing = continuous tubing run into the well\n> - pipe light = pressure force exceeds the weight of the string\n> - well intervention = operation carried out on a completed well",
+   "keyPoints": [
+    "At the slightest doubt: flow check then shut-in; the decision rests with the supervisor.",
+    "Everyone has a defined task; anyone can trigger stop work.",
+    "Prepared kill sheet, kick drills, reports: the basis of control.",
+    "Influx gradient = MW×0.052 − (SICP−SIDPP)/height; < 0.25 psi/ft = gas.",
+    "Wireline, CT, snubbing, workover: specific barriers and BOPs, pipe light force."
+   ],
+   "imgAlt": "Wireline control assembly: wireline BOP, lubricator and stuffing box"
+  }
+ },
+ "questions": {
+  "iwcf-niveau-4-001": {
+   "q": "A deviated well has a measured depth (MD) of 12,000 ft and a true vertical depth (TVD) of 9,000 ft. The mud weight is 11.0 ppg and the pumps are off. What is the hydrostatic pressure at the bottom of the hole?",
+   "choices": [
+    "5,148 psi",
+    "6,864 psi",
+    "3,897 psi",
+    "51,480 psi"
+   ],
+   "explain": "Hydrostatic pressure depends on TVD only. P = 0.052 x 11.0 x 9,000 = 5,148 psi. Using MD gives 0.052 x 11.0 x 12,000 = 6,864 psi, an over-estimate. 0.433 psi/ft is the fresh water gradient, not the mud gradient."
+  },
+  "iwcf-niveau-4-002": {
+   "q": "A 1.35 sg (kg/l) mud fills a 3,200 m TVD well, with the pumps off. What is the hydrostatic pressure at the bottom?",
+   "choices": [
+    "313.9 bar",
+    "42.4 bar",
+    "4,238 bar",
+    "423.8 bar"
+   ],
+   "explain": "P (bar) = MW (sg) x TVD (m) x 0.0981 = 1.35 x 3,200 x 0.0981 = 4,320 x 0.0981 = 423.8 bar. Forgetting the mud weight gives 313.9 bar; the other two answers are decimal-point errors."
+  },
+  "iwcf-niveau-4-003": {
+   "q": "What is the pressure gradient (psi/ft) of a 12.5 ppg mud?",
+   "choices": [
+    "0.433 psi/ft",
+    "0.065 psi/ft",
+    "0.65 psi/ft",
+    "0.52 psi/ft"
+   ],
+   "explain": "Gradient (psi/ft) = 0.052 x MW (ppg) = 0.052 x 12.5 = 0.65 psi/ft. 0.433 psi/ft is the fresh water gradient (8.33 ppg); 0.52 psi/ft corresponds to 10 ppg."
+  },
+  "iwcf-niveau-4-004": {
+   "q": "A mud gradient is measured at 0.572 psi/ft. What is the mud weight?",
+   "choices": [
+    "13.2 ppg",
+    "11.0 ppg",
+    "10.4 ppg",
+    "14.5 ppg"
+   ],
+   "explain": "MW (ppg) = gradient / 0.052 = 0.572 / 0.052 = 11.0 ppg. Dividing by 0.0433 (a wrong constant) would give 13.2 ppg."
+  },
+  "iwcf-niveau-4-005": {
+   "q": "A bottom hole gauge reads 6,760 psi at 10,000 ft TVD. What is the equivalent mud weight (EMW)?",
+   "choices": [
+    "11.5 ppg",
+    "13.5 ppg",
+    "13.0 ppg",
+    "14.5 ppg"
+   ],
+   "explain": "EMW (ppg) = P / (0.052 x TVD) = 6,760 / (0.052 x 10,000) = 6,760 / 520 = 13.0 ppg."
+  },
+  "iwcf-niveau-4-006": {
+   "q": "A pressure of 585 bar is measured at 4,000 m TVD. What is the equivalent mud weight in sg (kg/l)?",
+   "choices": [
+    "1.58 sg",
+    "1.49 sg",
+    "1.39 sg",
+    "1.69 sg"
+   ],
+   "explain": "EMW (sg) = P / (TVD x 0.0981) = 585 / (4,000 x 0.0981) = 585 / 392.4 = 1.4908, i.e. 1.49 sg."
+  },
+  "iwcf-niveau-4-007": {
+   "q": "In the U-tube diagram, the well is shut in after a kick. MW = 10.2 ppg, TVD = 9,500 ft, SIDPP = 480 psi, SICP = 720 psi. What is the bottom hole pressure (BHP)?",
+   "choices": [
+    "5,519 psi",
+    "5,039 psi",
+    "5,759 psi",
+    "4,559 psi"
+   ],
+   "explain": "BHP = hydrostatic pressure of the mud in the drill pipe + SIDPP. Hydrostatic = 0.052 x 10.2 x 9,500 = 5,038.8 psi. BHP = 5,038.8 + 480 = 5,518.8 psi, i.e. 5,519 psi. The SIDPP is used (drill pipe column of known weight) and not the SICP (annular column contaminated by the influx).",
+   "imgAlt": "U-tube diagram of a shut-in well: drill string column and annular column connected at the bottom, showing SIDPP, SICP and BHP equal to hydrostatic plus shut-in pressure"
+  },
+  "iwcf-niveau-4-008": {
+   "q": "Looking at the U-tube diagram: why is the SIDPP, and not the SICP, used to calculate the formation pressure after shutting in a kick?",
+   "choices": [
+    "The SIDPP is always the higher of the two readings",
+    "The annulus always contains heavier fluid than the drill string, so its gauge reads the true formation pressure",
+    "The drill pipe gauge is calibrated more accurately than the casing gauge",
+    "The drill string is assumed to be full of mud of known density, free of influx"
+   ],
+   "explain": "In the U-tube the drill string holds mud of known density and no influx, so formation pressure = hydrostatic pressure of that mud + SIDPP. The annulus contains an unknown mix of mud and influx; the SICP is usually higher than the SIDPP because the lighter influx reduces annular hydrostatic pressure.",
+   "imgAlt": "U-tube diagram of a shut-in well: drill string column and annular column connected at the bottom, showing SIDPP, SICP and BHP equal to hydrostatic plus shut-in pressure"
+  },
+  "iwcf-niveau-4-009": {
+   "q": "On the U-tube, you read SIDPP = 500 psi and SICP = 650 psi (well shut in). What is the correct interpretation?",
+   "choices": [
+    "The mud in the annulus is heavier than that in the drill pipe, so the annular hydrostatic pressure is higher and the SICP exceeds the SIDPP",
+    "The influx, being lighter than the mud, occupies the annulus and reduces its hydrostatic pressure: the SICP exceeds the SIDPP",
+    "The drill pipe gauge is faulty and always underestimates the pressure",
+    "The well is losing mud and the annular level has dropped"
+   ],
+   "explain": "The two columns are in equilibrium at the bottom: BHP = hydrostatic (drill pipe) + SIDPP = hydrostatic (annulus) + SICP. With a light influx in the annulus, the annular hydrostatic pressure is lower, so SICP > SIDPP. Here the 150 psi difference corresponds to the loss of hydrostatic pressure due to the influx.",
+   "imgAlt": "U-tube diagram of a shut-in well: drill string column and annular column connected at the bottom, showing SIDPP, SICP and BHP equal to hydrostatic plus shut-in pressure"
+  },
+  "iwcf-niveau-4-010": {
+   "q": "A well is shut in after a kick. MW = 9.6 ppg, TVD = 12,000 ft, SIDPP = 650 psi. What is the formation pressure?",
+   "choices": [
+    "5,990 psi",
+    "5,340 psi",
+    "6,640 psi",
+    "7,290 psi"
+   ],
+   "explain": "Formation pressure = 0.052 x 9.6 x 12,000 + SIDPP = 5,990.4 + 650 = 6,640.4 psi, i.e. 6,640 psi. The hydrostatic pressure alone (5,990 psi) does not account for the overpressure read at the surface."
+  },
+  "iwcf-niveau-4-011": {
+   "q": "After a kick the well is shut in with SIDPP = 650 psi. The current mud weight is 9.6 ppg and the TVD is 12,000 ft. What is the kill mud weight (KMW)?",
+   "choices": [
+    "9.6 ppg",
+    "10.2 ppg",
+    "11.6 ppg",
+    "10.6 ppg"
+   ],
+   "explain": "KMW = MW + SIDPP / (0.052 x TVD) = 9.6 + 650 / (0.052 x 12,000) = 9.6 + 650 / 624 = 9.6 + 1.04 = 10.64 ppg. In practice the value is rounded up to 10.6 ppg (never rounded down)."
+  },
+  "iwcf-niveau-4-012": {
+   "q": "A vertical column of 10,000 ft TVD contains 3,000 ft of 8.6 ppg mud above 7,000 ft of 12.0 ppg mud. What is the hydrostatic pressure at the bottom?",
+   "choices": [
+    "5,710 psi",
+    "5,356 psi",
+    "5,002 psi",
+    "4,368 psi"
+   ],
+   "explain": "The sections are added together: 0.052 x 8.6 x 3,000 = 1,341.6 psi; 0.052 x 12.0 x 7,000 = 4,368 psi; total = 5,709.6 psi, i.e. 5,710 psi. An arithmetic average of the mud weights (10.3 ppg) gives 5,356 psi, which is wrong because the heights differ; swapping the sections gives 5,002 psi."
+  },
+  "iwcf-niveau-4-013": {
+   "q": "While drilling, losses occur and the fluid level in the annulus falls by 400 ft (vertical). The mud weight is 12.0 ppg. By how much does the bottom hole pressure decrease?",
+   "choices": [
+    "173.2 psi",
+    "2,496 psi",
+    "24.96 psi",
+    "249.6 psi"
+   ],
+   "explain": "Loss of hydrostatic = 0.052 x 12.0 x 400 = 249.6 psi (about 250 psi). A 0.433 psi/ft fresh water gradient would give 173.2 psi; the others are decimal errors. Keep the hole full: even a small level drop reduces BHP."
+  },
+  "iwcf-niveau-4-014": {
+   "q": "A 1.20 kg/l mud: what is its pressure gradient in bar/m?",
+   "choices": [
+    "0.0981 bar/m",
+    "1.177 bar/m",
+    "0.1177 bar/m",
+    "0.0818 bar/m"
+   ],
+   "explain": "Gradient (bar/m) = 0.0981 x MW (sg) = 0.0981 x 1.20 = 0.1177 bar/m. 0.0981 bar/m is the fresh water gradient (1.00 sg); 0.0818 comes from dividing 0.0981 / 1.20 (error)."
+  },
+  "iwcf-niveau-4-015": {
+   "q": "The gradient chart gives 0.433 psi/ft (water), 0.35 psi/ft (oil) and 0.10 psi/ft (gas), i.e. 1,000 psi for gas at 10,000 ft. A 10,000 ft TVD well is shut in; assume, for the exercise, that it is entirely filled with gas and that the formation pressure is 4,330 psi. What pressure is read at the surface?",
+   "choices": [
+    "3,330 psi",
+    "4,330 psi",
+    "830 psi",
+    "5,330 psi"
+   ],
+   "explain": "Surface pressure = formation pressure - hydrostatic pressure of the gas = 4,330 - (0.10 x 10,000) = 4,330 - 1,000 = 3,330 psi. With oil it would be 830 psi. The lighter the influx, the higher the surface pressure: hence the danger of gas.",
+   "imgAlt": "Chart of pressure gradients versus depth: fresh water 0.433 psi/ft, oil 0.35 psi/ft and gas 0.10 psi/ft, with the pressures read at 10,000 ft"
+  },
+  "iwcf-niveau-4-016": {
+   "q": "A formation is said to be overpressured when its pore pressure is:",
+   "choices": [
+    "lower than the normal gradient of the formation water, typical of a depleted reservoir (subnormal pressure)",
+    "higher than the normal gradient of the formation water (about 0.465 psi/ft)",
+    "equal to the fracture pressure at the casing shoe",
+    "always lower than the hydrostatic pressure of fresh water"
+   ],
+   "explain": "A normal pressure follows the formation water gradient (0.433 to 0.465 psi/ft depending on salinity). Above that, the formation is overpressured: the mud must be weighted up. Below that, it is underpressured and losses are to be feared."
+  },
+  "iwcf-niveau-4-017": {
+   "q": "A normally pressured formation has a gradient of 0.465 psi/ft. What is the formation pressure at 8,000 ft TVD?",
+   "choices": [
+    "3,720 psi",
+    "3,464 psi",
+    "4,160 psi",
+    "372 psi"
+   ],
+   "explain": "P = gradient x TVD = 0.465 x 8,000 = 3,720 psi. The equivalent mud weight is 0.465 / 0.052 = 8.94 ppg."
+  },
+  "iwcf-niveau-4-018": {
+   "q": "A pore pressure of 9,100 psi is measured at 13,000 ft TVD. What is the equivalent mud weight (ppg)?",
+   "choices": [
+    "12.5 ppg",
+    "13.5 ppg",
+    "13.0 ppg",
+    "14.0 ppg"
+   ],
+   "explain": "EMW = P / (0.052 x TVD) = 9,100 / (0.052 x 13,000) = 9,100 / 676 = 13.46 ppg, i.e. 13.5 ppg. The formation is overpressured (gradient 0.70 psi/ft > 0.465)."
+  },
+  "iwcf-niveau-4-019": {
+   "q": "During a LOT (leak-off test) at the casing shoe: surface pressure at leak-off = 1,150 psi, 10.0 ppg mud, shoe at 5,000 ft TVD. What is the fracture pressure at the shoe?",
+   "choices": [
+    "2,600 psi",
+    "1,150 psi",
+    "4,900 psi",
+    "3,750 psi"
+   ],
+   "explain": "Pressure at the shoe = surface pressure + hydrostatic pressure of the mud = 1,150 + 0.052 x 10.0 x 5,000 = 1,150 + 2,600 = 3,750 psi. Equivalent mud weight: 3,750 / 260 = 14.42 ppg.",
+   "imgAlt": "Leak-off test plot: pressure versus volume pumped, a straight line of constant slope then the leak-off point, with the MAASP formulas"
+  },
+  "iwcf-niveau-4-020": {
+   "q": "On the LOT graph (pressure versus volume pumped), the leak-off point is identified as:",
+   "choices": [
+    "the highest pressure reached on the graph, which is always the peak just before the formation breaks down",
+    "the pressure recorded when the pumps are stopped",
+    "the pressure at which the curve first departs from the straight line",
+    "the pressure after 10 minutes of stabilisation"
+   ],
+   "explain": "During a LOT the pressure rises linearly with volume (slope = system compressibility) until the formation starts to take fluid. The point where the plot deviates from the straight line is the leak-off point; the test is stopped there to avoid fracturing the formation.",
+   "imgAlt": "Leak-off test plot: pressure versus volume pumped, a straight line of constant slope then the leak-off point, with the MAASP formulas"
+  },
+  "iwcf-niveau-4-021": {
+   "q": "Same test as in the plot: shoe at 5,000 ft TVD, LOT of 1,150 psi with 10.0 ppg. The current mud is 11.5 ppg. What is the MAASP (maximum allowable annular surface pressure)?",
+   "choices": [
+    "1,150 psi",
+    "1,540 psi",
+    "2,600 psi",
+    "760 psi"
+   ],
+   "explain": "MAASP = LOT surface pressure + (test MW - current MW) x 0.052 x shoe TVD = 1,150 + (10.0 - 11.5) x 0.052 x 5,000 = 1,150 - 1.5 x 260 = 1,150 - 390 = 760 psi. The heavier mud reduces the MAASP: adding 390 psi would be wrong.",
+   "imgAlt": "Leak-off test plot: pressure versus volume pumped, a straight line of constant slope then the leak-off point, with the MAASP formulas"
+  },
+  "iwcf-niveau-4-022": {
+   "q": "A leak-off test is run at the casing shoe: surface pressure at leak-off = 82 bar, mud weight 1.25 sg, shoe TVD = 2,400 m. What is the fracture pressure at the shoe?",
+   "choices": [
+    "376.3 bar",
+    "294.3 bar",
+    "82.0 bar",
+    "458.3 bar"
+   ],
+   "explain": "Pressure at shoe = surface pressure + mud hydrostatic = 82 + (1.25 x 2,400 x 0.0981) = 82 + 294.3 = 376.3 bar. Equivalent density = 376.3 / (2,400 x 0.0981) = 1.60 sg."
+  },
+  "iwcf-niveau-4-023": {
+   "q": "LOT at the shoe: surface pressure at leak-off = 82 bar with 1.25 sg, shoe at 2,400 m TVD. The current mud is 1.40 sg. What is the MAASP?",
+   "choices": [
+    "82.0 bar",
+    "46.7 bar",
+    "117.3 bar",
+    "35.3 bar"
+   ],
+   "explain": "MAASP = 82 + (1.25 - 1.40) x 2,400 x 0.0981 = 82 - 0.15 x 235.44 = 82 - 35.3 = 46.7 bar. Adding the difference (117.3 bar) would be a sign error."
+  },
+  "iwcf-niveau-4-024": {
+   "q": "When the mud weight in a well is increased (for example to kill a kick), the MAASP:",
+   "choices": [
+    "increases, because the heavier mud strengthens the shoe and raises the fracture pressure of the exposed formation",
+    "stays constant, because it depends only on the LOT",
+    "decreases, because the hydrostatic pressure at the shoe increases while the fracture pressure stays the same",
+    "becomes zero as soon as the mud weight exceeds that of the test"
+   ],
+   "explain": "MAASP = (equivalent fracture mud weight - current MW) x 0.052 x shoe TVD. When MW increases, the margin before fracturing at the shoe decreases. The MAASP must therefore be recalculated with the kill mud weight (KMW)."
+  },
+  "iwcf-niveau-4-025": {
+   "q": "The shoe is at 7,500 ft TVD. The equivalent fracture density at the shoe is 15.2 ppg and the current mud weight is 12.4 ppg. What is the MAASP?",
+   "choices": [
+    "5,928 psi",
+    "1,092 psi",
+    "4,836 psi",
+    "1,482 psi"
+   ],
+   "explain": "MAASP = (15.2 - 12.4) x 0.052 x 7,500 = 2.8 x 390 = 1,092 psi. 5,928 psi is the fracture pressure at the shoe, 4,836 psi is the mud hydrostatic at the shoe."
+  },
+  "iwcf-niveau-4-026": {
+   "q": "LOT at the shoe at 6,200 ft TVD: surface pressure of 1,350 psi with 10.5 ppg. What is the maximum allowable mud weight?",
+   "choices": [
+    "10.5 ppg",
+    "13.9 ppg",
+    "15.7 ppg",
+    "14.7 ppg"
+   ],
+   "explain": "Max MW = test MW + P / (0.052 x TVD) = 10.5 + 1,350 / (0.052 x 6,200) = 10.5 + 1,350 / 322.4 = 10.5 + 4.19 = 14.69 ppg, i.e. 14.7 ppg."
+  },
+  "iwcf-niveau-4-027": {
+   "q": "A LOT gives a surface pressure of 68 bar with a 1.18 sg mud. The shoe is at 1,900 m TVD. What is the maximum allowable mud density?",
+   "choices": [
+    "1.45 sg",
+    "1.64 sg",
+    "1.54 sg",
+    "1.36 sg"
+   ],
+   "explain": "Max density = 1.18 + 68 / (1,900 x 0.0981) = 1.18 + 68 / 186.39 = 1.18 + 0.365 = 1.545 sg, i.e. 1.54 sg."
+  },
+  "iwcf-niveau-4-028": {
+   "q": "When is a LOT normally carried out?",
+   "choices": [
+    "After drilling out the shoe and 3 to 6 m (10 to 20 ft) of new formation, with conditioned mud",
+    "Before running the casing, in open hole over the full length, with the programme mud and the pumps at reduced rate",
+    "After a kick, to measure the formation pressure",
+    "During the cementing of the casing, with the pumps at full power"
+   ],
+   "explain": "The LOT is carried out after drilling out the shoe and a few metres of new formation, with homogeneous mud, pumping at a low constant rate in small volume increments. It gives the pressure limit at the shoe, the weak point of the well, and is used to calculate the MAASP."
+  },
+  "iwcf-niveau-4-029": {
+   "q": "In the wellhead photo, the gauge on the annulus side reads 500 psi with the well shut in. The mud weighs 11.0 ppg, the shoe is at 6,000 ft TVD, its fracture pressure is 4,100 psi and the influx is below the shoe. What margin remains before fracturing?",
+   "choices": [
+    "668 psi",
+    "168 psi",
+    "3,932 psi",
+    "500 psi"
+   ],
+   "explain": "Pressure at the shoe = hydrostatic pressure of the mud + SICP = 0.052 x 11.0 x 6,000 + 500 = 3,432 + 500 = 3,932 psi. Margin = 4,100 - 3,932 = 168 psi. 668 psi would be the margin without the SICP; 3,932 psi is the pressure at the shoe, not the margin.",
+   "imgAlt": "Land wellhead with handwheel valves, stacked flanges and gauge lines, on a slab surrounded by a fence"
+  },
+  "iwcf-niveau-4-030": {
+   "q": "The kill mud weight is 12.2 ppg. The shoe is at 5,000 ft TVD and the equivalent fracture density is 14.0 ppg. What is the MAASP with the kill mud in the well?",
+   "choices": [
+    "468 psi",
+    "3,640 psi",
+    "3,172 psi",
+    "936 psi"
+   ],
+   "explain": "MAASP = (14.0 - 12.2) x 0.052 x 5,000 = 1.8 x 260 = 468 psi. 3,640 psi is the fracture pressure at the shoe and 3,172 psi the hydrostatic of the kill mud at the shoe."
+  },
+  "iwcf-niveau-4-031": {
+   "q": "A 5 bbl gas bubble at 4,000 psi (absolute pressure) migrates to a zone where the absolute pressure is 2,000 psi, expanding freely. What is its volume (Boyle's law)?",
+   "choices": [
+    "2.5 bbl",
+    "5 bbl",
+    "10 bbl",
+    "20 bbl"
+   ],
+   "explain": "P1 x V1 = P2 x V2, so V2 = P1 x V1 / P2 = 4,000 x 5 / 2,000 = 20,000 / 2,000 = 10 bbl. The pressure is divided by 2, the volume is multiplied by 2."
+  },
+  "iwcf-niveau-4-032": {
+   "q": "A 2 bbl gas influx at 5,400 psi (absolute) expands as it is circulated to a point where the absolute pressure is 900 psi. What is the new volume (Boyle's law)?",
+   "choices": [
+    "6 bbl",
+    "18 bbl",
+    "30 bbl",
+    "12 bbl"
+   ],
+   "explain": "V2 = P1 x V1 / P2 = 5,400 x 2 / 900 = 10,800 / 900 = 12 bbl. The pressure fell by a factor of 6, so the volume grows by a factor of 6."
+  },
+  "iwcf-niveau-4-033": {
+   "q": "Shut-in well: SIDPP and SICP both increase by 50 psi/h, with no choke adjustment. What is the most likely interpretation?",
+   "choices": [
+    "A second, larger kick is entering the well because the formation continues to flow from the bottom of the hole",
+    "The formation is fracturing and the mud is being lost",
+    "The mud weight in the drill pipe is increasing",
+    "Gas is migrating in the shut-in well, unable to expand"
+   ],
+   "explain": "In a shut-in well, a rising gas bubble transmits its bottom hole pressure upward: the pressure increases everywhere, SIDPP and SICP by the same amount, and the BHP too. This is the classic sign of gas migration, to be managed by the volumetric method or by circulating."
+  },
+  "iwcf-niveau-4-034": {
+   "q": "A well is shut in with a gas bubble migrating at 600 ft/h. Mud weight is 10.0 ppg and the gas cannot expand. By how much does the surface pressure rise per hour?",
+   "choices": [
+    "31.2 psi/h",
+    "312 psi/h",
+    "259.8 psi/h",
+    "3,120 psi/h"
+   ],
+   "explain": "Pressure rise = 0.052 x MW x migration rate = 0.052 x 10.0 x 600 = 312 psi/h. The 259.8 psi/h value uses the fresh water gradient; 31.2 psi/h is a decimal error."
+  },
+  "iwcf-niveau-4-035": {
+   "q": "Shut-in well, gas migrating at 250 m/h without expansion, 1.30 sg mud. By how much does the pressure increase per hour?",
+   "choices": [
+    "31.9 bar/h",
+    "24.5 bar/h",
+    "325 bar/h",
+    "319 bar/h"
+   ],
+   "explain": "Rise = MW (sg) x speed (m/h) x 0.0981 = 1.30 x 250 x 0.0981 = 325 x 0.0981 = 31.88 bar/h, i.e. 31.9 bar/h. 24.5 bar/h forgets the mud weight; 325 bar/h forgets the 0.0981 constant; 319 bar/h is a decimal-point error."
+  },
+  "iwcf-niveau-4-036": {
+   "q": "Shut-in well, gas migrating at 500 ft/h, 12.0 ppg mud, with no expansion. The SICP is 300 psi and the MAASP is 1,100 psi. How long will it take for the SICP to reach the MAASP?",
+   "choices": [
+    "3 h 32 min",
+    "1 h 55 min",
+    "2 h 34 min",
+    "1 h 36 min"
+   ],
+   "explain": "Rise = 0.052 x 12.0 x 500 = 312 psi/h. Margin = 1,100 - 300 = 800 psi. Time = 800 / 312 = 2.56 h, i.e. 2 h 34 min. Starting from 1,100 psi instead of the margin would give 3 h 32 min."
+  },
+  "iwcf-niveau-4-037": {
+   "q": "In the diagram, gas migrates in a shut-in well without being able to expand. What does the bottom hole pressure (BHP) do?",
+   "choices": [
+    "It increases, by the same amount as the SIDPP and the SICP",
+    "It stays constant, only the SICP increases",
+    "It decreases, because gas is lighter than mud",
+    "It oscillates around the formation pressure with no trend"
+   ],
+   "explain": "Without expansion, the gas volume stays constant: it keeps the pressure it had at the bottom. As it rises, it transmits this pressure to the bottom of the well, so BHP, SIDPP and SICP increase together by the same amount (0.052 x MW x migration height).",
+   "imgAlt": "Shut-in well with a gas bubble migrating in three stages toward the surface, with BHP, SIDPP and SICP increasing at each stage"
+  },
+  "iwcf-niveau-4-038": {
+   "q": "Looking at the three stages of gas migration in a shut-in well: why must the well not be left unattended with the gas allowed to migrate?",
+   "choices": [
+    "The gas bubble gets smaller as pressure builds, so the kick becomes harder to detect and the pit gain disappears",
+    "BHP decreases and the well goes underbalanced again",
+    "Pressures rise everywhere and may exceed the MAASP or the pressure rating of the wellhead and BOP",
+    "The mud in the drill string gets heavier with time"
+   ],
+   "explain": "With no expansion, SIDPP, SICP and BHP all rise with the migration. If the pressure at the shoe exceeds the fracture pressure (MAASP exceeded) or the surface equipment rating, the result can be lost circulation, an underground blowout or equipment failure. Gas migration must be controlled (volumetric method, or circulating the kick out).",
+   "imgAlt": "Shut-in well with a gas bubble migrating in three stages toward the surface, with BHP, SIDPP and SICP increasing at each stage"
+  },
+  "iwcf-niveau-4-039": {
+   "q": "Volumetric method, gas migrating in a shut-in well. 11.5 ppg mud, annular capacity 0.0459 bbl/ft, the SICP is allowed to rise by 100 psi before bleeding. What volume of mud must be bled through the choke to compensate for these 100 psi?",
+   "choices": [
+    "0.4 bbl",
+    "10.6 bbl",
+    "76.8 bbl",
+    "7.7 bbl"
+   ],
+   "explain": "Mud height equivalent to 100 psi = 100 / (0.052 x 11.5) = 100 / 0.598 = 167.2 ft. Volume = 167.2 x 0.0459 = 7.68 bbl, i.e. 7.7 bbl. By bleeding this volume, the BHP is kept constant while the gas rises.",
+   "imgAlt": "Shut-in well with a gas bubble migrating in three stages toward the surface, with BHP, SIDPP and SICP increasing at each stage"
+  },
+  "iwcf-niveau-4-040": {
+   "q": "Why is a gas kick harder to detect in oil-based mud (OBM) than in water-based mud (WBM)?",
+   "choices": [
+    "OBM is always denser than WBM, so the hydrostatic pressure prevents gas from entering the well in an underbalanced situation",
+    "Gas dissolves in the oil phase under pressure and only comes out of solution near the surface, where it expands sharply",
+    "Gas does not expand in OBM",
+    "The trip tank does not work with OBM"
+   ],
+   "explain": "In OBM, gas is miscible with the oil phase: the pit gain stays small as long as the gas is dissolved. It comes out of solution at the bubble point, near the surface, with very rapid expansion. Monitoring must therefore be stepped up (flow check, pit volumes) and the crew must react at the slightest sign."
+  },
+  "iwcf-niveau-4-041": {
+   "q": "When gas rises in an open well during circulation, where is volume expansion fastest?",
+   "choices": [
+    "At the bottom of the well, where the high temperature of the gas accelerates its volume expansion the most",
+    "Uniformly over the whole depth",
+    "Near the surface, in the last few hundred feet",
+    "Only at mid-depth"
+   ],
+   "explain": "By Boyle's law, volume varies as 1/P (absolute pressure). Near the surface the pressure ratio becomes very large: the volume doubles between 30 psi and 15 psi absolute, whereas at the bottom the same change in depth hardly changes the pressure in proportion. Expansion is therefore explosive at shallow depth."
+  },
+  "iwcf-niveau-4-042": {
+   "q": "After a kick, the well is shut in: SIDPP = 500 psi, SICP = 635 psi, pit gain = 22.5 bbl, annular capacity = 0.05 bbl/ft, mud weight = 10.0 ppg (gradient 0.52 psi/ft). What is the influx gradient and the likely influx type?",
+   "choices": [
+    "0.30 psi/ft - oil",
+    "0.82 psi/ft - heavy brine",
+    "0.45 psi/ft - salt water",
+    "0.22 psi/ft - gas"
+   ],
+   "explain": "Influx height = 22.5 / 0.05 = 450 ft. Influx gradient = mud gradient - (SICP - SIDPP) / height = 0.52 - (635 - 500) / 450 = 0.52 - 0.30 = 0.22 psi/ft. Typical values: gas 0.1-0.25, oil 0.3-0.4, salt water 0.45-0.5 psi/ft, so this is gas. 0.30 psi/ft is the pressure difference per foot, not the influx gradient."
+  },
+  "iwcf-niveau-4-043": {
+   "q": "A 3.6 m3 kick is measured in the pit. The annular capacity is 0.018 m3/m. What is the height of the influx in the annulus?",
+   "choices": [
+    "200 m",
+    "72 m",
+    "20 m",
+    "360 m"
+   ],
+   "explain": "Height = volume / capacity = 3.6 / 0.018 = 200 m. This height is then used to estimate the density of the influx (gradient = mud gradient - (SICP - SIDPP)/height)."
+  },
+  "iwcf-niveau-4-044": {
+   "q": "On the land drilling rig in the photo, the crew has just drilled a gas reservoir and is preparing to trip out (POOH). What is the first action before pulling the drill string?",
+   "choices": [
+    "Pull the string immediately to limit exposure of the gas reservoir, with no prior flow check or circulation",
+    "Carry out a flow check with the well static (about 10 to 15 minutes), on the trip tank or the flowline",
+    "Close the annular BOP and bleed through the kill line",
+    "Reduce the mud weight to limit swabbing"
+   ],
+   "explain": "Before any trip, check that the well is stable with a flow check (no flow). If the well flows, shut it in; otherwise a slug can be pumped and the string pulled following the trip sheet. Lightening the mud would increase the risk of a kick, and closing the BOP with no sign of flow is pointless.",
+   "imgAlt": "Land drilling rig with mast, floor structure and ancillary equipment on a drilling pad"
+  },
+  "iwcf-niveau-4-045": {
+   "q": "Gas-cut mud is seen at surface: its density has dropped from 12.0 ppg to 9.6 ppg. What is the effect on bottom hole pressure?",
+   "choices": [
+    "BHP falls by about 20 %, in proportion to the density drop measured at surface, because the whole annulus is equally gas-cut",
+    "BHP increases because the gas pushes the mud up",
+    "Small: the gas is compressed at depth and occupies little volume, expanding mainly near surface",
+    "No effect at all, because gas never changes hydrostatic pressure"
+   ],
+   "explain": "Gas-cut mud at surface looks alarming, but at depth the gas is highly compressed (Boyle's law), so it takes up very little of the column. The hydrostatic loss is usually only a few tens of psi, mostly from the top section. It is still a warning sign: check for flow, circulate the gas out and look for the cause."
+  },
+  "iwcf-niveau-4-046": {
+   "q": "While drilling, which is a positive indicator of a kick at constant pump rate?",
+   "choices": [
+    "An increase in rotary torque with a drop in ROP",
+    "An increase in return flow with a pit gain",
+    "A drop in hook load with no other change",
+    "A drop in mud temperature at the flow line"
+   ],
+   "explain": "A return flow higher than the inlet flow with a pit gain signals the entry of formation fluid. The other signs are ambiguous or non-specific."
+  },
+  "iwcf-niveau-4-047": {
+   "q": "While drilling, the ROP suddenly increases from 20 ft/h to 45 ft/h (drilling break). What is the first action?",
+   "choices": [
+    "Continue drilling to determine the thickness of the new formation",
+    "Close the annular preventer immediately",
+    "Increase the pump rate to clean the hole faster",
+    "Pick up off bottom, stop the pumps and carry out a flow check"
+   ],
+   "explain": "A drilling break is a warning sign, not a confirmed kick. The driller stops drilling, picks up off bottom and checks for flow with the pumps off."
+  },
+  "iwcf-niveau-4-048": {
+   "q": "What is the essential difference between a soft shut-in and a hard shut-in?",
+   "choices": [
+    "In a soft shut-in, the choke is open when the BOP is closed and is then closed; in a hard shut-in, it is already closed",
+    "In a soft shut-in, the blind rams are closed; in a hard shut-in, only the annular is closed and rotation is also stopped",
+    "In a soft shut-in, the pumps keep running; in a hard shut-in, they are stopped",
+    "In a soft shut-in, you read the SICP; in a hard shut-in, you read only the SIDPP"
+   ],
+   "explain": "The soft shut-in closes the BOP with the choke open and then closes the choke; the hard shut-in closes the BOP with the choke closed, which is faster but carries a risk of water hammer."
+  },
+  "iwcf-niveau-4-049": {
+   "q": "According to the shut-in flowchart while drilling, which action precedes closing the BOP after a positive flow check?",
+   "choices": [
+    "Open the HCR then close the blind rams, before stopping the pumps and leaving the string rotating",
+    "Close the choke, then stop rotation and resume drilling",
+    "Position a tool joint above the rig floor (space out), stop the pumps and carry out a flow check",
+    "Increase the flow rate to circulate out the kick before closing the well"
+   ],
+   "explain": "The standard sequence is: stop rotation, lift off bottom and space out, stop the pumps, flow check, then shut in the well.",
+   "imgAlt": "Flowchart of the shut-in procedure while drilling: stop rotation, space out, stop pumps, flow check, close the BOP, record the pressures"
+  },
+  "iwcf-niveau-4-050": {
+   "q": "While tripping out, a flow check shows the well flowing with the string in the hole. What should be done first?",
+   "choices": [
+    "Continue tripping out quickly to reach the casing shoe, then flow check again once the bit is inside the casing",
+    "Run back to bottom without closing the well to circulate out the influx",
+    "Set the string in the slips, stab and close the FOSV, then shut in the well",
+    "Close the blind/shear rams immediately and cut the drill string"
+   ],
+   "explain": "On a trip, set the pipe in the slips, install and close the full opening safety valve, then shut in. Shear rams are a last resort."
+  },
+  "iwcf-niveau-4-051": {
+   "q": "What does the stabilised SIDPP after shut-in represent?",
+   "choices": [
+    "The excess of the formation pressure over the hydrostatic pressure of the mud in the drill string",
+    "The fracture pressure of the formation at the shoe, deduced from the stabilised shut-in pressure",
+    "The pumping pressure at reduced rate (SCRP)",
+    "The total hydrostatic pressure of the mud in the annulus"
+   ],
+   "explain": "SIDPP = formation pressure - hydrostatic pressure of the mud in the drill pipe, as long as the string is full of mud of known weight."
+  },
+  "iwcf-niveau-4-052": {
+   "q": "The well is shut in: TVD 9,000 ft, 10.5 ppg mud in the drill pipe, stabilised SIDPP 480 psi. What is the formation pressure?",
+   "choices": [
+    "4,914 psi (hydrostatic alone)",
+    "4,434 psi (4,914 − 480)",
+    "5,874 psi (4,914 + 960)",
+    "5,394 psi (4,914 + 480)"
+   ],
+   "explain": "Hydrostatic = 0.052 × 10.5 × 9,000 = 4,914 psi. Formation pressure = 4,914 + 480 = 5,394 psi."
+  },
+  "iwcf-niveau-4-053": {
+   "q": "After shut-in with the same mud in the drill pipe and annulus, SIDPP is 400 psi and SICP is 650 psi. What is the most likely conclusion?",
+   "choices": [
+    "The float valve is stuck closed and traps pressure, so the SIDPP reading is meaningless for the kill sheet",
+    "The influx is lighter than the mud, probably gas, and fills part of the annulus",
+    "The influx is heavier than the mud, probably salt water",
+    "The casing gauge is faulty because both pressures must be equal"
+   ],
+   "explain": "A lighter influx in the annulus removes hydrostatic pressure there, so SICP exceeds SIDPP. This points to gas or oil."
+  },
+  "iwcf-niveau-4-054": {
+   "q": "After shut-in, the SIDPP read is 350 psi but trapped pressure is suspected. How do you proceed?",
+   "choices": [
+    "Take the first value read as the true SIDPP with no further checks, then calculate the KMW with this value",
+    "Bleed the drill pipe completely down to 0 psi before recording the pressure",
+    "Bleed in small volumes (about 1/4 bbl) through the choke until the pressure stops falling",
+    "Restart the pumps to read the circulating pressure"
+   ],
+   "explain": "Bleed in small increments: the value at which the pressure stabilises without dropping is the true SIDPP. Bleeding to zero would risk drawing in more fluid."
+  },
+  "iwcf-niveau-4-055": {
+   "q": "In the figure of kick signs, which one is a warning sign and not a positive indicator?",
+   "choices": [
+    "The drilling break",
+    "The increase in return flow at constant pump rate",
+    "The pit volume gain",
+    "The well flowing with the pumps off"
+   ],
+   "explain": "The drilling break announces a potentially pressured formation: it requires a flow check, but does not prove that fluid has entered.",
+   "imgAlt": "Diagram of kick warning signs while drilling and tripping: return flow, pit gain, drilling break, trip tank, well flowing"
+  },
+  "iwcf-niveau-4-056": {
+   "q": "While pulling out of hole, the trip tank takes less mud than the volume of steel pulled out of the hole (see figure). How do you interpret this?",
+   "choices": [
+    "The trip tank is too large for this trip: continue tripping normally and make up the difference from the pit",
+    "Formation fluid may be entering the well (swabbing): stop and carry out a flow check",
+    "The well has taken too much mud: increase the mud weight without stopping",
+    "Only a check of the mud pit level is useful at this stage"
+   ],
+   "explain": "If the well takes less than the volume of steel pulled, fluid has entered (swabbing): stop and check for flow.",
+   "imgAlt": "Diagram of kick warning signs while drilling and tripping: return flow, pit gain, drilling break, trip tank, well flowing"
+  },
+  "iwcf-niveau-4-057": {
+   "q": "In a low-permeability formation, how do the pressures change after shut-in and what do you do?",
+   "choices": [
+    "They stabilise within a few seconds in all formations; you read the value straight away and start circulating",
+    "They drop after a few seconds; you reopen the well",
+    "They never change; you ignore the plot",
+    "They rise slowly; you wait for stabilisation, recording without exceeding the MAASP"
+   ],
+   "explain": "Low permeability lengthens the stabilisation time. The pressure / time curve must be followed without exceeding the maximum allowable pressure."
+  },
+  "iwcf-niveau-4-058": {
+   "q": "With pumps on at constant rate, the return flow exceeds the pump output by 12 gpm for 10 minutes before the kick is detected. What is the approximate gain? (1 bbl = 42 gal)",
+   "choices": [
+    "About 2.9 bbl (120 gal ÷ 42)",
+    "About 28.6 bbl (120 gal ÷ 4.2)",
+    "About 120 bbl",
+    "About 0.29 bbl (12 gal ÷ 42)"
+   ],
+   "explain": "12 gpm × 10 min = 120 gal; 120 ÷ 42 = 2.86 bbl, about 2.9 bbl."
+  },
+  "iwcf-niveau-4-059": {
+   "q": "A 15-minute flow check after a drilling break is negative and the mud is in good condition. According to the logic of the shut-in flowchart, what do you do?",
+   "choices": [
+    "Shut in the well anyway for safety, raise the pressure up to the MAASP, then call management before resuming",
+    "Pull the string at maximum speed to change the bit",
+    "Resume drilling with caution while monitoring the pits, possibly after circulating bottoms up",
+    "Open the choke and let the well flow to check its flow rate"
+   ],
+   "explain": "A negative flow check does not trigger a shut-in; drilling resumes with caution, monitoring the indicators, according to the site procedure.",
+   "imgAlt": "Flowchart of the shut-in procedure while drilling: stop rotation, space out, stop pumps, flow check, close the BOP, record the pressures"
+  },
+  "iwcf-niveau-4-060": {
+   "q": "Why is the space out carried out before shutting in the well while drilling?",
+   "choices": [
+    "So that the bit stays on bottom and rotation continues during shut-in to limit the risk of sticking",
+    "So that the rams close on the pipe body and not on a tool joint",
+    "To increase the pumping pressure before shut-in",
+    "To free the drill string before reading the SICP"
+   ],
+   "explain": "Pipe rams do not seal on a tool joint. The space out places a tool joint clear of the plane of the rams and allows the string to be hung off."
+  },
+  "iwcf-niveau-4-061": {
+   "q": "In the cross-section, which element seals on several shapes of tubular thanks to a deformable elastomer?",
+   "choices": [
+    "The pipe rams",
+    "The blind rams, which close the well only with no tubular in the hole",
+    "The shear rams, which cut the tubular before sealing",
+    "The annular preventer"
+   ],
+   "explain": "The annular deforms around the pipe or other shapes; rams have a fixed profile. It also allows stripping.",
+   "imgAlt": "Cross-sections of an annular preventer, pipe rams and blind / shear rams"
+  },
+  "iwcf-niveau-4-062": {
+   "q": "What is the function of blind rams?",
+   "choices": [
+    "To close and seal the well when there is no pipe in the hole",
+    "To cut the drill pipe and seal the well in all cases",
+    "To seal on the drill pipe body only",
+    "To allow stripping through the closed element, keeping the well sealed on the pipe body"
+   ],
+   "explain": "Blind rams close on an empty hole. They do not seal around pipe and are not designed to cut it; that is the role of shear rams."
+  },
+  "iwcf-niveau-4-063": {
+   "q": "Before considering the use of shear rams, which check is essential?",
+   "choices": [
+    "Make sure the manual choke is completely closed and that the wellhead pressure remains below the BOP test pressure",
+    "Check that the mud level in the pits exceeds 100 bbl and that the trip tank is empty, before arming the hydraulic closing circuit",
+    "Check that the tubular, its grade and the accumulator pressure are within the certified shearing capacity, with the tool joint clear of the plane of the rams",
+    "Replace the blind rams with variable bore rams"
+   ],
+   "explain": "Shearing is guaranteed only within the manufacturer's certified capacity, with the planned closing pressure and with no tool joint in the plane of the rams."
+  },
+  "iwcf-niveau-4-064": {
+   "q": "In the closing unit diagram, what is the role of the manifold regulator?",
+   "choices": [
+    "To increase the nitrogen precharge of the bottles to maintain the working pressure during charging",
+    "To bring the accumulator pressure down to the ram closing pressure",
+    "To replace the pump in case of power failure",
+    "To measure the volume of oil remaining in the unit reservoir"
+   ],
+   "explain": "The regulator lowers the accumulator pressure (about 3,000 psi) to the ram operating pressure (typically 1,500 psi).",
+   "imgAlt": "Closing unit: accumulator bottles, electric and pneumatic pumps, regulators, manifold to the BOP"
+  },
+  "iwcf-niveau-4-065": {
+   "q": "An accumulator bottle has a volume of 10 gal, a precharge of 1,000 psi, a working pressure of 3,000 psi and a minimum remaining pressure of 1,200 psi. Using Boyle's law, what is the usable fluid volume per bottle?",
+   "choices": [
+    "5.0 gal",
+    "6.7 gal (down to the precharge pressure)",
+    "3.3 gal (gas volume at 3,000 psi)",
+    "8.3 gal (gas volume at 1,200 psi)"
+   ],
+   "explain": "Gas at 3,000 psi: 10 × 1,000 ÷ 3,000 = 3.33 gal. Gas at 1,200 psi: 10 × 1,000 ÷ 1,200 = 8.33 gal. Usable = 8.33 − 3.33 = 5.0 gal."
+  },
+  "iwcf-niveau-4-066": {
+   "q": "Each bottle of the unit (see figure) gives 5.0 gal usable. The closing functions require 14.5 gal (annular) + 7.5 gal (pipe rams) + 8.0 gal (blind rams), with a safety factor of 1.5 imposed by the programme. What is the minimum number of bottles required?",
+   "choices": [
+    "6 bottles",
+    "8 bottles",
+    "10 bottles",
+    "9 bottles"
+   ],
+   "explain": "Required volume = (14.5 + 7.5 + 8.0) × 1.5 = 45 gal; 45 ÷ 5.0 = 9 bottles.",
+   "imgAlt": "Closing unit: accumulator bottles, electric and pneumatic pumps, regulators, manifold to the BOP"
+  },
+  "iwcf-niveau-4-067": {
+   "q": "A bottle precharge is measured at 600 psi instead of the specified 1,000 psi. What is the consequence?",
+   "choices": [
+    "The usable volume increases because the gas takes less space and the bladder is stressed less, so the system is safer",
+    "The usable volume decreases and the bladder may be damaged; recharge with nitrogen",
+    "There is no effect because the working pressure is unchanged",
+    "The regulator compensates automatically for the missing gas"
+   ],
+   "explain": "Usable volume = V × P₁ × (1/P_min − 1/P_work), so lower precharge reduces it and exposes the bladder. Recharge with nitrogen."
+  },
+  "iwcf-niveau-4-068": {
+   "q": "Which gas is used to precharge the bottles of an accumulator?",
+   "choices": [
+    "Compressed air from the workshop",
+    "Oxygen, for its compressibility",
+    "Nitrogen",
+    "Natural gas from the well"
+   ],
+   "explain": "Only nitrogen is used: inert, with no risk of explosion with the hydraulic oil. Air or oxygen are prohibited."
+  },
+  "iwcf-niveau-4-069": {
+   "q": "On the choke manifold, what is the manual choke for, in addition to the remote choke?",
+   "choices": [
+    "To increase the kill pump flow rate when the remote choke limits the back pressure",
+    "To measure the mud weight at the return",
+    "To bleed the nitrogen from the accumulator bottles",
+    "To provide redundancy if the remote choke fails or becomes plugged"
+   ],
+   "explain": "Two chokes make it possible to switch to one while the other is being serviced or cleared of a plug.",
+   "imgAlt": "Choke manifold with remote choke and manual choke, valves, mud-gas separator and flare"
+  },
+  "iwcf-niveau-4-070": {
+   "q": "On the BOP stack, what does the HCR valve on the choke line do?",
+   "choices": [
+    "It opens or closes the outlet to the choke manifold remotely",
+    "It isolates the kill line from the mud circuit and opens the kill pump onto the annulus",
+    "It replaces the choke to adjust the back pressure",
+    "It closes the blind rams in case of failure"
+   ],
+   "explain": "The HCR is a remotely operated hydraulic valve on the choke line; it allows the soft shut-in and the kill circulation.",
+   "imgAlt": "BOP stack with annular, pipe rams, blind and shear rams, choke and kill lines"
+  },
+  "iwcf-niveau-4-071": {
+   "q": "On the choke manifold diagram, where does the gas separated in the mud-gas separator (MGS) go?",
+   "choices": [
+    "Back into the drill pipe through the standpipe, to be recirculated with the kill mud at the reduced rate",
+    "Directly to the mud pits with the mud",
+    "Through the vent line to a safe location (flare) while the mud returns to the pits",
+    "Into the kill line to pressurize the annulus"
+   ],
+   "explain": "The MGS separates gas from mud. Gas goes through the vent line to the flare; degassed mud returns to the pits.",
+   "imgAlt": "Choke manifold with remote choke and manual choke, valves, mud-gas separator and flare"
+  },
+  "iwcf-niveau-4-072": {
+   "q": "What is the role of the kill line?",
+   "choices": [
+    "To take returns from the well to the choke manifold, under the control of the remote choke and the HCR",
+    "To allow pumping into the well when the BOP is closed and the drill pipe cannot be used",
+    "To connect the mud-gas separator to the flare",
+    "To supply oil to the closing unit"
+   ],
+   "explain": "The kill line is used to pump into the shut-in well; the choke line is used for controlled returns to the choke manifold."
+  },
+  "iwcf-niveau-4-073": {
+   "q": "How does a diverter differ from a BOP?",
+   "choices": [
+    "It seals on the tubular and holds the full well pressure, like an annular preventer installed below the surface casing",
+    "It shears the drill string to close the well",
+    "It replaces the choke line on deep wells",
+    "It diverts the flow of shallow gas away from the rig floor through large-diameter lines without closing the well under pressure"
+   ],
+   "explain": "The diverter is mainly for shallow gas before the BOP is installed: it diverts, and is not designed to hold well pressure."
+  },
+  "iwcf-niveau-4-074": {
+   "q": "A ram BOP has a closing ratio of 7:1. Wellbore pressure is 3,500 psi. What is the approximate minimum hydraulic pressure needed to keep the rams closed?",
+   "choices": [
+    "500 psi",
+    "3,507 psi",
+    "24,500 psi",
+    "350 psi"
+   ],
+   "explain": "Closing pressure = wellbore pressure ÷ closing ratio = 3,500 ÷ 7 = 500 psi. Wellbore pressure assists the closure."
+  },
+  "iwcf-niveau-4-075": {
+   "q": "The closing unit pumps deliver 15 gpm in total. How long does it take to recharge 45 gal of fluid?",
+   "choices": [
+    "0.33 min (15 gpm ÷ 45 gal)",
+    "30 min (45 gal ÷ 1.5 gpm)",
+    "3.0 min (45 gal ÷ 15 gpm)",
+    "675 min (45 gal × 15 gpm)"
+   ],
+   "explain": "Time = volume ÷ flow rate = 45 gal ÷ 15 gpm = 3.0 min."
+  },
+  "iwcf-niveau-4-076": {
+   "q": "When must the BOP be pressure tested?",
+   "choices": [
+    "Only on delivery by the manufacturer, at the factory acceptance test, then only if a seal is in doubt",
+    "Only after an actual kick",
+    "At installation, before drilling out below a casing string, after any repair and at the interval set by the programme",
+    "Once a year, regardless of activity"
+   ],
+   "explain": "Tests are required at installation, before drilling out below a new casing string, after any disconnection or repair and at the maximum interval set by the programme."
+  },
+  "iwcf-niveau-4-077": {
+   "q": "Why is a low-pressure test (200 to 300 psi) carried out before the high-pressure test?",
+   "choices": [
+    "To bleed air from the hydraulic circuit of the closing unit before raising the pressure",
+    "To detect elastomer leaks that could seal off at high pressure",
+    "To check the precharge of the bottles",
+    "To reduce the total duration of the test"
+   ],
+   "explain": "At high pressure an elastomer can seal falsely; the low-pressure test reveals sealing leaks that would go unnoticed."
+  },
+  "iwcf-niveau-4-078": {
+   "q": "What is the usual acceptance criterion for a BOP pressure test?",
+   "choices": [
+    "Pressure may drop 10% over 15 minutes if no leak is seen at the connections and the chart trend is flat afterwards",
+    "The test is accepted if the pump runs without stalling",
+    "A visual check is enough; no chart is required",
+    "Stable pressure for the specified time (typically 5 minutes) with no visible leak, recorded on a chart"
+   ],
+   "explain": "A successful test holds pressure steady for the specified time without leaks, and is recorded."
+  },
+  "iwcf-niveau-4-079": {
+   "q": "In the wellhead photo, why is a side valve of the casing kept open during the test plug test?",
+   "choices": [
+    "To detect a leak past the test plug rather than pressurising the casing",
+    "To circulate annulus mud during the test and cool the ram packers",
+    "To increase the test pressure",
+    "To check the accumulator precharge"
+   ],
+   "explain": "If the plug leaks, the fluid comes out through the open valve: the casing is not pressurised by mistake.",
+   "imgAlt": "Land wellhead with side valves and flanges below the rig floor"
+  },
+  "iwcf-niveau-4-080": {
+   "q": "The BOP is rated 10,000 psi, the 9 5/8 in casing has a burst resistance of 6,000 psi. The programme limits the test to 70% of this resistance. What is the maximum test pressure?",
+   "choices": [
+    "6,000 psi (full casing resistance)",
+    "4,200 psi (70% × 6,000 psi)",
+    "7,000 psi (70% of 10,000 psi)",
+    "8,000 psi (80% of 10,000 psi)"
+   ],
+   "explain": "The limit is dictated by the weakest component: 0.70 × 6,000 = 4,200 psi."
+  },
+  "iwcf-niveau-4-081": {
+   "q": "During a function test the annular preventer closes in 48 seconds, but the program requires 45 seconds or less. What is the decision?",
+   "choices": [
+    "Accept it, because 3 seconds is within normal tolerance and the test is repeated at the next BOP stack test",
+    "Reset the timer and test again without investigation",
+    "Treat it as a failure: investigate (regulator, hydraulic supply, leaks) and repair before drilling",
+    "Replace the annular with a pipe ram without testing"
+   ],
+   "explain": "The program criterion is a limit. Exceeding it is a failure; find the cause (pressure, regulator, volume, leak) and retest."
+  },
+  "iwcf-niveau-4-082": {
+   "q": "At the control station, the accumulator gauge reads 3,000 psi on the panel but 2,700 psi on the unit. What do you do?",
+   "choices": [
+    "Compare with a calibrated gauge, identify the faulty one and correct it before continuing",
+    "Take the higher value to be reassured, since the panel is the reference instrument",
+    "Ignore the difference, as 10% is acceptable",
+    "Disconnect the panel and use only the unit without any check"
+   ],
+   "explain": "A discrepancy indicates a faulty gauge or a real problem; check with a calibrated instrument before continuing.",
+   "imgAlt": "Drilling control station with control panels and screens"
+  },
+  "iwcf-niveau-4-083": {
+   "q": "During a kill circulation, the pump pressure and the casing pressure rise sharply while the choke is unchanged. What is the probable cause and the action?",
+   "choices": [
+    "A leak at the wellhead: stop the pumps for good, shut in the well and let the pressure build",
+    "An accumulator failure: close the blind rams",
+    "An additional kick: double the flow rate",
+    "A plugged choke: switch to the other choke after stabilising the pressure"
+   ],
+   "explain": "A simultaneous rise in pressures with the choke unchanged suggests plugging: switch to the back-up choke while keeping the bottom hole pressure constant.",
+   "imgAlt": "Choke manifold with remote choke and manual choke, valves, mud-gas separator and flare"
+  },
+  "iwcf-niveau-4-084": {
+   "q": "During the choke line test, a leak appears at a flange. What do you do?",
+   "choices": [
+    "Tighten the flange bolts while the line stays under test pressure, until it seals",
+    "Depressurise, repair or replace the seal, then retest",
+    "Continue the test while monitoring the leak",
+    "Cover the leak with a rag and continue"
+   ],
+   "explain": "Never work on a component under pressure: bleed off, repair, retest."
+  },
+  "iwcf-niveau-4-085": {
+   "q": "A check shows 3 of 12 accumulator bottles with a precharge of 700 psi instead of 1,000 psi. What should be done?",
+   "choices": [
+    "Leave them in service because 9 bottles are enough to close the preventers within the time and volume margins of the BOP closing program",
+    "Increase the working pressure to compensate",
+    "Isolate them, bleed, recharge with nitrogen to the specified precharge and recalculate the usable volume",
+    "Fill them with compressed air from the workshop"
+   ],
+   "explain": "Low precharge reduces usable volume and endangers the bladders. Isolate, recharge with nitrogen and confirm the volume against the requirement."
+  },
+  "iwcf-niveau-4-086": {
+   "q": "The electric pump of the accumulator does not start when the pressure falls to 2,700 psi. What is the correct action?",
+   "choices": [
+    "Use the back-up pneumatic pump and repair the pressure switch or the power supply before continuing",
+    "Continue the operation because the pressure remains high and the bottles can still supply the required closing volume",
+    "Lower the precharge of the bottles",
+    "Bypass the pressure switch to force the pump to run"
+   ],
+   "explain": "The recharge capacity must be maintained using the back-up pump and the failure dealt with before continuing."
+  },
+  "iwcf-niveau-4-087": {
+   "q": "During a test at 3,000 psi, the pressure falls to 2,940 psi in 5 minutes, with no visible leak. What is the conclusion?",
+   "choices": [
+    "Test passed: the 60 psi drop is only 2% and remains within the tolerance of the test programme",
+    "Test passed if the temperature has dropped",
+    "Test to be ignored: the gauge is always wrong",
+    "Test not acceptable: look for the cause (plug, seal, valve, trapped air) then retest"
+   ],
+   "explain": "A 60 psi drop (2%) is not a stable pressure. The cause must be identified before declaring the test passed."
+  },
+  "iwcf-niveau-4-088": {
+   "q": "30 stands of 93 ft are pulled (steel displacement 0.0075 bbl/ft; internal capacity 0.0178 bbl/ft; closed-end displacement 0.0253 bbl/ft). What volume of mud must the trip tank supply (open pipe)?",
+   "choices": [
+    "49.7 bbl (2,790 ft × 0.0178 bbl/ft)",
+    "20.9 bbl (2,790 ft × 0.0075 bbl/ft)",
+    "70.6 bbl (2,790 ft × 0.0253 bbl/ft)",
+    "2.8 bbl (2,790 ft × 0.001 bbl/ft)"
+   ],
+   "explain": "30 × 93 = 2,790 ft. Steel volume = 2,790 × 0.0075 = 20.9 bbl: this is the theoretical fill-up.",
+   "imgAlt": "Trip tank and comparison of theoretical and actual fill-up during a trip"
+  },
+  "iwcf-niveau-4-089": {
+   "q": "You pull 10 stands of 93 ft each (steel displacement 0.0075 bbl/ft). The trip tank level drops by only 5.5 bbl. What do you conclude?",
+   "choices": [
+    "The hole took 1.475 bbl less than the calculated 6.975 bbl: possible influx (swab), stop and flow check",
+    "The hole took 1.475 bbl more than calculated: losses to the formation, so continue tripping and refill the trip tank",
+    "The values match, so continue without any check",
+    "The calculated volume should be 0.70 bbl, so the well is normal"
+   ],
+   "explain": "10 × 93 = 930 ft; 930 × 0.0075 = 6.975 bbl expected. Actual 5.5 bbl, a deficit of 1.475 bbl: fluid may have entered, so stop and flow check.",
+   "imgAlt": "Trip tank and comparison of theoretical and actual fill-up during a trip"
+  },
+  "iwcf-niveau-4-090": {
+   "q": "Dry pipe is pulled for 30 stands of 93 ft (steel 0.0075 bbl/ft) with no fill-up. Annular capacity is 0.0459 bbl/ft and mud weight is 10 ppg. What is the approximate loss of hydrostatic pressure?",
+   "choices": [
+    "1,451 psi (0.052 × 10 × 2,790 ft)",
+    "611 psi (using pipe capacity 0.0178 bbl/ft)",
+    "197 psi (0.433 psi/ft × 455.9 ft)",
+    "237 psi"
+   ],
+   "explain": "Steel volume = 2,790 × 0.0075 = 20.9 bbl; level drop = 20.9 ÷ 0.0459 = 456 ft; pressure loss = 0.052 × 10 × 456 = 237 psi."
+  },
+  "iwcf-niveau-4-091": {
+   "q": "Given: MW 11.2 ppg, TVD 10,500 ft, MD 11,400 ft, SIDPP 480 psi, SICP 640 psi. Calculate the kill mud weight (KMW).",
+   "choices": [
+    "12.08 ppg",
+    "12.01 ppg",
+    "12.37 ppg",
+    "11.68 ppg"
+   ],
+   "explain": "KMW = MW + SIDPP / (0.052 × TVD) = 11.2 + 480 / (0.052 × 10,500) = 11.2 + 480 / 546 = 11.2 + 0.8791 = 12.08 ppg. Use TVD (not MD) and SIDPP (not SICP)."
+  },
+  "iwcf-niveau-4-092": {
+   "q": "Well in metric units: MW 1.30 sg, TVD 3,200 m, SIDPP 28 bar, SICP 41 bar. What is the kill mud weight (KMW)?",
+   "choices": [
+    "1.43 sg",
+    "1.39 sg",
+    "1.31 sg",
+    "1.58 sg"
+   ],
+   "explain": "KMW = MW + SIDPP / (0.0981 × TVD) = 1.30 + 28 / (0.0981 × 3,200) = 1.30 + 28 / 313.92 = 1.30 + 0.0892 = 1.39 sg."
+  },
+  "iwcf-niveau-4-093": {
+   "q": "On the kill sheet, you fill in the ICP box. Data: SIDPP 450 psi, SICP 650 psi, SCR 700 psi at 40 spm. What is the ICP?",
+   "choices": [
+    "1,100 psi",
+    "1,350 psi",
+    "1,150 psi",
+    "700 psi"
+   ],
+   "explain": "ICP = SIDPP + SCR = 450 + 700 = 1,150 psi. The SICP is not used in the ICP calculation.",
+   "imgAlt": "Kill sheet with the ICP box = SIDPP + SCR"
+  },
+  "iwcf-niveau-4-094": {
+   "q": "Given: SCR 800 psi at 30 spm, original MW 10.4 ppg, KMW 11.3 ppg. What is the final circulating pressure (FCP)?",
+   "choices": [
+    "736 psi",
+    "720 psi",
+    "800 psi, unchanged from the SCR",
+    "869 psi"
+   ],
+   "explain": "FCP = SCR × KMW / MW = 800 × 11.3 / 10.4 = 869.2 ≈ 869 psi. The ratio is KMW over MW because the heavier mud raises the friction pressure."
+  },
+  "iwcf-niveau-4-095": {
+   "q": "Drill string: 8,500 ft of DP at 0.0178 bbl/ft, 450 ft of HWDP at 0.0088 bbl/ft, 300 ft of DC at 0.0073 bbl/ft. Pump: 0.102 bbl/stk (efficiency included). How many strokes from surface to bit?",
+   "choices": [
+    "1,483 stk",
+    "1,612 stk",
+    "1,544 stk",
+    "1,625 stk"
+   ],
+   "explain": "Internal volume = 151.30 + 3.96 + 2.19 = 157.45 bbl. Strokes = 157.45 / 0.102 = 1,543.6 ≈ 1,544 stk. Omitting the HWDP and DC gives 1,483 stk; adding line volumes or correcting for an efficiency that is already included distorts the result."
+  },
+  "iwcf-niveau-4-096": {
+   "q": "Given: ICP 1,400 psi, FCP 900 psi, strokes surface to bit 2,000. Using the pressure step-down chart on the kill sheet, what should the drill pipe pressure be after 800 strokes of kill mud?",
+   "choices": [
+    "1,000 psi",
+    "1,100 psi",
+    "1,375 psi",
+    "1,200 psi"
+   ],
+   "explain": "Step-down = (ICP − FCP) / strokes × 100 = (1,400 − 900) / 2,000 × 100 = 25 psi per 100 strokes. After 800 strokes: 1,400 − 25 × 8 = 1,200 psi.",
+   "imgAlt": "Kill sheet with the pressure step-down table from ICP to FCP"
+  },
+  "iwcf-niveau-4-097": {
+   "q": "On the pressure profile of the Driller's method (first circulation), the DPP stays at the ICP while the annulus pressure (SICP) rises then falls. What does the rise in annulus pressure indicate?",
+   "choices": [
+    "The gas expands as it rises and displaces the annular mud: the hydrostatic pressure falls, so more back pressure is needed at the choke until the gas nears the surface",
+    "The kill mud is already in the annulus: the choke must be opened fully to let the excess pressure out and let the DPP fall gradually toward the SIDPP before the gas reaches the surface",
+    "The pump is running too fast: reduce the rate and let the DPP fall below the ICP",
+    "The choke is plugged: stop circulating and switch immediately to the volumetric method"
+   ],
+   "explain": "With a gas influx, the expansion of the gas near the surface displaces mud out of the annulus and reduces the hydrostatic pressure; to keep the BHP constant, the back pressure at the choke rises, then falls once the gas has been circulated out. The DPP stays at the ICP.",
+   "imgAlt": "Pressure profile of the Driller's method: constant ICP, SICP rising then falling"
+  },
+  "iwcf-niveau-4-098": {
+   "q": "During the second circulation of the Driller's method (kill mud being pumped), how does the drill pipe pressure behave according to the pressure profile?",
+   "choices": [
+    "It is held at the ICP until the kill mud reaches the bit, then increases to the SIDPP as the annulus is progressively filled with kill mud and the choke is opened",
+    "It decreases from the ICP to the FCP while the kill mud fills the string, then is held at the FCP until kill mud returns to surface",
+    "It stays at the ICP for the whole second circulation because the pump rate is constant",
+    "It falls to zero as soon as the kill mud leaves the pit, then the choke is fully opened"
+   ],
+   "explain": "While the kill mud travels from surface to bit, the DPP follows the pressure step-down chart from ICP to FCP (the heavier mud adds hydrostatic pressure in the string). Once the kill mud reaches the bit, the DPP is held at the FCP until kill mud returns to surface.",
+   "imgAlt": "Pressure profile of the Driller's method showing the second circulation going from ICP to FCP"
+  },
+  "iwcf-niveau-4-099": {
+   "q": "End of the first circulation (Driller's method): the kick is completely circulated out, the original mud fills the well and the string, pumps off, well shut in. Initial SIDPP 500 psi, initial SICP 700 psi. What SICP is read?",
+   "choices": [
+    "700 psi, unchanged from the initial shut-in, because the gas stays at the top of the annulus",
+    "500 psi, equal to the SIDPP, because the two columns are identical again",
+    "0 psi, because the annulus no longer contains any kick",
+    "1,200 psi, the sum of the two initial pressures"
+   ],
+   "explain": "In the U-tube, once the kick has been circulated out with the same mud in the string and the annulus, the remaining surface pressure is the one that balances the formation: SICP = SIDPP = 500 psi.",
+   "imgAlt": "U-tube diagram: mud column in the string and in the annulus"
+  },
+  "iwcf-niveau-4-100": {
+   "q": "Which of these statements about the Wait and Weight method is correct?",
+   "choices": [
+    "The KMW is prepared before starting, and the DPP follows the pressure step-down chart from the ICP to the FCP while the string is being filled",
+    "It does not need a kill sheet since the DPP stays constant throughout and the KMW is simply read on the surface gauge",
+    "It always requires two full circulations, first with the original mud then with the heavy mud",
+    "It applies only when there is no surface pressure"
+   ],
+   "explain": "Wait and Weight: a single circulation with the KMW ready from the start. The DPP goes from the ICP to the FCP according to the step-down chart; the maximum annulus pressure is generally lower than with the Driller's method."
+  },
+  "iwcf-niveau-4-101": {
+   "q": "Volumetric method: given MW 10 ppg, a working pressure increment of 100 psi, and annular capacity 0.0459 bbl/ft. What volume of mud must be bled from the choke for each 100 psi increment?",
+   "choices": [
+    "4.59 bbl",
+    "88.3 bbl",
+    "0.88 bbl",
+    "8.83 bbl"
+   ],
+   "explain": "Mud gradient = 0.052 × 10 = 0.52 psi/ft. Height equivalent to 100 psi = 100 / 0.52 = 192.3 ft. Volume = 192.3 × 0.0459 = 8.83 bbl, bled while the pressure is allowed to rise by the increment so the BHP stays constant."
+  },
+  "iwcf-niveau-4-102": {
+   "q": "Lubricate and bleed: you pump 8 bbl of 10 ppg mud into the shut-in well (annular capacity 0.0459 bbl/ft). What additional hydrostatic pressure does this add, which can be bled off as gas after stabilisation?",
+   "choices": [
+    "4.2 psi",
+    "9.1 psi",
+    "90.6 psi",
+    "906 psi"
+   ],
+   "explain": "Height = 8 / 0.0459 = 174.3 ft. Pressure = 0.052 × 10 × 174.3 = 90.6 psi. Gas is bled off aiming for this reduction in surface pressure."
+  },
+  "iwcf-niveau-4-103": {
+   "q": "Bullheading: shoe at 6,000 ft TVD, equivalent fracture pressure 14 ppg, well full of 10 ppg mud (friction neglected). What is the maximum surface pumping pressure before fracturing at the shoe?",
+   "choices": [
+    "4,368 psi",
+    "3,120 psi",
+    "1,560 psi",
+    "1,248 psi"
+   ],
+   "explain": "Maximum surface pressure = 0.052 × (14 − 10) × 6,000 = 1,248 psi. 4,368 psi is the absolute fracture pressure at the shoe and 3,120 psi the hydrostatic pressure: neither represents the surface pressure."
+  },
+  "iwcf-niveau-4-104": {
+   "q": "In the middle of a kill circulation, the DPP and the casing pressure suddenly rise together, with no change in pump rate. What do you suspect and what do you do?",
+   "choices": [
+    "Washout: open the choke wider and increase the flow rate to compensate until the initial circulating pressure is regained, without stopping the pumps or shutting in the well",
+    "Plugged bit nozzle: speed up the pump to clear it, then close the choke",
+    "Partially plugged choke: stop the pumps, shut in the well, switch to the second choke then restart while holding the correct annulus pressure",
+    "Mud weight too low: open the choke and switch continuously to a heavier KMW"
+   ],
+   "explain": "DPP and casing pressure rise together: the restriction is at the choke. If you continue, the BHP increases and may fracture the formation at the shoe. Stop, shut in, switch to the back-up choke then restart while holding the annulus pressure during pump start-up."
+  },
+  "iwcf-niveau-4-105": {
+   "q": "During the kill circulation at constant rate, the DPP drops by 300 psi while the annulus pressure is unchanged. What do you suspect?",
+   "choices": [
+    "Plugged choke: open the choke wider until the initial DPP is regained, then halve the pump rate to keep the annulus pressure constant",
+    "A washout (leak in the string): stop, check, then re-establish the circulating pressure while keeping the annulus pressure constant",
+    "Plugged bit nozzle: increase the pump rate until the pressure is regained",
+    "Additional gas entry: shut in the well and switch to the volumetric method"
+   ],
+   "explain": "A DPP drop with no change in annulus pressure or pump rate indicates a pressure loss in the string (washout). Do not adjust on the faulty DPP: stabilise, reset the circulating pressure and continue without letting the BHP drop."
+  },
+  "iwcf-niveau-4-106": {
+   "q": "In the two-barrier logic while drilling, the mud (hydrostatic pressure) is the primary barrier. In the diagram, which assembly constitutes the secondary barrier?",
+   "choices": [
+    "The BOP (annular preventer and rams), with the wellhead, the casing and the cement",
+    "The mud pumps and the high-pressure supply circuit, with the goose-neck manifold",
+    "The top drive and the rotary table alone",
+    "The mud pits and the agitator, with the trip tank"
+   ],
+   "explain": "The secondary barrier is formed by the mechanical envelope: BOP, wellhead, casing and cement. It takes over if the hydrostatic primary barrier is lost.",
+   "imgAlt": "Diagram of a BOP assembly mounted on top of the wellhead"
+  },
+  "iwcf-niveau-4-107": {
+   "q": "What is the basic principle of the two well barriers?",
+   "choices": [
+    "A single barrier is enough if the mud is heavy and the well tested, the second being only a comfort added in case of a major incident",
+    "Two independent, verified barriers; if one is lost, it is restored before continuing",
+    "The two barriers share the same components to reduce costs",
+    "The secondary barrier can be tested after the operation, at the time of shut-in"
+   ],
+   "explain": "The standard principle is that of two independent barriers (primary and secondary), verified and documented before starting. A failed barrier is restored before continuing."
+  },
+  "iwcf-niveau-4-108": {
+   "q": "A leak-off test is performed after drilling out the casing shoe. Given: shoe at 5,000 ft TVD, mud weight 10.2 ppg, leak-off surface pressure 850 psi. What is the equivalent mud weight (EMW) at the shoe?",
+   "choices": [
+    "3.27 ppg",
+    "11.05 ppg",
+    "16.74 ppg",
+    "13.47 ppg"
+   ],
+   "explain": "EMW = MW + leak-off pressure / (0.052 × TVD) = 10.2 + 850 / (0.052 × 5,000) = 10.2 + 850 / 260 = 10.2 + 3.269 = 13.47 ppg. The mud weight in the hole must be added to the pressure-equivalent density."
+  },
+  "iwcf-niveau-4-109": {
+   "q": "Given: MW 12.0 ppg, TVD 12,000 ft, estimated swab pressure 90 psi. What mud weight, including a trip margin that compensates for swab, is required before pulling out of hole?",
+   "choices": [
+    "12.14 ppg",
+    "11.86 ppg",
+    "12.29 ppg",
+    "12.90 ppg"
+   ],
+   "explain": "Trip margin = swab pressure / (0.052 × TVD) = 90 / 624 = 0.1442 ppg. Required MW = 12 + 0.1442 = 12.14 ppg. The margin is added, not subtracted."
+  },
+  "iwcf-niveau-4-110": {
+   "q": "You pull 15 stands of 93 ft. Pipe displacement: 0.0071 bbl/ft. The trip tank has decreased by 7.4 bbl. What do you conclude?",
+   "choices": [
+    "Losses of 2.5 bbl at the bottom: continue tripping, filling the trip tank faster and monitoring the pits",
+    "Fill-up in line, because the tank is between 7 and 10 bbl: continue with no further level check",
+    "The well should have taken 9.90 bbl but took 7.4: probable kick (swabbing), flow check then shut in if the well flows",
+    "The trip tank is in excess: this signals a sensor failure, no action required, the volume simply remains uncertain"
+   ],
+   "explain": "Theoretical volume = 15 × 93 × 0.0071 = 9.90 bbl. Taken: 7.4 bbl. Difference = 2.5 bbl that the well did not take: fluid has entered (swabbing). Flow check, then shut in if confirmed."
+  },
+  "iwcf-niveau-4-111": {
+   "q": "Which factors increase the risk of swabbing when pulling the string?",
+   "choices": [
+    "Slow pulling speed, low-viscosity mud and a large annular clearance, with a clean bit and a string without stabilisers",
+    "High pump rate and very light mud during the trip, with a large-diameter hole and a clean string",
+    "High pulling speed, viscous mud with high gel strength, small annular clearance, bit or stabilisers balled up",
+    "A lighter string and a bit without nozzles"
+   ],
+   "explain": "Swabbing increases with trip speed, mud viscosity and gel strength, reduced annular clearance and a balled-up bit. Reducing speed and conditioning the mud reduces the risk."
+  },
+  "iwcf-niveau-4-112": {
+   "q": "With the well shut in, the surface pressure rises by 150 psi in one hour. MW is 10 ppg. What is the gas migration rate?",
+   "choices": [
+    "288 ft/h",
+    "78 ft/h",
+    "2,885 ft/h",
+    "15 ft/h"
+   ],
+   "explain": "Migration rate = pressure rise per hour / (0.052 × MW) = 150 / (0.052 × 10) = 150 / 0.52 = 288.5 ≈ 288 ft/h."
+  },
+  "iwcf-niveau-4-113": {
+   "q": "An offshore well encounters a shallow gas kick with the diverter in place. What is the correct response?",
+   "choices": [
+    "Close the annular preventer on the well and raise the pressure until the kick is frozen, letting the surface pressure exceed the fracture pressure of the surface shoe",
+    "Keep drilling to get past the zone and stop lower down",
+    "Stop the pumps and wait for the pressure to stabilise at surface, as for a deep well",
+    "Open the diverter line, close the diverter and divert the effluent away from the installation while pumping at a high rate, without shutting in the well"
+   ],
+   "explain": "The shoe is weak: shutting in the well could fracture it and create a crater. The diverter is used to divert the gas away from the installation while pumping at a high rate to limit gas entry.",
+   "imgAlt": "Offshore drilling installation with the diverter line"
+  },
+  "iwcf-niveau-4-114": {
+   "q": "The H2S alarm sounds at a land rig. What is the priority action for the personnel on the drill floor?",
+   "choices": [
+    "Remove the mask to communicate better and wait at the rig floor until a second sensor confirms, then decide whether to evacuate",
+    "Put on SCBA, move to the upwind muster point and secure the well as the procedure requires",
+    "Move downwind to the shaker area to avoid blocking the exit routes",
+    "Carry on with the operation until the gas reaches the high alarm level"
+   ],
+   "explain": "H2S is toxic and heavier than air. The alarm requires immediate protection (SCBA), movement to the muster point upwind or crosswind, and securing the well according to the procedure. Waiting or going downwind exposes personnel.",
+   "imgAlt": "Land drilling rig, wind direction and muster points relevant to H2S response"
+  },
+  "iwcf-niveau-4-115": {
+   "q": "Why is a gas kick harder to detect in OBM in an HPHT well?",
+   "choices": [
+    "Gas is heavier in OBM and stays at the bottom of the well without migrating",
+    "OBM increases the gas density at depth, which eliminates the pit gain and masks any sign at surface before the gas arrives",
+    "The drilling window is wide in HPHT, so the gain is always visible early",
+    "Gas is soluble in oil: it stays dissolved, then is released near the surface, so the pit gain appears late"
+   ],
+   "explain": "In OBM, gas dissolves in the oil phase; it is released near the surface (bubble point), so the pit gain is late and the parameters must be monitored closely. HPHT: narrow window, hence less margin."
+  },
+  "iwcf-niveau-4-116": {
+   "q": "Horizontal well kick. Given: MW 9.6 ppg, TVD 8,000 ft, MD 14,000 ft, SIDPP 260 psi, SICP 310 psi. Calculate the kill mud weight.",
+   "choices": [
+    "9.96 ppg",
+    "10.23 ppg",
+    "9.86 ppg",
+    "10.35 ppg"
+   ],
+   "explain": "KMW = MW + SIDPP / (0.052 × TVD) = 9.6 + 260 / 416 = 9.6 + 0.6250 = 10.23 ppg. Only the true vertical depth counts for hydrostatic pressure, not the measured depth."
+  },
+  "iwcf-niveau-4-117": {
+   "q": "Shoe at 7,000 ft TVD, LOT = 14.5 ppg EMW, mud 10.8 ppg. What is the MAASP?",
+   "choices": [
+    "5,278 psi",
+    "3,931 psi",
+    "1,347 psi",
+    "1,154 psi"
+   ],
+   "explain": "MAASP = (EMW − MW) × 0.052 × TVD = (14.5 − 10.8) × 0.052 × 7,000 = 3.7 × 364 = 1,346.8 ≈ 1,347 psi."
+  },
+  "iwcf-niveau-4-118": {
+   "q": "During a pressure test, the annular preventer shows a leak. What is the correct decision?",
+   "choices": [
+    "Do not continue: repair or replace the element, retest it, and continue only with two valid barriers",
+    "Continue, because the blind rams cover the risk, and retest at the next trip without recording the deviation in the report",
+    "Increase the test pressure until the element seals then continue",
+    "Ignore the leak if the mud is 0.5 ppg heavier than the programme"
+   ],
+   "explain": "A barrier element that fails the test is not valid. The operation does not continue until it is repaired and retested, or until an equivalent barrier is in place."
+  },
+  "iwcf-niveau-4-119": {
+   "q": "Lost circulation: the level drops after 60 bbl are lost (annular capacity 0.0773 bbl/ft, MW 10 ppg). By how much does the hydrostatic pressure at the bottom decrease?",
+   "choices": [
+    "404 psi",
+    "31 psi",
+    "776 psi",
+    "4,036 psi"
+   ],
+   "explain": "Level drop = 60 / 0.0773 = 776.2 ft. Hydrostatic loss = 0.052 × 10 × 776.2 = 403.6 ≈ 404 psi. If the BHP falls below the formation pressure, a kick follows."
+  },
+  "iwcf-niveau-4-120": {
+   "q": "On the rig, which drill string equipment forms an internal barrier against fluid flowing back up inside the drill pipe?",
+   "choices": [
+    "The shale shakers and the degasser on the return line, which isolate the well from the returns in case of a kick",
+    "The annular preventer around the pipe",
+    "The top drive valve (IBOP) and the float valve in the string",
+    "The charge pump and the mud pump manifold"
+   ],
+   "explain": "The barriers inside the string are the top drive IBOP (kelly cock) and the float valve. The annular preventer isolates the annulus, not the inside of the drill pipe.",
+   "imgAlt": "Diagram of the drilling rig with top drive, drill string and BOP"
+  },
+  "iwcf-niveau-4-121": {
+   "q": "Which is the correct shut-in sequence while drilling when a kick is suspected?",
+   "choices": [
+    "Close the BOP first, then pick up to space out, then stop the pumps and record SICP before any flow check is carried out",
+    "Stop rotating, space out, stop the pumps, flow check, close the BOP, open the HCR and record pressures",
+    "Stop the pumps, keep rotating, close the BOP, then flow check",
+    "Flow check for 30 minutes while continuing to drill and circulate at full rate, then close the BOP"
+   ],
+   "explain": "The standard sequence while drilling: stop rotary, space out, stop the pumps, flow check; if the well flows, close the BOP, open the HCR and record SIDPP, SICP and pit gain. The aim is to shut in quickly with minimum influx.",
+   "imgAlt": "Flowchart of the shut-in procedure while drilling"
+  },
+  "iwcf-niveau-4-122": {
+   "q": "Who has the authority to stop the work (stop work authority) if a dangerous situation arises?",
+   "choices": [
+    "Only the well control supervisor, after validation by the company man and the base",
+    "Only the company man",
+    "Only the crew chief, after agreement from the base",
+    "Any member of the crew, without waiting for the supervisor's agreement"
+   ],
+   "explain": "Stop work authority is granted to every member of personnel, without fear of sanction. Stopping protects people before any consideration of time."
+  },
+  "iwcf-niveau-4-123": {
+   "q": "What are kick drills mainly used for?",
+   "choices": [
+    "To replace the BOP pressure test when the crew is experienced and the closing times are good",
+    "To check only the condition of the control room alarms",
+    "To measure and improve reaction time, verify roles and detect deviations from procedure",
+    "To choose the well control method without prior calculation"
+   ],
+   "explain": "Kick drills train the crew to shut in the well quickly, check that everyone knows their role and measure reaction time. They do not replace any barrier test."
+  },
+  "iwcf-niveau-4-124": {
+   "q": "Which kill sheet data must be prepared in advance, before any kick?",
+   "choices": [
+    "SIDPP and SICP, because they are known before the kick thanks to pressure tests and are used to calculate the KMW in advance",
+    "SCR at several rates, string and annulus volumes, strokes, MAASP; SIDPP and SICP are completed at shut-in",
+    "Only the KMW, the rest is calculated during the kill",
+    "The fracture pressures of the next shoe and the weight of the future kill mud"
+   ],
+   "explain": "The reference data (SCR, volumes, strokes, MAASP) are prepared in advance to react quickly. SIDPP and SICP are known only after shut-in.",
+   "imgAlt": "Kill sheet with the boxes to pre-fill and those to complete after shut-in"
+  },
+  "iwcf-niveau-4-125": {
+   "q": "After shutting in the well, what information do you pass on to the base or the company man?",
+   "choices": [
+    "Only the pit gain, the other data being reserved for the company supervisor",
+    "The results of the last top drive inspection and the last safety valve test",
+    "The plan for the next trip, before the pressures stabilise",
+    "SIDPP, SICP, pit gain, MW, depth, well status and actions taken"
+   ],
+   "explain": "After shut-in and stabilisation, inform early with the essential data: SIDPP, SICP, pit gain, MW, depth, as well as the well control plan.",
+   "imgAlt": "Control room with well monitoring screens"
+  },
+  "iwcf-niveau-4-126": {
+   "q": "During a kill circulation, what is the correct role of the driller relative to the supervisor?",
+   "choices": [
+    "The driller adjusts the choke and follows the DPP according to the kill sheet; the supervisor decides, checks the calculations and coordinates",
+    "The driller decides the KMW alone; the supervisor intervenes only in case of pump or communication failure, and validates afterwards",
+    "The supervisor adjusts the choke personally; the driller stops the pump",
+    "The driller mixes the heavy mud; the supervisor does not communicate with the base"
+   ],
+   "explain": "Everyone has a defined role: the driller operates the pump and the choke, the supervisor checks the calculations and decisions, the mud engineer and the crew prepare the mud. Roles prevent errors under stress."
+  },
+  "iwcf-niveau-4-127": {
+   "q": "Which human factor increases the risk of a late decision during a kick?",
+   "choices": [
+    "Excessive checking before shut-in, which delays the decision to shut in the well",
+    "Repetition of kick drills",
+    "The presence of a second supervisor in case of doubt",
+    "Fatigue and production pressure, which lead to an early sign being played down"
+   ],
+   "explain": "Fatigue, production pressure and normalisation of deviance delay the decision to shut in. Drills, a stop-work culture and open communication limit them."
+  },
+  "iwcf-niveau-4-128": {
+   "q": "Given: MW 12 ppg, SIDPP 440 psi, SICP 640 psi, pit gain 20 bbl, annular capacity around the BHA 0.0459 bbl/ft. What is the influx gradient and type?",
+   "choices": [
+    "About 0.165 psi/ft: gas influx",
+    "About 0.459 psi/ft: oil influx",
+    "About 0.624 psi/ft: mud-like fluid",
+    "About 0.500 psi/ft: salt water influx"
+   ],
+   "explain": "Influx height = 20 / 0.0459 = 435.7 ft. Gradient = 0.052 × 12 − (SICP − SIDPP) / height = 0.624 − 200 / 435.7 = 0.624 − 0.459 = 0.165 psi/ft. Below about 0.25 psi/ft, the influx is gas."
+  },
+  "iwcf-niveau-4-129": {
+   "q": "On the wireline assembly, which element provides the seal around the moving wire in normal operation?",
+   "choices": [
+    "The wireline BOP, which stays permanently closed during running in and seals around the moving wire",
+    "The stuffing box or the grease head, at the top of the lubricator",
+    "The downhole tubing valve, outside the stack",
+    "The tree master valve, which cuts the wire on each cycle"
+   ],
+   "explain": "In normal operation, the stuffing box or grease head provides the seal around the moving wire. The wireline BOP closes on the wire only in case of a leak or emergency.",
+   "imgAlt": "Wireline control assembly: wireline BOP, lubricator and stuffing box"
+  },
+  "iwcf-niveau-4-130": {
+   "q": "Leak at the wellhead during a wireline operation, wire in the well. What is the first reaction?",
+   "choices": [
+    "Pull the wire out of the lubricator at full speed",
+    "Open the master valve to equalise the pressure",
+    "Close the wireline BOP on the wire to isolate the well, then assess",
+    "Tighten the stuffing box then resume pulling out without informing the supervisor"
+   ],
+   "explain": "The wireline BOP closes on the wire and restores the barrier. Do not pull at full speed (risk of breaking or ejection) and inform the supervisor immediately.",
+   "imgAlt": "Wireline assembly with the wireline BOP placed below the lubricator"
+  },
+  "iwcf-niveau-4-131": {
+   "q": "On a coiled tubing quad BOP, what are the functions of the shear rams and the slips?",
+   "choices": [
+    "The shear rams cut the tubing, the blind rams seal after the cut, the slips hold the tubing against ejection",
+    "The shear rams hold the tubing to prevent it from slipping; the slips cut the tubing and close the choke line",
+    "The slips alone seal around the tubing; the shear rams open the choke line",
+    "The shear rams flush the tubing; the slips are used to guide the tubing"
+   ],
+   "explain": "CT quad BOP: blind (closes with no tubing), shear (cuts), slip (holds the CT) and pipe (seals around). The emergency sequence is to hold, cut then shut in the well."
+  },
+  "iwcf-niveau-4-132": {
+   "q": "Snubbing: wellhead pressure 2,000 psi, tubing OD 2.375 in, string weight in the well 6,500 lbf. What is the ejection force and the condition?",
+   "choices": [
+    "About 4,750 lbf, lower than 6,500 lbf: pipe heavy, normal running",
+    "About 14,923 lbf, well above the string weight: pipe light, snubbing required",
+    "About 8,860 lbf, but the string is pipe heavy because of its length",
+    "About 8,860 lbf, above the string weight: pipe light, snubbing required"
+   ],
+   "explain": "Area = π/4 × 2.375² = 4.4301 in². Force = 2,000 × 4.4301 = 8,860 lbf. Since the force exceeds 6,500 lbf, the pipe is light and must be held or snubbed against the pressure."
+  },
+  "iwcf-niveau-4-133": {
+   "q": "Workover bullheading: SITP 1,800 psi, TVD 7,500 ft, completion fluid in tubing 8.4 ppg. What minimum kill fluid density balances the reservoir?",
+   "choices": [
+    "8.64 ppg",
+    "4.62 ppg",
+    "13.02 ppg",
+    "11.86 ppg"
+   ],
+   "explain": "Kill fluid = 8.4 + 1,800 / (0.052 × 7,500) = 8.4 + 1,800 / 390 = 8.4 + 4.615 = 13.02 ppg. Add a safety margin in practice."
+  },
+  "iwcf-niveau-4-134": {
+   "q": "Before removing the Christmas tree during a workover, what is required?",
+   "choices": [
+    "One barrier is enough if the well has been dead for a week and the wellhead pressure gauges read zero at surface",
+    "Two tested barriers, for example a plug in the tubing hanger and a tested valve or kill fluid column",
+    "Barrier tests are only needed after the tree is removed",
+    "The barriers can be inflow-tested later if the tree stays open"
+   ],
+   "explain": "Well intervention standards require two independent, tested barriers before breaking containment (e.g., BPV or plug plus kill fluid column). Testing must be done before the operation, never after."
+  },
+  "iwcf-niveau-4-135": {
+   "q": "After a well control incident or near miss, what is the correct step?",
+   "choices": [
+    "Close the incident silently if no one was injured and no equipment was damaged during the event",
+    "Report it, hold a debrief and share the lessons learned to update procedures",
+    "Wait for a regulator to ask before reporting it",
+    "Reassign the crew without recording the cause"
+   ],
+   "explain": "A near miss is a free warning. Reporting, a debrief and shared lessons improve procedures and the safety culture, which is part of the supervisor's role."
+  }
+ }
+}

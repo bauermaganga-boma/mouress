@@ -1,0 +1,988 @@
+{
+ "themes": {
+  "Types de données pétrolières": "Types of petroleum data",
+  "Propriété des données et cadastre": "Data ownership and the hydrocarbons cadastre",
+  "Obligations de remise par les opérateurs": "Data submission obligations of operators",
+  "Qualité et normalisation des données": "Data quality and standardization",
+  "Conservation et sauvegarde": "Data retention and backup",
+  "Confidentialité, délais de levée et accès des investisseurs": "Confidentiality, release periods and investor access",
+  "Sécurité informatique et protection des données": "IT security and data protection"
+ },
+ "modules": {
+  "m1": {
+   "title": "Types of petroleum data",
+   "body": "Petroleum data is all the information acquired or generated during petroleum operations. It falls into three main families that follow the life of a field: seismic, wells and production.\n\n**Seismic data.** Reflection seismic sends waves into the subsurface and records their return to image the geological layers. *2D seismic* covers individual lines; *3D* covers an area in the form of a cube; *4D* repeats a 3D survey over time to monitor a reservoir under production. This data exists in three states: *field data* (raw), *processed data* (stacked, migrated) and *interpretation* (horizons, faults). It is very voluminous: an offshore 3D survey can reach several tens of terabytes (indicative order of magnitude). The usual exchange formats are SEG-D for field data and SEG-Y for processed data.\n\n**Well data.** A well produces many items: daily drilling reports, trajectory, *drill cuttings*, *cores*, *well logs* (measurements along the wellbore: gamma ray, resistivity, density, porosity), well tests (pressure and flow rate) and fluid analyses. Well logs are exchanged in LAS or DLIS formats. Note: cores and samples are *physical* data. They are kept in a core store, with their inventory, and not only on a server.\n\n**Production data.** This covers the volumes of oil, gas and water by well, field and facility, the volumes flared, consumed and exported, as well as pressures and temperatures. Fiscal volumes are measured at the *fiscal metering point*, which is placed under the control and supervision of the departments of the Ministry in charge of Hydrocarbons (Article 247 of Law No. 002/2019). These figures are used to calculate the State's share, royalties and petroleum costs.\n\n**Other data.** Maps and geological data, gravity and magnetic data, estimates of reserves and resources, environmental studies, information on blocks and titles (cadastre), and contractual and financial documents.\n\n**Raw, processed, interpreted.** Raw data is irreplaceable: repeating a survey is very expensive, sometimes millions of dollars (indicative order of magnitude). Processed data depends on a processing chain that must be documented. Interpretation is an analytical product, which can differ from one interpreter to another.\n\n**Example.** An officer of the Upstream Directorate receives, for the same well, a well log file, an end-of-well report in PDF, 30 m of core and a test report. Four different media: to avoid losing any of them, all must be linked to the well by a unique identifier and entered in the inventory.",
+   "keyPoints": [
+    "Three families of data: seismic, wells and production.",
+    "Seismic exists in 2D, 3D and 4D, in raw, processed or interpreted form.",
+    "Cores and cuttings are physical data to be kept in a core store.",
+    "Fiscal volumes are measured at the fiscal metering point, under the Ministry's control (Art. 247).",
+    "Raw data is irreplaceable; interpretation is an analytical product."
+   ],
+   "imgAlt": "Interpreted seismic section: two-way time in milliseconds against distance in kilometres, showing an anticline (structural trap), a normal fault and a bright spot indicating a potential reservoir."
+  },
+  "m2": {
+   "title": "State ownership of data and the hydrocarbons cadastre",
+   "body": "Under Gabonese law, petroleum data belongs to the State. **Article 10 of Law No. 002/2019 of 16 July 2019** (the Hydrocarbons Law) provides that hydrocarbon resources, essential infrastructure, studies, data and information of the hydrocarbons cadastre, acquired or produced in the course of petroleum operations, are the **exclusive property of the State**. This holds even if the operator paid for the acquisition: the operator finances, the State remains the owner.\n\n**The operator's right of use.** Under Article 12, the contractor transmits data, studies and information to the Ministry in charge of Hydrocarbons as they are acquired. The contractor has the right to use them solely for the conduct of petroleum operations and may not disclose them to a third party without the prior agreement of the competent authority. Article 63 applies the same principle to discoveries: priority and immediate information to the administration, and any communication to third parties subject to its prior authorization.\n\n**The hydrocarbons cadastre.** Article 15 provides that the petroleum domain is divided into blocks, whose list and coordinates are established by regulation. Information on blocks and petroleum titles is recorded in the *hydrocarbons cadastre*, kept by the Ministry. This information is published under the conditions and in the manner set by regulation. In practice, the cadastre shows for each block its perimeter, its holder, and the nature and dates of the title: it is the reference register, consulted before any assignment or any information request from an investor.\n\n**Professional secrecy.** Article 22 imposes professional secrecy on the officers of the hydrocarbons administration, in accordance with the texts in force. The data therefore cannot be freely communicated by the officer who holds it.\n\n**Third parties and assignment.** For a service contract, making data available to third parties is subject to the prior approval of the competent authority (Article 49). In a partial assignment of rights to a partner, the operator therefore cannot hand over data without that agreement.\n\n**Example.** A foreign company writes to the head of department asking for \"the data of block X\". The head of department first checks the block's status in the cadastre, then directs the request to the official access procedure: nothing is sent on his or her own initiative.\n\n**To be confirmed.** The exact scope of what is published in the cadastre and the practical arrangements depend on regulatory texts that should be consulted in their current version; the Directorate of Economic, Legal and Data Management Affairs is cited on the Ministry's website, but the organization has changed recently.",
+   "keyPoints": [
+    "Data, studies and information: exclusive property of the State (Art. 10).",
+    "The contractor may use the data only for operations and may not disclose it without agreement (Art. 12).",
+    "The hydrocarbons cadastre, kept by the Ministry, records information on blocks and titles (Art. 15).",
+    "Officers are bound by professional secrecy (Art. 22).",
+    "Any release of data to a third party requires the approval of the competent authority."
+   ],
+   "imgAlt": "Diagram of the life cycle of a petroleum contract: award, exploration (data submission), development, production, abandonment, with monitoring and control by the Ministry."
+  },
+  "m3": {
+   "title": "Data submission obligations of operators",
+   "body": "Since the State owns the data, it must receive it. Law No. 002/2019 organizes this submission at several levels.\n\n**Ongoing submission.** Article 12 requires the contractor to transmit data, studies and information to the Ministry in charge of Hydrocarbons *as they are acquired*. It is therefore not permitted to wait until the end of the contract to hand everything over at once.\n\n**Activity reports.** Under Article 182, the holder of an authorization provides the competent departments of the administration with a report on the status of its activities and any administrative, technical, economic and financial information relating to its industrial responsibility, quality, health and the environment, under the conditions and within the time limits required. The precise time limits are set by the contract and the regulations.\n\n**Immediate notification.** Two situations require reporting without delay: the discovery of a deposit, with priority information to the administration (Article 63), and any disruption, incident or accident likely to have an impact on activities (Article 241).\n\n**Production and metering.** The fiscal metering point is placed under the control and supervision of the Ministry's departments (Article 247), which makes it possible to cross-check the volumes declared by the operator.\n\n**Penalty for delay.** Article 267 provides that any contractor that fails to transmit, within the time limits set by the contract, the data, studies, reports and other documents required for upstream activities is liable, *after formal notice of fifteen days*, to a penalty of 500,000 to 5,000,000 CFA francs, without prejudice to the other sanctions provided for in the contracts.\n\n**What should a submission contain?** In practice, a complete package includes: the data (files in the agreed format), the metadata (who, when, where, coordinate system, units), the processing or acquisition report, and a dated and signed transmittal note. Without metadata, the data is hard to use.\n\n**Standard procedure for an officer.**\n- Record the receipt (date, sender, content) in a register.\n- Check compliance: format, completeness, readability, consistency with the contract.\n- Notify the operator of any anomalies and set a deadline for correction.\n- If there is no response, send the formal notice; the Article 267 penalty runs only after this fifteen-day prerequisite.\n- Load the validated package into the Ministry's database and inform the department concerned.\n\n**Example.** An operator must submit the well logs of a well within the deadline set in the contract (here, fictitious: 60 days after the end of drilling). At the deadline, nothing has arrived: the head of department drafts the formal notice; if there is no response within fifteen days, the penalty is applicable.",
+   "keyPoints": [
+    "Transmission as data is acquired, not at the end of the contract (Art. 12).",
+    "Activity report and technical, economic and financial information within the required time limits (Art. 182).",
+    "Discovery and incident: notification without delay (Art. 63 and 241).",
+    "Late submission: 15-day formal notice, then a penalty of 500,000 to 5,000,000 FCFA (Art. 267).",
+    "A complete submission package includes data, metadata, report and transmittal note."
+   ],
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "m4": {
+   "title": "Data quality and standardization",
+   "body": "Data that is kept but unusable is worthless. Quality and standardization ensure that the data submitted by different operators is comparable and reusable over time.\n\n**Dimensions of quality.** Data is assessed on its:\n- *completeness* (nothing is missing);\n- *accuracy* (close to the reality measured);\n- *consistency* (no contradiction between two sources);\n- *timeliness*;\n- *uniqueness* (no duplicates);\n- *traceability* (we know where it comes from and what it has undergone).\n\n**Metadata.** This is \"data about data\": acquisition date, company, instrument, coordinate system, units, version. A well log file without a depth unit (metres or feet?) leads to serious errors.\n\n**Common reference standards.** There must be a unique identifier for wells and blocks, shared lists of values (well types, statuses), a single documented coordinate system (EPSG code for coordinate reference systems) and an explicit system of units. Within a single country, two names for the same well create duplicates.\n\n**Standards and exchange formats.** The petroleum industry relies on recognized formats and models: SEG-Y and SEG-D for seismic, LAS and DLIS for well logs, the PPDM data model (an association of North American origin) to structure a database, and the Energistics exchange standards (WITSML for drilling, PRODML for production). The OSDU initiative aims at an open data platform for the sector. These standards are professional references, not provisions of Gabonese law; the Ministry may impose them by contract or by instruction.\n\n**Quality control on receipt.** An officer applies a checklist: does the file open? Does the number of traces or lines match the report? Do the coordinates fall within the awarded block? Are the depths increasing? Are the values within plausible ranges?\n\n**Worked example (fictitious).** Of 200 well log files received, 12 are unreadable, 18 have no units and 10 are duplicates: 40 anomalies, or 20%. The compliance rate is 80%, below the department's 95% target: the package is returned to the operator.\n\n**Governance.** Appoint an owner for each dataset, maintain a catalogue and measure quality regularly: without an owner, quality degrades.",
+   "keyPoints": [
+    "Quality: completeness, accuracy, consistency, timeliness, uniqueness, traceability.",
+    "Metadata (units, coordinates, date, version) makes data usable.",
+    "Unique well and block identifiers, and a documented coordinate system.",
+    "Common formats: SEG-Y/SEG-D, LAS/DLIS; PPDM model; Energistics standards.",
+    "A check on receipt with a compliance threshold avoids archiving unusable data."
+   ],
+   "imgAlt": "Example of a clean data table: one row per observation (date, province, site, volume in thousands of barrels, compliant), one column per variable, a single type per column."
+  },
+  "m5": {
+   "title": "Data retention and backup",
+   "body": "Petroleum data has a lifespan far longer than that of the software and media that hold it. A well drilled today may be reinterpreted in thirty years. Retention is therefore a management obligation and, for operators' records, a legal obligation.\n\n**What the law says.** Article 225 of Law No. 002/2019 requires the contractor to keep *in Gabon* the originals of registers, account books and contracts, as well as all supporting documents relating to hydrocarbon activities. For each calendar year, the State may have them examined and verified by the competent departments of the Ministries in charge of the Economy and Hydrocarbons. Technical data, by contrast, belongs to the State (Article 10): it is for the State to ensure its long-term preservation.\n\n**Retention principles.**\n- *One original, several copies*: the \"3-2-1\" backup rule recommends three copies, on two types of media, one of them off site.\n- *Separate the sites*: a copy kept several kilometres away survives a fire or a flood.\n- *Test restoration*: a backup that has never been restored is not a backup.\n- *Migrate media*: magnetic tapes age (a few decades at best, in good conditions); data must be recopied before the end of life of the medium and of the drive.\n- *Keep open, documented formats*, and the metadata needed to understand the files.\n\n**Physical data.** Cores, thin sections and cuttings are kept in a core store, with controlled temperature and humidity, an up-to-date inventory and tracked access. A destroyed sample cannot be remade.\n\n**Backup and archiving: two different concepts.** *Backup* is used to restore quickly after an incident; *archiving* preserves frozen, indexed data over the long term. A recent copy of a server is not an archive.\n\n**Continuity plan.** Two objectives are set: the maximum recovery time (how long the service can be down) and the maximum acceptable data loss (for example, at most the last working day). These values dictate the backup frequency.\n\n**Example.** The department holds a single copy of a block's 3D seismic, on a disk in its office. Correct action: create a second copy on a different medium, a third off site, check readability and record the operation in the backup register.",
+   "keyPoints": [
+    "The contractor keeps in Gabon the originals of registers, contracts and supporting documents (Art. 225).",
+    "3-2-1 rule: three copies, two media, one copy off site.",
+    "Test restoration regularly and migrate media before the end of their life.",
+    "Cores and samples require a controlled core store and an inventory.",
+    "Backup (quick recovery) and archiving (long term) are distinct."
+   ],
+   "imgAlt": "Photograph of a server room: aligned black racks, neatly arranged blue cables, a perforated raised floor and a cabinet at the back of the room."
+  },
+  "m6": {
+   "title": "Confidentiality, release periods and investor access",
+   "body": "Petroleum data has strong commercial value: it can be neither hidden forever nor disclosed as soon as it is acquired. Hence the notion of a *confidentiality period*.\n\n**Principle.** During a set period, the data remains reserved to the State and the contractor; after that period, it may be made available to third parties (investors, academics, other operators). This is the *release of confidentiality*. The period varies with the nature of the data (reconnaissance seismic and well data are not treated in the same way) and with the contract. Law No. 002/2019 does not set a uniform period in the provisions reviewed for this training: Article 12 prohibits disclosure to a third party without the prior agreement of the competent authority, and the durations are matters for the hydrocarbon contracts and the regulations. A specific duration is therefore **to be confirmed** in the contract concerned; never state one from memory.\n\n**Who decides?** The competent authority, that is, the Minister in charge of Hydrocarbons (Article 9), gives the agreement. The officer who holds the data is bound by professional secrecy (Article 22). Unless a decision is made, the officer refuses.\n\n**Access for investors.** In a bid round or a block promotion, the Ministry generally makes a *data package* available: maps, drilling results, seismic, reports. The classic means is the **data room**: a space, physical or digital, where bidders consult the data under conditions.\n\nGood practices:\n- a confidentiality agreement signed before access;\n- a list of authorized bidders, with named accounts;\n- a log of consultations and downloads;\n- readable formats but controlled copying;\n- any fee for access, set by the Ministry;\n- equal treatment of bidders: same package, same deadlines.\n\n**Assignment of rights.** A partner entering a contract by assignment must be approved (Article 54); access to the data is opened only with the authorization of the competent authority (Article 12, and Article 49 for the service contract).\n\n**Example.** The Ministry organizes a consultation on a block. A bidder asks to take away the complete seismic data on a disk. The officer refuses: consultation on site or online under conditions, according to the data room rules, with a signed confidentiality agreement.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Confidentiality is temporary: after the period, the data may be made available to third parties.",
+    "Law No. 002/2019 requires the prior agreement of the competent authority (Art. 12); durations are matters for contracts and regulations.",
+    "Officers are bound by professional secrecy (Art. 22).",
+    "Data room: confidentiality agreement, named accounts, consultation log.",
+    "All bidders receive the same package, on the same terms."
+   ],
+   "imgAlt": "Table of the four levels of information classification, from most to least sensitive: secret, confidential, internal, public, showing who may read, examples and protection."
+  },
+  "m7": {
+   "title": "IT security and data protection",
+   "body": "Petroleum data is a strategic asset: a leak before a bid round, tampering with production figures or a ransomware lockout would cause financial and reputational harm to the State. Security rests on three criteria: **confidentiality** (only authorized persons have access), **integrity** (the data is not modified without its owner's knowledge) and **availability** (it is accessible when needed).\n\n**Common threats.** Phishing (an email imitating a trusted sender to steal a password), ransomware (file encryption in exchange for a ransom), infected USB drives, human error (sending to the wrong recipient), an officer leaving with access rights still active, poorly protected remote access.\n\n**Basic measures.**\n- *Access management*: one named account per officer, rights limited to what is strictly needed (principle of least privilege), withdrawal of rights on departure or change of post.\n- *Strong authentication*: a long, unique password, supplemented by a second factor.\n- *Encryption* of portable drives and of transfers of sensitive files.\n- *Logging*: keep a record of who consulted, copied or deleted data.\n- *Updates* of systems and firewalls.\n- *Backups disconnected* from the network, to withstand ransomware.\n- Regular *awareness training* of officers: the weak link is often human.\n\n**Classification.** Data is classified (public, internal, confidential, highly sensitive) so that appropriate protection is applied: the seismic and well data of a block not yet awarded are confidential.\n\n**Protection of personal data.** The Ministry's files also contain data on individuals (officers, bidders, operator contacts). It falls under **Law No. 001/2011 of 25 September 2011 on the protection of personal data**, as amended by Law No. 025/2023, whose oversight is entrusted to the Commission nationale pour la protection des données à caractère personnel (CNPDCP, the National Commission for the Protection of Personal Data). General principles: a specified purpose, collection limited to what is necessary, a limited retention period, security, and individuals' rights of access and rectification. The precise procedures (prior declaration, etc.) should be checked in the current text.\n\n**Incident.** If an officer thinks they have clicked on a fraudulent link: disconnect the workstation from the network, immediately notify the IT manager, and do not try to repair it alone. The faster the alert, the more limited the damage.\n\n**Example.** An officer receives an \"urgent\" email from a supposed operator asking to send back the list of blocks with their data. Reflex: do not reply, verify the sender through another channel, report the message.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Three criteria: confidentiality, integrity, availability.",
+    "Named accounts, least privilege, withdrawal of rights on departure.",
+    "Disconnected backups and encryption against ransomware and theft.",
+    "Personal data: Law No. 001/2011 as amended by Law No. 025/2023, overseen by the CNPDCP.",
+    "In case of an incident: disconnect, alert, do not repair alone."
+   ],
+   "imgAlt": "Fictitious example of a phishing email with six numbered clues (sender address, urgency and threat, generic greeting, mistakes, password request, misleading link) and the sequence of a successful attack."
+  }
+ },
+ "questions": {
+  "min-donnees-001": {
+   "q": "What is meant by 4D seismic?",
+   "choices": [
+    "Seismic in four depth dimensions obtained in a single pass of the vessel",
+    "2D seismic acquired on four parallel lines, spaced a few kilometres apart",
+    "3D seismic repeated at several dates to monitor a reservoir",
+    "Seismic processed by four independent companies for comparison"
+   ],
+   "explain": "4D adds time: several 3D surveys of the same field are compared to see how the fluids move. The other options invent a literal meaning of \"4\" unrelated to the method."
+  },
+  "min-donnees-002": {
+   "q": "At step 1 of the figure, three families of data are acquired: seismic, wells and production. Of these items, which one is well data?",
+   "choices": [
+    "A resistivity log",
+    "A 3D marine seismic survey",
+    "The monthly tonnage of crude loaded onto a vessel",
+    "The plan dividing the petroleum domain into blocks"
+   ],
+   "explain": "A well log is a measurement taken along the wellbore. The seismic survey is seismic data, the loading belongs to production or export, and the division into blocks to the cadastre. (Figure: the \"wells\" family includes well logs, cores, tests and drilling reports.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-003": {
+   "q": "Where is the fiscal metering point placed, according to Law No. 002/2019?",
+   "choices": [
+    "Under the sole responsibility of the field operator, which carries out the metering",
+    "Under the exclusive authority of the regulatory authority, which validates each reading",
+    "Under the authority of the Ministry in charge of the Economy alone, for tax reasons",
+    "Under the supervision of the departments of the Ministry in charge of Hydrocarbons"
+   ],
+   "explain": "Article 247 places the fiscal metering point under the control and supervision of the departments of the Ministry in charge of Hydrocarbons. The other answers wrongly remove this role from the Ministry.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 247"
+    }
+   ]
+  },
+  "min-donnees-004": {
+   "q": "Which format is conventionally used to exchange processed seismic data?",
+   "choices": [
+    "LAS",
+    "SEG-Y",
+    "PDF",
+    "WITSML"
+   ],
+   "explain": "SEG-Y is the usual exchange format for processed seismic. LAS is used for well logs and WITSML for transferring drilling data; PDF suits reports, not seismic traces."
+  },
+  "min-donnees-005": {
+   "q": "A well has just been completed. You receive a well log file, an end-of-well report, 30 m of core and a test report. Which measure is the most appropriate?",
+   "choices": [
+    "Keep only the digital files, with the core remaining the operator's responsibility",
+    "File each item in the folder of the department that received it, with no link between them",
+    "Link the four items to the well by a unique identifier and inventory the core",
+    "Destroy the cuttings and the core once the logs have been read, to free up space"
+   ],
+   "explain": "A unique identifier prevents the items of a single well from being scattered. The core is physical data owned by the State and requires an inventory. Keeping only digital files, scattering the items or destroying them loses irreplaceable information."
+  },
+  "min-donnees-006": {
+   "q": "A directorate wants to calculate the State's share of the month's production. Which family of data is indispensable to it?",
+   "choices": [
+    "The processed seismic data of the block",
+    "Production data measured at the fiscal metering point",
+    "The cores and thin sections of the first well",
+    "The horizon interpretation maps"
+   ],
+   "explain": "The State's share is calculated from the volumes produced and measured. Seismic, cores and maps serve to understand the subsurface, not to calculate fiscal volumes."
+  },
+  "min-donnees-007": {
+   "q": "An operator submits \"the 3D survey data\" as a single migrated cube. What is missing for the State to have a complete dataset?",
+   "choices": [
+    "The field data, or the place where it is kept, and the processing report",
+    "Nothing: the migrated cube permanently replaces the field data and its report",
+    "Only the list of employees who carried out the survey and their qualifications",
+    "The price of the survey, the only useful data for any reprocessing"
+   ],
+   "explain": "The migrated cube is a processed product. Field data is irreplaceable and the processing report makes it possible to understand what was done. The price or the list of employees does not help to reprocess the seismic."
+  },
+  "min-donnees-008": {
+   "q": "The photo shows rock cores arranged in crates. Among these items, which one is physical data of the same nature, rather than digital?",
+   "choices": [
+    "A LAS well log file",
+    "A scanned daily drilling report",
+    "A seismic cube stored on tape",
+    "A core sample taken from a reservoir"
+   ],
+   "explain": "A core is an object: it is kept in a core store. The other three items are files, even though they rely on storage media.",
+   "imgAlt": "Photograph of two wooden crates containing cores of grey rock, long cylinders laid side by side and labelled by depth: a physical, non-digital sample."
+  },
+  "min-donnees-009": {
+   "q": "You are a head of department. An operator wants to submit only the interpretation of its maps and keep the raw data. Which position is correct?",
+   "choices": [
+    "Accept, because the interpretation faithfully summarizes all the raw data of the block",
+    "Also require the raw data: the interpretation is only an analysis",
+    "Accept, because raw data belongs to the operator in all circumstances",
+    "Refuse, but only if the maps submitted are not provided in colour"
+   ],
+   "explain": "Interpretation can differ from one interpreter to another and does not allow the work to be redone. Raw data is the property of the State (Art. 10) and the operator must transmit it (Art. 12). The other two answers deny these principles or have no basis.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10 and 12"
+    }
+   ]
+  },
+  "min-donnees-010": {
+   "q": "A set of well logs is received without any mention of the depth unit. What is the most likely consequence if no action is taken?",
+   "choices": [
+    "No consequence, because the unit can always be guessed from the shape of the recorded curve",
+    "Only the layout of the report will be affected, the values remaining unchanged",
+    "The file will automatically become unreadable as soon as it is saved in the database",
+    "Interpretation errors: one metre is more than three feet"
+   ],
+   "explain": "One foot is about 0.3048 m: one metre is therefore more than three feet, and confusing the units seriously distorts depths and well-to-well correlations. The shape of the curve does not reveal the unit, and missing metadata does not make the file unreadable."
+  },
+  "min-donnees-011": {
+   "q": "Under Article 10 of Law No. 002/2019, who owns the data acquired in the course of petroleum operations?",
+   "choices": [
+    "The operator that financed it",
+    "The State, which holds exclusive ownership",
+    "The subcontractor that carried out the acquisition",
+    "The operator and the State in equal shares"
+   ],
+   "explain": "Article 10 lists studies, data and cadastre information among the assets exclusively owned by the State. Financing or execution by a third party does not transfer ownership.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10"
+    }
+   ]
+  },
+  "min-donnees-012": {
+   "q": "Who keeps the hydrocarbons cadastre?",
+   "choices": [
+    "The Ministry in charge of Hydrocarbons",
+    "The national operator",
+    "Each contractor for its own blocks",
+    "The Ministry in charge of Justice"
+   ],
+   "explain": "Under Article 15, information on blocks and titles is recorded in the cadastre kept by the Ministry. An operator does not keep the register of which it is itself a holder.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 15"
+    }
+   ]
+  },
+  "min-donnees-013": {
+   "q": "What does the hydrocarbons cadastre mainly contain?",
+   "choices": [
+    "The raw seismic data of all operators",
+    "The bank accounts of petroleum companies",
+    "Information on petroleum blocks and titles",
+    "The individual files of the Ministry's officers"
+   ],
+   "explain": "Article 15 refers to information on blocks and titles. The cadastre is neither a seismic repository nor a financial or personnel file.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 15"
+    }
+   ]
+  },
+  "min-donnees-014": {
+   "q": "May a contractor disclose to a third party data obtained in the performance of its contract?",
+   "choices": [
+    "Yes, provided it financed the acquisition",
+    "Yes, after a simple information letter to the Ministry",
+    "Yes, if the third party is a company of its group, in all cases",
+    "No, not without the prior agreement of the competent authority"
+   ],
+   "explain": "Article 12 requires the prior agreement of the competent authority. The other answers wrongly believe that financing, mere notification or belonging to the same group is enough.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ]
+  },
+  "min-donnees-015": {
+   "q": "A foreign bidder asks for \"all the data of block X\". You are a head of department. What is the right course of action?",
+   "choices": [
+    "Send the data by email today so as not to lose the interested bidder",
+    "Check the block's status in the cadastre and direct the bidder to the official access procedure",
+    "Forward the request to the block operator, which alone decides what follows",
+    "Refuse without explanation to the bidder and delete the message from the mailbox"
+   ],
+   "explain": "The status in the cadastre informs the request, and only the competent authority may authorize release. Sending on one's own initiative breaches professional secrecy (Art. 22); letting the operator decide disregards the State's ownership.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10, 12 and 22"
+    }
+   ]
+  },
+  "min-donnees-016": {
+   "q": "An operator assigns part of its rights to a partner and gives it block data before approval. What can be said about this?",
+   "choices": [
+    "It requires the prior agreement of the competent authority; without it, it is irregular",
+    "It is regular, because partners in a contract are always co-owners of the data",
+    "It is regular if the assignment has simply been notified to the Ministry by email",
+    "It is regular provided the partner has signed a simple receipt for the handover"
+   ],
+   "explain": "Article 12 prohibits disclosure to a third party without the agreement of the competent authority, and the assignment itself is subject to approval (Art. 54). Notification or a receipt does not replace the agreement.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12 and 54"
+    }
+   ]
+  },
+  "min-donnees-017": {
+   "q": "An operator discovers a deposit and first informs a bank financing the project. Which rule is disregarded?",
+   "choices": [
+    "The obligation to publish the discovery in the local press before any other act",
+    "The obligation to inform Parliament first by written communication",
+    "Priority and immediate information to the hydrocarbons administration",
+    "The obligation to have the discovery validated first by the national operator"
+   ],
+   "explain": "Article 63 requires priority and immediate information to the hydrocarbons administration, and makes any communication to third parties subject to its prior authorization. The other obligations cited do not appear there.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 63"
+    }
+   ]
+  },
+  "min-donnees-018": {
+   "q": "A cadastre officer gives a consultant, by telephone, the details of a still confidential assignment file. Which principle is disregarded?",
+   "choices": [
+    "The obligation to keep the originals in Gabon",
+    "The State's right of pre-emption",
+    "The prohibition of flaring",
+    "The professional secrecy of the officers of the hydrocarbons administration"
+   ],
+   "explain": "Article 22 subjects officers to professional secrecy. The retention of originals (Art. 225) concerns the contractor, pre-emption concerns assignments, and flaring concerns operations: none is at issue here.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 22"
+    }
+   ]
+  },
+  "min-donnees-019": {
+   "q": "A company requests access to the results of a well drilled by an operator under an ongoing contract, arguing that, since the State owns them, a verbal request is enough. What do you reply?",
+   "choices": [
+    "Since the State is the owner, any officer may grant access at anyone's request",
+    "State ownership does not exclude the procedure: the competent authority authorizes access",
+    "Since the operator financed the well, only its agreement counts for any communication to third parties",
+    "Well results can never be communicated, whatever the conditions set"
+   ],
+   "explain": "State ownership does not mean free dissemination: access is authorized by the competent authority, within the framework of the contract. Officers are bound by secrecy (Art. 22), and refusing all communication forever is excessive since confidentiality is temporary.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10, 12 and 22"
+    }
+   ]
+  },
+  "min-donnees-020": {
+   "q": "A new block is created by regulation. Which sequence of information management is correct?",
+   "choices": [
+    "Wait for the first drilling before entering any information in the cadastre",
+    "Let the operator keep its own block record, with no register kept by the Ministry",
+    "Enter the block, coordinates and holder in the cadastre, then publish",
+    "Immediately publish all the block's technical data on the Ministry's website"
+   ],
+   "explain": "Article 15 provides for the entry of information on blocks and titles in the cadastre, published in the manner set by regulation. Technical data, for its part, remains protected by the confidentiality rules.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 15"
+    }
+   ]
+  },
+  "min-donnees-021": {
+   "q": "According to the figure, when does the operator submit its data to the Ministry, relative to its acquisition?",
+   "choices": [
+    "As the data is acquired",
+    "At the end of the contract only",
+    "Once a year, in bulk",
+    "On simple request from the administration"
+   ],
+   "explain": "Article 12 requires transmission as data is acquired. Waiting until the end of the contract or for the administration's request is contrary to this rule. (Figure: step 2 closely follows acquisition; the law prohibits waiting until the end of the contract (Article 12).)",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ],
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-022": {
+   "q": "What must the holder of an authorization provide, under Article 182 of Law No. 002/2019?",
+   "choices": [
+    "Only its annual financial statements, certified by an auditor",
+    "A copy of the personal bank details of its managers and employees",
+    "A quarterly report intended for the public only, with no transmission to the Ministry",
+    "A report on the status of its activities and the information required"
+   ],
+   "explain": "Article 182 refers to a report on the status of activities and any administrative, technical, economic and financial information. It is not limited to financial statements and does not cover personal data.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 182"
+    }
+   ]
+  },
+  "min-donnees-023": {
+   "q": "What sanction does Article 267 provide for failure to transmit data within the contract deadlines?",
+   "choices": [
+    "Immediate withdrawal of the petroleum title, without notice or prior formal notice",
+    "A penalty of 500,000 to 5,000,000 FCFA after formal notice of fifteen days",
+    "A fine of 50 million CFA francs per day of delay, from the first day",
+    "A simple verbal warning from the head of department, with no administrative follow-up or sanction"
+   ],
+   "explain": "Article 267 sets a penalty of 500,000 to 5,000,000 FCFA after formal notice of fifteen days, without prejudice to other sanctions in the contract. Withdrawal without notice or a daily fine does not appear in this article.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 267"
+    }
+   ]
+  },
+  "min-donnees-024": {
+   "q": "Which event requires the administration to be informed without delay?",
+   "choices": [
+    "The renewal of the cleaning and security contract for the site offices",
+    "The choice of colour and markings for the site vehicles used",
+    "An incident or accident likely to have an impact on activities",
+    "The publication of the group's annual report on its corporate website"
+   ],
+   "explain": "Article 241 requires that any disruption, incident or accident be reported without delay. The other events are unrelated to the safety or continuity of activities.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 241"
+    }
+   ]
+  },
+  "min-donnees-025": {
+   "q": "In the figure, step 2 has not been carried out: an operator has not submitted a well's logs by the deadline set in the contract. What do you do first?",
+   "choices": [
+    "Immediately apply the maximum penalty of 5,000,000 CFA francs provided for",
+    "Wait until the end of the contract to ask the operator to regularize everything",
+    "Ask the operator of the neighbouring block for the data to complete the file",
+    "Send a formal notice, a mandatory prerequisite to the penalty"
+   ],
+   "explain": "Article 267 makes the penalty conditional on a formal notice of fifteen days. Applying the maximum straight away ignores this step, and waiting or asking a third party regularizes nothing. (Figure: submission is step 2; delay is handled by formal notice before any penalty (Article 267).)",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 267"
+    }
+   ],
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-026": {
+   "q": "In the figure, a package has just been submitted to the Ministry (step 2) and is about to move to step 3. What is the first action of a rigorous officer?",
+   "choices": [
+    "Load the package directly into the database without having opened or read it",
+    "Record the receipt, then check compliance with the contract",
+    "Return the package to the operator if the cover letter is badly folded or crumpled",
+    "Forward the package to the legal department without having opened or examined it"
+   ],
+   "explain": "Recording fixes the submission date, which is useful in the event of a dispute over deadlines; the compliance check follows. Loading without checking archives errors; the other actions do not deal with the submission. (Figure: recording the receipt comes before the quality control of step 3.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-027": {
+   "q": "In the figure, the step 2 submission must include metadata. An operator transmits files without units, coordinate system or date. What do you decide?",
+   "choices": [
+    "Notify the anomaly and request the metadata within a set deadline",
+    "Archive the package as it is; the Ministry will find the units and coordinates later",
+    "Destroy the package without warning the operator, who will have to resend everything on its own",
+    "Fill in the metadata from memory, without asking the operator to confirm"
+   ],
+   "explain": "The package is incomplete: the operator must correct it. Archiving as is freezes an unusable package, destroying it is not a response, and guessing units risks introducing errors. (Figure: without metadata, the data is hard to use: the package does not pass step 3.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-028": {
+   "q": "An accident occurs at a facility on Friday evening. The operator informs the Ministry the following Wednesday. Which rule is disregarded?",
+   "choices": [
+    "The obligation to keep the originals in Gabon (Art. 225)",
+    "The prohibition on disclosing data to a third party (Art. 12)",
+    "The obligation to inform the administration without delay (Art. 241)",
+    "The obligation to supply a share of crude to the domestic market"
+   ],
+   "explain": "Article 241 requires information without delay. A delay of several days disregards it. The other obligations relate to retention, confidentiality and supply.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 241"
+    }
+   ]
+  },
+  "min-donnees-029": {
+   "q": "An operator argues that the contract sets no submission deadline and proposes to submit everything at the end of the exploration phase. Which analysis is the most accurate?",
+   "choices": [
+    "The operator is right: without a written deadline in the contract, no submission obligation exists",
+    "The operator is right if the exploration phase lasts less than two years in total",
+    "The operator is right provided it posts an equivalent bank guarantee",
+    "Article 12 requires continuous transmission, and the contract cannot derogate from it"
+   ],
+   "explain": "Any clause contrary to the law is void (Art. 42), and Article 12 requires continuous transmission. The contract's silence therefore does not erase the obligation, and neither the length of the phase nor a guarantee replaces it.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12 and 42"
+    }
+   ]
+  },
+  "min-donnees-030": {
+   "q": "You have to build a procedure for cross-checking production volumes. Which mechanism relies on the law?",
+   "choices": [
+    "Rely solely on the volumes declared by the operator in its monthly reports",
+    "Compare the declared volumes with those at the fiscal metering point",
+    "Use only the production forecasts of the approved development plan",
+    "Ask potential investors for their own estimate of the volumes produced"
+   ],
+   "explain": "Article 247 gives the Ministry control and supervision of the fiscal metering point, which allows cross-checking. Declarations alone, forecasts or investors' opinions do not constitute a control.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 247"
+    }
+   ]
+  },
+  "min-donnees-031": {
+   "q": "What is metadata?",
+   "choices": [
+    "Data deleted by mistake during a server maintenance operation",
+    "Four-dimensional seismic data, repeated at regular intervals",
+    "Information that describes data: origin, date, units, coordinates",
+    "Exclusively financial data, produced by the operator's accounting department"
+   ],
+   "explain": "Metadata describes the data and makes it usable. The other definitions confuse it with deletion, 4D seismic or accounting."
+  },
+  "min-donnees-032": {
+   "q": "Which of these dimensions is part of data quality?",
+   "choices": [
+    "Completeness",
+    "The colour of the medium",
+    "The size of the compressed file",
+    "The name of the officer who received it"
+   ],
+   "explain": "Completeness (nothing is missing) is a classic dimension of quality, along with accuracy, consistency, timeliness, uniqueness and traceability. The other options do not measure quality."
+  },
+  "min-donnees-033": {
+   "q": "Which format is conventional for well logs?",
+   "choices": [
+    "SEG-Y",
+    "LAS or DLIS",
+    "JPEG",
+    "MP3"
+   ],
+   "explain": "LAS and DLIS are the usual exchange formats for well logs. SEG-Y is intended for processed seismic; JPEG and MP3 are not suitable for well measurements."
+  },
+  "min-donnees-034": {
+   "q": "Why is a unique well identifier useful?",
+   "choices": [
+    "To increase the size of files",
+    "To remove the confidentiality of data",
+    "To replace quality controls",
+    "To avoid duplicates and link all the data of a single well"
+   ],
+   "explain": "A common identifier links logs, reports, cores and tests, and prevents two names from designating the same well. It settles neither confidentiality nor quality control."
+  },
+  "min-donnees-035": {
+   "q": "Of 200 files received, 12 are unreadable, 18 have no unit and 10 are duplicates (no file has two anomalies). What is the compliance rate?",
+   "choices": [
+    "80%",
+    "60%",
+    "90%",
+    "95%"
+   ],
+   "explain": "40 anomalies out of 200 files give 20% non-compliance, i.e. 80% compliance. The other values come from calculation errors (60%: double counting; 90% and 95%: anomalies underestimated)."
+  },
+  "min-donnees-036": {
+   "q": "At step 3 of the figure (quality control), a well log file shows depths from 3,000 to 3,300 with no unit. What is the best response?",
+   "choices": [
+    "Assume metres, since that is the legal unit of the international system",
+    "Ask the operator for the unit before loading the file",
+    "Assume feet, since the petroleum industry very often uses them",
+    "Load the file and add the unit later in a free-text comment"
+   ],
+   "explain": "No assumption is safe: 300 feet is about 91 m. The metadata must be obtained before loading. Loading first and completing later circulates ambiguous data. (Figure: the step 3 check covers units; metres or feet change the result by more than a factor of three.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-037": {
+   "q": "Two operators name the same well \"NZ-1\" and \"Nzé 1\". What is likely to happen and what should be done?",
+   "choices": [
+    "Nothing serious, because the database recognizes synonymous names on its own",
+    "A server crash, to be fixed by restarting all of the department's machines",
+    "A duplicate in the database; link both names to a unique identifier",
+    "An automatic penalty, of which the competent judge must be informed without delay"
+   ],
+   "explain": "Without a reference standard, the database treats two names as two wells. A unique identifier with an alias list solves the problem. A database does not recognize synonyms on its own, and this is neither a technical incident nor an offence."
+  },
+  "min-donnees-038": {
+   "q": "At step 3 of the figure, which simple check, on receipt of a seismic survey, detects a positioning error?",
+   "choices": [
+    "Count the number of pages of the acquisition report attached to the package",
+    "Compare the file size with that of a high-definition film",
+    "Check the spelling of the section titles of the attached report",
+    "Check that the coordinates fall within the awarded block"
+   ],
+   "explain": "Consistency between the coordinates and the block perimeter reveals errors in the reference system or unit. The other checks have no bearing on location. (Figure: the coordinates check is part of step 3.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-039": {
+   "q": "You head a department that receives data from six operators with different conventions. Which approach lasting improves quality?",
+   "choices": [
+    "Require a common reference standard (identifiers, coordinates, units) and monitor compliance",
+    "Correct each file received by hand, requiring nothing of the six operators, who keep their habits",
+    "Adopt the format of the country's largest operator and ignore those of the other five",
+    "Wait for a major incident to occur before finally addressing the quality issue"
+   ],
+   "explain": "A standard required at source, together with a compliance indicator, avoids endless correction. Manual correction does not scale, imposing a single operator's format is unfair, and waiting for an incident costs more."
+  },
+  "min-donnees-040": {
+   "q": "A consultancy offers to supply a data platform compliant with the OSDU standards and claims this relieves you of the need to establish a reference standard and data owners. What do you reply?",
+   "choices": [
+    "It is right: as long as it complies with the standards, a platform alone guarantees quality",
+    "A platform is only a tool: without a reference standard and owners, quality degrades",
+    "It is right for all types of data, except seismic, which is too voluminous",
+    "It is wrong, because the use of professional standards is prohibited in Gabon by law"
+   ],
+   "explain": "Standards and platforms facilitate exchange, but governance (owners, rules, controls) remains indispensable. It is false that a platform suffices, and professional standards are not prohibited; they may be imposed by contract."
+  },
+  "min-donnees-041": {
+   "q": "Under Article 225 of Law No. 002/2019, where does the contractor keep the originals of registers, account books and contracts?",
+   "choices": [
+    "At the head office of its parent company abroad",
+    "With its auditor, wherever that may be",
+    "In Gabon",
+    "In the country of its choice, according to its needs"
+   ],
+   "explain": "Article 225 requires the originals to be kept in Gabon, which allows the State to have them examined each year. The other options contradict this rule.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 225"
+    }
+   ]
+  },
+  "min-donnees-042": {
+   "q": "Step 4 of the figure cites the \"3-2-1\" backup. What does this rule mean?",
+   "choices": [
+    "Three copies, on two types of media, one of them off site",
+    "Three passwords, two officers and one server",
+    "Three backups a year, two a month and one a day",
+    "Three sites, two firewalls and one control room"
+   ],
+   "explain": "The 3-2-1 rule provides for redundancy and geographic separation. The other options misuse the numbers with no connection to backup. (Figure: it protects against the loss of the only copy, during step 4.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-043": {
+   "q": "Step 4 of the figure mentions the core store. Where are cores and thin sections correctly kept?",
+   "choices": [
+    "In an office corridor, as long as there is room",
+    "At the operator's premises only, with no inventory",
+    "In the open air, so that they dry out",
+    "In a core store, with controlled conditions and an up-to-date inventory"
+   ],
+   "explain": "These are irreplaceable physical data: temperature, humidity and traceability are required. The other solutions expose them to degradation or loss. (Figure: physical samples are not kept only on a server.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-044": {
+   "q": "Step 4 of the figure combines backup and long-term archiving. What is the difference between the two?",
+   "choices": [
+    "No difference: both words describe one and the same copy operation, at varying frequency",
+    "Backup: quick recovery after an incident; archiving: long-term retention of frozen data",
+    "Backup is reserved for paper documents, whereas archiving concerns only digital files",
+    "Backup is permanent whereas archiving is temporary, reviewable each year"
+   ],
+   "explain": "The two have different purposes: quick recovery on one side, lasting preservation on the other. The other definitions reverse or confuse the roles. (Figure: the two are distinct and complementary at step 4.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-045": {
+   "q": "The diagram of the 3-2-1 rule is displayed in the department, which holds only one copy of a block's 3D seismic, on an office disk. Which action is the most appropriate?",
+   "choices": [
+    "Buy a larger disk and keep the single copy with great care",
+    "Email the only copy to a colleague so that they keep it too",
+    "Create two more copies on other media, one of them off site",
+    "Do nothing as long as no incident has occurred on the office disk"
+   ],
+   "explain": "The data is irreplaceable and its loss would be very costly: the 3-2-1 rule applies. A single disk remains a point of failure, and sending by email is neither a backup nor secure.",
+   "imgAlt": "Diagram of the 3-2-1 backup rule: three copies (the original plus two backups), two types of media, one off-site copy kept in a different location."
+  },
+  "min-donnees-046": {
+   "q": "Backups have been made for five years on the same tapes, never read back. Which major risk must be addressed?",
+   "choices": [
+    "Media and drives may be unreadable: test a restoration, then migrate",
+    "No risk: well-stored magnetic tapes keep indefinitely, with no migration",
+    "A risk only if the tapes change colour or visibly warp",
+    "The risk that the law will one day prohibit backup on old magnetic media"
+   ],
+   "explain": "Media age and their drives disappear; only a test restoration proves a backup. The other options deny ageing or invent a prohibition."
+  },
+  "min-donnees-047": {
+   "q": "A manager sets \"maximum acceptable data loss: one working day\". What should they conclude?",
+   "choices": [
+    "Back up once a month",
+    "Back up at least every day",
+    "Back up only before audits",
+    "Delete old backups every evening"
+   ],
+   "explain": "The backup frequency must be shorter than the acceptable loss; here, daily at a minimum. Monthly or just before audits would allow far more than a day to be lost; deleting the history is dangerous."
+  },
+  "min-donnees-048": {
+   "q": "In the 3-2-1 diagram, the main site and the remote site are separate. Here, a flood threatens the room housing the server and the only offline copy. What weakness does this reveal?",
+   "choices": [
+    "A lack of firewalls",
+    "A file format defect",
+    "An absence of passwords",
+    "Copies in the same place: the sites must be separated"
+   ],
+   "explain": "Separating the sites protects against fire, flood or theft. Firewalls, formats and passwords address other risks.",
+   "imgAlt": "Diagram of the 3-2-1 backup rule: three copies (the original plus two backups), two types of media, one off-site copy kept in a different location."
+  },
+  "min-donnees-049": {
+   "q": "An operator proposes to host the originals of its contracts and supporting documents on a server abroad, with permanent access for the Ministry. Which response is the most rigorous?",
+   "choices": [
+    "Accept, because permanent access by the Ministry is equivalent to retention in the territory",
+    "Accept if the server is hosted in a European country known for its security",
+    "Refuse: Article 225 requires the originals to be kept in Gabon, not remotely",
+    "Accept if the operator pays the State a specific annual fee for this"
+   ],
+   "explain": "The law refers to the originals and the place: Gabon. Remote access is not equivalent to their presence in the territory, and neither a European location nor a fee changes the rule.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 225"
+    }
+   ]
+  },
+  "min-donnees-050": {
+   "q": "Your directorate has a limited budget. What do you protect first?",
+   "choices": [
+    "The department's commercial presentations, because they are the most consulted files",
+    "Irreplaceable data (field data, cores, originals), in three copies",
+    "All data equally, with a single copy of each to stay within budget",
+    "Only recent data, because old data no longer has any useful value"
+   ],
+   "explain": "Priority is set according to irreplaceability and the cost of reconstruction. Old data, such as past surveys, is often worth a great deal; a single copy of everything protects nothing."
+  },
+  "min-donnees-051": {
+   "q": "What does the \"release of confidentiality\" mean?",
+   "choices": [
+    "The permanent destruction of data that has reached the end of its retention period",
+    "The end of the period during which the data was reserved to the State and the contractor",
+    "The transfer of ownership of the data from the State to the operator that financed it",
+    "The immediate publication of all hydrocarbon contracts on the Ministry's website"
+   ],
+   "explain": "Confidentiality is temporary; at its end, the data may be made available to third parties. It entails neither destruction nor a change of owner."
+  },
+  "min-donnees-052": {
+   "q": "Step 6 of the figure mentions the data room. What is a data room?",
+   "choices": [
+    "A space where bidders consult data under conditions",
+    "A training room reserved for newly recruited officers of the Ministry",
+    "A core warehouse kept at ambient temperature, with no inventory",
+    "An office where archives that have reached the end of their retention are destroyed"
+   ],
+   "explain": "The data room organizes consultation by investors. The other definitions correspond to no use of the term. (Figure: it is the classic means of controlled access for bidders.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-053": {
+   "q": "In the figure, confidentiality (step 5) precedes controlled access (step 6). Who gives the agreement to disclose data to a third party, under Article 12 of Law No. 002/2019?",
+   "choices": [
+    "The operator alone",
+    "The subcontractor that acquired the data",
+    "The requesting third party",
+    "The competent authority"
+   ],
+   "explain": "Article 12 requires the prior agreement of the competent authority, that is, the Minister in charge of Hydrocarbons (Art. 9). Neither the operator alone, nor the subcontractor, nor the requester may dispense with it. (Figure: the agreement comes before any disclosure.)",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 9 and 12"
+    }
+   ],
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-054": {
+   "q": "At step 5, the figure indicates a confidentiality period \"set in the contract (to be confirmed)\". Does Law No. 002/2019 set, in the articles reviewed here, a single period for all data?",
+   "choices": [
+    "Yes, a uniform ten-year period applies to all petroleum data",
+    "Yes, six months only for seismic, with no limit for other data",
+    "No: durations are matters for contracts and regulations, to be confirmed",
+    "Yes, an unlimited duration, valid for all petroleum data in the country"
+   ],
+   "explain": "Article 12 sets out the prior agreement; durations are to be sought in the contract concerned and in the regulations. Stating a duration from memory would risk an error. (Figure: hence the \"to be confirmed\" note: never state a duration from memory.)",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ],
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-055": {
+   "q": "A bidder in a consultation asks to take away the complete seismic data on a disk. What do you do?",
+   "choices": [
+    "Accept, because an official bidder in the consultation is entitled to all the files",
+    "Refuse removal, offer consultation under a confidentiality agreement",
+    "Accept if the bidder pays the price asked in cash to the department concerned",
+    "Accept if a colleague in the department gives verbal agreement, with no written record"
+   ],
+   "explain": "The competent authority decides the access conditions; the data room makes it possible to trace consultations. Bidder status, a cash payment or a verbal agreement do not replace a procedure."
+  },
+  "min-donnees-056": {
+   "q": "Which measure ensures equal treatment among the bidders in a consultation?",
+   "choices": [
+    "Same data package and same access deadlines for all",
+    "Give more data to the bidder who pays earliest",
+    "Reserve the data for the national operator alone",
+    "Let each bidder negotiate its own package"
+   ],
+   "explain": "Equality requires an identical package and identical conditions. The other practices create unjustified advantages."
+  },
+  "min-donnees-057": {
+   "q": "A bidder complains that it can only consult the data, without being able to copy it. What do you reply?",
+   "choices": [
+    "Copying is an absolute right of any selected bidder, whatever the rules",
+    "The data cannot be consulted at all: the room serves only to archive it",
+    "The rules apply to national bidders but may be ignored by foreign ones",
+    "Copying is controlled to protect this data; consultation follows the rules"
+   ],
+   "explain": "The rules protect the State's asset while allowing evaluation. Free copying is not a right; consultation is precisely the purpose of the room; the rules apply to everyone."
+  },
+  "min-donnees-058": {
+   "q": "In the figure, step 6 provides for a signed agreement before access. Which document must be signed before a bidder's access to the data room?",
+   "choices": [
+    "A contract for the sale of the data",
+    "A drilling permit",
+    "A confidentiality agreement",
+    "A rent receipt"
+   ],
+   "explain": "The confidentiality agreement commits the bidder not to disclose what it consults. The other documents have no connection with access. (Figure: the confidentiality agreement comes before access is opened.)",
+   "imgAlt": "Life cycle of petroleum data in six steps: 1 acquisition (seismic, wells, production); 2 submission to the Ministry as data is acquired, with metadata and transmittal note; 3 quality control (readable and complete file, units, coordinates, identifiers); 4 retention (3-2-1 backup, archiving, core store); 5 confidentiality, period set in the contract to be confirmed; 6 controlled access in a data room; then new work produces new data."
+  },
+  "min-donnees-059": {
+   "q": "An investor claims that, since the current operator's contract is almost ten years old, confidentiality is \"necessarily released\" and demands immediate access to everything. How do you react?",
+   "choices": [
+    "Give access to all the data, because ten years is enough everywhere to release confidentiality",
+    "Check the period for each item of data in the contract, then refer to the competent authority",
+    "Refuse permanently, because confidentiality is perpetual for all petroleum data",
+    "Ask the investor to set the applicable confidentiality period itself for its request"
+   ],
+   "explain": "Durations vary by data and by contract; the law requires the agreement of the competent authority (Art. 12). An assumed period does not remove the need to check, and perpetual confidentiality would be contrary to the logic of release.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ]
+  },
+  "min-donnees-060": {
+   "q": "During a consultation, an employee of a bidder copies files onto a personal USB drive. Which management response is the most complete?",
+   "choices": [
+    "Suspend access, record the incident, remind of the commitments and alert",
+    "Do nothing so as not to offend the bidder and to preserve the commercial relationship",
+    "Delete the access log to avoid a scandal and close the matter without follow-up",
+    "Allow the same copying to the other bidders, to guarantee equal treatment"
+   ],
+   "explain": "Traceability and a rapid reaction protect the data; management decides on the follow-up. Ignoring the matter or deleting the trace aggravates the fault, and extending copying to everyone destroys the value of confidentiality."
+  },
+  "min-donnees-061": {
+   "q": "What are the three criteria of information security?",
+   "choices": [
+    "Speed, colour, volume",
+    "Price, deadline, brand",
+    "Location, size, name",
+    "Confidentiality, integrity, availability"
+   ],
+   "explain": "Confidentiality (restricted access), integrity (non-alteration) and availability (access when needed) form the basis. The other series are not security criteria."
+  },
+  "min-donnees-062": {
+   "q": "What is phishing?",
+   "choices": [
+    "An automatic backup method for seismic data at a remote site",
+    "A message imitating a trusted sender to steal credentials",
+    "A file format specific to well logs and their curves",
+    "A horizontal drilling technique used in low-permeability reservoirs"
+   ],
+   "explain": "Phishing aims to deceive the user. The other options are not attacks."
+  },
+  "min-donnees-063": {
+   "q": "What does the principle of least privilege provide?",
+   "choices": [
+    "Each officer has only the rights strictly necessary for their duties",
+    "New officers receive all rights",
+    "A shared account is used across the department",
+    "Rights are never withdrawn"
+   ],
+   "explain": "Limiting rights reduces the damage from an error or an intrusion. The other three practices increase the risk."
+  },
+  "min-donnees-064": {
+   "q": "Which Gabonese law deals with the protection of personal data?",
+   "choices": [
+    "Law No. 002/2019 on hydrocarbons, alone",
+    "Law No. 001/2011 of 25 September 2011, as amended by Law No. 025/2023",
+    "The finance law of the current year",
+    "Law No. 025/2023 only, because it repealed every other law"
+   ],
+   "explain": "Law No. 001/2011 establishes the regime, and Law No. 025/2023 amends it. The hydrocarbons law does not deal with personal data, and the 2023 law amends the 2011 law without replacing it, according to its title.",
+   "refs": [
+    {
+     "doc": "Law No. 001/2011 of 25 September 2011 on the protection of personal data, as amended by Law No. 025/2023",
+     "art": "title"
+    }
+   ]
+  },
+  "min-donnees-065": {
+   "q": "An officer receives an \"urgent\" email from a supposed operator asking for the list of blocks with their data. What is the right reflex?",
+   "choices": [
+    "Do not reply, verify the sender through another channel and report it",
+    "Reply quickly to show diligence and the quality of service rendered",
+    "Forward the message to all colleagues in the department to gather their views",
+    "Open the attachment to check for oneself whether it is dangerous"
+   ],
+   "explain": "A pressing message demanding data is a sign of phishing. Speed, mass forwarding or opening the attachment aggravate the risk."
+  },
+  "min-donnees-066": {
+   "q": "An officer leaves the department for another ministry. What must be done for security?",
+   "choices": [
+    "Leave their rights active, just in case",
+    "Let them keep their password to help out",
+    "Delete their account six months later",
+    "Withdraw or adjust their access rights as soon as they leave"
+   ],
+   "explain": "Forgotten rights are a frequent entry point. Withdrawal or adjustment must be immediate, not deferred."
+  },
+  "min-donnees-067": {
+   "q": "Ransomware encrypts the server's files. Which protection would have limited the damage?",
+   "choices": [
+    "A plainer desktop wallpaper",
+    "A password shared by the whole department",
+    "A backup disconnected from the network and tested",
+    "A backup stored on the same server"
+   ],
+   "explain": "An off-network copy escapes encryption; it must be tested. A backup on the same server will be encrypted too; the other measures have no effect."
+  },
+  "min-donnees-068": {
+   "q": "What should an officer do if they think they have clicked on a fraudulent link?",
+   "choices": [
+    "Restart the workstation and tell no one in the department",
+    "Disconnect the workstation from the network and immediately notify the IT manager",
+    "Try to repair the workstation alone overnight, without telling management",
+    "Wait a few days to see whether anything abnormal happens on the workstation"
+   ],
+   "explain": "Speed of alert limits propagation. Keeping quiet, repairing alone or waiting lets the attack continue."
+  },
+  "min-donnees-069": {
+   "q": "You are recording the contact details of bidders in a consultation. Which personal data protection principle must be respected?",
+   "choices": [
+    "Collect only what is necessary, for a specific purpose, with a limited retention period",
+    "Collect as much information as possible, in case it is useful one day",
+    "Keep all personal data indefinitely, even if it is of no use to the department",
+    "Publish the full list of bidders on the Ministry's website for transparency"
+   ],
+   "explain": "Purpose, minimization and limited retention are the basic principles of personal data protection; the precise procedures should be checked in the current text. Collecting or keeping without limit, or publishing, disregards them.",
+   "refs": [
+    {
+     "doc": "Law No. 001/2011 of 25 September 2011 on the protection of personal data, as amended by Law No. 025/2023",
+     "art": "general principles"
+    }
+   ]
+  },
+  "min-donnees-070": {
+   "q": "The Ministry wants to allow bidders to consult data remotely. Which security arrangement is the most complete?",
+   "choices": [
+    "A single password distributed to all bidders, changed every year",
+    "Open access over the Internet, protected only by a previously signed agreement",
+    "Sending the data by unencrypted email to each bidder that asks for it",
+    "Named accounts with a second factor, limited rights, encryption and a log"
+   ],
+   "explain": "The combination of strong identification, least privilege, encryption and traceability protects confidentiality and integrity. A shared password removes accountability; the agreement alone provides no technical protection; unencrypted email exposes the data."
+  },
+  "min-donnees-071": {
+   "q": "After an incident, you find that production data was modified without a trace. Which corrective measure is the most relevant?",
+   "choices": [
+    "Delete the old logs to free up space on the server and gain speed",
+    "Give everyone write rights so as to correct the altered data faster",
+    "Log accesses, limit write rights and restore a clean backup",
+    "Change nothing, since the error is already made and will probably not recur"
+   ],
+   "explain": "Traceability and limiting rights protect integrity, and restoration brings back the clean data. The other answers worsen the situation or give up on correcting it."
+  }
+ }
+}

@@ -1,0 +1,460 @@
+{
+ "themes": {
+  "Chaîne de bout en bout et transport": "End-to-end chain and transport",
+  "Entreposage et stocks": "Warehousing and inventory",
+  "Prévisions et planification": "Forecasting and planning",
+  "Coûts et indicateurs": "Costs and KPIs"
+ },
+ "modules": {
+  "m1": {
+   "title": "The end-to-end chain: from supplier to customer via Owendo",
+   "body": "The logistics manager runs an **end-to-end flow**: supplier order, production, sea transport, **port clearance** (unloading, container yard, customs clearance), inland transport, warehousing and delivery to the customer. For a Gabonese importer, most containerized goods pass through the port of Owendo, near Libreville; Port-Gentil plays an important role for oil and gas activity. Each link adds **lead time**, **cost** and **risk**.\n\nThe **total lead time** is the sum of the lead times of each step. Example: 10 days of production, 28 of sea transport, 6 of port clearance and customs, 2 by road and 1 for receipt add up to 47 days. The longest link is not always the one you can improve: port clearance is often the most compressible, thanks to anticipation.\n\nSome benchmarks:\n- a 20-foot **container** equals 1 **TEU** and a 40-foot container equals 2 TEU;\n- **FCL**: a full container for a single shipper; **LCL**: consolidation of several shippers, useful for small volumes but slower because of deconsolidation;\n- the **bill of lading** is the receipt, the proof of the contract of carriage and the document of title to the goods;\n- **demurrage** is charged by the shipping line when the container is not returned within the free time;\n- the licensed **freight forwarder** prepares the customs declaration and coordinates operations.\n\nThe choice of **mode** depends on urgency, weight and value: economy mode for large planned volumes, express for a critical part.\n\n**In the field**\n- Send the documents to the freight forwarder before the vessel arrives.\n- Track each container with its free-time expiry date.\n- Map the complete chain before trying to optimize a single link.",
+   "keyPoints": [
+    "The total end-to-end lead time is the sum of the lead times of all links, from supplier to delivery",
+    "Anticipating documents and declaration shortens port clearance and avoids demurrage",
+    "The choice of transport mode balances urgency, volume, value and the cost of a stoppage"
+   ],
+   "imgAlt": "Container terminal of a port"
+  },
+  "m2": {
+   "title": "Warehousing and inventory management",
+   "body": "**Inventory** protects against supply and demand uncertainty, but it ties up capital and generates costs (rent, insurance, handling, obsolescence). The goal is to balance **service level** and **holding cost**.\n\n**ABC classification**: class **A** groups few items that account for most of the value (close monitoring, fine forecasting, frequent counts); class **C** groups many low-value items (simplified management). Also classify items by **criticality**: an inexpensive part can shut down an operation.\n\nBasic formulas:\n- simple **safety stock** = daily consumption x maximum acceptable delay;\n- **reorder point** = consumption during the replenishment lead time + safety stock;\n- **Economic Order Quantity (Wilson formula)**: Q = square root of (2 x D x Co / Ch), where D is annual demand, Co is the ordering cost and Ch is the annual holding cost of one unit;\n- **turnover** = annual consumption / average inventory; **days of cover** = 360 / turnover, in days.\n\nIn the **warehouse**, the **FIFO** rule issues the oldest first; **FEFO** issues first whatever expires first. At **receipt**, you check quantity, condition and references, and you write **specific reservations** before signing the delivery note.\n\n**Cycle counting** counts a fraction of the items each week, more often for class A, without stopping operations. In case of a **discrepancy**, you recount, look for the cause, document it, then adjust after approval by a manager.\n\n**In the field**\n- Recalculate the reorder point and safety stock when the supplier lead time changes.\n- Never sign a receipt without noting visible anomalies.\n- A discrepancy is understood before it is adjusted.",
+   "keyPoints": [
+    "Safety stock and reorder point are recalculated when lead time or consumption changes",
+    "Turnover = annual consumption / average inventory; days of cover = 360 / turnover",
+    "Receipt with specific reservations, FIFO or FEFO, cycle counting and documented handling of discrepancies"
+   ],
+   "imgAlt": "Warehouse with shelving racks"
+  },
+  "m3": {
+   "title": "Demand forecasting and planning",
+   "body": "A **forecast** is an estimate of future demand; it is never exact. Its role is to reduce uncertainty in order to size inventory, transport and warehousing capacity. A good forecast comes with an **error measurement**, otherwise you cannot tell whether it is improving.\n\nSimple methods:\n- **moving average**: the average of the last n periods. With 90, 110 and 100 over three months, the forecast for the following month is 100;\n- **exponential smoothing**: next forecast = a x actual + (1 - a) x previous forecast, where a is a coefficient between 0 and 1;\n- accounting for **trend** and **seasonality**: an annual average hides peaks and troughs.\n\n**Forecast error** is measured by the gap between forecast and actual. A **bias** appears when the error always goes in the same direction: forecasting too high creates overstocks, forecasting too low creates stockouts.\n\nFor **imported** items, the long lead time requires forecasting further ahead. If the lead time increases, the horizon, the reorder point and the safety stock must be reviewed.\n\n**Net requirement** = gross requirement - available stock - open orders + desired safety stock.\n\nThe **S&OP** (sales and operations planning) process brings together sales, purchasing, logistics and finance to align forecast demand, capacity and supply in a single plan, reviewed regularly. For projects or worksites, the **project schedule** and confirmed needs are worth more than history alone.\n\n**In the field**\n- Measure the error of your forecasts every month.\n- Cross-check history with information from the field teams.\n- Review inventory and orders as soon as a lead time changes.",
+   "keyPoints": [
+    "A forecast is always uncertain: measure its error and correct biases",
+    "Moving average, exponential smoothing, trend and seasonality are basic tools",
+    "S&OP aligns demand, capacity and supply; the project schedule complements history"
+   ],
+   "imgAlt": "Business meeting around a table"
+  },
+  "m4": {
+   "title": "Logistics costs and performance indicators",
+   "body": "**Logistics cost** includes transport, warehousing, handling, the holding cost of inventory (tied-up capital, insurance, obsolescence) and administrative expenses. The classic trap is to optimize only one cost item: reducing transport by ordering in large volumes increases inventory, and therefore holding cost.\n\nCalculation examples:\n- **holding cost** = average inventory x annual holding rate: 50,000,000 FCFA x 20% = 10,000,000 FCFA;\n- **cost per TEU** = transport and handling costs / number of TEU: 12,000,000 FCFA for 400 TEU gives 30,000 FCFA per TEU;\n- **demurrage** = days beyond free time x number of containers x daily rate (textbook assumption).\n\nThe trade-off is made on **total cost**: a more expensive fast transport can be the best choice if the cost of a production stoppage exceeds the savings from the slow mode.\n\n**Indicators** (KPIs) must be few, defined, measurable and tracked over time:\n- **service level**: order lines delivered complete and on time / order lines ordered;\n- **OTIF** (on time, in full): deliveries that are on time and complete;\n- inventory **turnover** and **days of cover**;\n- **inventory accuracy**;\n- port **clearance time** and **cost per unit transported**.\n\nA cost indicator alone can push toward savings that degrade service; a balanced dashboard cross-checks **service, lead times, inventory and costs**. Each indicator has an **owner**, a **frequency** and an associated action in case of drift.\n\n**In the field**\n- Define each indicator in writing before tracking it.\n- Always compare cost and service level.\n- Link each drift to an action and to a person.",
+   "keyPoints": [
+    "Logistics cost is reasoned in total cost: transport, storage, handling, holding, administration",
+    "Service level, OTIF, turnover, inventory accuracy and cost per TEU form a core set of indicators",
+    "A cost indicator alone can hide a degradation of service; the dashboard must be balanced"
+   ],
+   "imgAlt": "Crane performing a lifting operation"
+  }
+ },
+ "questions": {
+  "port-resp-logistique-001": {
+   "q": "Which sequence correctly describes an import chain by container up to the customer?",
+   "choices": [
+    "Delivery to the customer, warehouse, customs, vessel",
+    "Supplier order, sea transport, port clearance and customs clearance, inland transport, warehouse, delivery",
+    "Customs, order, warehouse, vessel",
+    "Warehouse, vessel, order, delivery to the customer"
+   ],
+   "explain": "The end-to-end chain follows the direction of the flow: order, sea transport, port clearance and customs, inland transport, warehousing, then delivery."
+  },
+  "port-resp-logistique-002": {
+   "q": "A vessel unloads 150 40-foot containers and 100 20-foot containers at Owendo. How many TEU does this represent?",
+   "choices": [
+    "250 TEU",
+    "300 TEU",
+    "400 TEU",
+    "500 TEU"
+   ],
+   "explain": "A 40-foot container equals 2 TEU and a 20-foot container equals 1 TEU: 150 x 2 + 100 x 1 = 400 TEU.",
+   "imgAlt": "Containers stacked in a port terminal"
+  },
+  "port-resp-logistique-003": {
+   "q": "A full container is not returned within the agreed free time. What does the shipping line then charge?",
+   "choices": [
+    "Demurrage",
+    "Additional customs duties",
+    "A cargo insurance premium",
+    "A certificate-of-origin tax"
+   ],
+   "explain": "Demurrage is charged by the shipping line for each day of delay beyond the free time. Customs duties fall under the customs administration."
+  },
+  "port-resp-logistique-004": {
+   "q": "Trucks wait several hours at the port gate because the import documents arrive late. Which action addresses the problem at its source?",
+   "choices": [
+    "Buy more trucks",
+    "Rent a second warehouse",
+    "Negotiate a lower transport rate",
+    "Send the documents to the freight forwarder before the vessel arrives so the declaration can be prepared"
+   ],
+   "explain": "The delay comes from information: anticipating the documents makes it possible to prepare customs clearance before arrival. More trucks or warehouses do not fix the cause.",
+   "imgAlt": "Container terminal of a port, container storage area"
+  },
+  "port-resp-logistique-005": {
+   "q": "You must move 18 tonnes of non-urgent products to an inland site, and a 3 kg part on which a halted production depends. Which choice is consistent?",
+   "choices": [
+    "Air freight for the 18 tonnes, road for the part",
+    "Economy mode for the 18 tonnes, express for the critical part",
+    "Express for both without exception",
+    "Wait for the next vessel for both"
+   ],
+   "explain": "The mode is chosen according to urgency, weight and the cost of a stoppage: economy for the large planned volume, express for the critical, light part."
+  },
+  "port-resp-logistique-006": {
+   "q": "Why is the original bill of lading a central document for collecting goods transported by sea?",
+   "choices": [
+    "It is the document of title to the goods, in addition to being a receipt and the proof of the contract of carriage",
+    "It replaces the commercial invoice",
+    "It sets the amount of customs duties",
+    "It serves only as an internal delivery note for the store"
+   ],
+   "explain": "The bill of lading combines three roles: receipt for goods, proof of the contract of carriage and document of title to the goods."
+  },
+  "port-resp-logistique-007": {
+   "q": "What is the main role of a licensed freight forwarder or customs broker for an importer?",
+   "choices": [
+    "Set customs duty rates",
+    "Operate the terminal cranes",
+    "Arrange the clearance of the goods and prepare the customs declaration on behalf of the importer",
+    "Ensure the navigational safety of the vessel"
+   ],
+   "explain": "The forwarder acts on behalf of the importer: it prepares the detailed declaration and coordinates clearance operations. Rates are set by regulation, not by the forwarder."
+  },
+  "port-resp-logistique-008": {
+   "q": "Production 10 days, sea transport 28 days, port clearance and customs 6 days, road transport 2 days, warehouse receipt 1 day. What is the total end-to-end lead time?",
+   "choices": [
+    "37 days",
+    "41 days",
+    "45 days",
+    "47 days"
+   ],
+   "explain": "The total lead time is the sum of all links: 10 + 28 + 6 + 2 + 1 = 47 days. Forgetting production would give 37 days."
+  },
+  "port-resp-logistique-009": {
+   "q": "An importer receives only 6 m3 of goods; a 20-foot container would be almost empty. Which option is generally the most economical?",
+   "choices": [
+    "A full 40-foot container for greater peace of mind",
+    "LCL consolidation with other shippers, accepting a deconsolidation delay",
+    "Systematic air freight",
+    "Two 20-foot containers"
+   ],
+   "explain": "For small volumes, LCL avoids paying for an almost empty container, at the price of a longer deconsolidation delay. To be checked with a comparative quotation.",
+   "imgAlt": "Containers of different sizes in a port"
+  },
+  "port-resp-logistique-010": {
+   "q": "Which practice most effectively limits demurrage on a regular flow of containers?",
+   "choices": [
+    "Track each container with its free-time expiry date and trigger an alert before the deadline",
+    "Wait for the shipping line's invoice before reacting",
+    "Leave containers at the port as long as possible",
+    "Delay sending the documents to the freight forwarder"
+   ],
+   "explain": "Demurrage accrues every day beyond the free time: tracking with an alert makes it possible to act before the deadline is exceeded, rather than discovering it on the invoice."
+  },
+  "port-resp-logistique-011": {
+   "q": "Consumption is 30 units per day and the supplier may be up to 4 days late. What is the simple safety stock?",
+   "choices": [
+    "90 units",
+    "100 units",
+    "120 units",
+    "150 units"
+   ],
+   "explain": "Simple safety stock = daily consumption x maximum acceptable delay = 30 x 4 = 120 units."
+  },
+  "port-resp-logistique-012": {
+   "q": "Which management rule consists of issuing first the items that entered the store first?",
+   "choices": [
+    "ABC",
+    "LIFO",
+    "Wilson",
+    "FIFO"
+   ],
+   "explain": "FIFO (first in, first out) issues first the items that entered first. ABC is a classification, Wilson an order quantity formula."
+  },
+  "port-resp-logistique-013": {
+   "q": "Consumption of 25 units per day, replenishment lead time of 12 days, safety stock of 80 units. At what stock level is the order placed?",
+   "choices": [
+    "300 units",
+    "380 units",
+    "420 units",
+    "480 units"
+   ],
+   "explain": "Reorder point = consumption during the lead time + safety stock = 25 x 12 + 80 = 380 units. 300 forgets the safety stock."
+  },
+  "port-resp-logistique-014": {
+   "q": "Annual consumption of 3,600,000 FCFA for an average inventory of 600,000 FCFA. What is the days of cover, on a 360-day basis?",
+   "choices": [
+    "60 days",
+    "30 days",
+    "90 days",
+    "120 days"
+   ],
+   "explain": "Turnover = 3,600,000 / 600,000 = 6 per year; days of cover = 360 / 6 = 60 days."
+  },
+  "port-resp-logistique-015": {
+   "q": "In an ABC analysis, how are class A items generally treated?",
+   "choices": [
+    "Simplified management with a single annual order",
+    "No particular monitoring",
+    "Close monitoring, fine forecasting and frequent counts",
+    "Removal from the catalog"
+   ],
+   "explain": "Class A concentrates most of the value in few items: it justifies the closest attention. Simplified management is better suited to class C.",
+   "imgAlt": "Shelving racks of a storage warehouse"
+  },
+  "port-resp-logistique-016": {
+   "q": "What is the main advantage of cycle counting over a single annual inventory count?",
+   "choices": [
+    "It eliminates any need for counting",
+    "It detects discrepancies earlier without stopping store operations",
+    "It means class A items never have to be counted",
+    "It replaces the recording of receipts and issues"
+   ],
+   "explain": "Cycle counting counts a fraction of the items each week: discrepancies are spotted sooner and the store keeps operating."
+  },
+  "port-resp-logistique-017": {
+   "q": "Annual demand of 7,200 units, ordering cost of 100 FCFA per order, annual holding cost of 4 FCFA per unit. What is the Economic Order Quantity (Wilson)?",
+   "choices": [
+    "300 units",
+    "450 units",
+    "540 units",
+    "600 units"
+   ],
+   "explain": "Q = square root of (2 x 7,200 x 100 / 4) = square root of 360,000 = 600 units."
+  },
+  "port-resp-logistique-018": {
+   "q": "The count shows 228 units physically against 240 in book inventory. Which approach is correct?",
+   "choices": [
+    "Recount, look for the cause, document it, then adjust after approval by a manager",
+    "Immediately adjust the book inventory to equal the physical count",
+    "Ignore the discrepancy because it looks small",
+    "Automatically increase the safety stock"
+   ],
+   "explain": "A discrepancy is recounted and explained before any adjustment; the adjustment is documented and approved to avoid hiding errors or losses."
+  },
+  "port-resp-logistique-019": {
+   "q": "Out of 200 locations counted, 188 match the recorded stock. What is the inventory accuracy?",
+   "choices": [
+    "88%",
+    "92%",
+    "94%",
+    "96%"
+   ],
+   "explain": "Accuracy = matching locations / locations counted = 188 / 200 = 94%."
+  },
+  "port-resp-logistique-020": {
+   "q": "At receipt, 3 pallets out of 20 arrive wet, but the delivery note is signed without any remark. What is the main risk?",
+   "choices": [
+    "None: the carrier will automatically reimburse",
+    "A fine from customs",
+    "A blocking of the vessel at the port",
+    "A weakened claim for lack of specific reservations written before signing"
+   ],
+   "explain": "Specific reservations must appear on the note before signing. Without them, it becomes difficult to prove that the damage occurred during transport.",
+   "imgAlt": "Pallets stored in a warehouse"
+  },
+  "port-resp-logistique-021": {
+   "q": "Why must a demand forecast always be accompanied by a measurement of its error?",
+   "choices": [
+    "Because future demand is uncertain and a forecast is never perfectly accurate",
+    "Because all management software is faulty",
+    "Because customs requires it",
+    "Because inventory is free"
+   ],
+   "explain": "Measuring the error makes it possible to know whether the method is improving and to size safety margins against uncertainty."
+  },
+  "port-resp-logistique-022": {
+   "q": "Sales for the last three months are 90, 110 and 100 units. What is the forecast for the following month using a 3-month moving average?",
+   "choices": [
+    "90 units",
+    "100 units",
+    "110 units",
+    "120 units"
+   ],
+   "explain": "Moving average = (90 + 110 + 100) / 3 = 100 units."
+  },
+  "port-resp-logistique-023": {
+   "q": "You had forecast 400 units and actual demand was 500. What is the absolute error expressed as a percentage of actual demand?",
+   "choices": [
+    "10%",
+    "15%",
+    "25%",
+    "20%"
+   ],
+   "explain": "Absolute error = 100; relative to actual demand of 500, this gives 20%. Dividing by 400 would give 25%, which changes the comparison base."
+  },
+  "port-resp-logistique-024": {
+   "q": "What phenomenon does a simple annual average of demand risk hiding?",
+   "choices": [
+    "The exchange rate",
+    "Supplier quality",
+    "Seasonal variations, with their peaks and troughs",
+    "The weight of containers"
+   ],
+   "explain": "An average smooths the whole year: it hides periods of high and low demand, which must be anticipated for inventory and transport."
+  },
+  "port-resp-logistique-025": {
+   "q": "Using exponential smoothing with a = 0.2, the previous forecast is 100 and actual demand is 120. What is the new forecast?",
+   "choices": [
+    "104",
+    "106",
+    "110",
+    "116"
+   ],
+   "explain": "New forecast = 0.2 x 120 + 0.8 x 100 = 24 + 80 = 104."
+  },
+  "port-resp-logistique-026": {
+   "q": "What is the purpose of a sales and operations planning (S&OP) meeting?",
+   "choices": [
+    "Negotiate staff salaries",
+    "Choose the color of containers",
+    "Check customs declarations",
+    "Align forecast demand, capacity and supply in a common plan"
+   ],
+   "explain": "S&OP brings together sales, purchasing, logistics and finance to build a single plan and review it regularly."
+  },
+  "port-resp-logistique-027": {
+   "q": "Your forecasts have been systematically higher than actual demand for several months. Which consequence is most likely?",
+   "choices": [
+    "Repeated stockouts",
+    "Overstocks and increased holding cost",
+    "A drop in demurrage",
+    "A better service level with no additional cost"
+   ],
+   "explain": "An upward bias leads to ordering too much: inventory swells, and tied-up capital and holding costs increase."
+  },
+  "port-resp-logistique-028": {
+   "q": "The lead time of an imported item goes from 30 to 50 days. What should be reviewed first?",
+   "choices": [
+    "Nothing, the forecast remains valid as it is",
+    "Only the selling price",
+    "The forecast horizon, the reorder point and the safety stock",
+    "The number of port cranes"
+   ],
+   "explain": "A longer lead time requires forecasting further ahead and raising the reorder point and safety stock to maintain the same service level."
+  },
+  "port-resp-logistique-029": {
+   "q": "Gross requirement of 800 units over 4 weeks, available stock of 300, open orders of 100, desired safety stock of 100. What is the net requirement?",
+   "choices": [
+    "500 units",
+    "600 units",
+    "700 units",
+    "800 units"
+   ],
+   "explain": "Net requirement = 800 - 300 - 100 + 100 = 500 units."
+  },
+  "port-resp-logistique-030": {
+   "q": "For parts intended for a lifting worksite, which source improves the forecast the most?",
+   "choices": [
+    "The historical average alone",
+    "The project schedule and the needs confirmed by the field teams",
+    "The day's price of a raw material",
+    "The number of port employees"
+   ],
+   "explain": "For project-driven demand, the schedule and confirmed needs are more reliable than history, which is often irregular.",
+   "imgAlt": "Crane performing a lifting operation on a worksite"
+  },
+  "port-resp-logistique-031": {
+   "q": "Which cost items make up the logistics cost of an importing company?",
+   "choices": [
+    "Only truck fuel",
+    "Only warehouse rent",
+    "Only administrative salaries",
+    "Transport, warehousing, handling, inventory holding and administrative expenses"
+   ],
+   "explain": "Logistics cost is a total cost: optimizing a single item can increase the others."
+  },
+  "port-resp-logistique-032": {
+   "q": "Out of 200 order lines, 190 are delivered complete and on time. What is the service level?",
+   "choices": [
+    "95%",
+    "90%",
+    "92%",
+    "98%"
+   ],
+   "explain": "Service level = order lines delivered complete and on time / order lines ordered = 190 / 200 = 95%."
+  },
+  "port-resp-logistique-033": {
+   "q": "Average inventory is worth 50,000,000 FCFA and the annual holding rate is estimated at 20%. What is the annual holding cost?",
+   "choices": [
+    "2,500,000 FCFA",
+    "5,000,000 FCFA",
+    "10,000,000 FCFA",
+    "20,000,000 FCFA"
+   ],
+   "explain": "Holding cost = average inventory x annual rate = 50,000,000 x 0.20 = 10,000,000 FCFA."
+  },
+  "port-resp-logistique-034": {
+   "q": "Transport and handling costs for a quarter amount to 12,000,000 FCFA for 400 TEU. What is the cost per TEU?",
+   "choices": [
+    "24,000 FCFA",
+    "30,000 FCFA",
+    "36,000 FCFA",
+    "48,000 FCFA"
+   ],
+   "explain": "Cost per TEU = 12,000,000 / 400 = 30,000 FCFA.",
+   "imgAlt": "Containers waiting in a port terminal"
+  },
+  "port-resp-logistique-035": {
+   "q": "What does the OTIF (on time, in full) indicator measure?",
+   "choices": [
+    "Inventory turnover",
+    "The cost per container",
+    "The store's accident rate",
+    "The percentage of deliveries made on time and complete"
+   ],
+   "explain": "OTIF combines two criteria: the delivery arrives within the agreed time and with all the quantities ordered."
+  },
+  "port-resp-logistique-036": {
+   "q": "Air freight costs more than sea freight. In which case can it remain the best overall choice?",
+   "choices": [
+    "Never, sea freight is always cheaper in total",
+    "When the goods are heavy and not urgent",
+    "When the cost of a production stoppage exceeds the savings allowed by the slow mode",
+    "When the container is already full"
+   ],
+   "explain": "The trade-off is made on total cost: the extra cost of fast transport can be lower than the loss caused by an operational stoppage."
+  },
+  "port-resp-logistique-037": {
+   "q": "Ordering less often, but in larger quantities, has what probable effect on costs?",
+   "choices": [
+    "Lower ordering costs and higher holding cost",
+    "Both costs fall",
+    "Both costs rise",
+    "Elimination of the risk of stockout"
+   ],
+   "explain": "Fewer orders reduce ordering costs, but a higher average inventory increases holding cost. The Wilson formula seeks the compromise."
+  },
+  "port-resp-logistique-038": {
+   "q": "Which set of indicators gives the most balanced view of logistics performance?",
+   "choices": [
+    "Only the unit transport cost",
+    "Service (OTIF), lead times, inventory (turnover, accuracy) and costs",
+    "Only the number of trucks used",
+    "Only revenue"
+   ],
+   "explain": "A balanced dashboard cross-checks service, lead times, inventory and costs to avoid improving one criterion at the expense of another.",
+   "imgAlt": "Team gathered to review a dashboard"
+  },
+  "port-resp-logistique-039": {
+   "q": "Theoretical example: free time of 7 days, rate of 50,000 FCFA per day per container, 4 containers returned after 10 days. What is the amount of demurrage?",
+   "choices": [
+    "200,000 FCFA",
+    "350,000 FCFA",
+    "500,000 FCFA",
+    "600,000 FCFA"
+   ],
+   "explain": "Days beyond free time: 10 - 7 = 3. Amount = 3 x 4 x 50,000 = 600,000 FCFA. Actual rates depend on the contract with the shipping line."
+  },
+  "port-resp-logistique-040": {
+   "q": "What is the trap of a cost indicator analyzed on its own?",
+   "choices": [
+    "It is always perfectly accurate",
+    "It replaces the measurement of service quality",
+    "It can encourage savings that degrade service, through stockouts or delays",
+    "It is prohibited by quality standards"
+   ],
+   "explain": "Without an associated service indicator, a cost reduction can hide delays or stockouts. Hence the value of a balanced dashboard."
+  }
+ }
+}

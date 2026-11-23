@@ -1,0 +1,842 @@
+{
+ "themes": {
+  "Menaces courantes": "Common threats",
+  "Mots de passe et authentification": "Passwords and authentication",
+  "Messagerie et téléphone": "Email and phone",
+  "Documents sensibles": "Sensitive documents",
+  "Travail à distance": "Remote work",
+  "Signalement et cadre gabonais": "Incident reporting and the Gabonese framework",
+  "Sauvegardes et continuité": "Backups and continuity"
+ },
+ "modules": {
+  "m1": {
+   "title": "Common threats: phishing, ransomware, impersonation, booby-trapped USB drives",
+   "body": "A ministry employee handles valuable information: production data, contracts, correspondence with operators, market information. This information is of interest to criminals (extortion, fraud) as well as to actors who want to know the State’s positions. In the vast majority of cases, the attack does not rely on technical wizardry but on **a person who clicks, opens or obeys**. Knowing the four most common threats is therefore the first line of defense.\n\n**Phishing** is a fraudulent message, sent by email, SMS or messaging app, that imitates a trusted sender (management, a bank, the Treasury, a supplier, the IT department) to push you into clicking a link, opening an attachment or entering a password on a fake page. The warning signs: artificial urgency (“your account will be closed today”), a sender address slightly different from the official address, unusual mistakes, a link whose real address (visible when you hover over it) does not match the announced site, a request for a password or code. A targeted variant, **spear phishing**, aims at a specific person using real information about them (the name of their manager, a file in progress).\n\n**Ransomware** encrypts the files on a workstation and on shared folders, then demands payment to restore them. It most often arrives through a booby-trapped attachment, a malicious link or a poorly protected remote access. Reflexes: immediately unplug the network cable or turn off Wi-Fi (without abruptly shutting down the machine if IT asks you to wait), notify the IT department without delay, never pay on your own initiative. Only **clean, offline backups** allow you to start over.\n\n**Identity impersonation** takes several forms: a fake transfer order from a supposed director (“CEO fraud”), a fake technician who calls to obtain your password, a fake supplier who changes their bank details. The countermeasure is **verification through a second channel**: call the person back on a known number, never the one provided in the suspicious message.\n\n**The booby-trapped USB drive** is found or handed to you (parking lot, trade show, a gift from a stranger) and infects the computer as soon as it is plugged in. It is never plugged into a ministry workstation. Drives of unknown origin are handed over to the IT department.\n\nExample (fictional case): an employee of the Directorate of Economic Affairs receives an “urgent” email from the supposed director asking to pay an invoice to new bank details. The writing style is correct, but the address has one letter too many. The employee calls the director on his usual number: it was a fraud. This simple call prevented a financial loss.\n\nPrinciple to remember: **stop, verify, report**. No blame is placed on an employee who reports a doubtful message, even if they have already clicked: it is silence that makes the damage worse. The detailed rules depend on the ministry’s security policy and the IT department’s instructions.",
+   "keyPoints": [
+    "Phishing plays on urgency and trust: check the real sender and the link before clicking.",
+    "Facing ransomware: isolate the workstation from the network, notify IT, do not pay on your own initiative.",
+    "Any unusual request (transfer, password, change of bank details) is verified through a known second channel.",
+    "An unknown USB drive is never plugged in: it is handed over to the IT department.",
+    "Quickly reporting a doubtful message, even after a click, limits the damage."
+   ],
+   "imgAlt": "Fictional phishing email with six numbered clues: a sender address unrelated to the organization, a threatening subject line (account closed in 1 hour), the “Dear user” greeting, language mistakes, a password request, a link whose real address on hover differs from the text. Below, four steps: receipt, click, fake login page, password entered."
+  },
+  "m2": {
+   "title": "Passwords and two-factor authentication",
+   "body": "The password remains the entry key to most systems: email, shared folders, management applications. A weak, reused or shared password opens the door to all the information its holder has access to. Yet attackers have tools that test millions of combinations per second and lists of passwords already stolen from other sites.\n\n**What makes a good password.** **Length** matters more than apparent complexity. A **passphrase** of at least 12 to 16 characters, made of several unrelated words, is more secure and easier to remember than “P@ssw0rd1”. To avoid: date of birth, the name of a relative, the name of the ministry, “123456”, keyboard sequences. The official guidelines of the ministry or the competent national agency take precedence over these general benchmarks.\n\n**Basic rules.**\n- A **unique** password per service: if one site is hacked, the others remain protected. Never reuse the work password for personal use.\n- **Never share it**, with a colleague, a superior, or a person claiming to be from IT: the real IT department does not need to know it.\n- Do not write it on paper stuck to the screen or under the keyboard. A **password manager** approved by the organization is preferable.\n- Change it immediately in case of doubt (a phishing message opened, a lost device, the departure of a colleague who knew a shared account).\n\n**Two-factor authentication (2FA)** adds to what you **know** (the password) a second element that you **have** (phone, code-generating app, physical key) or that you **are** (fingerprint). Even if the password is stolen, the attacker is blocked without the second factor. Codes from an app or a physical key are more secure than SMS codes, which can be hijacked (SIM swapping). A code received when you have not tried to log in is a warning signal: **do not share it with anyone** and change your password.\n\n**Notification fatigue.** Some attackers send dozens of approval requests until the user accepts out of weariness. A request you did not trigger is denied, then reported.\n\n**Shared accounts.** An account used by several employees makes it impossible to know who did what. Named accounts are preferable, with rights limited to what is needed (the **least privilege** principle).\n\nExample (fictional case): an inspector uses the same password for his work email and an online shopping site. This site is hacked; the attackers try the address and password on the ministry’s email. Only active 2FA prevents access.",
+   "keyPoints": [
+    "A long passphrase is better than a short, “complicated” password.",
+    "A unique password per service, never shared, including with the supposed IT technician.",
+    "2FA adds a second element (app, physical key) and blocks access if the password is stolen.",
+    "An approval request or a code that you did not trigger is denied and reported.",
+    "Named accounts and least privilege make it possible to know who did what."
+   ],
+   "imgAlt": "Two-factor authentication: the first factor is what you know (the password, here stolen by an attacker), the second is what you have or what you are; without the second factor, the attacker is blocked. At the bottom, a comparison of second factors: SMS code (less secure, can be hijacked by SIM swapping), authenticator app (more secure), physical key (more secure). An approval request that you did not trigger is denied and then reported."
+  },
+  "m3": {
+   "title": "Email and phone security",
+   "body": "Email and the mobile phone are the tools most used by employees, and therefore the most targeted. An email sent to the wrong person or a lost phone is enough to expose ministry information.\n\n**Work email.**\n- **Use the official address** for work exchanges. Sending ministry documents to a personal address (Gmail, Yahoo, etc.) takes the information out of the protected perimeter and leaves no trace; it should be avoided unless a rule says otherwise.\n- **Check the recipients** before sending: autocomplete sometimes suggests a namesake. Group mailings to external recipients are sent using **blind copy (Bcc)** so as not to disclose their addresses.\n- **Attachments**: open only those you are expecting. Unusual extensions (.exe, .js, .scr) or macros that you are asked to enable are warning signals. An office file that must be “unblocked” is suspect.\n- **Out-of-office auto-reply**: keep it sober (dates, replacement contact), without detailing a trip or any internal information.\n- **Automatic forwarding** to an external address: it is not set up without authorization. Attackers sometimes create a forwarding rule to discreetly read an employee’s mail; if you notice a rule that you did not create, report it.\n\n**Phone.**\n- Lock with a code or fingerprint, with a quick **automatic lock**; encryption enabled.\n- **Updates** of the system and applications as soon as they are offered: they fix known vulnerabilities.\n- Apps installed only from official stores; be wary of apps that request access unrelated to their purpose (microphone, contacts).\n- **Loss or theft**: immediately notify the IT department so that it can block access (remote lock or wipe), then report it to the carrier.\n- **Instant messaging** (WhatsApp, etc.): useful, but do not exchange classified documents or sensitive personal data on it unless this use is authorized. Verify the identity of a contact who changes number (“this is my new number, can you help me?”): this is a frequent fraud.\n- **Phishing by SMS** (“smishing”) and by phone call (“vishing”): a caller who says they are from the bank or the IT department and asks for a code is suspect; hang up and call back the official number.\n\nExample (fictional case): a head of department sends a table of volumes to his team, but autocomplete selects a namesake from an outside company. The reflex of rereading the recipients before sending would have prevented a data leak.",
+   "keyPoints": [
+    "Work exchanges go through the official email system, not through a personal address.",
+    "Reread the recipients before sending and use blind copy for external group mailings.",
+    "An unexpected attachment or a request to enable macros is a warning signal.",
+    "Phone: lock, updates, official apps; loss or theft must be reported immediately.",
+    "A contact who changes number or asks for a code is verified through a second channel."
+   ],
+   "imgAlt": "Fictional phishing email with six numbered clues: a sender address foreign to the organization, urgency and a threat in the subject line, a generic greeting, mistakes, a password request, a link whose real address differs; followed by the four steps of the attack"
+  },
+  "m4": {
+   "title": "Classifying and protecting sensitive documents",
+   "body": "Not all ministry documents have the same value or the same level of risk. A press release can be distributed to everyone; a study on reserves, a draft production sharing contract or fiscal production data cannot. **Classifying** means assigning each document a sensitivity level that determines who may read it and how it is stored, transmitted and destroyed.\n\n**A common four-level scheme** (the exact labels are to be confirmed in the ministry’s security policy):\n- **Public**: free distribution (press releases, published texts).\n- **Internal**: reserved for employees (internal memos, procedures).\n- **Confidential**: access limited to people who need to know (contracts with operators, production data, negotiation material, ongoing procurement files).\n- **Secret / highly sensitive**: a leak could cause serious harm (strategic geological data, security information). The regime for classified information is governed by specific texts.\n\n**The need-to-know principle.** Having access to a document does not depend on rank, but on the need to use it for one’s duties. **Distribution** must be limited to that list.\n\n**Practical protection.**\n- **Marking**: indication of the level on the document (header, footer, file name).\n- **Storage**: restricted-access folders on ministry servers; no storage on unauthorized consumer online services, or on a personal USB drive.\n- **Encryption**: encrypted files or disks for confidential documents carried on a laptop or removable media.\n- **Printing**: collect documents immediately, do not leave confidential paper on the table or the printer; clear desk at the end of the day.\n- **Destruction**: paper goes through the shredder, digital media are erased following the procedure; no ordinary wastebasket.\n- **Conversations**: avoid discussing a sensitive file in a public place (restaurant, taxi, airport) or in front of visitors.\n\n**Personal data.** Files containing information about individuals (employees, candidates, signatories) also fall under Gabonese law on the protection of personal data (see module 6). They are collected and kept only for a specific purpose.\n\n**The case of petroleum data.** Contracts, volumes produced, petroleum costs declared by operators and technical block data are covered by the confidentiality owed by the administration and by contract clauses. Their disclosure outside the proper framework may give a competitor an advantage or distort a negotiation.\n\nExample (fictional case): an employee takes a draft contract on his personal USB drive to finish it at home. The drive is lost in a taxi. He should have requested secure remote access or worked on a ministry workstation.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "The classification level determines access, storage, transmission and destruction.",
+    "Need to know takes precedence over rank: you access only what your duties require.",
+    "Mark, encrypt and store in authorized spaces; no personal drive or consumer service.",
+    "Clear desk, prints collected, destruction by shredding or controlled erasure.",
+    "Contracts, volumes and petroleum costs are sensitive data to be protected even in conversations."
+   ],
+   "imgAlt": "Table of four classification levels, from Public (anyone) to Secret or highly sensitive (very few designated people), showing for each who can read, examples and protection. Internal: ministry employees; Confidential: need to know, for example a contract with an operator, restricted access, marking, encryption if carried. Labels to be confirmed."
+  },
+  "m5": {
+   "title": "Remote work, travel and public networks",
+   "body": "Field missions, trips abroad, occasional teleworking: employees increasingly connect from outside ministry premises. These situations fall outside the protections of the internal network and require additional reflexes.\n\n**Public Wi-Fi networks** (hotel, airport, café). A public network is open to everyone: a malicious person can create a fake one with the same name (“evil twin”) or observe unprotected traffic. Rules:\n- Avoid handling sensitive documents on a public network; prefer **tethering** from the work phone.\n- If a public network is unavoidable, use the **virtual private network (VPN)** provided by the ministry, which encrypts exchanges between the device and the internal network.\n- Do not connect to a site whose address does not display the padlock (https); do not ignore a certificate warning message.\n- Disable file sharing and automatic connection to known networks.\n\n**Equipment.**\n- Laptop with an **encrypted disk** and quick session locking (Windows key + L).\n- **Never leave** a device unattended (car, room, meeting room); on a plane, keep it in the cabin.\n- **Privacy filter** on the screen in transport and public places, to prevent “shoulder surfing”.\n- Do not lend the device to relatives, or plug it into public USB charging stations (use your own charger or a data-blocking adapter).\n\n**Missions abroad.** Some countries inspect or seize devices at the border. For a sensitive mission, carry the **minimum of data** (or a dedicated device), with the access provided by the ministry and to be changed on return. Report any unusual request from a third party (seizure of the device, request for access).\n\n**Teleworking.**\n- Use the access provided by the ministry (VPN, remote desktop) rather than transferring files to a personal email account.\n- Do not let a family member use the work computer.\n- Update the device; protect the home Wi-Fi with a strong password and do not keep the default password supplied with the router.\n\n**Personal devices.** Using a personal phone or computer for work is acceptable only if the ministry authorizes it and separation measures are in place.\n\nExample (fictional case): an executive on mission in Port-Gentil reads a confidential report over the hotel’s free Wi-Fi, without a VPN. Another guest on the same network intercepts credentials. Tethering from the work phone would have avoided the exposure.",
+   "keyPoints": [
+    "Public Wi-Fi is not trustworthy: use phone tethering or the ministry VPN.",
+    "Encrypted disk, session lock and a device never left unattended.",
+    "Privacy filter and discreet conversation in transport and public places.",
+    "Mission abroad: carry the minimum of data and change access credentials on return.",
+    "When teleworking: use ministry-provided access, no transfer to a personal email account."
+   ],
+   "imgAlt": "Three ways to connect while traveling. At the top, unprotected public Wi-Fi: the computer goes through the hotel Wi-Fi, where a malicious person can observe traffic or set up a fake network with the same name, before reaching the ministry network. In the middle, with the ministry’s virtual private network (VPN): exchanges are encrypted between the device and the internal network, so unreadable to the observer. At the bottom, tethering from the work phone, which avoids public Wi-Fi."
+  },
+  "m6": {
+   "title": "Incident reporting and the Gabonese legal framework",
+   "body": "A **security incident** is an event that compromises, or risks compromising, the confidentiality, integrity or availability of information: a click on a fraudulent link, a lost phone, a workstation behaving strangely, encrypted files, an email sent to the wrong person, unauthorized access detected.\n\n**Why report quickly.** The first hours determine the extent of the damage: an account blocked in time, an isolated workstation, a changed password can prevent the spread. Many organizations learn of an attack only because an employee hesitated to admit a mistake. Reporting is not denunciation: it is an act of protection.\n\n**What to do, in order.**\n1. **Do not panic, do not delete** messages or files (they are used for analysis).\n2. **Isolate**: unplug the network cable or turn off Wi-Fi on the affected workstation.\n3. **Alert** the IT department or the ministry’s security officer, and your superior, through a safe channel (phone, in person), stating the time, what happened, and the actions already taken.\n4. **Do not try to fix it alone**, nor reply to the attacker, nor pay a ransom.\n5. **Note the facts**: sender address, screenshot, file name.\n6. **Change the affected passwords** from another, clean device, as directed by IT.\n\n**Gabonese framework** (to be confirmed by the ministry and the texts in force). According to the sources consulted: **Law No. 027/2023 of 12 July 2023** on cybersecurity and the fight against cybercrime; **Law No. 025/2023 of 12 July 2023**, which amends **Law No. 001/2011 of 25 September 2011** on the protection of personal data; Law No. 025/2021 on electronic transactions is cited by ANINF. The **Agence Nationale des Infrastructures Numériques et des Fréquences (ANINF, the National Agency for Digital Infrastructure and Frequencies)** is presented as the State’s technical arm for digital matters, and is involved in the security of the administration’s information systems. Personal data falls under a protection authority (the Commission Nationale pour la Protection des Données à Caractère Personnel, the National Commission for the Protection of Personal Data, is cited in official documents). The exact organization of these institutions and the notification procedures are evolving: stick to the instructions of your management and the ministry’s IT department.\n\n**Personal data leak.** If personal data is exposed, the organization may have an obligation to inform the authority and the individuals concerned. The employee does not decide alone: they alert immediately, and the decision rests with the designated officer.\n\n**Penalties.** Gabonese law punishes computer offenses (fraudulent access, interference with data). An employee who knowingly discloses information also faces disciplinary and criminal penalties.\n\nExample (fictional case): an employee clicks on a link, enters his password, and realizes his mistake three minutes later. He calls IT, which blocks the account before any use. Without that call, the hacking could have lasted weeks.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "An incident is reported without delay: the first hours determine the extent of the damage.",
+    "Order of reflexes: isolate, alert through a safe channel, delete nothing, do not fix it alone.",
+    "Law No. 027/2023 (cybersecurity) and Law No. 025/2023 amending Law No. 001/2011 (personal data), to be confirmed.",
+    "ANINF is the State’s technical agency for digital matters; the data protection authority is separate.",
+    "A personal data leak may require notification: the decision rests with the designated officer."
+   ],
+   "imgAlt": "The six reflexes when facing a security incident, in order: 1 do not panic and do not delete messages or files; 2 isolate the workstation by unplugging the network cable or turning off Wi-Fi, without shutting it down abruptly; 3 alert the IT department and management through a safe channel, giving the time, what happened and the actions already taken; 4 do not fix it alone, do not reply to the attacker, do not pay a ransom; 5 note the facts (sender, screenshot, file name); 6 change the affected passwords from a clean device, as directed by IT."
+  },
+  "m7": {
+   "title": "Backups and business continuity",
+   "body": "Even with good reflexes, an incident eventually happens: disk failure, computer theft, power outage, flood, ransomware. The question is not only “how do we avoid it”, but also “how do we resume activity quickly”. Two concepts help answer it: **backup** and **business continuity**.\n\n**A backup** is a copy of the data, kept separately, to restore it after a loss. A copy on the same disk or the same workstation is not a backup: if the workstation goes down, everything goes down.\n\n**The “3-2-1” rule** is a simple benchmark:\n- **3** copies of important data (the original and two backups);\n- on **2** different media (for example a server and an external disk);\n- with **1** copy kept off-site or **offline** (another building, a disconnected medium).\n\nThe offline copy is essential against ransomware, which also encrypts backups accessible over the network.\n\n**Test the restoration.** A backup that has never been tested is a hypothesis. A file or folder must be restored regularly to check that it is readable and complete. You also need to know how long the restoration takes.\n\n**What to back up, and where.** Work files must be saved in the ministry’s **shared folders or spaces**, which are backed up by the IT department, rather than on the computer desktop or a USB drive. Data backed up by the department must not be duplicated in uncontrolled personal copies. Backups of sensitive documents are protected at the same level as the originals (encryption, restricted access).\n\n**Two continuity indicators**:\n- **RPO** (recovery point objective, the maximum acceptable data loss): if you back up every night, you can lose up to a day of work;\n- **RTO** (recovery time objective, the maximum recovery time): how long the service can remain down. These values are chosen according to the importance of the service (the figures are examples).\n\n**Business continuity plan (BCP)** and **recovery plan**: a document that describes, for essential activities (payroll, production monitoring, payment of royalties, mail), who does what, with what fallback resources (alternative access, paper procedures, contacts of managers, UPS units and a generator). An employee must know where this plan is, whom to contact and which manual procedure to apply during an outage.\n\n**The employee’s role.**\n- Store files in the backed-up spaces;\n- lock and update their workstation;\n- take part in simulation exercises;\n- apply the plan’s instructions during an incident and not try to bypass a block.\n\nExample (fictional case): ransomware encrypts a department’s file server. Thanks to an offline backup from the previous day, the folders are restored in half a day, at the cost of one day of lost data entry. Without an offline copy, the department would have lost months of work.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "A backup is a copy separate from the original: a copy on the same workstation is not one.",
+    "3-2-1 rule: three copies, two media, including one off-site or offline.",
+    "An untested backup offers no guarantee: restoration is checked regularly.",
+    "RPO (acceptable loss) and RTO (recovery time) frame the continuity plan.",
+    "The employee stores files in the backed-up spaces and knows the fallback procedures."
+   ],
+   "imgAlt": "Diagram of the 3-2-1 rule: the original on the workstation (copy 1, medium no. 1), a backup on an external disk or a server (copy 2, medium no. 2) and an off-site copy in another location (copy 3). Three cards summarize: 3 copies, 2 types of media, 1 off-site copy; a reminder urges testing the restoration."
+  }
+ },
+ "questions": {
+  "min-cyber-001": {
+   "q": "In the figure’s fictional email, which numbered clue plays on urgency to push you to act without thinking, and what threat is it?",
+   "choices": [
+    "No. 3, the “Dear user” greeting: ransomware that encrypts files",
+    "No. 2, the subject line threatening to close the account in 1 hour: phishing aimed at your credentials",
+    "No. 4, the language mistakes: a booby-trapped USB drive",
+    "No. 1, the sender’s address: a normal work message"
+   ],
+   "explain": "The subject line “FINAL NOTICE - account closed in 1 hour” is clue no. 2: artificial urgency is the classic hallmark of phishing, which seeks to obtain credentials or clicks. The generic greeting and the mistakes are other clues in the same message; none points to ransomware or a booby-trapped drive.",
+   "imgAlt": "Fictional phishing email with six numbered clues: a sender address unrelated to the organization, a threatening subject line (account closed in 1 hour), the “Dear user” greeting, language mistakes, a password request, a link whose real address on hover differs from the text. Below, four steps: receipt, click, fake login page, password entered."
+  },
+  "min-cyber-002": {
+   "q": "What is ransomware?",
+   "choices": [
+    "A program that only deletes emails received more than a year ago",
+    "Malicious software that encrypts files and demands payment to restore them",
+    "An official application that remotely backs up the workstation’s files",
+    "A message asking all employees of the same department for a donation"
+   ],
+   "explain": "Ransomware blocks access to data through encryption and demands a ransom. It is neither a backup tool nor a simple solicitation message: it paralyzes operations, which is why offline backups matter."
+  },
+  "min-cyber-003": {
+   "q": "At a trade show, a stranger hands you a USB drive “containing documentation on the new equipment”. What do you do?",
+   "choices": [
+    "You plug it into a computer that is isolated from the network and empty of data to examine its contents",
+    "You plug it in after running a quick antivirus scan",
+    "You do not plug it into a ministry workstation and hand it over to the IT department",
+    "You keep it for personal use on your home computer"
+   ],
+   "explain": "A drive of unknown origin can install malicious software as soon as it is plugged in, sometimes before any scan. The only safe course is not to plug it in and to hand it to IT. An “isolated” or personal computer can also be infected and then contaminate other media."
+  },
+  "min-cyber-004": {
+   "q": "The figure’s email is addressed to “Dear user” and mentions no real file. What does this feature show in relation to spear phishing?",
+   "choices": [
+    "It is spear phishing, because the message is addressed to a single user",
+    "It is ransomware, because no name is mentioned",
+    "It is a legitimate email, because the sender claims to be from the IT department",
+    "It is mass phishing; spear phishing would target a specific person using real information"
+   ],
+   "explain": "The generic greeting and the absence of real detail indicate a message sent to many people. Spear phishing, by contrast, is targeted: it cites the manager’s name or a file in progress. A message without a name is not legitimate for that reason, and it is not ransomware.",
+   "imgAlt": "Fictional phishing email with six numbered clues: a sender address unrelated to the organization, a threatening subject line (account closed in 1 hour), the “Dear user” greeting, language mistakes, a password request, a link whose real address on hover differs from the text. Below, four steps: receipt, click, fake login page, password entered."
+  },
+  "min-cyber-005": {
+   "q": "A message that appears to come from your director asks you to urgently pay an invoice into a new bank account, adding “don’t call me, I’m in a meeting”. What is the right reaction?",
+   "choices": [
+    "Pay the invoice, then inform the director once the meeting is over",
+    "Verify the request by calling the director on his usual number before any payment",
+    "Reply to the message to ask for confirmation of the bank details",
+    "Forward the message to a colleague so that he makes the payment in your place during your absence"
+   ],
+   "explain": "This is typical CEO fraud: urgency, secrecy, new bank details. Replying to the same message or forwarding it stays within the channel controlled by the scammer. Only verification through a known second channel (a call to the usual number) settles the matter."
+  },
+  "min-cyber-006": {
+   "q": "In the figure’s email, the link “Click here to confirm your account” shows, when you hover the mouse over it, a real address that does not match the text. What do you conclude?",
+   "choices": [
+    "The link is safe, because links often display a different technical address",
+    "The link is safe if the message bears the name of the IT department",
+    "The link is suspect: you do not click and you report the message to IT",
+    "The link is safe provided you open it on the phone rather than on the computer"
+   ],
+   "explain": "A mismatch between the displayed text and the real address is clue no. 6 in the figure, a major sign of phishing. A department name is easily copied and the phone is not immune to fraudulent pages. Not clicking and reporting is the right course.",
+   "imgAlt": "Fictional phishing email with six numbered clues: a sender address unrelated to the organization, a threatening subject line (account closed in 1 hour), the “Dear user” greeting, language mistakes, a password request, a link whose real address on hover differs from the text. Below, four steps: receipt, click, fake login page, password entered."
+  },
+  "min-cyber-007": {
+   "q": "A caller introducing himself as a ministry IT technician asks for your password to “fix a problem on your account”. Which response is appropriate?",
+   "choices": [
+    "Give the password since he knows your name and your department",
+    "Give only half of the password to limit the risk",
+    "Ask him to prove his identity by sending you an email from his work address",
+    "Refuse, hang up and call the IT department back on its official number"
+   ],
+   "explain": "A genuine IT department never needs your password. Knowing your name proves nothing (the information is often public). An email can be forged; calling back on an official number is the only reliable verification."
+  },
+  "min-cyber-008": {
+   "q": "In the morning, files on your workstation have an unknown extension and a message demands a payment. What do you do first?",
+   "choices": [
+    "You disconnect the workstation from the network and immediately notify the IT department",
+    "You try to pay the amount requested to quickly recover the files",
+    "You restart the workstation several times until the message disappears",
+    "You copy the files to a USB drive to save them before they are lost"
+   ],
+   "explain": "You must stop the spread (remove the cable or Wi-Fi) and raise the alarm. Paying offers no guarantee and finances criminals; restarting solves nothing; copying to a drive risks spreading the malicious software to other machines."
+  },
+  "min-cyber-009": {
+   "q": "A colleague tells you he clicked on a doubtful link the day before and “noticed nothing”. He hesitates to report it for fear of being punished. You are a head of department. Which attitude do you adopt?",
+   "choices": [
+    "You advise him to wait a few days to see whether a problem appears on his workstation",
+    "You monitor his workstation yourself to avoid implicating the department",
+    "You encourage him to report right away and accompany him to the IT department",
+    "You have him change his password and then consider the matter closed"
+   ],
+   "explain": "The absence of symptoms does not prove the absence of infection: some malicious software stays discreet. Waiting or handling the matter internally wastes precious time. A quick report, encouraged by management, is the best way to limit the damage and to build a culture of trust."
+  },
+  "min-cyber-010": {
+   "q": "In your directorate, several employees receive on the same day a convincing email, addressed to them by name, referring to a real licence award file and containing an attachment “to be completed”. Which analysis and action are the most relevant?",
+   "choices": [
+    "The file is real so the message is necessarily legitimate and the attachment can be opened after an antivirus scan",
+    "It is enough for each employee to delete the message from their mailbox without telling anyone",
+    "You must reply to the sender to ask him to confirm the origin of the document",
+    "It may be spear phishing: do not open the attachment, notify IT and colleagues"
+   ],
+   "explain": "Knowledge of a real file points rather to a well-informed attacker. The message reaches several employees: IT must be alerted so that it can pull it from the other mailboxes and analyze the attachment. Deleting silently leaves colleagues exposed; replying to the sender gives him information."
+  },
+  "min-cyber-011": {
+   "q": "Among these proposals, which is the best password?",
+   "choices": [
+    "A child’s first name followed by his date of birth, twelve characters in all",
+    "A passphrase of at least 14 characters made of several unrelated words",
+    "The ministry’s name with a “1” in place of the “i” and a final period",
+    "An eight-character password with a capital letter and a digit added"
+   ],
+   "explain": "Length is the key factor. A long passphrase better resists automated guessing and remains memorable. Personal information (first name, date), words linked to the ministry and simple substitutions (i becomes 1) are the first things attackers try."
+  },
+  "min-cyber-012": {
+   "q": "According to the diagram, what does two-factor authentication mean?",
+   "choices": [
+    "Using two different passwords entered one after the other on the same login screen",
+    "Logging in from two different devices during the same day",
+    "Proving your identity with two elements of a different nature, such as a password and a code",
+    "Having each login validated by two colleagues from the same department"
+   ],
+   "explain": "2FA combines two categories of proof: what you know (password) and what you have (phone, key) or what you are (fingerprint). Two passwords remain a single type of factor; it depends neither on the number of devices nor on colleagues’ involvement.",
+   "imgAlt": "Two-factor authentication: the first factor is what you know (the password, here stolen by an attacker), the second is what you have or what you are; without the second factor, the attacker is blocked. At the bottom, a comparison of second factors: SMS code (less secure, can be hijacked by SIM swapping), authenticator app (more secure), physical key (more secure). An approval request that you did not trigger is denied and then reported."
+  },
+  "min-cyber-013": {
+   "q": "To whom is it acceptable to give your work password?",
+   "choices": [
+    "To no one: even the IT department does not need to know it",
+    "To your direct superior, who is responsible for your work",
+    "To a trusted colleague who has to finish a file during your absence",
+    "To the person who calls you and introduces himself as the network administrator"
+   ],
+   "explain": "The password is personal. If a colleague must access files, he is given access rights on his own account. The superior is not an exception, and a caller claiming to be an administrator is a classic impersonation scenario."
+  },
+  "min-cyber-014": {
+   "q": "Why should you use a different password for each service?",
+   "choices": [
+    "Because passwords automatically expire after twenty-four hours",
+    "So that the hacking of one site does not open the person’s other accounts",
+    "Because websites are required by law to reject identical passwords",
+    "Because passwords get mixed up with each other when they are similar"
+   ],
+   "explain": "When a password database is stolen, attackers try the same credentials on other services (“credential stuffing”). A unique password compartmentalizes the risk. The other justifications are inaccurate."
+  },
+  "min-cyber-015": {
+   "q": "You receive on your phone a login code for your email although you have tried nothing. What do you do?",
+   "choices": [
+    "You ignore the message, because these codes are sent at random by the ministry’s security system",
+    "You give the code to the caller who claims to be cancelling a login error",
+    "You share the code with no one, change your password and report the event",
+    "You enter the code to close the request so that the messages stop"
+   ],
+   "explain": "An unsolicited code indicates that someone probably knows your password. It is the last protection of your account: never shared, never entered. You must change the password and report it so that IT monitors the account."
+  },
+  "min-cyber-016": {
+   "q": "Your phone displays twenty login approval requests in ten minutes although you are not using your computer. What is the appropriate course of action?",
+   "choices": [
+    "Accept one request so that the attacker stops bothering you",
+    "Uninstall the authenticator app from your phone so as not to be disturbed at night",
+    "Wait until the end of the day, hoping the requests stop",
+    "Deny all requests, change the password and notify IT"
+   ],
+   "explain": "This is a notification “fatigue” attack: the attacker, who already holds your password, hopes for a click out of weariness. You must deny everything, change the password and report. Accepting grants access; uninstalling the app removes your protection."
+  },
+  "min-cyber-017": {
+   "q": "Your department uses a shared account “hydrocarbon-stats” whose password is known to eight employees. What is the main risk and what improvement do you propose?",
+   "choices": [
+    "The account locks faster; it is enough to choose a shorter password",
+    "It is impossible to know who did what; you must move to named accounts with limited rights",
+    "The account uses too much space; you must delete half of its files",
+    "The account is too visible; you must change its name every week"
+   ],
+   "explain": "With a shared account, no traceability is possible and the departure of an employee forces everyone’s secret to be changed. Named accounts with limited rights (least privilege) make it possible to trace the author of an action and to withdraw an access individually."
+  },
+  "min-cyber-018": {
+   "q": "In the diagram, three second factors are compared. An employee is hesitating between SMS, an authenticator app and a physical key to receive his 2FA codes. Which ranking best matches good practice?",
+   "choices": [
+    "SMS first, because everyone knows how to use it without installing anything",
+    "Authenticator app last, because it uses up battery",
+    "Physical key or authenticator app first, SMS as a last resort",
+    "The three methods are strictly equivalent in terms of security, only convenience differs"
+   ],
+   "explain": "SMS can be intercepted or hijacked by SIM swapping, whereas codes generated in an app or a physical key stay on the device. SMS is still better than no 2FA at all, but it is the least robust of the three.",
+   "imgAlt": "Two-factor authentication: the first factor is what you know (the password, here stolen by an attacker), the second is what you have or what you are; without the second factor, the attacker is blocked. At the bottom, a comparison of second factors: SMS code (less secure, can be hijacked by SIM swapping), authenticator app (more secure), physical key (more secure). An approval request that you did not trigger is denied and then reported."
+  },
+  "min-cyber-019": {
+   "q": "In the diagram, an attacker has an inspector’s password, obtained through phishing, and tries to log in to the email account. The inspector has enabled app-based 2FA. What is the state of the situation?",
+   "choices": [
+    "The attacker is blocked, so the password can remain unchanged without risk",
+    "The attacker now has access to everything, as 2FA only protects against loss of the phone",
+    "2FA automatically deactivates after phishing, so the account is open",
+    "The attacker is blocked without the second factor, but the password must be changed"
+   ],
+   "explain": "2FA prevents the login, but the password is compromised: it can be reused elsewhere or combined with a notification fatigue attack. It must be changed, the incident reported and recent logins checked. 2FA does not deactivate by itself.",
+   "imgAlt": "Two-factor authentication: the first factor is what you know (the password, here stolen by an attacker), the second is what you have or what you are; without the second factor, the attacker is blocked. At the bottom, a comparison of second factors: SMS code (less secure, can be hijacked by SIM swapping), authenticator app (more secure), physical key (more secure). An approval request that you did not trigger is denied and then reported."
+  },
+  "min-cyber-020": {
+   "q": "An employee is transferred to another directorate; he knew the password of a shared account of his former department. What should the head of department do?",
+   "choices": [
+    "Have the password changed, remove the employee’s rights and move to named accounts",
+    "Do nothing, since the employee is still employed by the ministry and trusted",
+    "Ask him to forget the password, his word being enough to secure his former department’s account",
+    "Wait for the next scheduled quarterly change to modify the password"
+   ],
+   "explain": "An access not removed after a transfer remains a risk (error, compromise, abuse). Changing the secret and removing rights upon departure is a basic rule, hence the value of named accounts, which can be deactivated without affecting the others."
+  },
+  "min-cyber-021": {
+   "q": "To send a ministry working document, which address should you use in principle?",
+   "choices": [
+    "A free personal address, faster for sending the file even outside office hours",
+    "The email address of a relative, to avoid leaving traces",
+    "An address created for the occasion on an unmonitored anonymous service",
+    "The official work address, whose use is governed by the ministry"
+   ],
+   "explain": "The official email stays within the ministry’s security and traceability perimeter. A personal or anonymous address lets information out without control or any possibility of recovery in case of an incident."
+  },
+  "min-cyber-022": {
+   "q": "Which sign should make you doubt an attachment received by email?",
+   "choices": [
+    "An executable extension such as “.exe” or a request to enable macros",
+    "A file name written in capital letters and without spaces",
+    "A small file coming from a colleague in your department",
+    "A PDF document sent after a planned phone conversation"
+   ],
+   "explain": "Executable files and macros to be enabled are classic vectors for malicious software. A capitalized name proves nothing. An expected attachment, resulting from a real exchange, is in principle less suspect."
+  },
+  "min-cyber-023": {
+   "q": "What should you do first if your work phone is lost or stolen?",
+   "choices": [
+    "Wait a few days, hoping someone brings it back to the office",
+    "Immediately notify the IT department to block or remotely wipe the device",
+    "Only change the SIM card’s PIN code with the carrier",
+    "Buy an identical phone, restore the data backup and report nothing to the IT department"
+   ],
+   "explain": "Every hour counts: the device gives access to email, documents and sometimes to the internal network. IT can lock or wipe the phone and revoke access. Waiting or acting alone leaves the data exposed."
+  },
+  "min-cyber-024": {
+   "q": "Why should you quickly install updates for the phone and its apps?",
+   "choices": [
+    "Because they deliberately slow down the device to save battery",
+    "Because they are mandatory to receive calls from abroad",
+    "Because they fix known security vulnerabilities that attackers exploit",
+    "Because they automatically delete messages received more than six months ago"
+   ],
+   "explain": "Updates close known vulnerabilities, which automated tools look for. They have nothing to do with international calls or with deleting messages."
+  },
+  "min-cyber-025": {
+   "q": "You send an invitation to twenty external partners. How do you place their addresses?",
+   "choices": [
+    "In blind copy, so that recipients do not see the addresses of the others",
+    "In visible copy, because it shows the transparency of the approach",
+    "In the body of the message, so that everyone can easily find the other participants",
+    "In visible copy, because blind copy is forbidden in the administration"
+   ],
+   "explain": "Blind copy avoids disclosing third parties’ addresses to all recipients (breach of privacy, risk of solicitation or targeted phishing). It is not forbidden and is even recommended for mailings to external parties."
+  },
+  "min-cyber-026": {
+   "q": "You notice in your email settings an automatic forwarding rule to an external address that you did not create. What do you do?",
+   "choices": [
+    "You leave it in place, because it is probably useful to the email system",
+    "You do not delete it alone, you report the incident to IT and change your password",
+    "You delete it and then tell no one, the matter being settled on your end, without risk",
+    "You ignore it as long as you do not notice any missing email"
+   ],
+   "explain": "An unknown forwarding rule often means the account is compromised: the attacker is silently reading your mail. You must report (to measure the duration and extent) and change the password. Deleting without saying anything deprives IT of clues."
+  },
+  "min-cyber-027": {
+   "q": "A WhatsApp message from an unknown number reads: “It’s your director, this is my new number, can you buy me some top-up cards?”. What is the right reaction?",
+   "choices": [
+    "Buy the cards and then ask accounting for reimbursement",
+    "Reply in the conversation by asking questions about the file in progress",
+    "Verify by calling the director on his old number and buy nothing before confirmation",
+    "Send the card codes, specifying that this is exceptional"
+   ],
+   "explain": "This is a very common fraud through identity impersonation. Replies in the conversation stay under the scammer’s control (he can gather information). The only reliable verification goes through another known channel. Buy nothing before confirmation."
+  },
+  "min-cyber-028": {
+   "q": "You want to send a colleague, through a personal instant messaging app, a contract marked “confidential” to save time. What should you do?",
+   "choices": [
+    "Send it, asking the colleague to delete the message after reading",
+    "Send it as a photo, because photos cannot be copied easily",
+    "Send it, because instant messaging apps are encrypted and therefore always compliant",
+    "Use the channel authorized by the ministry for this classification level"
+   ],
+   "explain": "Transport encryption does not settle the compliance question: the document leaves the perimeter controlled by the ministry and remains on personal devices and external backups. A photo can be copied just as easily. The authorized channel is the only way."
+  },
+  "min-cyber-029": {
+   "q": "An attacker has guessed a head of department’s password and created a rule that forwards a copy of all emails containing the word “contract” to an external address. What are the first measures to take?",
+   "choices": [
+    "Delete only the rule, then monitor the account alone for a month",
+    "Report, block the account, delete the rule, change the access credentials and analyze the extent of the leak",
+    "Change the password, without touching the rule or telling IT, then monitor the account",
+    "Delete the account’s old emails to limit what has been exposed"
+   ],
+   "explain": "Deleting the rule without changing the access credentials lets the attacker back in; changing the password without deleting the rule lets the leak continue. You must act on both, alert IT and measure what has already been transmitted (contracts, recipients). Erasing the emails destroys evidence."
+  },
+  "min-cyber-030": {
+   "q": "While traveling, an employee uses the work phone to confirm a payment at the request of an SMS received from the “ministry’s bank”, with a link. He has already entered his credentials when he realizes it is a trap. Which follow-up is the most relevant?",
+   "choices": [
+    "Wait until he is back at the office to mention it, so as not to disrupt the mission",
+    "Call back the number shown in the SMS to ask for the cancellation of the transaction and of the credentials",
+    "Notify IT and the bank without delay through an official number, then change the access credentials",
+    "Delete the SMS and the browser history to erase any trace of the mistake"
+   ],
+   "explain": "Time is against the employee: credentials can be used within minutes. Calling back the number in the SMS amounts to speaking to the scammer. Erasing the history removes elements useful to the investigation. Alerting the bank and IT through official channels is the only right way."
+  },
+  "min-cyber-031": {
+   "q": "According to the table of levels, what separates the “Internal” level from the “Confidential” level?",
+   "choices": [
+    "Internal: readable by ministry employees; Confidential: reserved for people who need to know",
+    "Internal: readable by anyone; Confidential: readable by all ministry employees",
+    "Internal is more sensitive than Confidential, because it circulates inside the ministry",
+    "No difference: both levels have the same access and protection rules"
+   ],
+   "explain": "Classification sets who can read a document and how it is handled. Internal is for ministry employees, Confidential is limited to those who need to know, with reinforced protection. Public is the level of free distribution.",
+   "imgAlt": "Table of four classification levels, from Public (anyone) to Secret or highly sensitive (very few designated people), showing for each who can read, examples and protection. Internal: ministry employees; Confidential: need to know, for example a contract with an operator, restricted access, marking, encryption if carried. Labels to be confirmed."
+  },
+  "min-cyber-032": {
+   "q": "What does the “need to know” principle mean?",
+   "choices": [
+    "Senior-grade employees access all the ministry’s information",
+    "You access information only if your duties require it, whatever your grade",
+    "Any employee can read any file if they are curious about its subject",
+    "Only the Director General has the right to consult confidential documents"
+   ],
+   "explain": "Access depends on professional need, not rank. A senior executive with no connection to the file does not have access to it; an employee responsible for handling it does. The incorrect proposals widen or lock access without any link to the duties."
+  },
+  "min-cyber-033": {
+   "q": "According to the table of levels, in which row do you classify a draft contract with an oil operator under negotiation?",
+   "choices": [
+    "Public: free distribution",
+    "Internal: readable by all ministry employees",
+    "Confidential: access limited to people who need to know",
+    "Secret or highly sensitive: very short named list"
+   ],
+   "explain": "A draft contract under negotiation contains information whose disclosure could distort the negotiation or benefit third parties: the table lists contracts with an operator at the Confidential level. Public and Internal would be too open; the Secret level falls under specific regimes.",
+   "imgAlt": "Table of four classification levels, from Public (anyone) to Secret or highly sensitive (very few designated people), showing for each who can read, examples and protection. Internal: ministry employees; Confidential: need to know, for example a contract with an operator, restricted access, marking, encryption if carried. Labels to be confirmed."
+  },
+  "min-cyber-034": {
+   "q": "How should a confidential paper document that is no longer needed be destroyed?",
+   "choices": [
+    "In the shredder, following the ministry’s procedure, and not in an ordinary wastebasket",
+    "By tearing it in two and throwing it in the office wastebasket",
+    "By leaving it on a shelf until the next cleaning of the premises",
+    "By giving it to a colleague from another department to use as scrap paper"
+   ],
+   "explain": "An ordinary wastebasket offers no protection: the content can be recovered and read. Shredding according to the procedure is the expected method. Giving the document to a third party or keeping it without control does not destroy it."
+  },
+  "min-cyber-035": {
+   "q": "You have to take a confidential file home to finish it over the weekend. What do you do?",
+   "choices": [
+    "You copy the file to your personal USB drive, more practical to carry for the weekend",
+    "You request secure remote access provided by the ministry rather than a personal copy",
+    "You send it to your personal email account, because you can access it anywhere",
+    "You print it in several copies that you keep in your car"
+   ],
+   "explain": "A personal drive or a private email account escapes the ministry’s control and can be lost or hacked. Printouts left in a car are also at risk. Secure remote access keeps the data within the protected space."
+  },
+  "min-cyber-036": {
+   "q": "According to the table, a “Confidential” document is reserved for those who need to know. A colleague from another department asks you by email for a block’s production volumes, classified at this level, “for his personal knowledge”. What do you answer?",
+   "choices": [
+    "You send them, since he also works for the ministry and is bound by professional secrecy like you",
+    "You send them after asking him not to pass them on",
+    "You give them to him orally so as not to leave a written trace",
+    "You refuse to share them without an established professional need and without management’s approval"
+   ],
+   "explain": "Belonging to the ministry is not enough: what counts is the need to know. A promise of discretion or an oral communication does not replace the authorization procedure, and the absence of a trace makes oversight harder.",
+   "imgAlt": "Table of four classification levels, from Public (anyone) to Secret or highly sensitive (very few designated people), showing for each who can read, examples and protection. Internal: ministry employees; Confidential: need to know, for example a contract with an operator, restricted access, marking, encryption if carried. Labels to be confirmed."
+  },
+  "min-cyber-037": {
+   "q": "At the end of the day, you leave your office. What must you do regarding documents and the screen?",
+   "choices": [
+    "Lock sensitive documents away and lock the computer session",
+    "Leave the files on the table, the cleaning staff being trustworthy",
+    "Leave the session open, because the workstation is in an office closed during the day",
+    "Only turn off the screen, which automatically locks all files"
+   ],
+   "explain": "The clear desk rule and session locking limit the risks of access by visitors, cleaning staff or an intruder. Turning off the screen does not lock the session."
+  },
+  "min-cyber-038": {
+   "q": "A shared printer in the corridor holds the pages of a confidential report that you sent to print an hour ago and forgot. What should be remembered?",
+   "choices": [
+    "Nothing serious: documents forgotten at the printer are destroyed every evening",
+    "You should have collected the pages immediately or used code-protected secure printing",
+    "It is enough to tell the colleagues in the corridor not to read them if they see them",
+    "The report is no longer confidential once it has been printed on a ministry machine"
+   ],
+   "explain": "A confidential document left accessible can be read or copied. Classification does not disappear upon printing. You must collect the pages without delay or use printing with a personal code, and report an oversight if the content is sensitive."
+  },
+  "min-cyber-039": {
+   "q": "You are a head of department. An intern asks to consult petroleum cost data declared by an operator to write his university thesis. Which decision is the most appropriate?",
+   "choices": [
+    "Give him the data after having him sign an oral promise of discretion",
+    "Give him the data, making it anonymous by simply removing the file name",
+    "Refuse access to identifiable data and offer published or aggregated data",
+    "Give him the data because a university thesis is a non-commercial use"
+   ],
+   "explain": "Data declared by operators is covered by confidentiality. Academic use does not lift it. Removing the file name anonymizes nothing; an oral promise is not a guarantee. Published or aggregated data, approved by management, meets the need."
+  },
+  "min-cyber-040": {
+   "q": "For the “Confidential” level, the table provides for restricted access, marking and encryption if the document is carried. A draft contract classified at this level must be reviewed in Libreville by an external consultant. Which arrangement best reconciles security and efficiency?",
+   "choices": [
+    "Sending the complete file by email so that he keeps it for the whole duration of his assignment",
+    "A confidentiality agreement, and access limited to the relevant document, tracked and withdrawn at the end of the assignment",
+    "Handing over the file on a USB drive that the consultant returns whenever he wishes",
+    "Free access to the directorate’s server so that he can find the relevant documents"
+   ],
+   "explain": "The consultant needs only the document to be reviewed, for a limited time, under a written commitment, with traceability. Giving the whole file, an uncontrolled drive or access to the server goes beyond need to know.",
+   "imgAlt": "Table of four classification levels, from Public (anyone) to Secret or highly sensitive (very few designated people), showing for each who can read, examples and protection. Internal: ministry employees; Confidential: need to know, for example a contract with an operator, restricted access, marking, encryption if carried. Labels to be confirmed."
+  },
+  "min-cyber-041": {
+   "q": "According to the diagram, what is the main risk of the hotel’s public Wi-Fi (row 1)?",
+   "choices": [
+    "It necessarily uses more battery than all other networks",
+    "It blocks access to ministry sites for frequency reasons",
+    "A third party can observe the traffic or create a fake network with the same name to capture data",
+    "It requires installing a paid application on the phone"
+   ],
+   "explain": "An open network is not controlled: interception, fake access point (“evil twin”). The other claims have nothing to do with security.",
+   "imgAlt": "Three ways to connect while traveling. At the top, unprotected public Wi-Fi: the computer goes through the hotel Wi-Fi, where a malicious person can observe traffic or set up a fake network with the same name, before reaching the ministry network. In the middle, with the ministry’s virtual private network (VPN): exchanges are encrypted between the device and the internal network, so unreadable to the observer. At the bottom, tethering from the work phone, which avoids public Wi-Fi."
+  },
+  "min-cyber-042": {
+   "q": "In the diagram, row 2 shows the computer linked to the ministry by a virtual private network (VPN) through the hotel Wi-Fi. What is this ministry-provided VPN for?",
+   "choices": [
+    "To increase the connection speed of all the sites visited",
+    "To hide your work activity from your management and from the ministry’s IT department",
+    "To replace the password of your work session",
+    "To encrypt exchanges between your device and the internal network, even on an unsafe network"
+   ],
+   "explain": "The VPN creates an encrypted tunnel that protects data in transit. It does not speed up the connection, does not replace authentication and is not designed to hide activity from the employer.",
+   "imgAlt": "Three ways to connect while traveling. At the top, unprotected public Wi-Fi: the computer goes through the hotel Wi-Fi, where a malicious person can observe traffic or set up a fake network with the same name, before reaching the ministry network. In the middle, with the ministry’s virtual private network (VPN): exchanges are encrypted between the device and the internal network, so unreadable to the observer. At the bottom, tethering from the work phone, which avoids public Wi-Fi."
+  },
+  "min-cyber-043": {
+   "q": "Why use a privacy filter on a laptop screen?",
+   "choices": [
+    "To prevent someone next to or behind you from reading the displayed information",
+    "To increase the screen brightness in full sunlight in the field",
+    "To protect the computer against downloaded malicious software",
+    "To encrypt the data stored on the computer’s disk"
+   ],
+   "explain": "The filter narrows the viewing angle: it targets “shoulder surfing” in transport or waiting rooms. It protects neither against malicious software nor stored data, which fall under antivirus and encryption."
+  },
+  "min-cyber-044": {
+   "q": "What should you do with a work laptop during a break at a restaurant while on mission?",
+   "choices": [
+    "Leave it in the car, locked, so as not to be encumbered",
+    "Keep it with you or lock it and never leave it unattended",
+    "Leave it in the hotel room, the door being locked",
+    "Entrust it to the restaurant waiter who can keep it behind the counter"
+   ],
+   "explain": "Cars, hotel rooms and counters are frequent theft locations. An encrypted disk limits exposure, but the equipment must never be left unattended."
+  },
+  "min-cyber-045": {
+   "q": "You urgently need to consult an internal document from an airport. Only free Wi-Fi is available. Based on the diagram’s three setups, which solution is the safest?",
+   "choices": [
+    "Use the free Wi-Fi, only checking that its name looks right",
+    "Use the free Wi-Fi, temporarily disabling the antivirus to go faster",
+    "Use a self-service computer at the airport so as not to expose your own",
+    "Use tethering from the work phone, with the ministry VPN"
+   ],
+   "explain": "Tethering and the VPN form a double barrier. A network name is easily faked; disabling the antivirus worsens the risk; a self-service computer can record your keystrokes and credentials.",
+   "imgAlt": "Three ways to connect while traveling. At the top, unprotected public Wi-Fi: the computer goes through the hotel Wi-Fi, where a malicious person can observe traffic or set up a fake network with the same name, before reaching the ministry network. In the middle, with the ministry’s virtual private network (VPN): exchanges are encrypted between the device and the internal network, so unreadable to the observer. At the bottom, tethering from the work phone, which avoids public Wi-Fi."
+  },
+  "min-cyber-046": {
+   "q": "You are teleworking occasionally and a relative asks to borrow the ministry computer to check his emails. What do you answer?",
+   "choices": [
+    "No: the work device is reserved for your use and is lent to no one",
+    "Yes, provided you stay next to him for the whole duration of use",
+    "Yes, if he uses a separate account with his own password on the machine",
+    "Yes, but only when the computer is connected to the home Wi-Fi"
+   ],
+   "explain": "The computer contains ministry access and data. A third party, even under supervision, can make a mistake or introduce malicious software. Use is strictly personal, whatever technical arrangements are proposed."
+  },
+  "min-cyber-047": {
+   "q": "In a public place, the free USB charging station at a trade show beckons while your work phone is almost out of battery. What is the best option?",
+   "choices": [
+    "Plug the cable into the station, since it is equipment installed by the show organizers",
+    "Use your own charger on a power outlet or a personal power bank",
+    "Plug the phone into the station after disabling the screen lock",
+    "Plug the phone into the computer of a booth that offers to charge it"
+   ],
+   "explain": "A public USB station can be booby-trapped (data transfer, malicious software, “juice jacking”). A wall outlet with your own charger, or a power bank, avoids the data link."
+  },
+  "min-cyber-048": {
+   "q": "On a trip abroad, you must take a computer for a sensitive mission. Which precaution is the most appropriate?",
+   "choices": [
+    "Copy all of the department’s files in case some information is requested",
+    "Disable encryption to avoid difficulties at the border",
+    "Carry the minimum of data, on an encrypted device, and change the access credentials on return",
+    "Use your personal computer to avoid implicating the ministry’s"
+   ],
+   "explain": "The more data the device holds, the more serious its loss or seizure. Encryption remains useful; a personal computer is not managed by the ministry’s security. After the mission, passwords are changed."
+  },
+  "min-cyber-049": {
+   "q": "A teleworking employee discovers that his home Wi-Fi router still uses the original password stuck under the box and that his computer has not been updated for months. Which measures are the priority?",
+   "choices": [
+    "Change the Wi-Fi password, update the device and go through the ministry VPN",
+    "Remove the updates because they slow down teleworking and keep the Wi-Fi as it is",
+    "Use a neighbor as backup Wi-Fi so as not to expose his own",
+    "Transfer the files to a personal email account that is faster to synchronize"
+   ],
+   "explain": "The default password and the lack of updates are two common vulnerabilities. The VPN protects exchanges with the ministry. Using a third party’s Wi-Fi or transferring to a personal email account multiplies the risks."
+  },
+  "min-cyber-050": {
+   "q": "On mission, an employee must write a sensitive report and a colleague suggests finishing it in a café with free Wi-Fi; the employee has no data plan. Which solution reconciles security and constraint?",
+   "choices": [
+    "Write the report online in a free service, then delete it as soon as it is sent",
+    "Write offline on the encrypted device, then send through the VPN from a safe network",
+    "Send the draft from the café Wi-Fi through personal email to save time",
+    "Have the colleague write the report on his newer personal computer"
+   ],
+   "explain": "Working offline avoids network exposure; sending will be done from a trusted connection with a VPN. A free online service keeps copies outside your control; personal email or a third party’s computer takes the document out of the protected perimeter."
+  },
+  "min-cyber-051": {
+   "q": "Among these events, which must be reported as a security incident?",
+   "choices": [
+    "A meeting cancelled because a room is unavailable",
+    "The scheduled replacement of a computer with a newer model",
+    "A delay in publishing the internal bulletin on the ministry’s website",
+    "The loss of a work phone containing the department’s email"
+   ],
+   "explain": "An incident compromises the confidentiality, integrity or availability of information. The loss of a phone that gives access to email is one. The other events are organizational or planned."
+  },
+  "min-cyber-052": {
+   "q": "Which 2023 Gabonese law relates to cybersecurity and the fight against cybercrime?",
+   "choices": [
+    "Law No. 027/2023 of 12 July 2023",
+    "Law No. 002/2019 of 16 July 2019 on the hydrocarbons sector",
+    "The public procurement code, unrelated to digital matters",
+    "Law No. 001/2011 of 25 September 2011 on cybersecurity"
+   ],
+   "explain": "Law No. 027/2023 of 12 July 2023 is cited as relating to cybersecurity and the fight against cybercrime. The 2019 law concerns hydrocarbons; Law No. 001/2011 concerns personal data. To be confirmed by the ministry before distribution.",
+   "refs": [
+    {
+     "doc": "Law No. 027/2023 of 12 July 2023 on cybersecurity and the fight against cybercrime (Gabon)",
+     "art": "General provisions (article number to be confirmed)"
+    }
+   ]
+  },
+  "min-cyber-053": {
+   "q": "Which text was amended by Law No. 025/2023 of 12 July 2023 in Gabon?",
+   "choices": [
+    "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+    "The Gabonese labor code on the employment conditions of public servants",
+    "Law No. 001/2011 of 25 September 2011 on the protection of personal data",
+    "Law No. 027/2023 itself, on the fight against cybercrime"
+   ],
+   "explain": "Law No. 025/2023 amends Law No. 001/2011 on personal data. It does not touch the 2019 hydrocarbons law and does not amend Law No. 027/2023. To be confirmed by the ministry.",
+   "refs": [
+    {
+     "doc": "Law No. 025/2023 of 12 July 2023 amending Law No. 001/2011 of 25 September 2011 on the protection of personal data (Gabon)",
+     "art": "Whole text (articles to be confirmed)"
+    }
+   ]
+  },
+  "min-cyber-054": {
+   "q": "According to the sources consulted, what is the role of ANINF?",
+   "choices": [
+    "It is the court responsible for judging and sanctioning computer offenses committed in Gabon",
+    "It is the private company that provides email to all ministries",
+    "It is the body that sets the pump prices of petroleum products",
+    "The State’s technical agency for digital matters, which is involved in the security of public systems"
+   ],
+   "explain": "The Agence Nationale des Infrastructures Numériques et des Fréquences (the National Agency for Digital Infrastructure and Frequencies) is presented as the State’s technical arm in the digital field. It does not adjudicate, is not a private provider and has no price-setting role. Its precise responsibilities are to be confirmed by the ministry."
+  },
+  "min-cyber-055": {
+   "q": "According to the reflexes diagram, you have just clicked on a suspicious link and entered your password there. What is the right sequence?",
+   "choices": [
+    "Isolate the workstation from the network, alert IT by phone, then change the password",
+    "Delete the email, change the password alone and tell no one to avoid exposing yourself",
+    "Wait until the next day to see whether an alert message appears in the mailbox",
+    "Shut down the computer, leave and report the incident at the end of the week"
+   ],
+   "explain": "Speed is essential: the password can be used within minutes. You must limit the spread, inform through a safe channel and follow the instructions. Staying silent, waiting or postponing favors the attacker, and deleting the message removes evidence.",
+   "imgAlt": "The six reflexes when facing a security incident, in order: 1 do not panic and do not delete messages or files; 2 isolate the workstation by unplugging the network cable or turning off Wi-Fi, without shutting it down abruptly; 3 alert the IT department and management through a safe channel, giving the time, what happened and the actions already taken; 4 do not fix it alone, do not reply to the attacker, do not pay a ransom; 5 note the facts (sender, screenshot, file name); 6 change the affected passwords from a clean device, as directed by IT."
+  },
+  "min-cyber-056": {
+   "q": "According to the diagram, when reporting an incident, what information is useful to the IT team?",
+   "choices": [
+    "Only your name, because IT finds the rest on its own",
+    "The time, what happened, the files concerned and the actions already taken",
+    "A hypothesis about the identity of the attacker and the penalty he deserves in your view",
+    "Your account password, so that IT can intervene"
+   ],
+   "explain": "A factual and precise report speeds up the analysis. You must never share your password; guesses about the culprit and penalties are of no use for the immediate response.",
+   "imgAlt": "The six reflexes when facing a security incident, in order: 1 do not panic and do not delete messages or files; 2 isolate the workstation by unplugging the network cable or turning off Wi-Fi, without shutting it down abruptly; 3 alert the IT department and management through a safe channel, giving the time, what happened and the actions already taken; 4 do not fix it alone, do not reply to the attacker, do not pay a ransom; 5 note the facts (sender, screenshot, file name); 6 change the affected passwords from a clean device, as directed by IT."
+  },
+  "min-cyber-057": {
+   "q": "You learn that the candidate file from a recruitment, containing addresses and phone numbers, was sent by mistake to an external recipient. What do you do?",
+   "choices": [
+    "You only ask the recipient to delete the file and move on",
+    "You directly notify the candidates by email, without consulting anyone",
+    "You wait to see whether the recipient reacts before telling management",
+    "You immediately alert the designated officer, who will decide on notifications"
+   ],
+   "explain": "A personal data leak may entail an obligation to inform the protection authority and the individuals concerned: it is for the designated officer to decide, quickly. Handling the matter alone or waiting wastes time and can worsen the situation. The precise obligations are to be confirmed.",
+   "refs": [
+    {
+     "doc": "Law No. 025/2023 of 12 July 2023 amending Law No. 001/2011 of 25 September 2011 on the protection of personal data (Gabon)",
+     "art": "Whole text (articles to be confirmed)"
+    }
+   ]
+  },
+  "min-cyber-058": {
+   "q": "A journalist calls you and asks you to confirm that the ministry has suffered a cyberattack. Which attitude do you adopt?",
+   "choices": [
+    "You confirm nothing, inform your management and refer him to the designated spokesperson",
+    "You confirm the information if it is true, out of transparency toward the press and the public",
+    "You deny it as a precaution, in order to protect the ministry’s image",
+    "You give the technical details you know to prevent rumors"
+   ],
+   "explain": "Crisis communication is the responsibility of the spokesperson or the designated department. Confirming or denying on your own initiative risks disclosing sensitive information or spreading false information. The employee reports and redirects."
+  },
+  "min-cyber-059": {
+   "q": "The photo shows the end of a network cable (RJ45 plug). An employee discovers that an absent colleague’s computer displays files being renamed one by one. He hesitates between abruptly shutting down the machine and raising the alarm. Which decision is the wisest?",
+   "choices": [
+    "Abruptly shut down the machine by holding the button down until it is completely off",
+    "Unplug the network cable, shut nothing down without advice and call IT",
+    "Leave the workstation running and report the problem the next morning",
+    "Run a disk cleanup to delete the files being renamed"
+   ],
+   "explain": "The symptoms suggest ransomware in the middle of encrypting. Isolating it from the network limits the spread; an abrupt shutdown can erase useful traces; a disk cleanup destroys evidence and solves nothing. IT decides what happens next.",
+   "imgAlt": "Close-up of the end of a gray network cable: a transparent RJ45 plug with gold contacts, connected to a flexible cable, on a white background. It is the plug that you unplug to cut a workstation off from a wired network."
+  },
+  "min-cyber-060": {
+   "q": "After an incident, management asks who should decide on notifying the protection authority of a data leak. Which answer is most consistent with good governance practice?",
+   "choices": [
+    "Each employee concerned, case by case, as soon as they learn of the leak",
+    "The IT contractor, who does not have to consult the administration",
+    "A designated officer, based on the analysis of IT and the legal department",
+    "No one, notification being always optional in Gabon regardless of the nature of the data"
+   ],
+   "explain": "Notification commits the institution: it requires an analysis (nature of the data, risk) and a decision at the right level, with legal support. The employee does not decide alone. It is incorrect to claim that it would always be optional; the precise obligations are to be confirmed in the texts in force.",
+   "refs": [
+    {
+     "doc": "Law No. 025/2023 of 12 July 2023 amending Law No. 001/2011 of 25 September 2011 on the protection of personal data (Gabon)",
+     "art": "Whole text (articles to be confirmed)"
+    }
+   ]
+  },
+  "min-cyber-061": {
+   "q": "What is a real backup?",
+   "choices": [
+    "A second folder on the same hard drive as the original folder",
+    "A copy of the data kept separately, allowing it to be restored after a loss",
+    "A shortcut to the file placed on the computer desktop",
+    "A single paper printout of the file, kept in the department’s locked desk drawer"
+   ],
+   "explain": "A backup must be able to survive the loss of the original: a separate, restorable copy. A copy on the same disk disappears with it; a shortcut does not contain the data; a single printout cannot easily be restored."
+  },
+  "min-cyber-062": {
+   "q": "In the 3-2-1 rule diagram, which copy is kept off-site, and why?",
+   "choices": [
+    "Copy 3, in another location: a disaster or an attack on the main site does not reach it",
+    "Copy 1: the original must be kept away from the office to be protected",
+    "Copy 2: the external disk is always stored in another building",
+    "Not a single one: all three copies stay on the main site to be restored faster"
+   ],
+   "explain": "The diagram places the original (copy 1) and the disk backup (copy 2) on the main site, and copy 3 at a remote site. The off-site copy protects notably against a fire, a theft or ransomware that would hit the whole office.",
+   "imgAlt": "Diagram of the 3-2-1 rule: the original on the workstation (copy 1, medium no. 1), a backup on an external disk or a server (copy 2, medium no. 2) and an off-site copy in another location (copy 3). Three cards summarize: 3 copies, 2 types of media, 1 off-site copy; a reminder urges testing the restoration."
+  },
+  "min-cyber-063": {
+   "q": "Where should an employee save his work files so that they are backed up?",
+   "choices": [
+    "On his computer desktop, which is copied every night by default",
+    "On a personal USB drive taken home for greater safety",
+    "On a free online service freely chosen for sharing",
+    "In the ministry’s shared folders or spaces backed up by the IT department"
+   ],
+   "explain": "The ministry’s spaces are subject to organized backups. A workstation desktop or a personal drive is not necessarily backed up; an unauthorized online service takes the data out of the control perimeter."
+  },
+  "min-cyber-064": {
+   "q": "What does RPO mean in a continuity plan?",
+   "choices": [
+    "The maximum acceptable data loss, expressed as time, before the incident",
+    "The number of people mobilized to restore data after an outage",
+    "The total cost of the equipment purchased for the business continuity plan",
+    "The maximum time allowed to employees to report an incident to IT"
+   ],
+   "explain": "The RPO (recovery point objective) measures the amount of data you accept to lose: with a nightly backup, up to a day. The recovery time is called RTO. The other proposals do not match."
+  },
+  "min-cyber-065": {
+   "q": "A directorate backs up every night to a server permanently connected to the network (copy 2 in the diagram), with no off-site copy. What risk remains in the face of ransomware?",
+   "choices": [
+    "None, because the server is protected by the administrator’s password",
+    "The software can also encrypt the backup accessible over the network; an offline copy is necessary",
+    "None, because ransomware acts only on the files of the infected workstation",
+    "The risk is limited to a slowdown of the network during the nightly backup"
+   ],
+   "explain": "Ransomware looks for and encrypts accessible backups. A disconnected or off-site copy (the “1” of 3-2-1) is the last protection. The idea that it would only affect the infected workstation is wrong.",
+   "imgAlt": "Diagram of the 3-2-1 rule: the original on the workstation (copy 1, medium no. 1), a backup on an external disk or a server (copy 2, medium no. 2) and an off-site copy in another location (copy 3). Three cards summarize: 3 copies, 2 types of media, 1 off-site copy; a reminder urges testing the restoration."
+  },
+  "min-cyber-066": {
+   "q": "According to the note at the bottom of the diagram, what do you advise an employee who has been backing up his files for two years without ever trying to restore them?",
+   "choices": [
+    "Nothing more: a backup without an error message is necessarily correct",
+    "Delete the old backups to free up space on the disk",
+    "Regularly test restoring a file to check that it is readable and complete",
+    "Make a new backup in the same place every week, without ever checking its contents"
+   ],
+   "explain": "A backup can be incomplete, corrupted or unreadable without any alert being displayed: the diagram reminds us that a copy never restored as a test is not a guarantee. Deleting or duplicating in the same place provides no assurance.",
+   "imgAlt": "Diagram of the 3-2-1 rule: the original on the workstation (copy 1, medium no. 1), a backup on an external disk or a server (copy 2, medium no. 2) and an off-site copy in another location (copy 3). Three cards summarize: 3 copies, 2 types of media, 1 off-site copy; a reminder urges testing the restoration."
+  },
+  "min-cyber-067": {
+   "q": "A power outage lasting several hours blocks the production declaration tracking system. Which document should guide the employees?",
+   "choices": [
+    "The business continuity plan, which provides fallback procedures and the people to contact",
+    "The public procurement regulations, which specify award deadlines and procedure thresholds",
+    "The minutes of the previous management committee meeting",
+    "The software user guide, which explains the screen menus"
+   ],
+   "explain": "The business continuity plan describes, for essential activities, the fallback resources, roles and contacts. A software guide is useless when the system is down; the other documents are unrelated."
+  },
+  "min-cyber-068": {
+   "q": "A department is backed up every evening at 8 p.m. An outage occurs at 4 p.m., with restoration taking six hours. What can be said about the loss and the delay?",
+   "choices": [
+    "Nothing is lost since a backup exists and recovery can be considered immediate",
+    "Up to twenty hours of work may be lost and recovery will take six hours",
+    "The loss is six hours and recovery is twenty hours, as is customary",
+    "The loss is four hours and the recovery time is twenty-four hours"
+   ],
+   "explain": "The last copy dates from 8 p.m. the previous day, so the loss reaches about twenty hours (from 8 p.m. to 4 p.m.); restoration takes six hours. Figures are given as an example. Reversals or the absence of loss do not follow from the data."
+  },
+  "min-cyber-069": {
+   "q": "You are preparing your directorate’s continuity plan. The payment of royalties must resume in less than a day and tolerates only two hours of data loss. What consequence do you draw?",
+   "choices": [
+    "A weekly backup is enough, because one day of downtime is tolerated",
+    "A monthly backup is enough if the files are protected by a strong password",
+    "No particular organization: IT will manage in case of an outage",
+    "Backups at least every two hours, fast recovery and a tested fallback procedure"
+   ],
+   "explain": "A two-hour RPO requires backups at least as frequent; an RTO under a day requires recovery resources that are ready and tested. Weekly or monthly does not meet the RPO. The password does not replace the backup."
+  },
+  "min-cyber-070": {
+   "q": "After an attack, the directorate restores data from the previous day’s copy. Which step must not be forgotten before putting the workstations back into service?",
+   "choices": [
+    "Make sure the cause is eliminated and change the access credentials, or risk a new attack",
+    "Nothing in particular: a successful restoration also erases the attacker’s access",
+    "Delete all the logs so that employees can start afresh",
+    "Inform the oil operators that the data is guaranteed one hundred percent intact"
+   ],
+   "explain": "Restoring without eliminating the cause (access, vulnerability) exposes you to a new attack. Logs are valuable for understanding what happened. A guarantee of absolute integrity cannot be claimed without verification."
+  }
+ }
+}

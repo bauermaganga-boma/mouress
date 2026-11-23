@@ -1,0 +1,1001 @@
+{
+ "themes": {
+  "Dangers, risques et matrice de criticité": "Hazards, risks and the risk matrix",
+  "Barrières de sécurité et défense en profondeur": "Safety barriers and defence in depth",
+  "Accidents majeurs et retour d'expérience": "Major accidents and lessons learned",
+  "Plan d'urgence et d'évacuation": "Emergency and evacuation plan",
+  "Permis de travail et maîtrise des interventions": "Work permits and control of interventions",
+  "Études de dangers et cadre réglementaire": "Hazard studies and regulatory framework",
+  "Culture de sécurité, indicateurs et rôle de l'administration": "Safety culture, indicators and the role of the administration"
+ },
+ "modules": {
+  "m1": {
+   "title": "Hazards, risks and the risk matrix",
+   "body": "A **hazard** is a property or situation capable of causing harm: a flammable hydrocarbon, a pressurised gas, a toxic substance such as hydrogen sulphide (H2S), a suspended load. **Risk** is the combination of the **probability** (or frequency) that a hazardous event occurs and its **severity**. A petrol tank is a permanent hazard; the risk depends on how it is designed, operated and monitored.\n\n**The analysis process.** The ISO 31000 standard describes risk management in stages: establish the context, identify, analyse, evaluate, treat, then monitor and review. Applied to a fuel depot, this means: list the scenarios (overflow, flange leak, bund fire), estimate their probability and severity, compare the result with an acceptable level, then decide which measures to add.\n\n**Common methods** include preliminary hazard analysis, the HAZOP study (hazard and operability study, which reviews deviations of process parameters: too much pressure, no flow, level too high), fault tree analysis and the **bow-tie**, which links the causes of a top event on the left and its consequences on the right, with the barriers in between.\n\n**The risk matrix** combines two scales. Illustrative example (each operator defines its own): probability from 1 (improbable) to 5 (frequent), severity from 1 (negligible) to 5 (catastrophic, several deaths). The score is the product of the two: 1 to 4 green (acceptable), 5 to 9 yellow (to be monitored), 10 to 15 orange (to be reduced), 16 to 25 red (unacceptable, immediate measures). A scenario with severity 5 and probability 2 scores 10: it is orange, so additional barriers are expected.\n\n**Limits of the matrix.** It gives a ranking, not an exact measurement; the scales must be documented; a rare but catastrophic event may look medium when it is not. This is why maximum-severity scenarios are often handled separately, whatever their estimated probability.\n\n**The ALARP principle** (“as low as reasonably practicable”) requires reducing risk as long as the cost of the measure is not grossly disproportionate to the safety gain. The risk that remains after treatment is the **residual risk**; it must be known, accepted and monitored.\n\n**Hierarchy of controls.** The first preference is to eliminate the hazard, then to replace it with a less hazardous one, then to act through engineering protections, then through organisation (procedures, training), and as a last resort through personal protective equipment.\n\n**Occupational accident and major accident.** The former is frequent and affects one person; the latter is rare but affects many people, the environment and neighbouring communities. A low number of workplace injuries therefore does not prove that major accidents are under control.\n\n**The ministry officer's case.** Faced with a fuel depot file, the officer does not redo the study: they check that major scenarios are identified, that the scales are explicit, that high risks are matched with measures and that the residual risk is justified.\n\n**Note on the figure.** The illustrated matrix classifies a score of 15 as “critical”, whereas the example in the text places it in orange (10 to 15). This discrepancy is a reminder that thresholds are specific to each operator: what matters is that they are documented.",
+   "keyPoints": [
+    "Risk combines probability and severity; a hazard is the potential source of harm.",
+    "The risk matrix ranks scenarios; its scales must be documented and do not replace judgement.",
+    "The ALARP principle requires reducing risk as long as the measure is not grossly disproportionate.",
+    "Eliminating the hazard is preferred over relying on personal protective equipment.",
+    "A good occupational accident rate does not guarantee that major accidents are under control."
+   ],
+   "imgAlt": "5-by-5 risk matrix: probability from 1 (improbable) to 5 (frequent) on the horizontal axis, severity from 1 to 5 on the vertical axis; each cell shows the probability × severity product, from 1 to 25. Colours range from green (low, 1 to 4) to yellow (medium, 5 to 9), orange (high, 10 to 14) and then red (critical, 15 and above)."
+  },
+  "m2": {
+   "title": "Safety barriers and defence in depth",
+   "body": "A **safety barrier** is a technical, human or organisational means that prevents a hazardous event from occurring (prevention barrier) or limits its consequences (protection or mitigation barrier). **Defence in depth** consists of stacking several independent barriers: if one fails, the next takes over.\n\n**Families of barriers.**\n- *Passive*: containment bund, firewall, separation distance, fireproofing. They act without any intervention.\n- *Active*: safety relief valve, gas detector, emergency shutdown, deluge system, automatic shut-off valve.\n- *Human and organisational*: procedure, rounds, work permit, on-call instruction. They depend on training and vigilance, and are therefore the most fragile.\n\n**Quality criteria for a barrier.** To be counted in an analysis, a barrier must be *effective* (it performs its function against the scenario), *independent* (it does not fail for the same cause as the event it is meant to stop), *available* (it is tested and maintained) and have a response time compatible with how the accident develops.\n\n**Safety instrumentation.** Automatic safety functions are sized according to safety integrity level (SIL), in line with the IEC 61508 and IEC 61511 standards. The level required depends on the risk reduction to be achieved. Safety instrumentation must remain separate from normal process control.\n\n**The Swiss cheese model** (James Reason) illustrates the principle: each barrier is a slice pierced with holes (latent defects). The accident occurs when the holes line up. The holes come from deferred maintenance, a device disabled “for a test”, a bypassed procedure.\n\n**Numerical example (illustrative).** If an overflow scenario is expected once every 10 years without protection and a reliable barrier reduces this risk by a factor of 100, the frequency drops to once every 1,000 years. If the barrier is inoperative without anyone knowing, the frequency returns to once every 10 years. An untested barrier is therefore only an assumption.\n\n**Overrides.** Inhibiting a detector or bypassing an automatic shutdown is a temporary derogation: it must be authorised, time-limited, compensated by an equivalent measure and recorded.\n\n**Why the law is concerned.** Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) requires any person carrying out a hydrocarbon activity to comply with the health, safety, security and environment requirements set by regulation (**Article 171**). The holder must also inform the administration without delay of any disruption, incident or accident (**Article 241**). Incidents in which a barrier failed are valuable warning signals.\n\n**The ministry officer's case.** During an inspection visit, the officer does not simply note that the detector exists: they ask for the latest tests, the alarms triggered, the list of devices that have been overridden and the corrective actions decided.",
+   "keyPoints": [
+    "A barrier prevents the event or limits its consequences; defence in depth accumulates several of them.",
+    "Effectiveness, independence, availability and response time determine the value of a barrier.",
+    "Human barriers are the most fragile; passive barriers are the most robust.",
+    "A barrier that is neither tested nor maintained is only an assumption, not a protection.",
+    "Every override must be authorised, time-limited, compensated and recorded."
+   ],
+   "imgAlt": "Swiss cheese diagram: four slices pierced with holes, 1 rounds and procedure (human), 2 high-level alarm (active), 3 containment bund (passive), 4 water deluge (active). Slices 1 and 2 form prevention, slices 3 and 4 form mitigation. Path A, at the top, is stopped by slice 3, which has no hole in line; path B, at the bottom, passes through four aligned holes and ends in the accident."
+  },
+  "m3": {
+   "title": "Major accidents and lessons learned",
+   "body": "**Lessons learned** means drawing from past accidents the lessons that prevent their recurrence. Five cases, documented by official reports, serve as global references.\n\n**Seveso (Italy, 10 July 1976).** A release of dioxin from a chemical plant contaminates a neighbouring town. This accident gave its name to the European directive on the control of major-accident hazards, now Directive 2012/18/EU (known as Seveso III), which notably requires a safety report, internal and external emergency plans and control of land-use planning around sites.\n\n**Piper Alpha (North Sea, 6 July 1988).** A gas condensate leak ignites on the platform and causes 167 deaths. A safety relief valve had been removed for maintenance; the next shift, not informed, put the pump concerned back into service. The inquiry chaired by Lord Cullen (106 recommendations) concluded that the permit-to-work system was inadequate and often bypassed. It led to the **safety case** regime imposed on every offshore installation in the United Kingdom (1992 regulations).\n\n**Texas City (United States, 23 March 2005).** During the restart of an isomerisation unit at the BP refinery, a column overflowed, flammable liquid came out of a blowdown drum vented to atmosphere and the cloud ignited: 15 dead and about 180 injured. The victims were in temporary offices located too close to the unit. The US Chemical Safety Board (CSB) blamed management, faulty level instruments and the location of the buildings.\n\n**Buncefield (United Kingdom, 11 December 2005).** A tank at a large fuel depot overflowed; the cloud of petrol vapour exploded, with no deaths but considerable damage. The level gauge was stuck and the independent high-high level switch was inoperative, for lack of a retaining lock to keep it in service position.\n\n**Deepwater Horizon (Gulf of Mexico, 20 April 2010).** A blowout (an uncontrolled influx of gas and hydrocarbons) caused the platform to explode: 11 dead and major pollution. The blowout preventer did not close the well, and a pressure test had been misinterpreted.\n\n**What these cases have in common.** Barriers failing at the same time, warning signals ignored, poorly managed changes, deficient permits or shift handovers, and decisions in which production took precedence over caution. The causes are rarely purely technical.\n\n**For the administration.** Each major accident justifies checking the same weak points at the operators within its remit: barrier maintenance, work permits, management of change, siting of occupied buildings, emergency drills.\n\n**Using lessons learned.** Describe the facts, look for the organisational causes, formulate specific actions with an owner and a deadline, then verify their implementation.",
+   "keyPoints": [
+    "Seveso (1976) is the origin of the European directive on major accidents, now Directive 2012/18/EU.",
+    "Piper Alpha (1988, 167 deaths): the work permit and the handover of instructions were deficient; the safety case regime stems from it.",
+    "Texas City (2005, 15 deaths): occupied buildings too close to a unit and faulty level instruments.",
+    "Buncefield (2005): a backup barrier rendered inoperative by a maintenance defect is enough to cause the accident.",
+    "Deepwater Horizon (2010, 11 deaths): the failure of an ultimate barrier after a cascade of decision errors."
+   ],
+   "imgAlt": "Semi-submersible oil drilling rig moored near a wooded coast: red columns plunging into the water, a lattice derrick in the centre, two cranes (one yellow, one blue) and, in the foreground, a calm sea reflecting the colours."
+  },
+  "m4": {
+   "title": "Emergency and evacuation plan",
+   "body": "Despite barriers, an accident remains possible. The **emergency plan** organises the response to protect first people, then the environment and property. A distinction is made between the **internal** plan, under the operator's responsibility and limited to the site, and the **external** plan, triggered by the public authority when the consequences go beyond the site boundaries (neighbouring residents, roads, watercourses, the sea).\n\n**Minimum content of an internal plan.**\n- the accident scenarios selected, drawn from the hazard study;\n- the organisation: who decides (emergency operations director), who coordinates in the field, who raises the alert;\n- the alert chain: detection, audible alarm, call to the control room, notification of the authorities;\n- the resources: firewater, foam concentrates, pumps, pollution-response equipment, response team;\n- the evacuation routes, assembly points and rules for counting the people present;\n- relations with external emergency services, the hospital, the press and families.\n\n**Evacuation.** The principle is simple: raise the alert, leave the danger zone by moving away from the hazard and, for a gas cloud, by positioning yourself upwind or crosswind, regroup at the assembly point, and be counted. The assembly point must be chosen outside the effect zones of the major scenarios and, preferably, be accessible by two routes. Counting the people present (employees, subcontractors, visitors) requires an up-to-date register at the site entrance: this is often where plans fail.\n\n**Numerical example (illustrative).** On a site with 120 people present, an evacuation drill measures a complete assembly in 9 minutes whereas the plan provides for 5: the gap must be analysed (barely audible alarm, blocked exit, no register), then corrected and the drill repeated.\n\n**Drills.** An untested plan is only a document. Partial drills (alarm, counting), field drills with the emergency services and crisis management drills are carried out. Each drill ends with a debrief report and an action plan.\n\n**Crisis levels.** Events are generally classified into three levels: controlled by the site's own resources, requiring regional reinforcements, requiring national or international mobilisation. Each level specifies who is in command.\n\n**Legal framework.** Law No. 002/2019 requires the holder to inform the administration without delay of any disruption, incident or accident (**Article 241**) and makes it liable for all damage caused, including beyond the perimeter of its authorisation (**Article 179**); it must also take out insurance covering all risks (**Article 180**). Detailed requirements are set by regulatory texts.\n\n**The ministry officer's case.** When asked to review an emergency plan, the officer checks consistency with the hazard study, that alert numbers are up to date, the date and outcome of the last drill, and that subcontractors are taken into account.",
+   "keyPoints": [
+    "The internal plan is the operator's responsibility; the external plan is triggered by the authority when effects extend beyond the site.",
+    "An emergency plan derives from the hazard study scenarios and defines organisation, alert, resources and evacuation.",
+    "Counting the people present relies on an up-to-date register, including subcontractors and visitors.",
+    "Only regular drills, followed by a report and actions, prove that a plan works.",
+    "Article 241 requires the administration to be informed without delay of any incident or accident."
+   ],
+   "imgAlt": "Fictional site plan seen from above: a gas leak at the processing unit on the left, two circles of effect zones around it, an orange cloud drifting east under a west wind and passing over the control room, a second storage area with its own zone at the bottom right, and four candidate points: A to the north, outside the zones and linked by two roads, B inside the cloud to the east, C inside the unit's zone, D inside the second storage area's zone."
+  },
+  "m5": {
+   "title": "Work permits and control of interventions",
+   "body": "The **work permit** is a written document, signed before the start of a hazardous intervention, that describes the work, its hazards and the preliminary measures to be taken. It is not a formality: it formalises the dialogue between the party operating the installation and the party carrying out the work.\n\n**When to require it.** Hot work (welding, grinding, cutting), known as a fire permit, confined space entry (vessel, tank, enclosed volume), work at height, lifting, excavation, work on a pressurised or electrical circuit, line opening. Routine work that is well controlled by a procedure may not require a specific permit.\n\n**The steps.**\n1. *Request* by the contractor, with a risk analysis of the task.\n2. *Prior site visit* by the operator and the contractor.\n3. *Preparation*: isolation of the circuit, draining, purging, **lockout/tagout** (locking energy sources with a padlock and tag), barriers and signage, gas testing.\n4. *Authorisation* signed by the issuer (operator) and the performer.\n5. *Execution* under supervision, with gas monitoring if necessary.\n6. *Closure*: work completed, tools removed, organised return to service, permit cancelled.\n\n**Gas testing.** Before hot work, the atmosphere is measured as a percentage of the **lower explosive limit** (LEL). Example of a commonly used threshold: stop work above 10% of the LEL (illustrative value; the operator's internal rule prevails). For a confined space, oxygen and toxic gases are also checked.\n\n**Simultaneous activities.** Having welding carried out at one point while a hydrocarbon is being drained two levels below is a classic accident scenario. Permits are then coordinated, and there is a single chain of decision.\n\n**Shift handovers.** This is the critical point revealed by Piper Alpha: equipment isolated for maintenance must appear in the written shift handover instructions, so that it is not put back into service unknowingly.\n\n**Common drifts.** Permits signed in advance, extended without a visit, copied from one time to the next, or issued without reading the risk analysis. A permit valid for one shift (for example 8 to 12 hours) must be renewed and not extended indefinitely.\n\n**The role of the administration.** It does not issue work permits: they are the operator's responsibility. It checks that the system exists, that it is applied (sampling of recent permits, consistency of dates and signatures), and that accidents linked to an intervention are analysed. Law No. 002/2019 places responsibility for damage on the holder (**Article 179**) and makes it answerable for the performance of its subcontractors (**Article 187**).",
+   "keyPoints": [
+    "The work permit is a written dialogue between operator and contractor, not a mere formality.",
+    "Lockout/tagout and gas testing come before any hot work or confined space entry.",
+    "Simultaneous activities require coordination of permits.",
+    "The written handover of instructions at shift changes was at the heart of Piper Alpha.",
+    "The operator issues permits; the administration checks that the system exists and is applied."
+   ],
+   "imgAlt": "Lockout/tagout of an installation in five steps: 1 separate (open the isolation devices), 2 lock out (padlock and tag, key kept on one's person), 3 identify the equipment and the circuit, 4 verify the absence of voltage, 5 earth and mark off the area. An isolation device is shown with its padlock and its “Do not operate” tag."
+  },
+  "m6": {
+   "title": "Hazard studies and regulatory framework",
+   "body": "The **hazard study** is the document by which the operator demonstrates that it has identified the possible accident scenarios of its installation, assessed their consequences and probability, and put in place the necessary barriers. It serves as the basis for the emergency plan, for defining the distances to be respected and for informing the authorities.\n\n**What Gabonese law says.** Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) sets out the framework:\n- hydrocarbon activities are carried out according to the principles of sustainable development, quality, health, hygiene, safety and the environment (**Article 3**);\n- any person carrying out a hydrocarbon activity complies with the health, hygiene, safety, security and environment requirements defined by regulation (**Article 171**);\n- **only approved firms carry out hazard studies**, which are validated by the competent technical departments and periodically revised (**Article 172**);\n- the holder is liable for all damage caused (**Article 179**) and takes out insurance (**Article 180**).\n\nDetailed technical requirements (standard content, frequency, acceptability criteria) are set by implementing regulatory texts, to be checked with the administration before any inspection.\n\n**Standard content of a hazard study** (common structure, drawn from international good practice):\n1. description of the installation and its surroundings (dwellings, watercourses, roads);\n2. hazardous products present and quantities;\n3. identification of scenarios, for example pipeline leak, tank overflow, fireball;\n4. assessment of consequences: radii of thermal, overpressure and toxicity effects;\n5. estimation of probability, barriers and residual risk;\n6. control measures, emergency plan, monitoring programme.\n\n**An order of magnitude (illustrative).** If the lethal effect radius of a bund fire scenario is 80 metres and a dwelling is 60 metres away, the file cannot conclude that the risk is negligible without additional measures.\n\n**International comparison.** In the European Union, Directive 2012/18/EU (Seveso III) distinguishes lower-tier and upper-tier establishments according to the quantities of hazardous substances, requires a safety report for upper-tier sites, and demands internal and external emergency plans. In the United Kingdom, the safety case for offshore installations was born from Piper Alpha. These references inspire practice without applying directly to Gabon.\n\n**Validation.** The officer reviewing a study checks completeness, consistency of the scenarios with the real nature of the products, the approval of the authoring firm, consideration of neighbouring activities and the date of the last revision. They may request additional information; they do not substitute for the author.\n\n**Revision.** Any significant change (new product, increased capacity, new construction nearby) or significant accident must lead to an update.",
+   "keyPoints": [
+    "The hazard study demonstrates control of accident scenarios and underpins the emergency plan.",
+    "Article 172 of Law 002/2019 reserves its preparation for approved firms and provides for validation and periodic revision.",
+    "Detailed technical requirements are set by implementing texts, to be checked before any inspection.",
+    "Scenarios are assessed by their effects (thermal, overpressure, toxic) and their probability.",
+    "Any significant change or significant accident calls for a revision of the study."
+   ],
+   "imgAlt": "Fictional diagram of a hazard study for a bund fire: an orange circle of 80 metres (lethal effects) inside a blue circle of 200 metres (irreversible effects), a dwelling L at 60 metres inside the lethal zone, a housing estate H at 150 metres built after the study and a loading station added since the study; a 100-metre scale and the list of thermal, overpressure and toxic effects."
+  },
+  "m7": {
+   "title": "Safety culture, indicators and the role of the administration",
+   "body": "**Safety culture** is the set of values, behaviours and practices through which an organisation genuinely places safety on the same level as production. It shows in decisions when they are difficult: shutting down a unit that is producing, postponing a job, believing an operator who flags a doubt.\n\n**Its components.** Visible management commitment, reporting without fear of unfair sanction, learning from incidents, compliance with procedures, involvement of subcontractors, competence of personnel. The ISO 45001 standard (occupational health and safety management system) provides a management framework to achieve this.\n\n**Indicators.** A distinction is made between:\n- **lagging indicators** (outcome measures): number of lost-time accidents, frequency rate, losses of containment;\n- **leading indicators**: proportion of barrier tests completed on schedule, safety maintenance backlogs, emergency drills held, corrective actions closed on time, unaddressed alarms.\n\nNumerical example (illustrative): a site has had no lost-time accident for 3 years, but 35% of its gas detector tests are overdue. The good result masks a rising risk. Major accidents sometimes occur at sites with good occupational safety figures, because these do not measure the health of process safety barriers. The HSG254 guide from the UK authority HSE explains how to build process safety indicators.\n\n**Bird's pyramid.** The figure illustrates the idea that for every serious accident there are many minor accidents, property damage events and near misses (ratio 1 - 10 - 30 - 600 given by way of illustration: proportions vary from site to site). Acting on the base, by having near misses reported and addressed, helps prevent serious accidents.\n\n**A few mistakes to avoid.** A “zero accident” target turned into pressure on the figures: reports disappear instead of accidents. Too many indicators to be read. Figures that do not reach senior management.\n\n**Role of the administration.** Law No. 002/2019 entrusts the monitoring of compliance with regulations to the officers of the competent departments of the Ministry in charge of Hydrocarbons (**Article 18**). Those who have been sworn in have the status of special judicial police officers and their reports are authoritative until proven otherwise (**Articles 19 and 20**). Inspection includes the technical component (**Article 243**). Obstructing inspections is punished by a penalty of 10,000,000 to 100,000,000 FCFA (**Article 278**), and failure to comply with health, safety and environment obligations exposes the holder to specific penalties (Articles 271 to 273). Repeat offences double the penalties (**Article 265**).\n\n**Good practices for an inspector.** Prepare the visit from the incidents notified (**Article 241**); talk to field operators as much as to managers; verify evidence (registers, tests) and not statements; deliver a clear report with findings classified by severity; follow up on their closure; remain impartial.\n\n**Caution.** The precise allocation of responsibilities between directorates and with the administration in charge of the environment is evolving; it must be confirmed with the ministry.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Safety culture is measured by difficult decisions, not by posters.",
+    "Leading indicators provide better prevention than lagging outcome indicators alone.",
+    "A good occupational accident rate can mask poorly maintained barriers.",
+    "Sworn officers are special judicial police officers; their reports are authoritative (Articles 18 to 20).",
+    "Obstruction of inspections (Article 278) and repeat offences (Article 265) are penalised."
+   ],
+   "imgAlt": "Bird's pyramid, ratio 1 - 10 - 30 - 600: 1 serious or disabling accident at the top, 10 accidents with minor injuries, 30 accidents with property damage and 600 near misses at the base. Acting on the base reduces the number of serious accidents at the top."
+  }
+ },
+ "questions": {
+  "min-securite-001": {
+   "q": "In industrial risk analysis, what does the word “risk” mean?",
+   "choices": [
+    "Only the probability that an accident occurs during a year",
+    "The combination of the probability of a hazardous event and its severity",
+    "The maximum energy stored in a given installation",
+    "The number of occupational accidents recorded on the site each year"
+   ],
+   "explain": "Risk combines probability (or frequency) and severity. Probability alone ignores consequences; stored energy characterises a hazard, not a risk; the number of occupational accidents is an outcome indicator, which does not measure the risk of a major accident.",
+   "refs": [
+    {
+     "doc": "ISO 31000 — Risk management",
+     "art": "Principles and guidelines"
+    }
+   ]
+  },
+  "min-securite-002": {
+   "q": "Which of these is a hazard, in the strict sense of the term?",
+   "choices": [
+    "A score of 12 obtained in the risk matrix",
+    "A leak probability of one in a thousand per year",
+    "A faulty gas detector in a loading area",
+    "A 500 m³ tank of petrol, a potential source of harm"
+   ],
+   "explain": "A hazard is a property or situation capable of causing harm: here, the quantity of flammable petrol. The matrix score and the leak probability are measures of risk; the faulty detector is a barrier failure."
+  },
+  "min-securite-003": {
+   "q": "What does a HAZOP study refer to in the hydrocarbons industry?",
+   "choices": [
+    "An audit of petroleum costs declared by a holder to the administration",
+    "A full-scale evacuation drill carried out with external emergency services",
+    "A systematic review of deviations of process parameters (pressure, flow, level)",
+    "A permit issued before hot work on an installation"
+   ],
+   "explain": "HAZOP stands for hazard and operability study: a team examines, node by node, what happens if a parameter deviates (too much, too little, reverse). The other three options refer respectively to a financial audit, an emergency drill and a work permit."
+  },
+  "min-securite-004": {
+   "q": "What does the ALARP principle mean when applied to risk management?",
+   "choices": [
+    "Reduce risk as long as the cost of a measure is not grossly disproportionate",
+    "Eliminate all residual risk, whatever the cost to the operator",
+    "Accept any risk below the threshold set by the group's finance department",
+    "Transfer the risk entirely to the insurer of the installation concerned"
+   ],
+   "explain": "ALARP means “as low as reasonably practicable”: risk reduction is pursued until the sacrifice required is grossly disproportionate. Zero risk does not exist, a financial threshold is not a safety criterion, and insurance compensates without reducing risk."
+  },
+  "min-securite-005": {
+   "q": "On the matrix in the figure (probability on the horizontal axis, severity on the vertical axis), how should a scenario with probability 4 and severity 3 be classified?",
+   "choices": [
+    "“Medium” level, score 7: simple monitoring is enough",
+    "“Critical” level, score 16: immediate shutdown is mandatory",
+    "“High” level, score 12: reduction measures are expected",
+    "“Low” level, score 3: no action is necessary"
+   ],
+   "explain": "The cell for probability 4, severity 3 carries the score 4 × 3 = 12, in the “high” zone (10 to 14): reduction measures are expected. The other scores do not match the reading of the matrix. Reminder: the scale is an example; each operator defines its own.",
+   "imgAlt": "5-by-5 risk matrix: probability from 1 (improbable) to 5 (frequent) on the horizontal axis, severity from 1 to 5 on the vertical axis; each cell shows the probability × severity product, from 1 to 25. Colours range from green (low, 1 to 4) to yellow (medium, 5 to 9), orange (high, 10 to 14) and then red (critical, 15 and above)."
+  },
+  "min-securite-006": {
+   "q": "An operator proposes masks to protect workers against a toxic solvent, even though a less hazardous product exists. What do you recommend?",
+   "choices": [
+    "Accept the masks, which cost less and are enough in everyday practice",
+    "Train staff in the procedure, which removes the hazard at source",
+    "Substitute the product first; masks remain a last resort",
+    "Reduce exposure hours without changing the product used"
+   ],
+   "explain": "The hierarchy of controls places elimination or substitution of the hazard before engineering protection, organisation and then personal equipment. Training and reduced hours do not remove the hazard; at best they are added to a more effective measure."
+  },
+  "min-securite-007": {
+   "q": "A file mentions no lost-time accident for four years (a level located towards the top of Bird's pyramid in the figure) and concludes that the major accident risk is under control. Is this conclusion acceptable?",
+   "choices": [
+    "No: a low occupational accident rate proves nothing about serious scenarios",
+    "Yes: four years without an accident prove that all the barriers work properly",
+    "Yes, as long as the rate stays below one accident per year per site",
+    "No: only fatal accidents count in the analysis of major risks"
+   ],
+   "explain": "Major accidents are rare: a long period without an accident proves nothing about the state of process safety barriers. The pyramid also shows a much wider base (near misses, hazardous situations) that must be examined. Evidence of barrier maintenance and testing is needed. The last two answers rely on an arbitrary threshold or a restriction that does not exist.",
+   "imgAlt": "Bird's pyramid, ratio 1 - 10 - 30 - 600: 1 serious or disabling accident at the top, 10 accidents with minor injuries, 30 accidents with property damage and 600 near misses at the base. Acting on the base reduces the number of serious accidents at the top."
+  },
+  "min-securite-008": {
+   "q": "On the matrix in the figure, a scenario of maximum severity (5) and probability 1 reads in the “medium” zone. The operator plans no measures for it. What do you tell them?",
+   "choices": [
+    "Maximum-severity scenarios require a separate review; the matrix alone is not enough",
+    "The classification is correct; severity only matters when probability is high",
+    "The classification is correct, because a score below 10 exempts from any measure",
+    "It should be downgraded to green to align with the other scenarios"
+   ],
+   "explain": "A very rare but catastrophic event can look medium in a matrix. Maximum-severity scenarios are therefore often examined separately, with their barriers, whatever their estimated probability. Saying that severity does not matter or that the score justifies inaction is a misinterpretation.",
+   "imgAlt": "5-by-5 risk matrix: probability from 1 (improbable) to 5 (frequent) on the horizontal axis, severity from 1 to 5 on the vertical axis; each cell shows the probability × severity product, from 1 to 25. Colours range from green (low, 1 to 4) to yellow (medium, 5 to 9), orange (high, 10 to 14) and then red (critical, 15 and above)."
+  },
+  "min-securite-009": {
+   "q": "On the matrix in the figure, place three scenarios: A (probability 5, severity 2), B (probability 2, severity 5), C (probability 3, severity 3). Which reading is the most relevant?",
+   "choices": [
+    "Scenarios A and B are in the “high” zone; B also requires a review of its barriers",
+    "The three scenarios are equivalent, so the same treatment is enough for each",
+    "Scenario C is the priority because its score is closest to the green zone",
+    "Only scenario A needs treatment, as frequency always outweighs severity"
+   ],
+   "explain": "On the matrix, A gives 5 × 2 = 10 and B gives 2 × 5 = 10: same “high” zone. But B concerns maximum severity, so its barriers must be specifically reviewed. C scores 9: “medium” zone, so it is not a priority. No rule makes frequency always take precedence.",
+   "imgAlt": "5-by-5 risk matrix: probability from 1 (improbable) to 5 (frequent) on the horizontal axis, severity from 1 to 5 on the vertical axis; each cell shows the probability × severity product, from 1 to 25. Colours range from green (low, 1 to 4) to yellow (medium, 5 to 9), orange (high, 10 to 14) and then red (critical, 15 and above)."
+  },
+  "min-securite-010": {
+   "q": "In a file, severity is rated “low, medium, high” with no definition or numerical value. What requirement do you set?",
+   "choices": [
+    "The choice of scale is free: only the final result of the analysis counts",
+    "Adoption of a single scale, imposed by a mandatory foreign standard",
+    "Replacement of the matrix by the annual occupational accident rate alone",
+    "Documented, quantified scales (deaths, effect radii, frequencies)"
+   ],
+   "explain": "Without definitions, two analysts would classify the same scenario differently and the administration can neither verify nor compare. Explicit scales are needed. No cited text makes a foreign scale mandatory, and the occupational accident rate does not replace a scenario analysis."
+  },
+  "min-securite-011": {
+   "q": "On the barrier diagram, how many barriers are active barriers?",
+   "choices": [
+    "Two: the high-level alarm and the water deluge",
+    "Only one: the containment bund",
+    "Three: all except the containment bund",
+    "Four: all the slices in the diagram"
+   ],
+   "explain": "The diagram classifies the rounds and procedure as human barriers, the bund as passive, and the alarm and deluge as active: two active barriers. The bund acts without intervention; the rounds depend on people, so they are neither passive nor active.",
+   "imgAlt": "Swiss cheese diagram: four slices pierced with holes, 1 rounds and procedure (human), 2 high-level alarm (active), 3 containment bund (passive), 4 water deluge (active). Slices 1 and 2 form prevention, slices 3 and 4 form mitigation. Path A, at the top, is stopped by slice 3, which has no hole in line; path B, at the bottom, passes through four aligned holes and ends in the accident."
+  },
+  "min-securite-012": {
+   "q": "On the barrier diagram, which of these barriers limits the consequences after the event has begun, without trying to prevent it?",
+   "choices": [
+    "The inspection rounds (slice 1)",
+    "The high-level alarm (slice 2)",
+    "The water deluge (slice 4)",
+    "The diagram only shows prevention, no mitigation barrier"
+   ],
+   "explain": "Slices 3 and 4 form the mitigation, which acts after the event has begun; only the deluge appears among the options. The rounds and the alarm are prevention barriers (slices 1 and 2). The diagram does show both families.",
+   "imgAlt": "Swiss cheese diagram: four slices pierced with holes, 1 rounds and procedure (human), 2 high-level alarm (active), 3 containment bund (passive), 4 water deluge (active). Slices 1 and 2 form prevention, slices 3 and 4 form mitigation. Path A, at the top, is stopped by slice 3, which has no hole in line; path B, at the bottom, passes through four aligned holes and ends in the accident."
+  },
+  "min-securite-013": {
+   "q": "What does “defence in depth” mean?",
+   "choices": [
+    "Burying sensitive installations more than ten metres below ground level",
+    "Doubling night-time staffing at all workstations on the site",
+    "Accumulating independent barriers: one catches the failure of another",
+    "Placing the most expensive barrier first and the least expensive last"
+   ],
+   "explain": "The principle is a succession of independent barriers. Burial, doubling staffing or cost do not define the principle."
+  },
+  "min-securite-014": {
+   "q": "On the barrier diagram, why does path B reach the accident while path A is stopped?",
+   "choices": [
+    "Because path B bypasses the slices without meeting them",
+    "Because its holes are aligned: it passes through all four failed barriers",
+    "Because path A meets more barriers than path B",
+    "Because slice 3 is a human barrier, and therefore always effective"
+   ],
+   "explain": "Each slice is a barrier and its holes are its defects, often latent. Path B passes through aligned holes in all four slices; path A is stopped by slice 3, which has no hole in line. Slice 3 is the bund, a passive barrier, and path B meets as many barriers as A, not fewer.",
+   "imgAlt": "Swiss cheese diagram: four slices pierced with holes, 1 rounds and procedure (human), 2 high-level alarm (active), 3 containment bund (passive), 4 water deluge (active). Slices 1 and 2 form prevention, slices 3 and 4 form mitigation. Path A, at the top, is stopped by slice 3, which has no hole in line; path B, at the bottom, passes through four aligned holes and ends in the accident."
+  },
+  "min-securite-015": {
+   "q": "In a tank, the high-level alarm and the automatic shut-off valve depend on the same level sensor. What do you conclude?",
+   "choices": [
+    "They are redundant: two separate protections double the reliability of the system",
+    "They are independent, since they are two physically distinct devices",
+    "The design is correct as long as the sensor is new and calibrated",
+    "They are not independent: a sensor failure disables both of them"
+   ],
+   "explain": "Independence means that a single cause cannot defeat both barriers. With a shared sensor, a single failure makes them both inoperative: this is a common cause, as at Buncefield with the gauge. Separate devices are not enough."
+  },
+  "min-securite-016": {
+   "q": "Without protection, an overflow is expected once every 10 years (example value). A reliable barrier divides this risk by 100. If it has failed without anyone knowing, what is the actual frequency?",
+   "choices": [
+    "Once every 1,000 years: the barrier protects regardless",
+    "Once every 100 years: half of the protection remains",
+    "Once every 10 years: the reduction is lost",
+    "Once every 10,000 years: redundancy compensates"
+   ],
+   "explain": "An inoperative barrier provides no reduction: the initial frequency is restored. The 1,000 years only make sense if it works. This is why testing and maintenance are essential."
+  },
+  "min-securite-017": {
+   "q": "During an inspection, you find that a gas detector has been inhibited for three weeks, without authorisation, because of false alarms. What do you do?",
+   "choices": [
+    "Require a formal derogation, compensatory measures and prompt repair",
+    "Accept the inhibition: repeated false alarms justify it for an indefinite period",
+    "Settle for a verbal promise to repair within the next few weeks",
+    "Ignore the finding as long as no gas leak has occurred on the site"
+   ],
+   "explain": "An override must be authorised, time-limited, compensated and recorded, and its cause (false alarms) addressed. A verbal promise or inaction waits for the accident before reacting."
+  },
+  "min-securite-018": {
+   "q": "What is the main characteristic of a human barrier, such as rounds or a procedure?",
+   "choices": [
+    "It is more reliable than automation because humans adapt",
+    "It is passive: it acts without operator intervention",
+    "It can never be taken into account in a risk analysis",
+    "It depends on training, vigilance and workload, so it is more fragile"
+   ],
+   "explain": "Human barriers vary with fatigue, training and pressure; the credit given to them in the analysis is therefore limited. They are not passive and can be counted, with caution. Claiming they are more reliable than automation runs against experience."
+  },
+  "min-securite-019": {
+   "q": "A depot has, for a tank, a gauge, a high-high level alarm connected to that same gauge, and an operator. You think of Buncefield. What improvement do you request?",
+   "choices": [
+    "A second, louder audible alarm set on the same tank level gauge",
+    "An additional operator in charge of monitoring the depot at night",
+    "A sign reminding of the maximum authorised filling capacity of the tank",
+    "A high-high level switch independent of the gauge, commanding pumping shutdown"
+   ],
+   "explain": "At Buncefield, the stuck gauge and the inoperative independent switch let the tank overflow. A truly independent barrier is needed, acting on pumping shutdown and tested. An alarm on the same gauge fails with it; the human alone and signage remain weak.",
+   "refs": [
+    {
+     "doc": "Major Incident Investigation Board, Buncefield",
+     "art": "Final report"
+    }
+   ]
+  },
+  "min-securite-020": {
+   "q": "The operator claims that a SIL 3 safety function is installed, but it has not been tested in five years. What do you answer?",
+   "choices": [
+    "Performance is only demonstrated if the function is tested and maintained",
+    "The SIL level is a permanent property of the equipment, valid from purchase",
+    "The function remains valid as long as it has not tripped spuriously",
+    "SIL functions must be replaced every two years, as a matter of principle"
+   ],
+   "explain": "The safety integrity level is maintained through periodic testing and maintenance, in accordance with the IEC 61508 and 61511 standards. Equipment compliant at purchase guarantees nothing five years later. Systematic replacement every two years is not a general rule."
+  },
+  "min-securite-021": {
+   "q": "Which accident, which occurred in Italy in 1976 after a release of dioxin, gave its name to the European directive on major accidents?",
+   "choices": [
+    "Bhopal, in India, in 1984",
+    "Seveso",
+    "Buncefield, in the United Kingdom, in 2005",
+    "Piper Alpha, in the North Sea, in 1988"
+   ],
+   "explain": "The European directive on the control of major-accident hazards, now Directive 2012/18/EU, bears the name Seveso. Bhopal (India, 1984), Piper Alpha (1988) and Buncefield (2005) are other famous accidents, but they are not the origin of this name.",
+   "refs": [
+    {
+     "doc": "Directive 2012/18/EU (Seveso III)",
+     "art": "Whole directive"
+    }
+   ]
+  },
+  "min-securite-022": {
+   "q": "What was the death toll of the Piper Alpha platform accident in 1988?",
+   "choices": [
+    "11 deaths",
+    "15 deaths",
+    "43 deaths",
+    "167 deaths"
+   ],
+   "explain": "Piper Alpha caused 167 deaths. 11 is the toll of Deepwater Horizon (2010) and 15 that of Texas City (2005).",
+   "refs": [
+    {
+     "doc": "Piper Alpha: Cullen inquiry report (summary)",
+     "art": "Accident of 6 July 1988"
+    }
+   ]
+  },
+  "min-securite-023": {
+   "q": "What did the Piper Alpha inquiry, chaired by Lord Cullen, lead to for British offshore installations?",
+   "choices": [
+    "A ban on all operations in the North Sea",
+    "The creation of a global compensation fund",
+    "The requirement for a safety case accepted by the authority",
+    "The abolition of work permits deemed unnecessary"
+   ],
+   "explain": "The Cullen report (1990) recommended that each offshore installation submit a safety case to the authority; the corresponding regulations date from 1992. The inquiry, on the contrary, stressed the need for better-enforced work permits. Operations in the North Sea were not banned.",
+   "refs": [
+    {
+     "doc": "Piper Alpha: Cullen inquiry report (summary)",
+     "art": "Accident of 6 July 1988"
+    }
+   ]
+  },
+  "min-securite-024": {
+   "q": "At Texas City in 2005, where were most of the victims?",
+   "choices": [
+    "In the refinery control room",
+    "On board a ship being loaded",
+    "In the neighbouring residential area",
+    "In temporary offices placed too close to the unit"
+   ],
+   "explain": "The 15 people killed were working in or near temporary offices set up close to the blowdown drum. The choice of location for occupied buildings is one of the lessons of the US Chemical Safety Board report.",
+   "refs": [
+    {
+     "doc": "Chemical Safety Board (United States), BP Texas City refinery",
+     "art": "Accident of 23 March 2005"
+    }
+   ]
+  },
+  "min-securite-025": {
+   "q": "What prevented the automatic shutdown of tank filling at Buncefield?",
+   "choices": [
+    "The independent high-high level switch was inoperative (lock missing)",
+    "A general power outage that deprived the entire site of any supply",
+    "A misreading by the operator of a pressure gauge in the control room",
+    "A local earthquake that damaged several connecting pipes of the depot"
+   ],
+   "explain": "The investigation established that the gauge had stuck and that the independent high-high level switch, meant to cut pumping, could not work because its lock had not been fitted. No general outage, earthquake or pressure gauge error was the cause.",
+   "refs": [
+    {
+     "doc": "Major Incident Investigation Board, Buncefield",
+     "art": "Final report"
+    }
+   ]
+  },
+  "min-securite-026": {
+   "q": "Deepwater Horizon (2010) began with a blowout that the blowout preventer failed to stop. On the blowout preventer diagram, which component is designed to cut the drill string and close the well as a last resort?",
+   "choices": [
+    "The bell nipple, at the very top of the stack",
+    "The blind shear rams (BSR), in the middle of the stack",
+    "The kill line, which brings fluid from the pump",
+    "The casing head, at the base of the stack"
+   ],
+   "explain": "The blind shear rams (BSR) cut the pipe and close the well as a last resort; at Deepwater Horizon, the blowout preventer did not close the well after the blowout (11 deaths). The bell nipple is at the top of the stack, the kill line is used to pump in order to regain control, and the casing head carries the stack: none of them cuts the pipe.",
+   "refs": [
+    {
+     "doc": "Chemical Safety Board (United States), Macondo / Deepwater Horizon accident",
+     "art": "Final report executive summary"
+    }
+   ],
+   "imgAlt": "Cross-section diagram of a blowout preventer (BOP) stack: from top to bottom, bell nipple, annular preventer, blind shear rams (BSR), upper pipe rams, spool with choke line and kill line, lower pipe rams and casing head."
+  },
+  "min-securite-027": {
+   "q": "What common lesson emerges from Piper Alpha, Texas City and Buncefield?",
+   "choices": [
+    "Several barriers failed at the same time, with organisational causes",
+    "The cause was purely technical, with no human factor",
+    "An isolated error by a single operator triggered everything",
+    "The countries concerned had no safety regulations"
+   ],
+   "explain": "The investigation reports describe multiple failures, often organisational: handover of instructions, maintenance, siting, management of change. Reducing the accident to an individual error is a reading that investigators reject."
+  },
+  "min-securite-028": {
+   "q": "You receive the notification of an incident with no injuries at a depot: a loss of containment of 2 m³ of hydrocarbon, quickly contained. Why examine it closely?",
+   "choices": [
+    "With no injuries or damage, it is of no interest to the administration",
+    "It only serves to calculate the holder's insurance premiums",
+    "It reveals barriers that failed, and therefore a potential accident",
+    "It should be filed until an accident occurs"
+   ],
+   "explain": "A near miss is a free warning. Article 241 requires the holder to inform the administration without delay of any incident or accident, precisely so that these signals can be analysed. Filing it without follow-up waits for the accident before reacting.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 241"
+    }
+   ]
+  },
+  "min-securite-029": {
+   "q": "You are preparing the inspection of a storage facility drawing on Piper Alpha and Buncefield. Which points do you check as a priority?",
+   "choices": [
+    "The operator's accounts and tax returns for the last three years",
+    "Work permits, shift handovers, independent level protections, overrides",
+    "The condition of uniforms, floor markings and parking spaces",
+    "The number of management meetings held during the past year"
+   ],
+   "explain": "Piper Alpha called into question work permits and the handover of instructions; Buncefield, an inoperative independent level protection. These two points, together with overridden devices, are the first to verify. The other three options have no link with the causes observed."
+  },
+  "min-securite-030": {
+   "q": "Which measure would have reduced the number of victims at Texas City, whatever the cause of the spill?",
+   "choices": [
+    "Strengthening access control around the whole refinery perimeter",
+    "Multiplying no-smoking signs in all units",
+    "Replacing blowdown drums with smaller, more numerous tanks",
+    "Moving occupied buildings away from units, especially during start-ups"
+   ],
+   "explain": "The victims were in temporary offices close to the unit: moving occupants away limits the consequences, whatever the initiating event. Access control and signs do not protect against a cloud; reducing tank size does not resolve the siting issue.",
+   "refs": [
+    {
+     "doc": "Chemical Safety Board (United States), BP Texas City refinery",
+     "art": "Accident of 23 March 2005"
+    }
+   ]
+  },
+  "min-securite-031": {
+   "q": "Who is responsible for drawing up and implementing a site's internal emergency plan?",
+   "choices": [
+    "The town hall near the site",
+    "The Ministry in charge of Hydrocarbons alone",
+    "The site operator",
+    "The site's insurer"
+   ],
+   "explain": "The internal plan is the operator's responsibility, as it knows its installations and has resources on site. Public authorities lead the external plan when effects extend beyond the site."
+  },
+  "min-securite-032": {
+   "q": "When is an external emergency plan triggered?",
+   "choices": [
+    "When effects extend beyond the site, on the initiative of the public authority",
+    "As soon as the audible alarm sounds on the site, whatever the situation",
+    "Only when the toll exceeds one hundred deaths among site personnel",
+    "At the request of the operator's insurer, after assessment of the loss"
+   ],
+   "explain": "The external plan protects people and the environment outside the site (neighbouring residents, roads, watercourses, the sea) and is the responsibility of the public authority. A simple internal alarm does not trigger it, and no threshold of one hundred deaths conditions its implementation."
+  },
+  "min-securite-033": {
+   "q": "According to Article 241 of Law No. 002/2019, what must the holder do in the event of a disruption, incident or accident?",
+   "choices": [
+    "Wait for the annual report to mention them",
+    "Inform the press first",
+    "Inform the administration only if the damage exceeds a threshold it sets itself",
+    "Inform the administration without delay"
+   ],
+   "explain": "Article 241 requires the administration to be informed without delay. It provides neither for postponement to the annual report, nor for a threshold left to the holder's discretion, nor for priority to the press.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 241"
+    }
+   ]
+  },
+  "min-securite-034": {
+   "q": "On the site plan in the figure, the west wind pushes the cloud eastwards and two scenarios have their effect zones drawn. Which proposed point is suitable as an assembly point?",
+   "choices": [
+    "Point B, on the cloud's path, far from the units",
+    "Point A, outside the effect zones and served by two roads",
+    "Point C, as close as possible to the unit to intervene faster",
+    "Point D, next to the second storage, easy to spot"
+   ],
+   "explain": "Point A is outside the effect circles, away from the cloud's path and linked by two roads. B is in the cloud, C in the effect zone of the leaking unit and D in the second storage's zone: the assembly point is chosen based on the hazard study scenarios, not for convenience or visibility.",
+   "imgAlt": "Fictional site plan seen from above: a gas leak at the processing unit on the left, two circles of effect zones around it, an orange cloud drifting east under a west wind and passing over the control room, a second storage area with its own zone at the bottom right, and four candidate points: A to the north, outside the zones and linked by two roads, B inside the cloud to the east, C inside the unit's zone, D inside the second storage area's zone."
+  },
+  "min-securite-035": {
+   "q": "An evacuation drill measures a complete assembly in 9 minutes, whereas the plan provides for 5. What do you do?",
+   "choices": [
+    "Analyse the causes of the gap, correct, then repeat the drill",
+    "Amend the plan to state 9 minutes, with no other corrective action",
+    "Conclude that the plan is validated since everyone got out",
+    "Remove the headcount to save time"
+   ],
+   "explain": "A drill serves to reveal gaps (barely audible alarm, blocked exit, missing register). The gap must be analysed, corrected and tested again. Adjusting the figure or removing the headcount hides the problem instead of solving it."
+  },
+  "min-securite-036": {
+   "q": "After the alarm, 118 people are counted at the assembly point whereas the entry register shows 120. What do you do?",
+   "choices": [
+    "Close the drill, as a 98% attendance rate is considered more than sufficient here",
+    "Treat two people as missing and start searching for them with the emergency services",
+    "Wait for the two people to turn up on their own at the assembly point",
+    "Send everyone back to their workstation"
+   ],
+   "explain": "The purpose of counting is to know who is missing. Two people must be searched for immediately, informing the incident commander. A success percentage is meaningless when lives are at stake."
+  },
+  "min-securite-037": {
+   "q": "A gas cloud from the leak drifts east, as shown in the figure. You are in the control room, on its path. Which movement is appropriate to reach the assembly point?",
+   "choices": [
+    "East, towards point B, downwind to get there faster",
+    "Crosswind, north towards point A, to leave the cloud's path",
+    "Towards the leaking unit, to shut off the line's supply",
+    "Nowhere: stay in the control room, with the door open, waiting for the emergency services"
+   ],
+   "explain": "The cloud is carried by the wind: you move away from its path, crosswind or upwind, here towards the north (point A). Going east stays within the cloud; going back towards the unit or staying put increases exposure.",
+   "imgAlt": "Fictional site plan seen from above: a gas leak at the processing unit on the left, two circles of effect zones around it, an orange cloud drifting east under a west wind and passing over the control room, a second storage area with its own zone at the bottom right, and four candidate points: A to the north, outside the zones and linked by two roads, B inside the cloud to the east, C inside the unit's zone, D inside the second storage area's zone."
+  },
+  "min-securite-038": {
+   "q": "A holder's emergency plan does not mention the subcontractors present on the site. What do you request?",
+   "choices": [
+    "Nothing: the operator is responsible only for its permanent salaried staff, not for others",
+    "That each of them draw up their own plan, unrelated to that of the host site",
+    "Integrate them into the plan: information, headcount and role, because the holder remains responsible",
+    "That they be excluded from drills so as not to disrupt site activity"
+   ],
+   "explain": "Subcontractors are exposed just like employees. Law No. 002/2019 makes the holder responsible towards the State for the performance of their contracts (Article 187) and for all damage (Article 179). Separate plans or their exclusion from drills create gaps.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 179 and 187"
+    }
+   ]
+  },
+  "min-securite-039": {
+   "q": "A fire at a coastal depot exceeds the site's resources; the plume is heading towards a village 600 m away. What do you do as a priority?",
+   "choices": [
+    "Manage alone for several hours and only inform afterwards, in the quarterly report",
+    "Evacuate only the site personnel and warn the village the next morning",
+    "Raise the internal alert, inform the administration without delay, request the external plan",
+    "Wait until the fire is over before any external information is given to the administration"
+   ],
+   "explain": "The effects extend beyond the site: the external plan must be activated and the administration informed without delay (Article 241). The holder is liable for damage, including beyond its perimeter (Article 179). Delaying information exposes the population.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 179 and 241"
+    }
+   ]
+  },
+  "min-securite-040": {
+   "q": "After an accident, a resident located 2 km away suffers damage. The operator replies that this goes beyond the perimeter of its title. What does Law No. 002/2019 provide?",
+   "choices": [
+    "It stops at the limits of the authorisation perimeter, beyond which nothing applies",
+    "Only the State is liable for damage suffered outside the title's perimeter",
+    "Its liability covers all damage and induced effects, even outside the perimeter",
+    "It is capped at the amount of insurance taken out by the holder"
+   ],
+   "explain": "Article 179 extends the holder's liability to all damage caused by its activity and to its induced effects, including outside the perimeter. Insurance (Article 180) serves to cover this liability without limiting it.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 179 and 180"
+    }
+   ]
+  },
+  "min-securite-041": {
+   "q": "According to the fire triangle, which side does welding or grinding supply, justifying a fire permit?",
+   "choices": [
+    "Activation energy: heat, sparks or flame",
+    "Fuel: gas, petroleum or wood",
+    "Oxidiser: oxygen in the air",
+    "None of the three: such work acts on no side"
+   ],
+   "explain": "Welding and grinding produce hot spots, and therefore activation energy (heat, sparks). Fuel and oxygen are already present on the installation or in the air: the fire permit aims to prevent this new input of heat from meeting a flammable mixture.",
+   "imgAlt": "Fire triangle: three sides, fuel (wood, gas, petroleum), oxidiser (oxygen in the air, 21%) and activation energy (heat, spark, flame). To extinguish a fire, one side is removed: cut off the supply, smother or cool."
+  },
+  "min-securite-042": {
+   "q": "On the lockout/tagout diagram, which step prevents anyone else from putting the equipment back into service during the work?",
+   "choices": [
+    "Separate: open the isolation devices on all sources",
+    "Lock out: padlock, tag and key kept on one's person",
+    "Identify: locate the equipment and circuit concerned",
+    "Verify the absence of voltage upstream and downstream"
+   ],
+   "explain": "Locking out secures the isolation device with a padlock and a tag, the key staying on one's person: nobody can restore the energy. Separating cuts the sources without locking them; identifying avoids picking the wrong circuit; verifying the absence of voltage checks the result.",
+   "imgAlt": "Lockout/tagout of an installation in five steps: 1 separate (open the isolation devices), 2 lock out (padlock and tag, key kept on one's person), 3 identify the equipment and the circuit, 4 verify the absence of voltage, 5 earth and mark off the area. An isolation device is shown with its padlock and its “Do not operate” tag."
+  },
+  "min-securite-043": {
+   "q": "What does the lower explosive limit (LEL) refer to?",
+   "choices": [
+    "The concentration of a gas above which it becomes toxic to humans",
+    "The minimum concentration of gas in air that allows the mixture to ignite",
+    "The melting temperature of a hydrocarbon stored in a pressurised tank",
+    "The maximum allowable pressure of a hydrocarbon storage tank"
+   ],
+   "explain": "Below the LEL, the air-vapour mixture is too lean to burn. It is used to decide whether or not to authorise hot work. Toxicity, melting and pressure are other quantities."
+  },
+  "min-securite-044": {
+   "q": "During a workshop visit before work begins, you note the emergency equipment visible in the photo. Which one is used to rinse the eyes after a splash of product, and must therefore remain clear and accessible?",
+   "choices": [
+    "The eyewash, the yellow basin fixed to the wall",
+    "The pull-handle safety shower, at the top left",
+    "The red box marked “Blanket”, on the right",
+    "The extinguisher with a black hose and cone, near the floor"
+   ],
+   "explain": "The eyewash (a yellow basin marked with a green pictogram showing an eye) rinses the eyes. The safety shower is for the whole body, the blanket smothers a fire on a person and the extinguisher puts out a fire. This equipment must be signposted, kept clear and tested; the operator checks its presence before issuing a work permit.",
+   "imgAlt": "White wall of a laboratory room with, from left to right, a pull-handle safety shower and a yellow wall-mounted eyewash with their green pictograms, two red extinguisher pictograms, a red box marked “Blanket” and two red extinguishers hanging near the floor, one of them with a black hose and diffuser cone."
+  },
+  "min-securite-045": {
+   "q": "A fire permit valid for one 8-hour shift must be extended the next day. The site foreman proposes extending it with a simple note. What do you answer?",
+   "choices": [
+    "It needs revalidation with a visit, a new gas measurement and a new signature",
+    "The extension is acceptable, as the nature of the work has not changed",
+    "A single performer can sign for the whole week",
+    "The gas measurements of the first day are enough"
+   ],
+   "explain": "Conditions can change from one day to the next (products, nearby work, weather). The permit must be revalidated on site. Extending without a visit is a common drift in work permits."
+  },
+  "min-securite-046": {
+   "q": "A piece of equipment was isolated for maintenance by the day shift, and the night shift has not been informed. Which practice would have avoided the risk?",
+   "choices": [
+    "Posting the list of emergency numbers at the entrance of each unit on the site",
+    "Organising a quick verbal handover at the site gate between the two shifts",
+    "Recording in writing, at handover, the isolated equipment and the permits in progress",
+    "Reinforcing the wearing of personal protective equipment on work sites"
+   ],
+   "explain": "Piper Alpha showed the importance of written handover of unavailable equipment. A quick verbal handover leaves blind spots; emergency numbers and personal equipment do not prevent unintentional return to service.",
+   "refs": [
+    {
+     "doc": "Piper Alpha: Cullen inquiry report (summary)",
+     "art": "Accident of 6 July 1988"
+    }
+   ]
+  },
+  "min-securite-047": {
+   "q": "Before welding, the measurement indicates 15% of the LEL, whereas the internal threshold is 10%. What do you do?",
+   "choices": [
+    "Start, because 15% is still very far from the 100% LEL value",
+    "Stop, ventilate, look for the source, and resume only after returning below the threshold",
+    "Start while doubling the number of extinguishers placed around the welding area",
+    "Wait until the end of the work to measure the gas in the area again"
+   ],
+   "explain": "The internal threshold is exceeded: no welding. Ventilate, identify the leak or source, then measure again. Reassuring yourself with the distance to 100% is dangerous, as combustion can begin well before."
+  },
+  "min-securite-048": {
+   "q": "Two teams request permits: one to weld on a platform, the other to drain a hydrocarbon two levels below. What do you do?",
+   "choices": [
+    "Let the two teams sort it out between themselves in the field, according to their schedule",
+    "Issue both permits through separate signatories, with no exchange between them",
+    "Place a fireproof blanket over the drain valve and start both jobs",
+    "Coordinate the permits and suspend one job until the cross risks are under control"
+   ],
+   "explain": "Simultaneous activities create risks that each permit, taken in isolation, does not see. A single coordination is needed. Separating the signatories or relying on a fireproof blanket is not enough."
+  },
+  "min-securite-049": {
+   "q": "Of ten fire permits examined, six are signed in advance, gas measurements are taken after work has begun and the risk analysis is copied from one permit to the next. What is the appropriate follow-up?",
+   "choices": [
+    "Close the matter as mere formal findings, since no accident has occurred this year",
+    "Individually sanction the six signatories without examining the permit system",
+    "Replace paper permits with a simple notice board in the unit",
+    "Record a systemic finding, require a root cause analysis, then verify closure"
+   ],
+   "explain": "The observation affects the whole permit system: it is a systemic finding. The administration can record it, require actions and follow their closure as part of its technical inspection (Article 243). Sanctioning only individuals or changing the medium does not address the cause.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 18 and 243"
+    }
+   ]
+  },
+  "min-securite-050": {
+   "q": "A subcontractor is injured during an intervention at the holder's site, and the holder replies that it is the subcontractor's business. What does Law No. 002/2019 say about its obligations?",
+   "choices": [
+    "It is relieved of all responsibility as soon as a contract is signed",
+    "The holder remains responsible towards the State for the performance of the subcontracting contract",
+    "The State becomes responsible for the performance of the contract",
+    "Only the subcontractor answers before the administration"
+   ],
+   "explain": "Article 187 maintains the holder's responsibility towards the State for the performance of the subcontracting contract, and Article 179 covers all damage caused by its activity. A contract does not transfer this responsibility.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 179 and 187"
+    }
+   ]
+  },
+  "min-securite-051": {
+   "q": "According to Article 172 of Law No. 002/2019, who may carry out hazard studies?",
+   "choices": [
+    "Any consulting firm, approved or not",
+    "Only approved firms",
+    "Exclusively the administration's departments",
+    "The operator alone, with no outside involvement"
+   ],
+   "explain": "Article 172 reserves the preparation of hazard studies for approved firms; they are validated by the competent technical departments and periodically revised.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 172"
+    }
+   ]
+  },
+  "min-securite-052": {
+   "q": "With which requirements must any person carrying out a hydrocarbon activity comply under Article 171?",
+   "choices": [
+    "Those that the operator freely sets in its internal rules, with no outside control",
+    "Health, hygiene, safety, security and environment requirements set by regulation",
+    "Only those of its foreign parent company, applied to all its subsidiaries",
+    "Only voluntary standards, with no binding force or inspection"
+   ],
+   "explain": "Article 171 requires compliance with the requirements defined by regulation. Internal rules or in-house standards do not replace them.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 171"
+    }
+   ]
+  },
+  "min-securite-053": {
+   "q": "How does a hazard study assess the consequences of an accident scenario?",
+   "choices": [
+    "By the replacement cost of the equipment alone",
+    "By its radii of thermal, overpressure and toxicity effects",
+    "By the number of employees on permanent contracts",
+    "By the opening date of the installation"
+   ],
+   "explain": "The effects of an accident are measured in the distances reached by heat, the pressure wave and toxic products, which makes it possible to locate the people exposed. The other options do not measure the consequences for people."
+  },
+  "min-securite-054": {
+   "q": "What does Directive 2012/18/EU, known as Seveso III, refer to?",
+   "choices": [
+    "A European text on the taxation of fuels and petroleum products",
+    "A directive on outdoor air quality and vehicle emissions",
+    "A regulation on the share of local content in public procurement",
+    "The European directive on the control of major-accident hazards"
+   ],
+   "explain": "Seveso III is Directive 2012/18/EU on major accidents, with lower and upper tiers, a safety report and emergency plans. It serves as an international reference without applying directly to Gabon.",
+   "refs": [
+    {
+     "doc": "Directive 2012/18/EU (Seveso III)",
+     "art": "Whole directive"
+    }
+   ]
+  },
+  "min-securite-055": {
+   "q": "On the hazard study diagram, a dwelling L is located relative to the effect zones of a bund fire. What do you conclude?",
+   "choices": [
+    "It is in the lethal effect zone: the risk cannot be negligible without additional measures",
+    "The risk is negligible, because a dwelling is an enclosed building that protects from heat",
+    "The risk is acceptable, because the dwelling remains more than 50 metres from the bund",
+    "The owner's insurance is enough to settle the problem with no other measure"
+   ],
+   "explain": "The dwelling, at 60 metres, is within the 80-metre lethal effect zone: measures are needed (distance, barriers, limits on urban development). An enclosed building does not protect against a lethal thermal effect, and insurance does not extinguish the risk.",
+   "imgAlt": "Fictional diagram of a hazard study for a bund fire: an orange circle of 80 metres (lethal effects) inside a blue circle of 200 metres (irreversible effects), a dwelling L at 60 metres inside the lethal zone, a housing estate H at 150 metres built after the study and a loading station added since the study; a 100-metre scale and the list of thermal, overpressure and toxic effects."
+  },
+  "min-securite-056": {
+   "q": "You are reviewing a hazard study whose authoring firm does not prove its approval. What do you do?",
+   "choices": [
+    "Ask for proof of approval and, failing that, do not validate the study",
+    "Validate it, technical quality taking precedence over approval",
+    "Validate it subject to a later letter from the firm",
+    "Have it validated by the operator itself"
+   ],
+   "explain": "Article 172 reserves these studies for approved firms. Without approval, the study cannot be validated. Validating first and regularising afterwards, or having the operator validate it, circumvents the law.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 172"
+    }
+   ]
+  },
+  "min-securite-057": {
+   "q": "An operator increases the capacity of its depot by 30%, and its hazard study dates from several years ago. What do you request?",
+   "choices": [
+    "Nothing: a validated study remains valid without limit",
+    "Only the purchase of an additional extinguisher",
+    "An update of the study, because a significant change alters the scenarios",
+    "Deletion of the study and its replacement by a letter"
+   ],
+   "explain": "Article 172 provides for periodic revision, and any significant change (capacity, product, surroundings) must trigger an update: quantities change the effects and distances. An extinguisher or a letter does not assess them.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 172"
+    }
+   ]
+  },
+  "min-securite-058": {
+   "q": "The scenarios of a study omit the most dangerous product actually stored on the site (liquefied petroleum gas). What do you do?",
+   "choices": [
+    "Accept it, because a hazard study has only a non-binding indicative value",
+    "Ignore the point, as this product falls under another directorate of the ministry",
+    "Request additional information: scenarios must cover the products present",
+    "Limit yourself to correcting the spelling mistakes in the submitted document"
+   ],
+   "explain": "A study that ignores the most dangerous product underestimates the risk. The officer must request its inclusion. Treating the study as purely indicative or referring the matter to another directorate leaves the gap in place."
+  },
+  "min-securite-059": {
+   "q": "The diagram is that of a study validated six years ago and never revised. Since then, housing estate H has been built 150 m from the bund and a loading station has been added. What do you do?",
+   "choices": [
+    "Do nothing: the study was already validated by the administration six years ago",
+    "Only request that information be posted in the neighbouring district",
+    "Ban the housing estate without any prior analysis or consultation",
+    "Request revision of the study, then re-examine the emergency plan and distances"
+   ],
+   "explain": "The study must remain faithful to reality: a new environment and new equipment require a revision, then a re-examination of the emergency plan. A past validation does not hold for a changed situation; posting information alone or a ban without analysis does not meet the approach.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 172"
+    }
+   ],
+   "imgAlt": "Fictional diagram of a hazard study for a bund fire: an orange circle of 80 metres (lethal effects) inside a blue circle of 200 metres (irreversible effects), a dwelling L at 60 metres inside the lethal zone, a housing estate H at 150 metres built after the study and a loading station added since the study; a 100-metre scale and the list of thermal, overpressure and toxic effects."
+  },
+  "min-securite-060": {
+   "q": "A colleague claims that Law No. 002/2019 itself sets the exact review frequency for hazard studies. What do you tell them?",
+   "choices": [
+    "Yes: Article 172 sets the frequency at a precise, single number of years",
+    "Article 172 sets the principle; the detailed frequency is to be checked",
+    "No: no review is provided for these studies after their validation",
+    "No: the frequency is freely chosen by each approved firm"
+   ],
+   "explain": "Article 172 sets the principle of periodic review. The frequency and detailed requirements are set by regulatory texts that must be checked before relying on them. One should neither invent a period nor deny the review.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 172"
+    }
+   ]
+  },
+  "min-securite-061": {
+   "q": "According to Article 18 of Law No. 002/2019, who ensures monitoring of compliance with hydrocarbon regulations?",
+   "choices": [
+    "Exclusively the customs services, at operating sites",
+    "Company employee unions, during their visits",
+    "Officers of the competent departments of the Ministry in charge of Hydrocarbons",
+    "The oil companies themselves, through their internal self-monitoring alone"
+   ],
+   "explain": "Article 18 entrusts monitoring to the officers of the competent departments of the Ministry in charge of Hydrocarbons. Companies' self-monitoring complements the inspection without replacing it.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 18"
+    }
+   ]
+  },
+  "min-securite-062": {
+   "q": "What status do the ministry officers who have been sworn in hold?",
+   "choices": [
+    "Special judicial police officers, their reports being authoritative",
+    "Investigating magistrates in charge of petroleum cases before the courts",
+    "Private court-appointed experts designated by oil companies",
+    "Mere observers, with no power to record offences"
+   ],
+   "explain": "Under Articles 19 and 20, sworn officers have the status of special judicial police officers, record offences and draw up reports that are authoritative until proven otherwise.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 19 and 20"
+    }
+   ]
+  },
+  "min-securite-063": {
+   "q": "Which of these indicators is a leading safety indicator?",
+   "choices": [
+    "The number of lost-time accidents in the year",
+    "The number of deaths recorded",
+    "The annual accident frequency rate",
+    "The proportion of barrier tests completed on time"
+   ],
+   "explain": "A leading indicator measures what prevents the accident: tests carried out, safety maintenance, actions closed. The other three are outcome indicators, which record accidents after the fact.",
+   "refs": [
+    {
+     "doc": "HSE (United Kingdom), HSG254 Developing process safety indicators",
+     "art": "Guide"
+    }
+   ]
+  },
+  "min-securite-064": {
+   "q": "Which sign indicates a good safety culture?",
+   "choices": [
+    "Total silence about incidents throughout the past year",
+    "Numerous safety posters placed in all corridors and workshops",
+    "A “zero accident” slogan imposed by management on all departments",
+    "An operator can stop a job over a doubt without fear of sanction"
+   ],
+   "explain": "Safety culture shows in decisions and in the trust that enables reporting. Total silence, posters or a slogan may on the contrary reveal pressure not to report."
+  },
+  "min-securite-065": {
+   "q": "An operator refuses site access to officers carrying a mission order. What does Law No. 002/2019 provide?",
+   "choices": [
+    "A penalty of 500,000 to 5,000,000 FCFA for failure to submit data",
+    "A penalty of 50,000,000 to 2,500,000,000 FCFA, reserved for flaring",
+    "The refusal is a mere disagreement, with no penalty provided by the law",
+    "A penalty of 10,000,000 to 100,000,000 FCFA for obstructing inspections"
+   ],
+   "explain": "Article 278 penalises obstruction of inspections with a penalty of 10 to 100 million FCFA. The amounts of 0.5 to 5 million concern failure to submit data (Article 267), and those of 50 million to 2.5 billion concern flaring (Article 269).",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 278"
+    }
+   ]
+  },
+  "min-securite-066": {
+   "q": "An operator already sanctioned commits the same offence. What effect does Law No. 002/2019 provide for?",
+   "choices": [
+    "Doubled penalties, possible withdrawal of the authorisation, ban on operating",
+    "Penalties are capped at the initial amount under the no-cumulation principle",
+    "The proceedings are dropped in view of the holder's record",
+    "The amount is halved to take the record into account"
+   ],
+   "explain": "Article 265 doubles the penalties in the event of a repeat offence and allows withdrawal of the authorisation and a ban on operating. Article 264 rules out non-cumulation of penalties: it therefore does not cap them.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 264 and 265"
+    }
+   ]
+  },
+  "min-securite-067": {
+   "q": "A site has had no lost-time accident for three years, but 35% of its gas detector tests are overdue. How do you analyse this?",
+   "choices": [
+    "The site is exemplary: inspection visits can be spaced out",
+    "The risk is zero since no lost-time accident has occurred in three years",
+    "Warning signal: the good result masks the degradation of barriers",
+    "Only accidents count, not gas detector tests"
+   ],
+   "explain": "Leading indicators signal the degradation of barriers before the accident. A rate of 35% overdue tests (example) calls for a catch-up plan. A good recent result does not guarantee future safety."
+  },
+  "min-securite-068": {
+   "q": "According to Bird's pyramid in the figure, the base is made up of near misses, far more numerous than serious accidents. After a collective “zero accident” bonus is introduced, incident reports fall by 60% (example figure). What do you do?",
+   "choices": [
+    "See in it a 60% improvement in safety over the past year",
+    "Remove the reporting of near misses to lighten the administration",
+    "Increase the amount of the bonus to reinforce the effect obtained",
+    "Suspect under-reporting and check registers and interviews"
+   ],
+   "explain": "A bonus tied to the absence of accidents encourages non-reporting. Such a sharp drop in reports is suspect: registers, interviews and field findings must be cross-checked. Removing reports or increasing the bonus would worsen the bias.",
+   "imgAlt": "Bird's pyramid, ratio 1 - 10 - 30 - 600: 1 serious or disabling accident at the top, 10 accidents with minor injuries, 30 accidents with property damage and 600 near misses at the base. Acting on the base reduces the number of serious accidents at the top."
+  },
+  "min-securite-069": {
+   "q": "You are preparing the inspection of a depot. Which approach is the most relevant?",
+   "choices": [
+    "Read the reports submitted by the operator and write the report without visiting the site",
+    "Target the barriers linked to the notified incidents, verify registers and tests, classify the findings",
+    "Visit the site without preparation and speak only with site management",
+    "Note the findings visible from a distance without recording anything in a report"
+   ],
+   "explain": "A good inspection starts from notified incidents (Article 241), verifies evidence and cross-checks what managers say with what the field says, before classifying findings by severity. A desk review alone, or one that leaves no record, is insufficient.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 18 and 241"
+    }
+   ]
+  },
+  "min-securite-070": {
+   "q": "During a safety inspection, you observe a discharge into a watercourse, which probably falls under the administration in charge of the environment. What do you do?",
+   "choices": [
+    "Record nothing, as the discharge is outside your current directorate's remit",
+    "Record the facts in a report and inform the competent authority",
+    "Wait for the operator to decide on its own to report the discharge to the authorities",
+    "Set the environmental penalty applicable to the operator concerned on your own"
+   ],
+   "explain": "A sworn officer records and documents offences (Articles 19 and 20) and passes the information to the competent authorities; the precise allocation of responsibilities is to be confirmed with the ministry. Staying silent, waiting for the operator or sanctioning outside one's remit are all inappropriate.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 19 and 20"
+    }
+   ]
+  }
+ }
+}

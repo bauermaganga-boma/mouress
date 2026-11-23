@@ -1,0 +1,1152 @@
+{
+ "themes": {
+  "Bassins sédimentaires du Gabon": "Sedimentary Basins of Gabon",
+  "Sismique 2D et 3D : acquisition et traitement": "2D and 3D Seismic: Acquisition and Processing",
+  "Interprétation sismique et incertitudes": "Seismic Interpretation and Uncertainties",
+  "Diagraphies et carottes": "Well Logs and Cores",
+  "Évaluation du potentiel d'un bloc": "Assessing a Block's Potential",
+  "Lecture critique d'un rapport d'exploration": "Critical Reading of an Exploration Report",
+  "Programme minimum de travaux et suivi": "Minimum Work Program and Monitoring",
+  "Restitution des données à l'État et cadastre": "Data Handover to the State and the Cadastre"
+ },
+ "modules": {
+  "m1": {
+   "title": "Sedimentary Basins of Gabon",
+   "body": "Gabon lies on the passive margin of the South Atlantic. In the Early Cretaceous, the opening of this ocean, which separates Africa from South America, created a **rift** and then a margin on which sediments accumulated. This is the **coastal basin** (sometimes called the Gabon salt basin), explored onshore, on the continental shelf and now in deep water.\n\n**Simplified stratigraphic column** (based on the published literature, to be confirmed against the Ministry's reports):\n\n- Precambrian **basement**.\n- **Rift (syn-rift)**: fluvial and lacustrine sediments. These include the lacustrine shales of the **Melania** and **Kissenda** formations, the main source rocks, and the sandstones of the **Dentale** formation, a reservoir.\n- **Marine transgression**: coastal sandstones of the **Gamba**, a major reservoir, followed by the **Vemba** shales (the spelling varies from author to author).\n- **Aptian salt**, called Ezanga salt in several publications, deposited in a restricted basin. It acts as a seal and deforms the overlying layers.\n- **Post-salt**: the Albian carbonate platform of **Madiela**, followed by the more recent Upper Cretaceous and Tertiary series.\n\nWe therefore speak of **pre-salt** for what lies below the salt layer (rift and transition) and **post-salt** for what lies above it. The **Rabi-Kounga** and **Gamba** fields produce below the Aptian salt. In 2013, the **Diaman-1** well (Diaba block, about 1,700 m of water) encountered gas and condensate in the Dentale formation: it showed that the pre-salt play can exist in deep water.\n\n**Vocabulary and law.** A **petroleum system** combines a source rock, a migration pathway, a reservoir, a seal and a trap, with good timing. Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) defines the conventional zone (0 to 500 m of water) and the deep and ultra-deep offshore zone (beyond 500 m) in Article 9. This distinction has practical effects, for example on the duration of production authorizations (Article 89). The petroleum domain is divided into blocks (Article 15).\n\n**Do not confuse them.** The Franceville inland basin is a very old basin (Paleoproterozoic): its history has nothing to do with that of the coastal basin, and the same source rock and reservoir model cannot be applied to it without evidence.\n\n**Example of use.** An operator presents a deep-water prospect citing Rabi-Kounga as an analog. The officer must ask what is comparable (reservoir type, trapping mechanism, burial depth, origin of the hydrocarbon charge) before accepting the argument. An analog is only evidence if the geological context is genuinely similar.\n\n**Useful skepticism.** The training of an officer in charge of oversight consists first of knowing where they stand in the column and what has been proven: a mature source rock, a drilled reservoir, a mapped trap. Each of these elements must be backed by specific data, not by a narrative.",
+   "keyPoints": [
+    "Gabon coastal basin: a passive margin born from the opening of the South Atlantic in the Early Cretaceous.",
+    "Lacustrine rift source rocks: Melania and Kissenda; reservoirs: Dentale (rift) and Gamba (transgression).",
+    "Aptian salt: seal for the pre-salt and a source of imaging difficulties for the post-salt.",
+    "Conventional zone (0 to 500 m) and deep offshore (beyond 500 m): definitions in Article 9 of Law No. 002/2019.",
+    "An analog (Rabi-Kounga, Diaman-1) is valid only if reservoir, trap and charge are comparable."
+   ],
+   "imgAlt": "Photo of an outcrop in the United States (an example from outside Gabon): beds of pale sandstone tilted upright form ridges, bordered by slopes of gray-beige shale, under a blue sky. The surface shows the alternation of reservoir rocks and clay-rich rocks."
+  },
+  "m2": {
+   "title": "2D and 3D Seismic: Acquisition and Processing",
+   "body": "**Reflection seismic** consists of sending an acoustic wave into the subsurface and recording the echoes returned by the interfaces between layers of different nature (an *acoustic impedance* contrast, the product of velocity and density). The round-trip travel time of the wave, or *two-way time*, makes it possible to locate these interfaces.\n\n**Acquisition.** At sea, the source is an array of **air guns** towed by a vessel; the receivers (hydrophones) are placed in **seismic streamers** several kilometers long. On land, **vibrator trucks** or explosive charges are used, recorded by geophones. In deep water or beneath salt, longer streamers and several vessels help to illuminate the targets better.\n\n- **2D**: one line gives a vertical cross-section. Lines are spaced from several hundred meters to several kilometers apart: mapping is done by interpolation between lines, with a risk of missing or distorting a trap narrower than the line spacing.\n- **3D**: a dense grid of sources and receivers gives a volume (a \"cube\"). The *bin* is the smallest cell of the image (for example 12.5 m by 25 m, an illustrative value). The *fold* is the number of traces stacked per point: it improves the signal-to-noise ratio approximately as the square root of that number.\n\n**Resolution.** It depends on the wavelength λ = v / f. Worked example: v = 3,000 m/s and a dominant frequency of 30 Hz give λ = 100 m. Vertical resolution is of the order of λ/4, or about 25 m: an 8 m thick sandstone bed is therefore not distinct and is only perceived through a combined effect. At depth, frequencies decrease and resolution deteriorates.\n\n**Processing.** It transforms the raw recordings (field formats, for example SEG-D) into an image (output formats, for example SEG-Y). Typical sequence: trace editing, static corrections (onshore), noise attenuation, **deconvolution** (sharpening the pulse), **velocity analysis**, normal moveout correction, **stacking**, then **migration**. Migration places dipping reflectors and diffractions back at their true position; pre-stack depth migration is necessary beneath salt, where velocities vary abruptly.\n\n**For the oversight officer.** Never judge a cube without the acquisition report (geometry, fold, source) or the processing report (parameters, filters, velocity model). Two processing runs of the same dataset can give different structures. Under Article 12 of Law No. 002/2019, the contractor transmits data and studies to the Ministry as they are acquired: the officer can therefore request the field data and the successive processed versions, not just the final image.",
+   "keyPoints": [
+    "Reflection seismic measures the round-trip time of waves reflected at acoustic impedance contrasts.",
+    "2D: a section beneath a line; 3D: a volume, thanks to a dense grid of sources and receivers.",
+    "Vertical resolution ≈ λ/4: with 3,000 m/s and 30 Hz, about 25 m (example).",
+    "Processing: deconvolution, velocity analysis, stacking, migration; pre-stack depth migration beneath salt.",
+    "Require acquisition and processing reports and field data (Article 12 of Law No. 002/2019)."
+   ],
+   "imgAlt": "Interpreted seismic section: vertical axis in two-way time (0 to 2,000 ms), horizontal axis from 0 to 5 km; six reflecting horizons, one of which, in orange, carries a bright spot (potential reservoir); an anticline (structural trap) in the center and a normal fault on the right that throws the horizons downward."
+  },
+  "m3": {
+   "title": "Seismic Interpretation and Uncertainties",
+   "body": "**Interpretation** transforms a cube or lines into structure maps and trap models. It follows precise steps, and each one introduces uncertainties that the officer must be able to spot.\n\n**1. Well-to-seismic tie.** A **synthetic seismogram** is computed from a well's velocity and density logs; it is compared with the real seismic trace. It makes it possible to link a formation known at depth to a reflector read in time. Without a tie, a \"horizon\" is only a hypothesis.\n\n**2. Picking horizons and faults.** The interpreter follows a reflector from trace to trace and identifies the faults that offset it. In salt and in complex zones, several scenarios are possible.\n\n**3. Time maps, then depth maps.** Maps are first in *two-way time*. Conversion to depth requires a **velocity model**. Example: a reflector at 2,000 ms (two-way time) with an average velocity of 2,500 m/s is at 2,500 × 2.0 / 2 = **2,500 m**. Forgetting to divide by two is a classic error. An uncertainty of 5% on velocity gives a depth difference of about 125 m here.\n\n**4. Trap and closure.** A trap is effective if a surface is *closed* (the top of the structure is surrounded by closed contours down to the spill point). A closure of 30 m, with a conversion uncertainty of ± 40 m, is not demonstrated.\n\n**Reading pitfalls.**\n\n- **Apparent pull-up (in time)**: beneath a fast body such as salt or a carbonate, the underlying reflectors appear higher in time, which can create a false structure.\n- **Amplitude anomalies**: a strong amplitude can come from gas, but also from a carbonate, salt or a hard bed. It is an indication, to be confirmed by the variation of amplitude with offset and by neighboring wells.\n- **Single interpretation**: an honest presentation shows alternative scenarios and their effect on volumes.\n\n**Lessons learned.** After drilling, the difference between the predicted depth and the actual depth of the reservoir must be analyzed: it reveals the flaws of the velocity model and is used to recalibrate neighboring prospects. The final well report and the well data must be transmitted to the Ministry (Article 12 of Law No. 002/2019).\n\n**Oversight reflex.** For each map presented, ask three questions: which horizon is it and how is it tied to a well? what velocity was used for the conversion? what margin of error in depth, and what effect on closure and volume?",
+   "keyPoints": [
+    "A horizon must be tied to a well by a synthetic seismogram.",
+    "Depth = average velocity × two-way time / 2 (example: 2,500 m/s and 2,000 ms give 2,500 m).",
+    "A closure smaller than the conversion uncertainty is not demonstrated.",
+    "Beneath salt or a fast carbonate, apparent pull-up can create false structures.",
+    "An amplitude anomaly is an indication, never proof of hydrocarbons."
+   ],
+   "imgAlt": "Two sections side by side: in two-way time, a truly flat horizon located beneath a fast body appears arched upward (false structure); in depth, after conversion with a velocity model, it is flat. Reminder: depth = average velocity × two-way time ÷ 2."
+  },
+  "m4": {
+   "title": "Well Logs and Cores",
+   "body": "**Well logs** are continuous measurements along a well, recorded by tools lowered on wireline or integrated into the drill string. **Cores** are rock samples. Together, they provide the ground truth used to calibrate seismic.\n\n**Main measurements.**\n\n- **Natural gamma ray**: high in shales (clays), low in clean sandstones and carbonates. Used to identify reservoir layers.\n- **Resistivity**: hydrocarbons resist current, while saline formation water conducts it. A highly resistive and porous zone suggests hydrocarbons.\n- **Density, neutron, sonic**: give porosity and rock type. A **neutron-density crossover** (apparent density lower than neutron in a clean reservoir) suggests gas.\n- **Caliper** and **borehole imaging**: hole condition, fractures, dips.\n\n**Basic calculations (illustrative values).**\n\n- *Density porosity*: φ = (ρ matrix − ρ measured) / (ρ matrix − ρ fluid). With 2.65, 2.35 and 1.00 g/cm³: φ = 0.30 / 1.65 ≈ **0.18**.\n- *Archie's law*: Sw = [(a × Rw) / (φ^m × Rt)]^(1/n). With a = 1, m = n = 2, Rw = 0.05 Ω·m, φ = 0.20 and Rt = 20 Ω·m: Sw = √(0.05 / 0.8) = **0.25**, that is 75% hydrocarbons in the pores.\n- *Net pay*: the sum of the intervals that meet **cutoffs** (minimum porosity, maximum shale content, maximum saturation). It changes with the cutoffs: a serious report states and justifies them.\n\n**Cores.** A conventional core is cut with a hollow bit and gives a continuous cylinder; a sidewall core is a small sample taken after drilling; **cuttings** are fragments brought up by the mud. Routine analyses measure porosity, permeability and grain density. Special analyses measure capillary pressure, relative permeabilities or stress sensitivity. The core is used to calibrate the logs: a laboratory permeability of 150 mD versus 20 mD from a well test is often explained by a scale effect or by fractures, not by a fault.\n\n**Legal framework.** The data and studies acquired during petroleum operations are the exclusive property of the State (Article 10 of Law No. 002/2019) and may not be disclosed to a third party without the agreement of the competent authority (Article 12). The exact status of cores and samples depends on the contract and the implementing texts: the officer consults them before authorizing their shipment abroad or their destruction.",
+   "keyPoints": [
+    "Natural gamma ray: identifies clays; resistivity: distinguishes hydrocarbons from saline water.",
+    "Density porosity: (ρ matrix − ρ measured) / (ρ matrix − ρ fluid), or ≈ 0.18 in the example.",
+    "Archie: with the example values, Sw = 0.25, or 75% hydrocarbons.",
+    "Net pay depends on the cutoffs, which must be stated and justified.",
+    "Data and studies: property of the State (Article 10); status of cores: contract and texts to be checked."
+   ],
+   "imgAlt": "Well log between 2,400 and 2,500 m: GR track (0 to 150 API) and resistivity track on a logarithmic scale (0.2 to 2,000 Ω·m). Shale down to 2,420 m, oil sandstone from 2,420 to 2,450 m (low GR, high resistivity), oil/water contact at 2,450 m, water-bearing sandstone from 2,450 to 2,480 m (low GR, low resistivity), then shale."
+  },
+  "m5": {
+   "title": "Assessing a Block's Potential",
+   "body": "Assessing a block's potential means estimating **what it may contain** and **with what probability**. A Ministry officer does not have to redo the operator's work, but must check that the method is complete and consistent.\n\n**1. The petroleum system.** Five elements must be demonstrated or estimated: source rock, migration, reservoir, seal, trap, plus *timing* (the trap existed before the charge). Each one is given a probability.\n\n**2. Probability of geological success (Pg).** This is the product of the probabilities of the elements, assumed to be independent. Example (fictitious values): source rock 0.8; reservoir 0.7; trap 0.6; migration and seal 0.7. Pg = 0.8 × 0.7 × 0.6 × 0.7 ≈ **0.24**.\n\n**3. Volume.** The volume of oil in place is calculated as follows: area × net pay × porosity × (1 − Sw) / Bo (formation volume factor). Example: 20 km² (20 × 10⁶ m²), 15 m, φ = 0.18, Sw = 0.30, Bo = 1.2 give 31.5 million m³, or about **198 million barrels** (1 m³ ≈ 6.29 barrels). With a recovery factor of 25%, this gives about 50 million recoverable barrels.\n\n**4. Ranges.** Every parameter is uncertain. Volumes are presented as **P90** (the value with a 90% chance of being exceeded, a low estimate), **P50** (the median) and **P10** (a high estimate). Undiscovered resources are called **prospective**.\n\n**5. Classification.** Under the Petroleum Resources Management System (PRMS, industry standards), prospective resources are quantities potentially recoverable from accumulations not yet discovered. They are not reserves: a reserve requires a discovery and a commercially viable development project. Under Gabonese law, the commerciality of a field is the subject of a declaration signed by the State and the contractor (Article 64 of Law No. 002/2019).\n\n**6. Expected value.** Expected monetary value = Pg × value if successful − well cost (illustrative values: 0.2 × $300 M − $40 M = $20 M). A single prospect can score poorly; a **portfolio** of prospects spreads the risk.\n\n**Comparison case.** Block A: Pg 30%, P50 of 50 MMbbl; block B: Pg 10%, P50 of 300 MMbbl. Risked volumes: A = 15; B = 30. B has a higher expectation but a higher risk of failure. The decision also depends on costs, nearby infrastructure and risk tolerance: there is no single answer.\n\n**Vigilance.** When a communication announces \"500 million barrels\" for a prospect, these are risked prospective resources, not reserves.",
+   "keyPoints": [
+    "Five elements of the petroleum system, plus timing, each with a probability.",
+    "Pg = product of the probabilities: 0.8 × 0.7 × 0.6 × 0.7 ≈ 0.24 (fictitious example).",
+    "Oil in place = area × net pay × porosity × (1 − Sw) / Bo.",
+    "P90 = low estimate, P50 = median, P10 = high estimate.",
+    "Prospective resources are not reserves; commerciality is declared under Article 64 of Law No. 002/2019."
+   ],
+   "imgAlt": "Cross-section of a petroleum system: source rock at the bottom, two migration arrows toward an arched reservoir (anticline) capped by an impermeable seal; in the reservoir, gas at the top, oil in the middle and water at the bottom, separated by dotted contacts. Well P1 is drilled at the top of the structure, well P2 on the flank, in the water zone."
+  },
+  "m6": {
+   "title": "Critical Reading of an Exploration Report",
+   "body": "An exploration report (activity report, final well report, prospect study) is a document of **advocacy** as much as a technical document. The Ministry officer must be able to read it critically and methodically.\n\n**Legal basis.** The holder of an authorization provides the competent services with a report on the status of its activities and all useful technical, economic and financial information, under the conditions and within the time limits required (Article 182 of Law No. 002/2019). In the event of a discovery, it informs the administration as a priority and without delay (Article 63); it begins appraisal work within 18 months (conventional zone) or 24 months (deep and ultra-deep offshore) after notification (Article 64).\n\n**Six-question reading grid.**\n\n1. **Does the data support the conclusion?** Every claim must refer to a figure, a log, a test. \"Dry hole\" without logs or a drilling report is an unsupported conclusion.\n2. **Are the calculations reproducible?** Example: an area of 10 km², 20 m of net pay, φ = 0.20, Sw = 0.30 and Bo = 1.25 give about 141 million barrels. A report announcing 300 million with the same parameters must explain itself.\n3. **Are the parameters stable?** Going from Sw = 0.30 to Sw = 0.20 without justification adds about 14% of volume (0.80 / 0.70). An undocumented parameter change is a warning sign.\n4. **Is the uncertainty quantified?** A P90 to P10 range and alternative scenarios are expected, not a single figure.\n5. **Is the data quality sufficient?** A few old, poor-quality 2D lines do not justify an expensive well on a narrow trap.\n6. **Is the author independent?** A consulting firm paid by the operator may be competent, but this does not remove the need to cross-check against the data held by the State (Articles 10 and 12).\n\n**Practical reflexes.** Compare the text, the maps and the tables (same units, same areas); check scales and coordinate systems; distinguish what is measured (well), calculated (volume) and assumed (analog); note discrepancies between successive reports; ask for digital files rather than images.\n\n**An announced discovery** without production test results cannot be assessed: the officer requests the test data before drawing any conclusion about its commercial character.\n\n**Producing an opinion.** A clear oversight note has four parts: what is demonstrated, what is assumed, the inconsistencies, and the specific requests made to the operator with a deadline.",
+   "keyPoints": [
+    "Obligation to report on the status of activities: Article 182 of Law No. 002/2019.",
+    "Discovery: information without delay (Art. 63); appraisal within 18 or 24 months (Art. 64).",
+    "Every conclusion must refer to data; recalculate volumes with the announced parameters.",
+    "An unjustified change of parameter (Sw, net pay, area) is a warning sign.",
+    "Distinguish the measured, the calculated and the assumed; end with specific, dated requests."
+   ],
+   "imgAlt": "Exceedance probability curve for a prospect volume (fictitious values): P90 = 20 million barrels, P50 = 60, P10 = 150; the probability of exceeding the volume decreases as the volume increases."
+  },
+  "m7": {
+   "title": "Minimum Work Program and Monitoring",
+   "body": "The **minimum work program** is the exploration commitment made by the contractor in the contract. It is one of the State's main levers of control over a block.\n\n**Legal texts.** The exploration and production sharing contract includes, among other things, a minimum work program, the terms of petroleum cost recovery and the sharing of production (Article 61 of Law No. 002/2019). The exclusive exploration authorization gives the exclusive right to carry out seismic surveys and exploration and appraisal drilling (Article 81). The exploration period lasts **eight years**, in phases set by the contract, extendable by one year; phase extensions may not exceed twelve months in total across all phases; the total duration may not exceed **ten years** (Article 83).\n\n**Usual content.** Each phase provides for commitments in work units: kilometers of 2D seismic, square kilometers of 3D, reprocessing of old data, studies, the number of wells with a target depth or formation, together with a **minimum financial commitment**. The precise terms are those of the contract: the officer reads the text and presumes nothing.\n\n**Penalty.** A contractor that fails to carry out all or part of the minimum program is liable to a penalty calculated in proportion to the value of the minimum financial commitment (Article 270), without prejudice to the other sanctions provided for in the contract. Example (fictitious values): a 500 km² 3D survey valued at $15 M, one well at $40 M; if only the 3D is carried out, the unperformed share is 40 / 55, or about 73%. The actual penalty formula is the one in the contract.\n\n**Monitoring.** It is carried out through **technical monitoring committees** and through reports. A contractor that, despite a formal notice, does not hold these meetings incurs a penalty of 10 to 100 million CFA francs (Article 277). A delay in transmitting data, studies and reports, after a fifteen-day formal notice, leads to a penalty of 500,000 to 5,000,000 CFA francs (Article 267): this is a sanction distinct from non-performance of the program.\n\n**Practical cases.**\n\n- *Substituting a well with seismic reprocessing*: only the route provided by the contract can allow it. Renegotiation takes place under the conditions of the contract (Article 45), and a simple exchange of letters does not modify a commitment.\n- *Well stopped before reaching the target*: check the contractual definition of a completed well (minimum depth or formation).\n- *Request for an 18-month extension*: refused, because phase extensions are capped at twelve months in total.\n\n**Good practice.** Keep a dashboard for each block: commitments, dates, work completed, evidence received, discrepancies, decisions.",
+   "keyPoints": [
+    "Minimum work program: a clause of the exploration and production sharing contract (Art. 61).",
+    "Exploration: 8 years, one-year extension, phase extensions limited to 12 months in total, 10 years maximum (Art. 83).",
+    "Non-performance: penalty proportional to the minimum financial commitment (Art. 270).",
+    "Delay in transmitting data: penalty of 500,000 to 5,000,000 CFA francs after a 15-day formal notice (Art. 267).",
+    "Technical monitoring committees: penalty of 10 to 100 million CFA francs for refusal despite a formal notice (Art. 277)."
+   ],
+   "imgAlt": "Timeline of key durations and deadlines: prospecting authorization 18 months at most; exploration 8 years plus a 1-year extension, ceiling of 10 years; appraisal within 18 or 24 months; facilities within 2 years; development-production durations of up to 25 to 35 years depending on the case."
+  },
+  "m8": {
+   "title": "Data Handover to the State and the Cadastre",
+   "body": "Geological and geophysical data are one of the State's main assets. The legal framework and the practice of data handover rest on a few simple articles of Law No. 002/2019 of 16 July 2019.\n\n**Ownership.** Hydrocarbon resources, essential infrastructure, studies, data and cadastre information acquired or produced in the course of petroleum operations are the exclusive property of the State (Article 10).\n\n**Obligation to transmit.** The contractor transmits data, studies and information to the Ministry in charge of hydrocarbons **as they are acquired**. It may use them solely for the conduct of petroleum operations and may not disclose them to a third party without the prior agreement of the competent authority (Article 12). Late transmission, after a fifteen-day formal notice, is punishable by a penalty of 500,000 to 5,000,000 CFA francs (Article 267).\n\n**Hydrocarbons cadastre.** Defined in Article 9, it is the mapping that delimits areas into blocks to be explored or under exploration, and to be exploited or under exploitation. The petroleum domain is divided into blocks whose list and coordinates are established by regulation. Information on blocks and titles is recorded in the cadastre kept by the Ministry and published under the conditions set by regulation (Article 15). A distinction must be made between block and title information, which can be published under that regulation, and technical data, which is confidential under Article 12.\n\n**What must be received (usual practice, specified by the contract).**\n\n- Seismic: field data (for example in SEG-D format), processed data (SEG-Y), acquisition and processing reports, navigation data.\n- Wells: logs (for example LAS or DLIS formats), final well report, test results, core analyses.\n- For each batch: **metadata** (coordinate system, elevation datum, units, date, author). Without it, data cannot be used.\n\n**Management.** According to the Ministry's website, the Directorate of Economic, Legal and Data Management Affairs is among the directorates cited; as the organization has evolved, this is to be confirmed. A good service keeps a **register** (who delivered what, when, in what format), checks that media are readable, keeps secure copies and logs every consultation.\n\n**Practical cases.**\n\n- *Assignment of rights*: a partner's entry does not entitle it to receive the data without prior agreement; the assignment itself is subject to approval by the competent authority (Article 54).\n- *End of a title*: the former holder may not reuse the data for another project without agreement (Article 12). Access by a third party to the data of a relinquished block is a matter for the State as owner, under the rules in force.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Data, studies and cadastre information: exclusive property of the State (Art. 10).",
+    "Transmission to the Ministry as acquired; disclosure to a third party subject to prior agreement (Art. 12).",
+    "Cadastre: mapping of blocks (Art. 9), kept by the Ministry, block and title information published under the regulations (Art. 15).",
+    "Late transmission: 15-day formal notice, then a penalty of 500,000 to 5,000,000 CFA francs (Art. 267).",
+    "A data batch is usable only with its metadata and its acquisition reports."
+   ],
+   "imgAlt": "Life cycle of petroleum data in six stages: acquisition, delivery to the Ministry as acquired with metadata and transmittal slip, quality control, storage, confidentiality period, controlled access in a data room."
+  }
+ },
+ "questions": {
+  "min-geologie-001": {
+   "q": "Which geological phenomenon gave rise to the Gabon coastal basin?",
+   "choices": [
+    "A continental collision in the Paleozoic that folded the entire margin",
+    "The deposition of a modern delta in the Quaternary on a basement that remained stable",
+    "The opening of the South Atlantic in the Early Cretaceous, with rifting followed by continental drift",
+    "The collapse of a Precambrian intracratonic basin unrelated to the ocean"
+   ],
+   "explain": "The coastal basin belongs to the Atlantic passive margin: the Early Cretaceous rift created the accumulation space, followed by the deposition of Aptian salt and then marine series. The other options describe other settings, notably that of the much older Franceville inland basin.",
+   "refs": [
+    {
+     "doc": "GeoExpro, \"New plays from old: frontier exploration at the western edge of Gabon's salt basin\"",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-002": {
+   "q": "What is meant by \"pre-salt\" in the Gabon basin?",
+   "choices": [
+    "The formations lying below the Aptian salt layer, from the rift to the marine transition",
+    "Hydrocarbons stored before being sent to a refinery",
+    "The Precambrian basement rocks lying beneath the sediments",
+    "Wells located in more than 500 m of water depth"
+   ],
+   "explain": "Pre-salt is a stratigraphic position: what lies below the salt (Melania, Kissenda, Dentale, Gamba). Water depth (conventional zone or deep offshore) is a completely different criterion, defined in Article 9 of the Law.",
+   "refs": [
+    {
+     "doc": "GeoExpro, \"New plays from old: frontier exploration at the western edge of Gabon's salt basin\"",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-003": {
+   "q": "What is the role of the Melania and Kissenda formations in the petroleum system of southern Gabon?",
+   "choices": [
+    "They are coastal sandstones that act as the main reservoirs",
+    "They are evaporites that seal the trap",
+    "They are platform carbonates that serve as post-salt reservoirs",
+    "They are lacustrine rift shales that act as source rocks"
+   ],
+   "explain": "Melania and Kissenda are lacustrine shales rich in organic matter, deposited during the rift. The sandstones are rather Dentale and Gamba, the salt is the Aptian evaporite, and the carbonates correspond to the Albian Madiela platform.",
+   "refs": [
+    {
+     "doc": "AAPG, Search and Discovery, 2018 (Rodriguez and Hodgson), pre-salt play of southern Gabon",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-004": {
+   "q": "Which formations are sandstone reservoirs of the Gabon pre-salt?",
+   "choices": [
+    "Melania and Kissenda, deposited in deep lakes",
+    "Dentale (rift) and Gamba (marine transgression)",
+    "Ezanga and Madiela, deposited in an evaporitic environment",
+    "Vemba and Melania, made up of marine shales"
+   ],
+   "explain": "Dentale and Gamba are the sandstone reservoirs cited in the literature (Rabi-Kounga and Gamba fields, Diaman-1 discovery). Melania, Kissenda and Vemba are shales; Ezanga is the salt and Madiela a carbonate platform.",
+   "refs": [
+    {
+     "doc": "GeoExpro, \"New plays from old: frontier exploration at the western edge of Gabon's salt basin\"",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-005": {
+   "q": "A report states that the Aptian salt \"complicates the project\". What real consequence does salt have for an exploration program?",
+   "choices": [
+    "It replaces the source rock and itself supplies the hydrocarbons",
+    "It makes the pre-salt inaccessible to drilling, whatever the technique",
+    "It only affects the water quality of the drilling mud",
+    "It can act as a seal for the pre-salt but disrupts the seismic imaging of the targets beneath it"
+   ],
+   "explain": "Salt is a good potential seal, but its high velocity and irregular geometry distort the seismic image, hence the need for depth migration. It is not a source rock, and the pre-salt has been drilled (Rabi-Kounga, Gamba, Diaman-1).",
+   "refs": [
+    {
+     "doc": "AAPG, Search and Discovery, 2018 (Rodriguez and Hodgson), pre-salt play of southern Gabon",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-006": {
+   "q": "You are a head of department. A file concerns a block in 800 m of water depth. Under which category of Law No. 002/2019 do you classify it?",
+   "choices": [
+    "In the conventional zone, because it extends to 1,000 m of water depth under the Law",
+    "In the deep and ultra-deep offshore zone, because the depth exceeds 500 m",
+    "In the conventional zone, because 800 m is still less than 2,000 m",
+    "In the ultra-deep offshore zone only, from 1,500 m"
+   ],
+   "explain": "Article 9 sets the conventional zone at 0 to 500 m; beyond 500 m, it is the deep and ultra-deep offshore zone. This has effects, for example on the duration of development and production authorizations (Article 89).",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 9 and Art. 89"
+    }
+   ]
+  },
+  "min-geologie-007": {
+   "q": "An operator presents a deep-water prospect citing Rabi-Kounga as a \"proven analog\". What is your request?",
+   "choices": [
+    "Compare reservoir, trap, hydrocarbon charge and burial depth before accepting the analogy",
+    "Accept the analogy, since both sites are in Gabon",
+    "Reject any analogy, because one field never proves anything for another",
+    "Require only the name of the company that operates Rabi-Kounga"
+   ],
+   "explain": "An analogy is valid only if the determining parameters are comparable. Being in the same country is not enough, but rejecting all analogies is excessive: the industry uses them, subject to justification.",
+   "refs": [
+    {
+     "doc": "GeoExpro, \"New plays from old: frontier exploration at the western edge of Gabon's salt basin\"",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-008": {
+   "q": "A file claims that a post-salt prospect will be charged by the Melania shales lying beneath the salt. What question do you ask first?",
+   "choices": [
+    "What oil price, discount rate and spending schedule were used in the business plan?",
+    "What color are the maps presented?",
+    "By what pathway do the hydrocarbons cross or bypass the salt to reach the trap?",
+    "How many seismic vessels were used?"
+   ],
+   "explain": "Charging a post-salt trap from a pre-salt source rock requires migration through or around the salt layer (windows, faults). This is a link in the petroleum system that must be demonstrated; the other questions are unrelated to this risk.",
+   "refs": [
+    {
+     "doc": "GeoExpro, \"New plays from old: frontier exploration at the western edge of Gabon's salt basin\"",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-009": {
+   "q": "The Diaman-1 well (2013, about 1,700 m of water) encountered gas and condensate in the Dentale formation. Which conclusion is correct?",
+   "choices": [
+    "It proves that the entire deep-water pre-salt domain is commercial",
+    "It shows that a pre-salt play can work in deep water, but proves neither volume nor commerciality",
+    "It proves that the Aptian salt is absent from the area",
+    "It proves that the source rock is located above the salt"
+   ],
+   "explain": "A discovery well demonstrates the presence of hydrocarbons, and therefore an active system; commerciality requires appraisal (volumes, tests) followed by a declaration of commerciality (Article 64). On the contrary, salt is present in the region.",
+   "refs": [
+    {
+     "doc": "GeoExpro, \"New plays from old: frontier exploration at the western edge of Gabon's salt basin\"",
+     "art": ""
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 9"
+    }
+   ]
+  },
+  "min-geologie-010": {
+   "q": "An operator proposes transposing the source rock and reservoir model of the coastal basin to the Franceville inland basin. What is your answer?",
+   "choices": [
+    "It can be transposed because both basins are Gabonese",
+    "It can be transposed because both basins are of the same Cretaceous age",
+    "The model cannot be transposed without evidence: age, history and rocks are different, and data specific to the basin is needed",
+    "Drilling in an inland basin is impossible, whatever the evidence"
+   ],
+   "explain": "The Franceville basin is Paleoproterozoic, long before the Cretaceous Atlantic rift. A model specific to the margin cannot be applied to it without specific data; this does not mean ruling out all work, but demanding a demonstration.",
+   "refs": [
+    {
+     "doc": "GeoExpro, \"New plays from old: frontier exploration at the western edge of Gabon's salt basin\"",
+     "art": ""
+    }
+   ]
+  },
+  "min-geologie-011": {
+   "q": "On the seismic section, the vertical axis is graduated in two-way time (ms). What does reflection seismic measure to build such an image?",
+   "choices": [
+    "The Earth's gravity field and its local variations at the ground surface, measured by gravimeters",
+    "The natural radioactivity of the rocks penetrated by a well",
+    "The electrical conductivity of seawater",
+    "The round-trip time of acoustic waves reflected by the interfaces between layers"
+   ],
+   "explain": "Reflection seismic sends out a wave and records its echoes at acoustic impedance contrasts: the image is therefore in time (round trip), hence the axis in milliseconds. Gravimetry, gamma logging and conductivity measurements are other methods.",
+   "imgAlt": "Interpreted seismic section: vertical axis in two-way time (0 to 2,000 ms), horizontal axis from 0 to 5 km; six reflecting horizons, one of which, in orange, carries a bright spot (potential reservoir); an anticline (structural trap) in the center and a normal fault on the right that throws the horizons downward."
+  },
+  "min-geologie-012": {
+   "q": "The vessel in the photo, seen at the quay, tows an array of sources and long receiver cables during a survey. What are the most common seismic sources at sea and their onshore equivalents?",
+   "choices": [
+    "Lasers at sea, combined with jackhammers on land to strike the ground repeatedly",
+    "Air guns at sea; vibrator trucks or explosive charges on land",
+    "Ship horns at sea; magnets on land",
+    "Magnetometers at sea; gravimeters on land"
+   ],
+   "explain": "Air guns (sea) and vibrators or explosives (land) are the sources of reflection seismic. The other devices belong to different methods or do not emit usable acoustic energy. The photo shows a seismic vessel: it is the one that tows the air guns and the receiver streamers.",
+   "imgAlt": "Photo of a seismic vessel at the quay in a port: cream and red hull, bridge at the bow, two cranes at the stern, large clear working deck and helipad; no streamer is deployed."
+  },
+  "min-geologie-013": {
+   "q": "What is the essential difference between 2D and 3D seismic?",
+   "choices": [
+    "2D gives a vertical section beneath a line; 3D gives a volume thanks to a dense grid",
+    "2D measures depth directly, 3D only time",
+    "3D uses only sources, never receivers",
+    "2D is a more recent technique than 3D"
+   ],
+   "explain": "2D images a vertical plane beneath the line; 3D records a volume, useful for mapping a trap precisely. Both measure times, and 3D is more recent and more expensive."
+  },
+  "min-geologie-014": {
+   "q": "What is migration used for in seismic processing?",
+   "choices": [
+    "To directly convert rock volumes into recoverable barrels using the formation volume factor",
+    "To remove only the noise from vessels",
+    "To place dipping reflectors and diffractions back at their true position",
+    "To move hydrocarbons toward the trap"
+   ],
+   "explain": "Migration corrects the effect of dips and diffractions so that the image represents the true geometry of the subsurface. It has no effect on fluids or on volumes in barrels."
+  },
+  "min-geologie-015": {
+   "q": "In processing, which sequence of steps is the most logical?",
+   "choices": [
+    "Trace editing, deconvolution, velocity analysis, stacking, migration",
+    "Migration, stacking, trace editing, velocity analysis",
+    "Stacking, editing, migration, deconvolution",
+    "Velocity analysis, migration, editing, deconvolution"
+   ],
+   "explain": "Traces are cleaned first, the pulse is sharpened, velocities are determined (needed for moveout correction and stacking), and then the data is migrated. Reversing these steps produces an erroneous image."
+  },
+  "min-geologie-016": {
+   "q": "With a velocity of 3,000 m/s and a dominant frequency of 30 Hz (illustrative values), can an 8 m thick sandstone bed be distinguished?",
+   "choices": [
+    "Yes: modern seismic distinguishes any bed more than 1 m thick, whatever the depth",
+    "Yes: provided the data is depth-migrated",
+    "No: vertical resolution is about 25 m (λ/4), so the bed is not distinct",
+    "No: a sandstone never has an impedance contrast with a shale"
+   ],
+   "explain": "λ = 3,000 / 30 = 100 m, hence a resolution of about 25 m. An 8 m bed produces a combined effect but is not resolved separately. The impedance contrast often exists, but the thickness is too small."
+  },
+  "min-geologie-017": {
+   "q": "Why is fold (the number of traces stacked per point) a control criterion for a 3D survey?",
+   "choices": [
+    "Because it sets the oil price and determines the amount of bonuses paid to the State by the operator",
+    "Because it improves the signal-to-noise ratio (roughly the square root of the number of traces)",
+    "Because it determines the color of the image",
+    "Because it removes the need for processing"
+   ],
+   "explain": "Stacking reinforces the coherent signal and attenuates random noise: doubling the fold improves the ratio by about 1.4. It never removes the need for careful processing."
+  },
+  "min-geologie-018": {
+   "q": "A 2D program provides for lines spaced 5 km apart to map a trap 2 km wide. What is your opinion?",
+   "choices": [
+    "The program is sufficient: interpolation between lines will adequately fill the gaps in the grid",
+    "The program is too dense; the spacing should be increased",
+    "Spacing does not matter if the vessel is recent",
+    "The trap may fall between two lines: the grid must be tightened or 3D planned"
+   ],
+   "explain": "A trap narrower than the line spacing can fall between two lines; interpolation then invents structures. A tighter grid or 3D is required."
+  },
+  "min-geologie-019": {
+   "q": "Two processing runs of the same dataset give structures that differ by 120 m beneath the salt. What do you request?",
+   "choices": [
+    "To select the version that gives the largest structure",
+    "To select neither version and refuse any drilling",
+    "The velocity models, processing parameters and well ties for each version, in order to compare them",
+    "To select the most recent version without further examination"
+   ],
+   "explain": "Beneath salt, the velocity model controls the position of the reflectors. The difference must be treated as a quantified uncertainty, to be documented: compare, tie to the wells and keep both scenarios if the difference persists."
+  },
+  "min-geologie-020": {
+   "q": "An operator delivers a cube whose filtering has been strengthened \"to improve its appearance\". What is the right course of action?",
+   "choices": [
+    "Accept the cube, since it is more readable",
+    "Destroy the earlier versions to avoid confusion",
+    "Refuse any filtered cube on principle",
+    "Request the successive versions, the filtering parameters and the processing report, as well as the field data"
+   ],
+   "explain": "Excessive filtering can remove useful frequencies and create artifacts. Article 12 requires data to be transmitted as it is acquired, which makes it possible to request field data and successive versions.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ]
+  },
+  "min-geologie-021": {
+   "q": "What is a synthetic seismogram used for?",
+   "choices": [
+    "To link the formations known in a well to the reflectors read in time on the seismic",
+    "To calculate the sulfur content of oil",
+    "To measure the pressure in the reservoir",
+    "To replace the core when it is lost"
+   ],
+   "explain": "Computed from velocity and density logs, it is compared with the real seismic trace to tie the well in time. It measures neither pressure nor composition."
+  },
+  "min-geologie-022": {
+   "q": "In the diagram, the two-way time section is converted into a depth section (\"conversion\" arrow). What is absolutely required to carry out this conversion?",
+   "choices": [
+    "An oil price model",
+    "A topographic map of the seabed only",
+    "A velocity model",
+    "An inventory of vessels"
+   ],
+   "explain": "Depth is calculated from time and velocity. Without a velocity model, conversion is not possible, and the uncertainty on velocity becomes an uncertainty on depth. The diagram sums it up: depth = average velocity × two-way time ÷ 2.",
+   "imgAlt": "Two sections linked by a \"conversion\" arrow: on the left in two-way time with an arched horizon beneath a fast body, on the right in depth with a flat horizon; the formula depth = average velocity × two-way time ÷ 2 appears at the bottom."
+  },
+  "min-geologie-023": {
+   "q": "On the interpreted seismic section, each horizon is traced by following the same reflector from trace to trace, from one end of the section to the other. What term describes this work?",
+   "choices": [
+    "Measuring the temperature and pressure at the bottom of the well before running the casing",
+    "Horizon picking, which follows a reflector from trace to trace",
+    "Calculating the oil formation volume factor",
+    "Taking inventory of the drill cuttings"
+   ],
+   "explain": "Picking consists of following the same reflector on the seismic to build its map. The other options belong to other professions.",
+   "imgAlt": "Interpreted seismic section: vertical axis in two-way time (0 to 2,000 ms), horizontal axis from 0 to 5 km; six reflecting horizons, one of which, in orange, carries a bright spot (potential reservoir); an anticline (structural trap) in the center and a normal fault on the right that throws the horizons downward."
+  },
+  "min-geologie-024": {
+   "q": "On the seismic section, the orange reflector forms an arch whose top lies at about 850 ms, at 2.5 km, and which dips away on either side. What is called the structural closure of such a trap?",
+   "choices": [
+    "A fault whose walls have been plugged by natural cement",
+    "The end of an offshore seismic acquisition campaign",
+    "The administrative closing of a permit application file",
+    "The height between the top of the arch and its spill point, which limits the trapped volume"
+   ],
+   "explain": "Closure is the height between the top of the trap and its spill point: everything above it can retain hydrocarbons. It is a geometric condition of trapping, to be compared with the depth conversion uncertainty.",
+   "imgAlt": "Interpreted seismic section: vertical axis in two-way time (0 to 2,000 ms), horizontal axis from 0 to 5 km; six reflecting horizons, one of which, in orange, carries a bright spot (potential reservoir); an anticline (structural trap) in the center and a normal fault on the right that throws the horizons downward."
+  },
+  "min-geologie-025": {
+   "q": "On the seismic section, the orange reflector reaches its top at about 850 ms two-way time (at 2.5 km). With an average velocity of 2,500 m/s (illustrative value), what is the approximate depth of this top?",
+   "choices": [
+    "About 2,125 m",
+    "About 1,060 m",
+    "About 530 m",
+    "About 850 m"
+   ],
+   "explain": "The time read is a round trip: depth = 2,500 × 0.85 / 2 ≈ 1,060 m. 2,125 m results from forgetting to divide by two; 530 m from dividing once too many; 850 m confuses milliseconds with meters.",
+   "imgAlt": "Interpreted seismic section: vertical axis in two-way time (0 to 2,000 ms), horizontal axis from 0 to 5 km; six reflecting horizons, one of which, in orange, carries a bright spot (potential reservoir); an anticline (structural trap) in the center and a normal fault on the right that throws the horizons downward."
+  },
+  "min-geologie-026": {
+   "q": "On the seismic section, the orange reflector carries the annotation \"bright spot: potential reservoir\". Such an amplitude anomaly is presented as proof of gas. What is your analysis?",
+   "choices": [
+    "It is definitive proof, because only gas creates strong amplitudes",
+    "It is worthless, because amplitudes can never be interpreted",
+    "It is proof of the presence of fresh water",
+    "It is an indication to be confirmed by the variation of amplitude with offset and by neighboring wells, because a carbonate or a hard bed can produce the same effect"
+   ],
+   "explain": "A strong amplitude can come from gas, but also from a carbonate, salt or a hard bed. It is confirmed with complementary analyses and wells; it is neither absolute proof nor a negligible indication.",
+   "imgAlt": "Interpreted seismic section: vertical axis in two-way time (0 to 2,000 ms), horizontal axis from 0 to 5 km; six reflecting horizons, one of which, in orange, carries a bright spot (potential reservoir); an anticline (structural trap) in the center and a normal fault on the right that throws the horizons downward."
+  },
+  "min-geologie-027": {
+   "q": "On the time section of the diagram, the horizon beneath the fast body appears arched upward although it is flat on the depth section. What risk results?",
+   "choices": [
+    "A total disappearance of the seismic signal below the fast body, which becomes opaque",
+    "An increase in porosity",
+    "A false structure or an overestimation of closure",
+    "A reduction in fold"
+   ],
+   "explain": "This apparent pull-up is a velocity effect: the wave crosses the fast body more quickly and therefore returns earlier. It can create structures that do not exist at depth.",
+   "imgAlt": "On the left, a two-way time section: an orange horizon arched beneath a gray fast body; on the right, a depth section: the same horizon is perfectly flat, and therefore has no real closure."
+  },
+  "min-geologie-028": {
+   "q": "A prospect shows a closure of 30 m, while the depth conversion uncertainty is ± 40 m. What do you conclude?",
+   "choices": [
+    "The closure is not demonstrated: it is smaller than the uncertainty",
+    "The closure is certain, since 30 m is positive",
+    "The closure is 70 m, because the closure and the conversion uncertainty must be added",
+    "The closure is zero, because there is an uncertainty"
+   ],
+   "explain": "A closure smaller than the margin of error can disappear with a different velocity model: it is possible, not demonstrated. The other options do not respect the logic of uncertainties."
+  },
+  "min-geologie-029": {
+   "q": "An operator presents a single fault interpretation for a prospect whose volume depends on the throw of that fault. What do you request?",
+   "choices": [
+    "No change, a single interpretation is clearer",
+    "Abandonment of the prospect",
+    "A simple increase in the number of colors on the map",
+    "Alternative fault scenarios with their effect on volume and on the probability of success"
+   ],
+   "explain": "When the result depends on a structural assumption, the presentation must quantify the effect of the alternatives. A single interpretation hides part of the uncertainty, but the prospect is not rejected for that reason."
+  },
+  "min-geologie-030": {
+   "q": "An exploration well reaches the reservoir 60 m deeper than predicted. What should the oversight department require?",
+   "choices": [
+    "A lessons-learned review comparing predicted and actual depth, an analysis of the velocity model and the transmission of the well data",
+    "Nothing, the difference is normal and of no interest",
+    "An automatic sanction for forecasting error",
+    "The sealing of the seismic maps"
+   ],
+   "explain": "The difference reveals a flaw in the velocity model; analyzing it is used to recalibrate neighboring prospects. The well data must be transmitted (Article 12). A forecasting error is not an offense in itself.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ]
+  },
+  "min-geologie-031": {
+   "q": "On the left track (GR) of the well log, the curve shifts toward high values in the clays and toward low values in the sandstones. What does this log mainly measure?",
+   "choices": [
+    "The electrical resistivity of formation water and the speed of sound in the rock penetrated",
+    "The natural radioactivity of the rock, higher in clays",
+    "The speed of sound in the mud",
+    "The temperature of the fluid"
+   ],
+   "explain": "Natural gamma ray is high in shales (potassium, uranium, thorium) and low in clean sandstones and carbonates: it is a lithology indicator, as the GR track shows.",
+   "imgAlt": "Well log between 2,400 and 2,500 m: GR track (0 to 150 API) and resistivity track on a logarithmic scale (0.2 to 2,000 Ω·m). Shale down to 2,420 m, oil sandstone from 2,420 to 2,450 m (low GR, high resistivity), oil/water contact at 2,450 m, water-bearing sandstone from 2,450 to 2,480 m (low GR, low resistivity), then shale."
+  },
+  "min-geologie-032": {
+   "q": "On the resistivity track of the well log, the oil sandstone stands out clearly from the water-bearing sandstone just below it. Why does resistivity make this distinction possible?",
+   "choices": [
+    "Because oil conducts electricity better than saline water",
+    "Because resistivity is identical for all fluids",
+    "Because it directly gives permeability",
+    "Because hydrocarbons resist current whereas saline formation water conducts it"
+   ],
+   "explain": "A porous reservoir filled with hydrocarbons is more resistive than a reservoir filled with saline water: on the log, resistivity is high in the oil sandstone and low below the contact. Resistivity does not give permeability, which must come from other sources.",
+   "imgAlt": "Well log between 2,400 and 2,500 m: GR track (0 to 150 API) and resistivity track on a logarithmic scale (0.2 to 2,000 Ω·m). Shale down to 2,420 m, oil sandstone from 2,420 to 2,450 m (low GR, high resistivity), oil/water contact at 2,450 m, water-bearing sandstone from 2,450 to 2,480 m (low GR, low resistivity), then shale."
+  },
+  "min-geologie-033": {
+   "q": "In the photo, continuous cylinders of rock are stored in wooden boxes and marked by depth. What is the difference between this type of sample and drill cuttings?",
+   "choices": [
+    "A core is a sample of mud dried in the laboratory; cuttings are cylinders of rock taken from the well",
+    "There is no difference",
+    "Core: a continuous cylinder of rock; cuttings: small fragments brought up by the mud",
+    "Cuttings are taken after drilling, the core before"
+   ],
+   "explain": "The core preserves the structure of the rock and allows precise measurements; cuttings are mixed and of less precise origin. Both are rock samples, not mud. The photo shows cores: continuous cylinders of rock, stored and marked by depth.",
+   "imgAlt": "Photo of two stacked wooden boxes containing ten long cylinders of gray rock (cores), arranged in rows, with hand-written depth marks (example from outside Gabon)."
+  },
+  "min-geologie-034": {
+   "q": "What are porosity and permeability?",
+   "choices": [
+    "Porosity is the void fraction of the rock; permeability is its ability to let a fluid flow",
+    "Porosity is the ability to let a fluid flow; permeability is the void fraction",
+    "Both designate the same quantity",
+    "Porosity measures hardness, permeability measures color"
+   ],
+   "explain": "A rock can be highly porous but poorly permeable if the pores are poorly connected. The definitions in the other options are reversed or wrong."
+  },
+  "min-geologie-035": {
+   "q": "A log gives ρ measured = 2.35 g/cm³, the matrix has ρ = 2.65 and the fluid ρ = 1.00 (illustrative values). What porosity is obtained?",
+   "choices": [
+    "About 0.30 (density difference alone)",
+    "About 0.50",
+    "About 0.18",
+    "About 0.08"
+   ],
+   "explain": "φ = (2.65 − 2.35) / (2.65 − 1.00) = 0.30 / 1.65 ≈ 0.18. The value 0.30 is the numerator alone; the other two have no justification."
+  },
+  "min-geologie-036": {
+   "q": "With a = 1, m = n = 2, Rw = 0.05 Ω·m, φ = 0.20 and Rt = 20 Ω·m (illustrative values), what is the water saturation according to Archie?",
+   "choices": [
+    "25%",
+    "6%",
+    "50%",
+    "75% (complement to 100%)"
+   ],
+   "explain": "Sw = √(0.05 / (0.04 × 20)) = √0.0625 = 0.25. 75% is the hydrocarbon saturation, the complement of water; 6% is Sw²; 50% has no justification."
+  },
+  "min-geologie-037": {
+   "q": "In a clean reservoir, the density curve moves to the left of the neutron curve (crossover). Which interpretation is the most common?",
+   "choices": [
+    "The presence of massive salt, which always gives a crossover between density and neutron",
+    "A collapsed hole only",
+    "A very rich source rock",
+    "An indication of gas, to be confirmed by other measurements"
+   ],
+   "explain": "Gas reduces the apparent density and neutron index, producing the characteristic crossover. It is an indication to be confirmed (tests, pressure, resistivity)."
+  },
+  "min-geologie-038": {
+   "q": "A report announces 40 m of net oil sandstone pay between 2,420 and 2,480 m, without specifying the cutoffs. Looking at the log, what is your request?",
+   "choices": [
+    "Nothing: 40 m is a sufficient figure, because it comes from a qualified and recognized operator",
+    "The cutoffs (porosity, shale content, saturation) and their justification, because the log shows only 30 m of oil sandstone",
+    "A conversion of 40 m into feet, to compare with foreign reports",
+    "The addition of a color to the log to make it more readable"
+   ],
+   "explain": "The log shows oil sandstone from 2,420 to 2,450 m, or 30 m; beyond the oil/water contact, the sandstone is water-bearing. Net pay is a construct that depends on the cutoffs: without them, the figure is neither reproducible nor comparable with other wells.",
+   "imgAlt": "Well log between 2,400 and 2,500 m: GR track (0 to 150 API) and resistivity track on a logarithmic scale (0.2 to 2,000 Ω·m). Shale down to 2,420 m, oil sandstone from 2,420 to 2,450 m (low GR, high resistivity), oil/water contact at 2,450 m, water-bearing sandstone from 2,450 to 2,480 m (low GR, low resistivity), then shale."
+  },
+  "min-geologie-039": {
+   "q": "The laboratory gives 150 mD on the core while the well test indicates 20 mD. What do you do?",
+   "choices": [
+    "I analyze the scale effect, the fractures and the measurement conditions before concluding that there is an error",
+    "I reject both measurements",
+    "I retain only the higher value",
+    "I conclude that the laboratory falsified its results"
+   ],
+   "explain": "A core represents a few centimeters, a test several tens of meters: the two scales differ. The difference is classic and is often explained by heterogeneities or stress conditions, not by a fault."
+  },
+  "min-geologie-040": {
+   "q": "An operator wants to send cores like those in the photo, stored in boxes and marked by depth, abroad for analysis and then destroy them. What position should be adopted?",
+   "choices": [
+    "Authorize freely, because the cores belong to the operator",
+    "Make any shipment or destruction subject to the agreement of the administration, require the analysis results and check the contract",
+    "Authorize freely, because the cost is recoverable",
+    "Prohibit any analysis abroad, without examination"
+   ],
+   "explain": "Data and studies are the property of the State (Article 10) and cannot be disclosed without agreement (Article 12). The exact regime for samples depends on the contract: it is examined before deciding; reimbursement of costs does not transfer ownership.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10 and Art. 12"
+    }
+   ],
+   "imgAlt": "Photo of two wooden boxes containing ten long cylinders of gray rock (cores), arranged in rows and marked with depth labels (example from outside Gabon)."
+  },
+  "min-geologie-041": {
+   "q": "On the cross-section, the source rock, the migration, the reservoir, the seal and the trap can be identified. Which elements make up a petroleum system?",
+   "choices": [
+    "Refinery, pipeline, oil terminal, tanker and service station, from upstream to distribution",
+    "Drilling rig, mud, casing and wellhead",
+    "Source rock, migration, reservoir, seal and trap, with good timing",
+    "Permit, contract, decree and ministerial order"
+   ],
+   "explain": "A petroleum system is a set of geological elements and processes, as the cross-section shows. The other lists describe downstream, drilling or the legal framework.",
+   "imgAlt": "Cross-section of a petroleum system: source rock at the bottom, two migration arrows toward an arched reservoir (anticline) capped by an impermeable seal; in the reservoir, gas at the top, oil in the middle and water at the bottom, separated by dotted contacts. Well P1 is drilled at the top of the structure, well P2 on the flank, in the water zone."
+  },
+  "min-geologie-042": {
+   "q": "What are prospective resources?",
+   "choices": [
+    "Quantities potentially recoverable from accumulations not yet discovered",
+    "Reserves already recognized as commercial and already in production on a neighboring field",
+    "Volumes already sold for export",
+    "Stocks of crude oil in the tanks of a terminal"
+   ],
+   "explain": "A prospective resource is estimated for an undrilled prospect; it carries a risk of failure. It is neither a reserve nor a stock."
+  },
+  "min-geologie-043": {
+   "q": "On the probability curve of the diagram (fictitious values), the P90 marker is placed at the top of the curve, for a small volume. What does a P90 volume mean?",
+   "choices": [
+    "A value exceeded in only 10% of cases, and therefore a high estimate",
+    "The price of a barrel in dollars",
+    "The exact and certain volume",
+    "A value exceeded in 90% of cases: a low estimate"
+   ],
+   "explain": "P90 is the quantile with a 90% probability of being exceeded: the prudent estimate. P10 is the high estimate, P50 the median. None of these values is a certainty.",
+   "imgAlt": "Exceedance probability curve for a volume in million barrels: P90 = 20 at top left (90% probability), P50 = 60 in the middle, P10 = 150 at bottom right (10% probability)."
+  },
+  "min-geologie-044": {
+   "q": "On the petroleum system cross-section, every element (source rock, migration, reservoir, seal, trap) must be present for an accumulation to exist. How is the probability of geological success (Pg) of a prospect calculated?",
+   "choices": [
+    "By adding the probabilities of the elements and then dividing by their number",
+    "By multiplying the probabilities of the elements of the system",
+    "By taking the highest probability",
+    "By dividing the volume by the area"
+   ],
+   "explain": "Success requires all the elements of the cross-section to come together: their probabilities are therefore multiplied. An addition would exceed 100%, and the maximum ignores the weak links.",
+   "imgAlt": "Cross-section of a petroleum system: source rock at the bottom, two migration arrows toward an arched reservoir (anticline) capped by an impermeable seal; in the reservoir, gas at the top, oil in the middle and water at the bottom, separated by dotted contacts. Well P1 is drilled at the top of the structure, well P2 on the flank, in the water zone."
+  },
+  "min-geologie-045": {
+   "q": "A prospect covers 20 km², with 15 m of net pay, φ = 0.18, Sw = 0.30 and Bo = 1.2 (illustrative values). What volume of oil in place is obtained?",
+   "choices": [
+    "About 31.5 million barrels",
+    "About 283 million barrels",
+    "About 1.6 billion barrels",
+    "About 198 million barrels"
+   ],
+   "explain": "Volume = 20 × 10⁶ × 15 × 0.18 × 0.70 / 1.2 = 31.5 million m³, or about 198 million barrels. 31.5 corresponds to unconverted m³; 283 forgets the (1 − Sw) term."
+  },
+  "min-geologie-046": {
+   "q": "The probabilities are: source rock 0.8; reservoir 0.7; trap 0.6; migration and seal 0.7 (fictitious values). What is the Pg?",
+   "choices": [
+    "About 70%",
+    "About 24%",
+    "About 2.8%",
+    "About 60%"
+   ],
+   "explain": "0.8 × 0.7 × 0.6 × 0.7 = 0.235. 70% would be the approximate average of the factors; 60% the lowest of the four; 2.8% corresponds to no valid calculation."
+  },
+  "min-geologie-047": {
+   "q": "Pg = 0.2, value if successful $300 M (before well cost), well cost $40 M (illustrative values). What is the expected monetary value?",
+   "choices": [
+    "$20 M",
+    "$260 M",
+    "$60 M",
+    "−$20 M"
+   ],
+   "explain": "EMV = 0.2 × 300 − 40 = $20 M. 260 forgets the probability; 60 ignores the well cost; −20 reverses the reading of the result."
+  },
+  "min-geologie-048": {
+   "q": "A block has only one large prospect, but with a Pg of 8%. How should the State assess its attractiveness?",
+   "choices": [
+    "By retaining only the largest announced volume, without taking the risk of failure into account",
+    "By judging it of no interest, because the Pg is below 10%",
+    "By looking at the portfolio of prospects and the expected value",
+    "By doubling its Pg to compensate for the risk"
+   ],
+   "explain": "A block is judged on all of its prospects, their probabilities and the costs. A single large but highly risky volume may or may not be attractive depending on the expected value."
+  },
+  "min-geologie-049": {
+   "q": "A press release announces \"500 million barrels\" for an undrilled prospect. A journalist speaks of \"reserves\". What is your response?",
+   "choices": [
+    "They are indeed reserves, since the announced figure is high and the permit is valid",
+    "Risked prospective resources, not reserves: neither a discovery nor a declared commerciality",
+    "They are reserves as soon as the permit is signed",
+    "They are reserves as soon as the seismic survey is finished"
+   ],
+   "explain": "A reserve requires a discovery and a commercial project; commerciality is the subject of a declaration signed by the State and the contractor (Article 64). An undrilled prospect falls under prospective resources.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 64"
+    }
+   ]
+  },
+  "min-geologie-050": {
+   "q": "Block A: Pg 30%, P50 = 50 MMbbl. Block B: Pg 10%, P50 = 300 MMbbl. Which conclusion is the most rigorous?",
+   "choices": [
+    "A is always preferable, because its probability of success is three times that of B, whatever the costs",
+    "B is always preferable, because its volume is larger",
+    "B has the higher expectation (30 versus 15) but more risk; the decision also depends on costs",
+    "The two blocks are strictly equivalent"
+   ],
+   "explain": "Risked volumes: A = 0.30 × 50 = 15; B = 0.10 × 300 = 30. The expectation favors B, but the risk of failure is higher. There is no single answer without costs and a risk policy."
+  },
+  "min-geologie-051": {
+   "q": "Which article establishes the holder's obligation to provide a report on the status of its activities?",
+   "choices": [
+    "Article 1 of Law No. 002/2019",
+    "Article 125 of Law No. 002/2019",
+    "Article 255 of Law No. 002/2019, relating to audits",
+    "Article 182 of Law No. 002/2019"
+   ],
+   "explain": "Article 182 requires the holder to provide the competent services with a report on the status of activities and the useful technical, economic and financial information. Article 125 deals with flaring, and Article 255 with adjustments following audits.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 182"
+    }
+   ]
+  },
+  "min-geologie-052": {
+   "q": "What is the first check to make on an exploration report?",
+   "choices": [
+    "That the report is bound, illustrated with many figures and signed by several reputable authors",
+    "That every conclusion refers to a specific piece of data (figure, log, test)",
+    "That the authors are numerous",
+    "That the report is long"
+   ],
+   "explain": "A report is worth its evidence. Presentation, the number of authors or length do not guarantee the quality of the conclusions."
+  },
+  "min-geologie-053": {
+   "q": "On the probability curve of the diagram, the volume of the prospect changes sharply depending on the confidence level used. Why ask for a P90 to P10 range rather than a single figure?",
+   "choices": [
+    "Because the parameters are uncertain and the uncertainty must be visible",
+    "Because the law prohibits single figures",
+    "Because ranges are easier to sell to investors and partners",
+    "Because P50 is always wrong"
+   ],
+   "explain": "An honest estimate states the range of plausible values. A single figure masks the risk. No text prohibits single figures, and P50 is the median, not an error.",
+   "imgAlt": "Exceedance probability curve for a volume in million barrels (fictitious values) with three markers: P90 = 20, P50 = 60, P10 = 150; the gap between P90 and P10 is wide."
+  },
+  "min-geologie-054": {
+   "q": "In the event of a discovery, what is the contractor's immediate obligation?",
+   "choices": [
+    "To wait until the end of the year to mention it in the annual report",
+    "To inform the press first",
+    "To inform the hydrocarbons administration as a priority and without delay",
+    "To inform its shareholders first, then the administration after three months"
+   ],
+   "explain": "Article 63 requires the administration to be informed as a priority and without delay in the event of a discovery. The other options reverse the order or add non-existent time limits.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 63"
+    }
+   ]
+  },
+  "min-geologie-055": {
+   "q": "A report concludes \"dry hole\" without attaching logs or a drilling report. What do you do?",
+   "choices": [
+    "I request the raw well data, which the contractor must transmit as it is acquired",
+    "I accept the conclusion, because the operator is better informed",
+    "I reject the report on any ground",
+    "I close the file without further action"
+   ],
+   "explain": "The contractor must transmit data and studies as they are acquired (Article 12). Without them, the conclusion cannot be verified: the data is requested before deciding.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ]
+  },
+  "min-geologie-056": {
+   "q": "A report announces 300 million barrels for 10 km², 20 m of net pay, φ = 0.20, Sw = 0.30, Bo = 1.25. What do you conclude?",
+   "choices": [
+    "The figure is correct, because the operator is a recognized specialist who knows its block better",
+    "The calculation is too complex to be verified",
+    "Recalculation gives about 141 million: the difference must be justified",
+    "The result is correct if a 10% margin is added"
+   ],
+   "explain": "Volume = 10 × 10⁶ × 20 × 0.20 × 0.70 / 1.25 ≈ 22.4 million m³, or about 141 million barrels. The difference from 300 must be explained by other parameters or an error."
+  },
+  "min-geologie-057": {
+   "q": "A report justifies an expensive well on a narrow trap using a few old, poor-quality 2D lines. What is the main gap?",
+   "choices": [
+    "The name given to the seismic lines and the date on which they were originally recorded",
+    "Data too sparse and of insufficient quality: reprocessing or 3D before deciding",
+    "The age of the vessel",
+    "The color of the maps"
+   ],
+   "explain": "A narrow trap requires a dense grid. A few old lines leave too much uncertainty to commit to a heavy expenditure. The other elements have no effect on image quality."
+  },
+  "min-geologie-058": {
+   "q": "A report announces a \"discovery\" without providing the production test results. What do you request?",
+   "choices": [
+    "Nothing: a discovery announced by the operator requires no additional supporting data",
+    "An immediate relinquishment of the block",
+    "Publication of the report in the press",
+    "The test results; commerciality remains to be declared after appraisal"
+   ],
+   "explain": "The discovery must be notified (Article 63), and appraisal and then the declaration of commerciality follow (Article 64). Without tests, the commercial character cannot be assessed.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 63 and Art. 64"
+    }
+   ]
+  },
+  "min-geologie-059": {
+   "q": "Between two reports, water saturation goes from 0.30 to 0.20 without explanation. What is the effect on volume and what attitude should be adopted?",
+   "choices": [
+    "No notable effect on volume; the difference is filed without action, because the operator is competent",
+    "The volume falls by 14%; the operator is congratulated",
+    "The volume increases by about 14%; justification of the data is requested",
+    "The volume doubles; a criminal investigation is opened"
+   ],
+   "explain": "(1 − 0.20) / (1 − 0.30) = 0.80 / 0.70 ≈ 1.14. An undocumented parameter change makes the volume vary: justifications are requested without presuming bad faith."
+  },
+  "min-geologie-060": {
+   "q": "A consulting firm paid by the operator certifies high resources. What is the reflex of an oversight officer?",
+   "choices": [
+    "Accept the figure, because the signature of a recognized consulting firm is a sufficient guarantee",
+    "Reject the figure, because the firm is paid by the operator",
+    "Request only a second opinion from the same firm",
+    "Cross-check against the data held by the State and require traceability of the calculations"
+   ],
+   "explain": "The data is the property of the State (Article 10) and is transmitted to the Ministry (Article 12): cross-checking is therefore possible. A paid firm may be competent, but its signature does not remove the need for verification.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10 and Art. 12"
+    }
+   ]
+  },
+  "min-geologie-061": {
+   "q": "In which contract does a minimum work program notably appear?",
+   "choices": [
+    "The exploration and production sharing contract",
+    "The domestic gas sales contract",
+    "An office lease contract",
+    "The sector's collective agreement"
+   ],
+   "explain": "Article 61 provides that this contract includes, among other things, a minimum work program, the terms of petroleum cost recovery and the sharing of production.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 61"
+    }
+   ]
+  },
+  "min-geologie-062": {
+   "q": "What sanction does Article 270 provide for in the event of non-performance of the minimum program?",
+   "choices": [
+    "A fixed, symbolic fine of 1,000 CFA francs, whatever the extent of the non-performance",
+    "The automatic withdrawal of all of the company's titles, without exception",
+    "A penalty proportional to the minimum financial commitment",
+    "Only a written warning, with no financial consequence or other measure"
+   ],
+   "explain": "Article 270 provides for a penalty proportional to the minimum financial commitment, without prejudice to the other sanctions provided for in the contract. It provides neither a derisory amount nor automatic withdrawal.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 270"
+    }
+   ]
+  },
+  "min-geologie-063": {
+   "q": "On the timeline of durations, the exploration bar comprises an initial period, an extension and a dotted ceiling. What is the length of the exploration period provided for in Article 83?",
+   "choices": [
+    "Three years, non-extendable, followed by a mandatory move to the production phase",
+    "Eight years, extendable by one year, ten years maximum including extensions",
+    "Twenty years, renewable without limit",
+    "Fifteen years, with no extension"
+   ],
+   "explain": "The exploration period is eight years in phases, extendable by one year; phase extensions may not exceed twelve months, and the total duration may not exceed ten years.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 83"
+    }
+   ],
+   "imgAlt": "Timeline of durations: the exploration bar shows 8 years (blue), a 1-year extension (orange) and a 10-year ceiling in dotted lines, above the longer development-production bars."
+  },
+  "min-geologie-064": {
+   "q": "What does the exclusive exploration authorization give its holder under Article 81?",
+   "choices": [
+    "The right to freely sell the area to a third party, without the agreement or approval of the competent authority",
+    "The right to ignore the State regarding data",
+    "The right to produce without a development plan",
+    "The exclusive right to carry out seismic surveys and exploration and appraisal drilling"
+   ],
+   "explain": "Article 81 covers exploration work carried out in the name and on behalf of the State. Titles are non-transferable (Article 77) and production requires another title.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 81"
+    }
+   ]
+  },
+  "min-geologie-065": {
+   "q": "Minimum commitment: a 500 km² 3D survey ($15 M) and one well ($40 M); only the 3D is carried out (illustrative values). What is the unperformed financial share?",
+   "choices": [
+    "About 27%",
+    "About 73%",
+    "About 50%",
+    "100%, because the well is the main commitment"
+   ],
+   "explain": "40 / 55 ≈ 0.73. 27% corresponds to the share performed. The actual penalty formula is set by the contract, but the proportional basis is the value of the commitment.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 270"
+    }
+   ]
+  },
+  "min-geologie-066": {
+   "q": "The operator proposes replacing a mandatory well with seismic reprocessing. What is your response?",
+   "choices": [
+    "Immediate agreement, because reprocessing costs much less and provides useful information",
+    "Definitive refusal, whatever the clauses",
+    "Agreement after payment of a small amount in cash",
+    "Only the renegotiation provided for in the contract can allow it, not a letter"
+   ],
+   "explain": "Article 45 provides for renegotiation on the initiative of one of the parties under the conditions of the contract. A commitment is modified neither by letter nor verbally.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 45"
+    }
+   ]
+  },
+  "min-geologie-067": {
+   "q": "A well is stopped because of an incident before reaching the target. Does it count toward the minimum program?",
+   "choices": [
+    "Yes, in all cases, since the drilling was started and the costs were incurred",
+    "No, in all cases",
+    "It depends on the definition of a completed well in the contract",
+    "Yes, if the operator declares it"
+   ],
+   "explain": "Contracts usually define the well by a depth or a formation to be reached. The text must be read, without presuming."
+  },
+  "min-geologie-068": {
+   "q": "The contractor refuses to hold the technical monitoring committees despite a formal notice. What lever does the law provide?",
+   "choices": [
+    "A penalty of 10 to 100 million CFA francs (Article 277)",
+    "No lever: the law provides nothing for monitoring committees, only the contract does",
+    "A penalty of 500,000 CFA francs at most",
+    "The automatic seizure of the neighboring block"
+   ],
+   "explain": "Article 277 provides for a penalty of 10 to 100 million CFA francs for a contractor that, despite a formal notice, does not hold the monitoring committees.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 277"
+    }
+   ]
+  },
+  "min-geologie-069": {
+   "q": "At the end of a phase, the operator requests an 18-month extension. What is your response?",
+   "choices": [
+    "Agreement, because 18 months is less than the total eight-year duration of the exploration period",
+    "Agreement, because the extension is not regulated",
+    "Refusal, because the one-year extension has been abolished",
+    "Refusal: phase extensions are limited to twelve months in total"
+   ],
+   "explain": "Article 83 limits phase extensions to twelve months in total; the one-year extension is a separate option, and the total duration may never exceed ten years.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 83"
+    }
+   ]
+  },
+  "min-geologie-070": {
+   "q": "A contractor has carried out its entire minimum program, but delivered its data three months late. Which sanction should be invoked?",
+   "choices": [
+    "The one in Article 267: a penalty of 500,000 to 5,000,000 CFA francs after a fifteen-day formal notice",
+    "The one in Article 270, because the program has not been complied with",
+    "There is no sanction for a mere delay in transmitting data",
+    "Immediate withdrawal of the title on this ground alone"
+   ],
+   "explain": "The program has been carried out: Article 270 does not apply. The delay in transmission falls under Article 267, with a fifteen-day formal notice. These are two distinct sanctions.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 267 and Art. 270"
+    }
+   ]
+  },
+  "min-geologie-071": {
+   "q": "Who owns the data and studies acquired in the course of petroleum operations?",
+   "choices": [
+    "The contractor alone, since it financed the acquisition of this data",
+    "The State, which holds exclusive ownership",
+    "The seismic services company",
+    "Everyone, without restriction"
+   ],
+   "explain": "Article 10 provides that studies, data and cadastre information acquired in the course of petroleum operations are the exclusive property of the State.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10"
+    }
+   ]
+  },
+  "min-geologie-072": {
+   "q": "On the data life cycle diagram, locate the stage of delivery to the Ministry. When must the contractor transmit its data?",
+   "choices": [
+    "Only at the end of the contract, when exploration stops",
+    "Only at the request of the press",
+    "Only in the event of a discovery",
+    "As they are acquired"
+   ],
+   "explain": "Article 12 requires transmission as the data is acquired. It does not limit it to the end of the contract or to discoveries alone.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ],
+   "imgAlt": "Life cycle of a data set in six stages; the second stage, delivery to the Ministry, is marked \"as acquired\" with metadata and transmittal slip."
+  },
+  "min-geologie-073": {
+   "q": "What does the hydrocarbons cadastre record?",
+   "choices": [
+    "The names and qualifications of all employees in the Gabonese petroleum sector",
+    "Daily crude oil prices",
+    "The blocks and the information on petroleum titles",
+    "National road maps"
+   ],
+   "explain": "The cadastre is a mapping that delimits blocks to be explored, under exploration, to be exploited or under exploitation; the Ministry keeps it (Articles 9 and 15).",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 9 and Art. 15"
+    }
+   ]
+  },
+  "min-geologie-074": {
+   "q": "Can a contractor disclose data to a third party?",
+   "choices": [
+    "No, except with the prior agreement of the competent authority",
+    "Yes, freely after one year",
+    "Yes, if it pays a tax",
+    "Yes, if the third party is foreign"
+   ],
+   "explain": "Article 12 prohibits any disclosure to a third party without the prior agreement of the competent authority. Neither a time limit nor a tax lifts this prohibition.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12"
+    }
+   ]
+  },
+  "min-geologie-075": {
+   "q": "A third-party company asks to consult the old data of a relinquished block. Who decides?",
+   "choices": [
+    "The former operator alone, since it acquired the data at its own expense",
+    "The services company that acquired the data",
+    "The State, owner of the data, under the rules in force",
+    "Whoever makes the request first"
+   ],
+   "explain": "The data belongs to the State (Article 10). The former operator may not disclose it without agreement (Article 12); the decision to make it available rests with the State.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10 and Art. 12"
+    }
+   ]
+  },
+  "min-geologie-076": {
+   "q": "Which delivery set is the most usable for a seismic survey?",
+   "choices": [
+    "Field data (for example SEG-D), processed data (SEG-Y), acquisition and processing reports, navigation data",
+    "A screenshot of the final image",
+    "A summary table with no data",
+    "The vessel's name alone"
+   ],
+   "explain": "Digital formats and reports make it possible to reprocess and verify. An image alone is not usable. The exact list of deliverables is set by the contract (usual industry practice)."
+  },
+  "min-geologie-077": {
+   "q": "On the data life cycle diagram, delivery to the Ministry is accompanied by metadata and a transmittal slip. Yet the Ministry receives a batch with no coordinate system or units. What do you do?",
+   "choices": [
+    "I accept the batch as it is and let the users guess the coordinate system",
+    "I destroy the batch",
+    "I guess the coordinate system to save time",
+    "I require the metadata, without which the data is unusable"
+   ],
+   "explain": "Without metadata (coordinate system, reference elevation, units, author), data can be mispositioned or misinterpreted. Guessing is risky.",
+   "imgAlt": "Life cycle of a data set in six stages; the stage of delivery to the Ministry mentions the metadata and the transmittal slip, before quality control."
+  },
+  "min-geologie-078": {
+   "q": "A journalist asks for the coordinates of the blocks that have been awarded. What do you tell them?",
+   "choices": [
+    "Everything is secret, including the existence and coordinates of the blocks awarded to companies, as a matter of principle",
+    "Blocks and titles: published under the regulations (Art. 15); technical data: prior agreement (Art. 12)",
+    "Everything is public, including the seismic cubes",
+    "Only foreign journalists are entitled to it"
+   ],
+   "explain": "Article 15 provides for the publication of block and title information under the regulatory conditions. Technical data falls under Article 12. The two categories must be distinguished.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 12 and Art. 15"
+    }
+   ]
+  },
+  "min-geologie-079": {
+   "q": "A departing partner, after an assignment, keeps a copy of the block's data. What is the analysis?",
+   "choices": [
+    "The data remains the property of the State; the assignor may neither disclose nor reuse it without agreement",
+    "It belongs to the partner, because it financed it",
+    "It belongs to the partner for ten years",
+    "The State has no rights over copies"
+   ],
+   "explain": "Article 10 covers data acquired in the course of petroleum operations, whoever the financier is. Article 12 limits use to the scope of petroleum operations and prohibits disclosure without agreement. The assignment is subject to approval (Article 54).",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10, 12 and 54"
+    }
+   ]
+  },
+  "min-geologie-080": {
+   "q": "After a permit expires, the former holder uses the block's data to apply for a neighboring block. What can be raised against it?",
+   "choices": [
+    "Nothing, because the data belongs to it permanently once the permit has reached its normal end, without formality",
+    "Article 12: use limited to petroleum operations, any other use requires prior agreement",
+    "Nothing, because the neighboring block is in the same country",
+    "Only a fixed fine of 1,000 CFA francs"
+   ],
+   "explain": "Under Article 12, the contractor has the right to use the data only within the scope of petroleum operations. Reuse for another project requires the prior agreement of the competent authority; the data remains the property of the State.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Art. 10 and Art. 12"
+    }
+   ]
+  }
+ }
+}

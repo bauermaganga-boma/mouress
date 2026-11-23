@@ -1,0 +1,528 @@
+{
+ "themes": {
+  "Pompes centrifuges": "Centrifugal pumps",
+  "Compresseurs et turbines": "Compressors and turbines",
+  "Alignement, roulements et lubrification": "Alignment, bearings and lubrication",
+  "Vibrations et diagnostic": "Vibration and diagnostics",
+  "Étanchéité et boulonnerie": "Sealing and bolting"
+ },
+ "modules": {
+  "m1": {
+   "title": "Centrifugal pumps: operation and curves",
+   "body": "A centrifugal pump converts the mechanical energy of the shaft into hydraulic energy. The liquid enters at the centre of the **impeller**, is accelerated by the vanes, then slowed in the **volute**, where velocity is converted into pressure. The **characteristic curve** gives the head H as a function of flow rate Q: it falls as flow increases. The same chart also shows efficiency, absorbed power and the **required NPSH**.\n\nThe **best efficiency point** (BEP) is the flow rate at which the pump works best. The aim is to operate within a range around the BEP: too far to the left, you get internal recirculation, heating and radial loads; too far to the right, there is a risk of cavitation and motor overload. The actual **operating point** is the intersection of the pump curve and the system curve.\n\nThe **affinity laws** relate performance to the rotational speed N: flow varies as N, head as N squared and power as N cubed. Doubling the speed therefore gives twice the flow, four times the head and eight times the power. Trimming the impeller reduces head and flow according to comparable laws.\n\nTwo identical pumps in **series** add their heads at the same flow; in **parallel**, they add their flows at the same head.\n\n**Cavitation** occurs when the available NPSH falls below the required NPSH: vapour bubbles implode, with a gravel-like noise, vibration, impeller erosion and a drop in performance. It is corrected at the source: raise the suction level, clean the strainer, reduce head losses, cool the liquid, open the suction valve fully. **Never control the flow with the suction valve.**\n\nA pump running with the discharge valve closed converts all its power into heat: the liquid heats up, may vaporise, and the seal or bearings seize. Hence the **minimum flow line** (recirculation).\n\nPumps in the oil industry follow the **API 610** standard. **Multistage pumps** stack several impellers on the same shaft to reach a high head; this is the principle of the electric submersible pumps (ESPs) used in wells.\n\nBefore any dismantling: lock out and tag out (isolate, lock, dissipate, verify), drain, flush if the product is hazardous, and wear PPE suited to the fluid.\n\n**In the field**\n- Discharge valve closed = pump heating up: never let it run at very low flow for more than a few minutes.\n- Gravel-like noise or suction gauge reading too low: check the tank level and the suction strainer before touching the pump.\n- A bearing hotter than usual or a seal leak is reported during the round, not at the next overhaul.",
+   "keyPoints": [
+    "Aim for the best efficiency point (BEP).",
+    "Affinity laws: Q proportional to N, H to N², P to N³.",
+    "Cavitation: available NPSH lower than required NPSH; never throttle on the suction side.",
+    "Never run a pump with the discharge valve closed."
+   ],
+   "imgAlt": "Characteristic curves of a centrifugal pump"
+  },
+  "m2": {
+   "title": "Compressors and turbines",
+   "body": "Compressors increase the pressure of a gas. There are two main families. **Positive displacement** machines (reciprocating piston and screw compressors) trap a volume of gas and then reduce it; **dynamic** machines (centrifugal, axial) accelerate the gas with impellers and then convert the velocity into pressure.\n\nThe **reciprocating compressor** has cylinders, pistons, connecting rods, a crankshaft and suction and discharge **valves** that open according to pressure. A leaking valve is the classic failure: part of the compressed gas flows back to the suction, the discharge temperature of the stage concerned **rises**, and efficiency drops. Pressure pulsations call for dampers (pulsation bottles).\n\nThe **centrifugal compressor** suits large gas flows. It is exposed to **surge**: below a minimum flow, the flow reverses cyclically, with noise, vibration and a risk of destroying the bearings and seals. The **anti-surge valve** recycles gas from the discharge back to the suction to maintain a safe flow. Shaft seals are often **dry gas seals**, supplied with filtered barrier gas, a very small leakage of which goes to the vent or the flare.\n\nThe **compression ratio** is the ratio of **absolute** discharge/suction pressures: from 5 bar abs to 20 bar abs, it is 4. Compression heats the gas; temperature and absorbed work are limited by **intercoolers** between stages, and a **suction scrubber** is installed upstream to stop liquids, the enemy of any gas machine.\n\nThe **gas turbine** has three sections: an air compressor, a combustion chamber and an expansion turbine that drives the air compressor and the load. In oil installations, it drives compressors or generators. The **steam turbine** uses the expansion of steam; its main protection is the **overspeed trip**, which must be tested periodically.\n\nFor any compressor, the technician monitors the temperature and pressure of each stage, vibration, oil level and temperature, filter differential pressure, and gas leaks at the seals. Any drift is compared with the machine's usual trend.\n\n**In the field**\n- Around a running machine: hearing protection is mandatory, and never wear loose sleeves or leave a wrench on the casings.\n- Stage discharge temperature drifting: suspect a leaking valve or a fouled intercooler.\n- Before any start of a centrifugal machine: check that the anti-surge valve is in automatic and free to move.",
+   "keyPoints": [
+    "Reciprocating: valves; leaking valve = rising discharge temperature.",
+    "Centrifugal: surge below minimum flow; anti-surge valve.",
+    "Compression ratio: absolute pressures.",
+    "Gas turbine: compressor, combustion chamber, turbine; steam: overspeed."
+   ]
+  },
+  "m3": {
+   "title": "Alignment, bearings and lubrication",
+   "body": "A motor and a machine that are coupled together must have their axes of rotation extended into one another. **Misalignment** is of two types: **parallel** (radial offset of the axes) and **angular** (axes forming an angle), often combined. It loads the bearings, destroys couplings and seals, and causes vibration at 1× and especially 2× the rotational speed.\n\nBefore alignment, you first check for **soft foot**: a machine foot that does not sit flat deforms when tightened and distorts everything. You also check the piping (stresses on the flanges), the cleanliness of the shims and the shaft runout. Methods range from the dial indicator to **laser** alignment, which is faster and more accurate. The higher the speed, the tighter the permitted tolerance.\n\nThe **bearing** supports the shaft. The code of a **6205** deep groove ball bearing indicates a bore of **25 mm** (the last two digits, from 04 to 96, multiplied by 5). Its nominal **L10** life is the life reached or exceeded by 90% of a batch of identical bearings under given conditions; it depends heavily on load, lubrication and cleanliness. Causes of failure: poor lubrication, contamination, misalignment, incorrect fitting (blows on the ring, excessive heating), stray currents.\n\n**Greasing** must be done in the right quantity: too little wears the bearing, but **too much grease heats it** through churning. Follow the manufacturer's grease, interval and quantity, and never mix incompatible greases.\n\nFor oils, the **ISO VG** grade gives the kinematic viscosity at 40 °C: an ISO VG 46 has a viscosity of about 46 mm²/s (cSt). A **milky** oil betrays water contamination; a black, burnt oil indicates overheating; metal particles signal wear that must be analysed.\n\nGood lubrication practices: clean tools identified by product, plugs and sight glasses in good condition, levels checked during rounds, periodic oil sampling for critical machines. A bearing that runs unusually hot is reported immediately; it is not 'monitored' until it fails.\n\n**In the field**\n- First reflex before aligning: check each foot for soft foot.\n- No more grease than the prescribed quantity: excess heats the bearing as much as too little.\n- Milky or black oil in the sight glass: stop, look for the water or the overheating before topping up the oil.",
+   "keyPoints": [
+    "Misalignment: parallel and angular; check soft foot first.",
+    "Bearing 6205: bore 25 mm; L10 = life exceeded by 90% of the batch.",
+    "Too much grease heats the bearing.",
+    "ISO VG 46: about 46 mm²/s at 40 °C; milky oil = water."
+   ],
+   "imgAlt": "Lockout/tagout: padlock and tag"
+  },
+  "m4": {
+   "title": "Vibration: measuring and diagnosing",
+   "body": "Vibration is the best indicator of the health of a rotating machine. It is measured with accelerometers or proximity probes, and read as an **overall value** (for example as RMS velocity, **mm/s RMS**) and as a **spectrum** (amplitude as a function of frequency, obtained by Fourier transform).\n\nThe **rotational frequency**, noted 1×, is calculated as N/60: a machine running at 2,970 rpm turns at 49.5 Hz. Each fault leaves a spectral signature:\n\n- **Unbalance**: dominant peak at 1×, in the radial direction, stable phase.\n- **Misalignment**: peaks at 1× and especially 2×, with a significant **axial** component.\n- **Mechanical looseness**: a series of harmonics 1×, 2×, 3×... sometimes subharmonics.\n- **Bearing defect**: peaks at **non-synchronous** frequencies (not integer multiples of the rotation) associated with the rings and balls, with high-frequency noise; envelope analysis reveals them early.\n- **Pump cavitation**: high-frequency, random **broadband** noise.\n- **Gear defect**: peaks at the gear mesh frequency (number of teeth × speed) with sidebands.\n\nThe **ISO 20816** standard (which replaced ISO 10816) provides vibration severity zones to judge the condition of machines: good, acceptable, tolerable under monitoring, unacceptable.\n\nA rigorous approach: compare with the machine's **trend** (a rise is more telling than an isolated value), measure in three directions (horizontal, vertical, axial) on each bearing, check the speed and load at the time of measurement, then cross-check with temperature and oil analysis. Before concluding, rule out the simple causes: fixing bolts, soft foot, coupling.\n\nIn the event of suddenly increasing vibration or when the trip threshold is exceeded, reduce the load or stop the machine according to the procedure, instead of waiting for failure. Balancing a rotor (in-place balancing on correction planes) is done only after misalignment or looseness has been ruled out.\n\n**In the field**\n- Always measure at the same point, in the three directions, with the machine at steady speed, so you can compare from one month to the next.\n- The trend matters more than the isolated value: a level that doubles in two months is dealt with before the alarm.\n- A peak at 1× is not always unbalance: check the phase and the direction before concluding.",
+   "keyPoints": [
+    "Vibration velocity in mm/s RMS; 1× = N/60.",
+    "Unbalance: 1× radial; misalignment: 2× and axial; looseness: multiple harmonics.",
+    "Bearing: non-synchronous frequencies; cavitation: broadband.",
+    "ISO 20816: vibration severity; always compare with the trend."
+   ]
+  },
+  "m5": {
+   "title": "Sealing, flanges and bolting",
+   "body": "The sealing of a machine or a piping system relies on three elements: clean surfaces in good condition, a suitable **gasket**, and correct **preloading** of the bolts.\n\nFor shaft sealing, a distinction is made between **packing** (stuffing box) and the **mechanical seal**. Packing must leak a few drops to lubricate and cool itself; it is tightened gradually, without excess. The mechanical seal seals through two faces, one stationary and one rotating, separated by a liquid film a few microns thick. It tolerates neither dry running, nor shock, nor particles; its failures come mainly from dry running, cavitation, vibration and alignment faults. Flush and barrier plans are defined by the **API 682** standard, while **API 610** covers centrifugal pumps for the petroleum industry.\n\n**Flanges** connect piping and equipment. The **weld neck** flange is butt-welded to the pipe: it withstands stresses well, hence its use at high pressure. The **slip-on** flange slides over the pipe, and the **blind** flange closes off a line. Common gaskets are **spiral wound** gaskets (metal spirals and soft filler), better suited to high pressures than flat fibre gaskets.\n\n**Tightening** is done **in a cross pattern** (star pattern), in progressive passes, for example 30%, 60% and then 100% of the torque, followed by a final circular pass. The applied torque is converted into stud tension, but only through friction: a **lubricated** stud reaches a higher tension than a dry stud for the same torque, hence the importance of applying the value corresponding to the prescribed lubrication condition.\n\nThe **8.8** strength class of a bolt indicates a minimum tensile strength of **800 MPa** (the first digit × 100), and a yield strength equal to 80% of this value, that is 640 MPa.\n\nBefore any opening: lock out and tag out, drain, verify that there is no pressure, use new gaskets. A gasket is never reused.\n\n**In the field**\n- Tighten in a cross pattern, in passes, to the prescribed torque: never one bolt fully at a time.\n- A flange that weeps when pressure is restored is depressurised and redone; it is not retightened under pressure.\n- A mechanical seal never runs dry: check that the flush plan is open before each start.",
+   "keyPoints": [
+    "Packing: slight leakage needed; mechanical seal: never dry.",
+    "Weld neck flange butt-welded; spiral wound gasket for high pressure.",
+    "Cross-pattern tightening in progressive passes; lubrication changes the tension obtained.",
+    "Bolt 8.8: minimum Rm 800 MPa; API 610 pumps, API 682 seals."
+   ],
+   "imgAlt": "Types of pipe flanges"
+  }
+ },
+ "questions": {
+  "tech-meca-001": {
+   "q": "During the night, an operator leaves the cooling pump running with the discharge valve almost closed, to 'save water'. What is the main risk?",
+   "choices": [
+    "Heating of the liquid and high radial loads on the shaft and bearings",
+    "Cavitation due to excess flow at the suction, with erosion of the impeller vanes",
+    "Motor overload due to excess flow and tripping of the thermal relay",
+    "No risk: the pump works better at low flow, with less wear"
+   ],
+   "explain": "At very low flow, the energy supplied to the liquid is converted into heat and internal recirculation loads the shaft. Cavitation from excess flow and overload, for their part, occur at high flow.",
+   "imgAlt": "H-Q curve of a centrifugal pump: 55 m at zero flow, operating point 60 m³/h at 40 m, static head of the system 15 m"
+  },
+  "tech-meca-002": {
+   "q": "The 30 A rated motor of a pump is started direct on line (DOL start). What current is expected during starting?",
+   "choices": [
+    "30 A, i.e. the rated current of the motor from the very start of direct starting",
+    "Between 150 and 240 A, i.e. 5 to 8 times the rated current of the motor",
+    "15 A, i.e. half the rated current during run-up",
+    "1,500 A, i.e. fifty times the rated current during starting"
+   ],
+   "explain": "With direct-on-line starting, the inrush current is 5 to 8 times In. Hence the use of star-delta or soft starters on large motors, and the sizing of the protections.",
+   "imgAlt": "Diagram of a direct-on-line starter: isolator Q1, fuses F3, contactor KM1, thermal relay F1, motor M"
+  },
+  "tech-meca-003": {
+   "q": "By mistake, the discharge valve of the pump was left closed during the shift. According to the curve, what head does the pump develop at that moment, and what happens to the energy?",
+   "choices": [
+    "0 m: a pump develops no head without flow, the energy is zero",
+    "40 m, as at the operating point; the energy is carried away by the discharge piping",
+    "55 m, the maximum of the curve; the energy is dissipated as heat in the liquid",
+    "15 m, the static head of the system; the energy is stored in the piping"
+   ],
+   "explain": "At zero flow, the pump curve gives its maximum head (55 m here). The liquid, churned without flowing, heats up: the pump must be stopped quickly.",
+   "imgAlt": "H-Q curve of a centrifugal pump: 55 m at zero flow, operating point 60 m³/h at 40 m, static head of the system 15 m"
+  },
+  "tech-meca-004": {
+   "q": "A pump driven at 1,450 rpm absorbs 10 kW. The variable speed drive brings it down to 1,160 rpm (-20%). Approximately what power does it absorb?",
+   "choices": [
+    "About 8 kW",
+    "About 6.4 kW",
+    "About 9 kW",
+    "About 5 kW"
+   ],
+   "explain": "Affinity laws: flow varies as N, head as N², power as N³. 0.8³ ≈ 0.51, i.e. about 5 kW. Reducing the speed saves far more than throttling the valve."
+  },
+  "tech-meca-005": {
+   "q": "A tank pump starts to cavitate (gravel-like noise). The tank level is low and the suction vacuum gauge reads -0.6 bar. Which corrective action goes in the right direction?",
+   "choices": [
+    "Partially close the suction valve to reduce the suction flow",
+    "Clean the suction strainer and raise the level to gain NPSH",
+    "Heat the pumped liquid to lower its viscosity at the suction",
+    "Reduce the diameter of the suction line to accelerate the flow"
+   ],
+   "explain": "Cavitation comes from an available NPSH that is too low: it must be raised (level, clean strainer, clear line). Throttling the suction, heating or narrowing the line make it worse."
+  },
+  "tech-meca-006": {
+   "q": "A project raises the arrival level of the circuit: the static head would go from 15 m to 55 m. According to the pump curve, what would happen?",
+   "choices": [
+    "The flow would stay at 60 m³/h, the static head being only a secondary parameter",
+    "The flow would double, because the pump would compensate with a higher total head",
+    "The pump would no longer deliver anything: the intersection of the curves would fall at zero flow",
+    "The pump would immediately go into cavitation, for lack of sufficient available NPSH"
+   ],
+   "explain": "The system curve starts from the static head. At 55 m, it meets the pump curve at zero flow (55 m): the pump is too weak for this circuit.",
+   "imgAlt": "H-Q curve of a centrifugal pump: 55 m at zero flow, operating point 60 m³/h at 40 m, static head of the system 15 m"
+  },
+  "tech-meca-007": {
+   "q": "In the morning, you find a very hot pump casing and marks of rubbing on the bearing: during the night, the pump ran with the discharge almost closed. What mechanism is involved?",
+   "choices": [
+    "Suction cavitation due to excess flow, with erosion of the impeller vanes and the pump casing",
+    "Loss of prime of the pump through air entering at the suction, with dry running of the casing",
+    "Overvoltage of the drive motor due to a voltage variation on the electrical network",
+    "Internal recirculation at very low flow: heated liquid and radial loads on the shaft"
+   ],
+   "explain": "Far to the left of the best efficiency point, the impeller recirculates the liquid and the radial thrust becomes high: heat, shaft bending, wear of the bearings and seal."
+  },
+  "tech-meca-008": {
+   "q": "After replacing an actuator, the discharge valve was left wide open: the pump is noisy and the ammeter shows 110% of In. What is the mechanism?",
+   "choices": [
+    "At high flow, the required NPSH increases (cavitation) and so does the absorbed power",
+    "At high flow, the liquid heats up through internal recirculation in the casing and the bearings",
+    "The pump loses prime due to excess flow and the current drops below the rated value",
+    "The efficiency curve disappears and the pump operates outside its normal range"
+   ],
+   "explain": "Far to the right of the best efficiency point, the pump needs more NPSH and more power: cavitation noise and overcurrent. The flow must be brought back towards the rated point with the valve."
+  },
+  "tech-meca-009": {
+   "q": "An ESP must lift the fluid 1,200 m and each stage provides 6 m on average. What is the order of magnitude of the number of stages stacked on the shaft?",
+   "choices": [
+    "About 20 stages",
+    "About 2,000 stages",
+    "About 200 stages",
+    "About 12 stages"
+   ],
+   "explain": "1,200 / 6 = 200 stages. Impellers and diffusers are stacked on the same shaft: each stage adds head without adding flow.",
+   "imgAlt": "ESP system with multistage pump, protector and motor at the bottom of the well"
+  },
+  "tech-meca-010": {
+   "q": "On the compressor in the photo (V-type cylinders, discharge manifolds), you remove a cylinder head. Which components ensure the one-way flow of gas at the suction and at the discharge?",
+   "choices": [
+    "The connecting rod bearings and the crankshaft of the machine",
+    "The mist eliminator and the separator located upstream of the cylinder",
+    "The coupling between the motor and the crankshaft",
+    "The suction and discharge valves of the cylinder"
+   ],
+   "explain": "The reciprocating piston compressor works with automatic valves that open under the pressure difference. Turbomachines do not have any.",
+   "imgAlt": "Reciprocating piston compressor with V-type cylinders and discharge manifolds"
+  },
+  "tech-meca-011": {
+   "q": "During a borescope inspection of a gas turbine, you are asked to name the sections in order, from the air inlet to the exhaust. What is the order?",
+   "choices": [
+    "Air compressor, combustion chamber, expansion turbine",
+    "Feed pump, volute, diffuser and discharge valve",
+    "Cylinder, piston, connecting rod, crankshaft and flywheel",
+    "Evaporator, condenser, expansion valve, refrigeration compressor"
+   ],
+   "explain": "The air is compressed, burned with the fuel, then the hot gases expand in the turbine, which drives the compressor and the load."
+  },
+  "tech-meca-012": {
+   "q": "A centrifugal compressor is started with the anti-surge valve set to manual and closed by mistake, with a very low process flow. What phenomenon threatens the machine?",
+   "choices": [
+    "Freezing of the seals",
+    "Surge",
+    "Seizure due to lack of water",
+    "Overvoltage of the generator"
+   ],
+   "explain": "Below its minimum flow, a centrifugal compressor surges: the gas is pushed back in jerks in the opposite direction, which destroys the thrust bearing and seals. The anti-surge valve must remain free."
+  },
+  "tech-meca-013": {
+   "q": "The instrument air compressor draws in at 1 bar absolute and discharges at 8 barg. What is its compression ratio?",
+   "choices": [
+    "8 (gauge pressure read on the pressure gauge divided by 1 bar)",
+    "7 (8 barg discharge minus 1 bar suction)",
+    "4 (8 barg divided by two compression stages)",
+    "9 (9 bar abs discharge / 1 bar abs suction)"
+   ],
+   "explain": "The ratio is calculated in absolute pressures: (8 + 1) / 1 = 9. Using gauge pressures gives 8, a classic mistake."
+  },
+  "tech-meca-014": {
+   "q": "On a two-stage reciprocating compressor, the intercooler is fouled: the gas arrives at 90 °C at the 2nd stage instead of 40 °C. Why is this serious?",
+   "choices": [
+    "The compression work increases and the discharge temperature rises, hence a risk for the oil",
+    "The 2nd-stage suction temperature has no effect on the compression work or on the discharge",
+    "Hot gas is easier to compress because it is lighter: it is an energy gain",
+    "The water vapour content of the gas is reduced, which improves the drying of the compressed air"
+   ],
+   "explain": "Hotter gas = more work and more heat at the discharge: the oil degrades and the valves suffer. The intercooler limits the temperature and the work."
+  },
+  "tech-meca-015": {
+   "q": "On the reciprocating compressor, the discharge temperature of a stage rises markedly and the flow drops. What is the most likely cause?",
+   "choices": [
+    "Too much grease in the bearing of the drive motor, with bearing heating",
+    "A leaking discharge valve: hot gas returns to the cylinder and is recompressed",
+    "A new oil filter that slightly increases the pressure drop in the circuit",
+    "A drop in ambient temperature that changes the efficiency of the cooler"
+   ],
+   "explain": "A leaking valve lets already compressed gas flow back: it is recompressed, therefore hotter, and the useful flow drops. The valves of the stage concerned are checked.",
+   "imgAlt": "Reciprocating piston compressor with V-type cylinders"
+  },
+  "tech-meca-016": {
+   "q": "The primary leakage flow of the dry gas seal of a centrifugal compressor increases gradually. What is the principle of the seal and what does this drift mean?",
+   "choices": [
+    "A pressurised oil bath between two flat faces; a gradual drift is normal",
+    "A greased packing tightened around the shaft; the drift reveals a lack of grease at standstill",
+    "A filtered barrier gas between two faces, one of them grooved; the drift signals seal wear",
+    "A rubber seal without fluid circulation; the increasing leak is expected with age"
+   ],
+   "explain": "The dry gas seal relies on a film of clean gas between the faces. A growing primary leakage indicates the beginning of degradation, to be planned for before failure."
+  },
+  "tech-meca-017": {
+   "q": "After an overhaul of a steam turbine, which protection test is essential before returning to service, and why?",
+   "choices": [
+    "The overspeed trip, to prevent the rotor from bursting",
+    "The condenser pressure test, to check the tightness of the exhaust",
+    "The flow test of the oil containment tank, to prevent overflows",
+    "The check of the discharge valve of the oil pump, to prevent fluid backflow"
+   ],
+   "explain": "A steam turbine can run away if the load disappears: the overspeed device cuts the steam before the rotor bursts. It is tested according to the manufacturer's procedure."
+  },
+  "tech-meca-018": {
+   "q": "You are going on a round near a running compressor and turbine. Which personal protective equipment from the diagram is essential in addition to the hard hat?",
+   "choices": [
+    "A welding mask with a tinted liquid crystal filter",
+    "Ear defenders or suitable hearing protection",
+    "Thick leather welding gloves, heat resistant",
+    "An automatically inflating offshore-type life jacket"
+   ],
+   "explain": "Rotating machines often exceed 85 dB(A): hearing protection is mandatory. The welding mask and welding gloves have no role here.",
+   "imgAlt": "Personal protective equipment: hard hat, goggles, gloves, safety shoes, ear defenders, high-visibility vest"
+  },
+  "tech-meca-019": {
+   "q": "The alignment laser shows that the motor shaft is laterally offset and tilted relative to the pump shaft. Which two types of misalignment are present?",
+   "choices": [
+    "Axial misalignment and thermal misalignment when hot",
+    "Static misalignment and dynamic misalignment of the rotor",
+    "Parallel (radial) misalignment and angular misalignment",
+    "Vertical misalignment and magnetic misalignment of the coupling"
+   ],
+   "explain": "Misalignment is parallel (offset of the axes), angular (tilt) or combined. The other terms do not describe two coupled shafts."
+  },
+  "tech-meca-020": {
+   "q": "A new motor is placed on the pump baseplate. Before measuring anything for the alignment, what do you check first?",
+   "choices": [
+    "The condition of the paint and the apparent flatness of the baseplate",
+    "The number of teeth of the coupling and the type of grease",
+    "The discharge pressure and the flow of the pump",
+    "The soft foot of each foot of the motor"
+   ],
+   "explain": "A soft foot distorts the alignment and deforms the casing when tightened. It is corrected (shims) before any fine adjustment."
+  },
+  "tech-meca-021": {
+   "q": "To replace the bearing of a small motor, the store gives you a 6205. What shaft diameter (bore) must it fit?",
+   "choices": [
+    "20 mm (bore of the 6204 bearing, one size smaller)",
+    "25 mm (05 × 5 for the bore of the 6205 bearing)",
+    "5 mm (the last digit of the code read as a diameter)",
+    "62 mm (the first two digits read as a diameter)"
+   ],
+   "explain": "For ball bearings of the 62 series, the bore equals 5 times the final two-digit number from 04 upwards: 05 gives 25 mm."
+  },
+  "tech-meca-022": {
+   "q": "A greaser gave a motor 10 shots of the grease gun instead of 3. One hour later, the bearing goes from 60 to 85 °C. What is the most likely cause?",
+   "choices": [
+    "Lack of grease: direct friction between the rolling elements",
+    "Excessive cooling of the bearing that greatly thickens the grease",
+    "Too much grease: churning of the grease and heating of the bearing",
+    "A rotor unbalance that overloads the bearing on the coupling side"
+   ],
+   "explain": "Too much grease is churned by the balls and heats up. The prescribed quantity and interval must be respected."
+  },
+  "tech-meca-023": {
+   "q": "The lubrication plan of a gearbox specifies ISO VG 46, but the store only has VG 32 and VG 68. What does VG 46 mean and what do you do?",
+   "choices": [
+    "Flash point of 46 °C; take either of the two available oils",
+    "Density of 0.46; take the thinnest oil to ease starting",
+    "Base number of 46; take the thickest oil to be safe",
+    "Viscosity of about 46 mm²/s at 40 °C; do not substitute without approval"
+   ],
+   "explain": "The ISO VG grade is the viscosity at 40 °C. An unsuitable viscosity degrades the oil film: no change is made without validation."
+  },
+  "tech-meca-024": {
+   "q": "The supplier states an L10 life of 40,000 h for a bearing. What does this value mean?",
+   "choices": [
+    "At least 90% of identical bearings reach 40,000 h under the calculation conditions",
+    "Each bearing is guaranteed to run without failure for 40,000 operating hours",
+    "It is the average life observed on a batch of ten identical bearings tested",
+    "It is the running-in time required before the rated loading of the bearing"
+   ],
+   "explain": "The L10 life is statistical: 10% of bearings may fail earlier. It assumes that load, speed, lubrication and fitting are compliant."
+  },
+  "tech-meca-025": {
+   "q": "Before dismantling a transfer pump to change the bearing, what is the correct lockout/tagout sequence?",
+   "choices": [
+    "Switch off the circuit breaker then start briefly to test that the pump is stopped",
+    "Close the discharge and suction valves, then dismantle the bearing directly",
+    "Isolate, lock with a padlock, dissipate the residual energy then verify the absence of energy",
+    "Fit an information tag without a padlock on the isolator and open the bearing"
+   ],
+   "explain": "Lockout/tagout isolates all sources, locks them, drains the residual energy and verifies the absence of energy. A simple start test or a tag alone do not protect.",
+   "imgAlt": "Lockout/tagout: isolate, lock, identify, verify absence of voltage, earth"
+  },
+  "tech-meca-026": {
+   "q": "A 3,000 rpm pump replaces a 1,500 rpm model on the same baseplate. How do you adapt the alignment tolerance?",
+   "choices": [
+    "Widen it, because a faster machine tolerates larger deviations",
+    "Keep it identical, because it depends only on the size of the coupling",
+    "Remove it above 3,000 rpm, the alignment then being automatic",
+    "Tighten it: the higher the speed, the stricter the tolerance"
+   ],
+   "explain": "Alignment tolerances are given by speed range: the higher the speed, the tighter they are."
+  },
+  "tech-meca-027": {
+   "q": "During the round, the oil in the housing of a pump bearing appears milky in the sight glass. What is the most likely cause?",
+   "choices": [
+    "Ingress of water or condensation (damaged bearing seal, high-pressure washing)",
+    "Excess grease in the neighbouring drive motor, migrating to the housing",
+    "New oil of too low viscosity that turned white after the last top-up",
+    "Alignment that is too precise, making the oil foam under the effect of speed"
+   ],
+   "explain": "Milky oil is a water/oil emulsion: water destroys the lubricating film. The oil is drained, the water ingress is traced, then the seals are replaced."
+  },
+  "tech-meca-028": {
+   "q": "Your round vibration meter shows 4.5 mm/s on the bearing of a pump. What quantity is this?",
+   "choices": [
+    "A lubricating oil pressure in bar measured at the bearing",
+    "The overall vibration velocity of the bearing, as an RMS value",
+    "A shaft rotational speed measured in rpm with a tachometer",
+    "A power absorbed by the motor in kW measured with a clamp meter"
+   ],
+   "explain": "The reference quantity for comparing with alert thresholds is the overall vibration velocity, in mm/s RMS, measured on the bearing."
+  },
+  "tech-meca-029": {
+   "q": "On a fan whose blades are fouled with dust, the spectrum shows a dominant peak at 1× in the radial direction, with stable phase. What is the most likely fault?",
+   "choices": [
+    "A ball bearing defect",
+    "A gear mesh defect",
+    "Cavitation",
+    "Unbalance"
+   ],
+   "explain": "A dominant peak at 1× in the radial direction with stable phase is the signature of unbalance, here due to uneven fouling of the blades. Clean, then rebalance if needed."
+  },
+  "tech-meca-030": {
+   "q": "After replacing a motor, strong axial vibration appears with peaks at 1× and 2×. Which fault is most likely?",
+   "choices": [
+    "Misalignment of the coupling (1× and 2×, strong axial component)",
+    "Simple bearing looseness, which would give mainly high harmonics",
+    "Lack of lubrication, which would give mainly high-frequency noise",
+    "A clogged suction filter, which would give hydraulic pulsations"
+   ],
+   "explain": "Misalignment gives strong axial vibration at 1× and 2×. The recent replacement of the motor points to this fault."
+  },
+  "tech-meca-031": {
+   "q": "The spectrum of a 2,970 rpm motor shows a clear peak at 99 Hz. To which order of the rotation does it correspond?",
+   "choices": [
+    "1×",
+    "2× (the rotational frequency is 49.5 Hz)",
+    "3×",
+    "A non-synchronous peak, unrelated to the rotation"
+   ],
+   "explain": "2,970 / 60 = 49.5 Hz for 1×. The peak at 99 Hz equals 2 × 49.5 Hz: it is the 2nd harmonic, characteristic of misalignment or looseness."
+  },
+  "tech-meca-032": {
+   "q": "The spectrum shows a clear peak at about 3.57 times the rotational frequency, not an integer multiple, with sidebands. Which fault do you suspect?",
+   "choices": [
+    "A pure unbalance on the rotor, which would give a peak at 1×",
+    "An angular misalignment, which would give peaks at 1× and 2×",
+    "A bearing defect, on the ring or a rolling element",
+    "A loose foot, which would give many harmonics"
+   ],
+   "explain": "Bearing defect frequencies are not integer multiples of the rotation. They are compared with the theoretical frequencies of the bearing."
+  },
+  "tech-meca-033": {
+   "q": "The spectrum of a machine shows many harmonics from 1× to 8×. A frame fixing bolt is found loose. Which fault is confirmed?",
+   "choices": [
+    "Mechanical looseness, confirmed by the harmonics 1× to 8×",
+    "Simple unbalance, which would give a dominant peak at 1× without harmonics",
+    "An electrical overload, which would give peaks at 2× the mains frequency",
+    "Too much oil in the bearing, which would give broadband noise"
+   ],
+   "explain": "A series of harmonics indicates mechanical looseness. The loose bolt is here the direct cause."
+  },
+  "tech-meca-034": {
+   "q": "A pump at low suction level shows broadband, high-frequency, random vibration. Which fault is likely?",
+   "choices": [
+    "Unbalance",
+    "Cavitation",
+    "A gear mesh defect",
+    "A single peak at 2×"
+   ],
+   "explain": "Random high-frequency broadband noise is the signature of cavitation: bubble implosions excite many frequencies."
+  },
+  "tech-meca-035": {
+   "q": "You want to classify the vibration severity of a machine into zones A to D. Which standard is used?",
+   "choices": [
+    "ISO 9001, which defines quality management requirements",
+    "API 5L, which specifies steel pipe for petroleum pipelines",
+    "ISO 20816 (formerly ISO 10816), which sets vibration limits for rotating machines",
+    "ISO 7010, which defines graphical safety and health signs"
+   ],
+   "explain": "ISO 20816 (formerly 10816) defines the vibration severity zones according to machine type. The exact limit values are set by site procedures."
+  },
+  "tech-meca-036": {
+   "q": "Over three months, the overall level of a fan goes from 2.0 to 2.5 and then to 4.5 mm/s. What do you do?",
+   "choices": [
+    "Do nothing until the alarm has tripped on the fan",
+    "Raise the alarm threshold to avoid unnecessary fan shutdowns",
+    "Double the quantity of grease to damp the bearing vibration",
+    "Run a spectral analysis and plan the intervention before the alarm"
+   ],
+   "explain": "The trend matters: an accelerating rise announces a developing fault. It must be diagnosed and planned for before failure, without touching the thresholds."
+  },
+  "tech-meca-037": {
+   "q": "You are preparing the replacement of a flange butt-welded to the pipe, recommended for severe service. Which flange in the diagram is concerned?",
+   "choices": [
+    "The socket weld flange (SW)",
+    "The weld neck flange (WN)",
+    "The threaded flange (TH)",
+    "The blind flange (BL)"
+   ],
+   "explain": "The weld neck flange is butt-welded to the pipe. It is the most robust, suited to high pressures, temperatures and fatigue.",
+   "imgAlt": "Types of flanges: weld neck (WN), slip-on (SO), socket weld (SW), lap joint (LJ), threaded (TH), blind (BL)"
+  },
+  "tech-meca-038": {
+   "q": "A flare line awaiting extension must be closed off at its end. Which flange in the diagram do you use?",
+   "choices": [
+    "The weld neck flange (WN)",
+    "The lap joint flange (LJ)",
+    "The blind flange (BL)",
+    "The slip-on flange (SO)"
+   ],
+   "explain": "The blind flange closes off the end of a line or a branch. The other flanges are drilled through to connect two pipes.",
+   "imgAlt": "Types of flanges including the blind flange (BL) that closes off the end of the line"
+  },
+  "tech-meca-039": {
+   "q": "You are reassembling a flange with eight bolts. How do you tighten them?",
+   "choices": [
+    "In order around the flange, to the final torque in a single pass",
+    "One side then the other",
+    "By hand, without a wrench",
+    "In a cross pattern, in progressive passes up to the prescribed torque"
+   ],
+   "explain": "Cross-pattern tightening in passes crushes the gasket evenly. Circular full tightening in a single pass tilts the flange and causes leaks."
+  },
+  "tech-meca-040": {
+   "q": "You tighten studs with greased threads to the torque given in the procedure, whereas the torque is specified for non-lubricated threads. What happens?",
+   "choices": [
+    "The preload exceeds the target value, with a risk of exceeding the yield strength",
+    "The preload becomes lower than expected, because friction increases with grease",
+    "No change: the torque always sets the same preload whatever the thread",
+    "The preload is cancelled by the grease film that prevents any effective tightening"
+   ],
+   "explain": "Lubrication reduces friction: for the same torque, a larger share is converted into tension. An adapted torque is needed, or the procedure must be followed."
+  },
+  "tech-meca-041": {
+   "q": "A spare bolt is marked 8.8 on the head. What information do you take from it?",
+   "choices": [
+    "A nominal diameter of 8.8 mm, measured on the threaded part of the bolt",
+    "A unit mass of 8.8 g, useful for calculating suspended loads",
+    "Minimum tensile strength of about 800 MPa and yield strength at 80% of this value",
+    "A manufacturing tolerance of 8.8 microns on the shank diameter"
+   ],
+   "explain": "In class 8.8, 8 × 100 = 800 MPa minimum strength and 0.8 × 800 = 640 MPa yield strength."
+  },
+  "tech-meca-042": {
+   "q": "The specification calls for a centrifugal pump for crude oil, according to the standard for petroleum process pumps. Which standard is cited?",
+   "choices": [
+    "API 682",
+    "ISO 9001",
+    "API 5L",
+    "API 610"
+   ],
+   "explain": "API 610 covers centrifugal pumps for the petroleum and gas industry. API 682 deals with seals, API 5L with line pipe."
+  },
+  "tech-meca-043": {
+   "q": "The mechanical seal of a transfer pump has been destroyed for the 3rd time in two months: carbon face scratched and burnt. What is the most frequent cause?",
+   "choices": [
+    "Dry running or an insufficient liquid film (flush cut off)",
+    "Too much grease in the bearing, which heats the shaft and the seal",
+    "Alignment between pump and motor that is too precise, blocking the expansion of the shaft",
+    "A discharge pressure that is too low, which unloads the friction faces"
+   ],
+   "explain": "The seal faces are lubricated by the pumped liquid. Without a film, they heat up and are destroyed within seconds."
+  },
+  "tech-meca-044": {
+   "q": "The oil of a machine is cooled with fouling raw water in a shell-and-tube heat exchanger. Where do you put the raw water and why?",
+   "choices": [
+    "On the shell side, because the inside of the tubes cannot be cleaned",
+    "On the tube side, because tubes are easier to clean and replace",
+    "It does not matter: fouling does not depend on the side chosen",
+    "In the distribution box only, without passing through the bundle"
+   ],
+   "explain": "The fouling fluid goes on the tube side: the tubes are cleaned with a brush or high-pressure water by opening the boxes.",
+   "imgAlt": "Shell-and-tube heat exchanger: shell, baffles, tubesheet, distribution boxes"
+  },
+  "tech-meca-045": {
+   "q": "You have just reassembled a flange and it weeps when pressure is restored. What do you do?",
+   "choices": [
+    "Tighten the bolts hard while the line remains under pressure",
+    "Leave the flange weeping until the next scheduled shutdown of the unit",
+    "Add sealant around the gasket to plug the weep while running",
+    "Depressurise, isolate then redo it (new gasket, cross-pattern tightening to torque)"
+   ],
+   "explain": "Retightening under pressure is dangerous. The line is depressurised, the sealing face is checked and the tightening is redone according to the procedure."
+  }
+ }
+}

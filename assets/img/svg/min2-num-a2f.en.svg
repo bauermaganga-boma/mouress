@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="ttl">
+<title id="ttl">Two-factor authentication: the first factor is something you know (the password, here stolen by an attacker), the second is something you have or something you are; without the second factor, the attacker is blocked. At the bottom, a comparison of second factors: SMS code (less secure, can be hijacked through a SIM swap), authenticator app (more secure), physical key (more secure). An approval request you did not trigger should be denied and then reported.</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0L10,5L0,10z" fill="#061F44"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0L10,5L0,10z" fill="#F28C28"/></marker>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#061F44}
+.h{font-size:20px;font-weight:bold;text-anchor:middle}
+.b{font-weight:bold}.c{text-anchor:middle}.e{text-anchor:end}.o{fill:#B85C0A;font-weight:bold}
+.bl{fill:#DCE6F5;stroke:#061F44;stroke-width:2.5}
+.gr{fill:#E8EAEE;stroke:#061F44;stroke-width:2.5}
+.wh{fill:#FFFFFF;stroke:#061F44;stroke-width:2.5}
+.or{fill:none;stroke:#F28C28;stroke-width:3.5}
+.nv{fill:none;stroke:#061F44;stroke-width:3}
+</style>
+</defs>
+<rect width="800" height="500" fill="#FCFBF8"/>
+<text x="400" y="30" class="h">Two-factor authentication (2FA)</text>
+
+<!-- facteur 1 -->
+<rect x="30" y="54" width="240" height="86" rx="8" class="bl"/>
+<text x="150" y="80" class="c b">Factor 1: something</text>
+<text x="150" y="98" class="c b">you know</text>
+<text x="150" y="124" class="c">Password (stolen here)</text>
+<!-- facteur 2 -->
+<rect x="30" y="160" width="240" height="86" rx="8" class="bl"/>
+<text x="150" y="186" class="c b">Factor 2: something you</text>
+<text x="150" y="204" class="c b">have or something you are</text>
+<text x="150" y="230" class="c">Phone, key, fingerprint</text>
+
+<!-- serveur -->
+<rect x="340" y="90" width="170" height="120" rx="8" class="gr"/>
+<text x="425" y="124" class="c b">Email</text>
+<text x="425" y="144" class="c b">sign-in</text>
+<text x="425" y="172" class="c">both factors</text>
+<text x="425" y="190" class="c">are required</text>
+<path d="M272,97H338" class="nv" marker-end="url(#ar)"/>
+<path d="M272,203H338" class="nv" marker-end="url(#ar)"/>
+
+<!-- attaquant -->
+<rect x="600" y="54" width="170" height="86" rx="8" class="wh"/>
+<text x="685" y="80" class="c b">Attacker</text>
+<text x="685" y="102" class="c">has the password,</text>
+<text x="685" y="122" class="c">not the second factor</text>
+<path d="M598,97H512" class="or" marker-end="url(#ao)"/>
+<text x="555" y="86" class="c o">tries</text>
+<rect x="600" y="160" width="170" height="86" rx="8" fill="#FFFFFF" stroke="#F28C28" stroke-width="3"/>
+<text x="685" y="190" class="c o">Access blocked</text>
+<text x="685" y="212" class="c">without the second</text>
+<text x="685" y="230" class="c">factor</text>
+<path d="M512,150H685V158" class="or" marker-end="url(#ao)"/>
+
+<!-- comparaison -->
+<text x="30" y="296" class="b">Choosing the second factor</text>
+<rect x="30" y="308" width="740" height="40" class="wh"/>
+<text x="46" y="334" class="b">SMS code</text>
+<rect x="310" y="318" width="120" height="20" fill="#E8EAEE" stroke="#061F44" stroke-width="1.5"/><rect x="310" y="318" width="40" height="20" fill="#F28C28"/>
+<text x="446" y="334">less secure: can be hijacked (SIM swap)</text>
+<rect x="30" y="348" width="740" height="40" class="wh"/>
+<text x="46" y="374" class="b">Authenticator app</text>
+<rect x="310" y="358" width="120" height="20" fill="#E8EAEE" stroke="#061F44" stroke-width="1.5"/><rect x="310" y="358" width="80" height="20" fill="#061F44"/>
+<text x="446" y="374">more secure than SMS</text>
+<rect x="30" y="388" width="740" height="40" class="wh"/>
+<text x="46" y="414" class="b">Physical key</text>
+<rect x="310" y="398" width="120" height="20" fill="#E8EAEE" stroke="#061F44" stroke-width="1.5"/><rect x="310" y="398" width="120" height="20" fill="#061F44"/>
+<text x="446" y="414">more secure than SMS</text>
+
+<rect x="30" y="440" width="740" height="44" rx="6" class="bl"/>
+<text x="400" y="460" class="c b">Code or approval request you did not trigger:</text>
+<text x="400" y="478" class="c">do not share the code, deny the request, then report it</text>
+</svg>

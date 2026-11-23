@@ -1,0 +1,900 @@
+{
+ "themes": {
+  "Schéma de raffinerie et distillation": "Refinery flow diagram and distillation",
+  "Procédés de conversion et de purification": "Conversion and purification processes",
+  "Rendements et bilan matière": "Yields and material balance",
+  "Qualité des produits": "Product quality",
+  "Indicateurs de performance": "Performance indicators",
+  "Arrêts programmés et sécurité": "Turnarounds and safety",
+  "Suivi réglementaire et SOGARA": "Regulatory oversight and SOGARA"
+ },
+ "modules": {
+  "m1": {
+   "title": "Refinery flow diagram and crude oil distillation",
+   "body": "A **refinery** transforms crude oil, a complex mixture of hydrocarbons, into finished products: liquefied petroleum gas (LPG), gasolines, jet fuel (kerosene), diesel (gas oil), fuel oils and bitumen. Its general organization follows a three-step logic: **separate** (distillation), **convert** (conversion: reforming, cracking) and **purify** (hydrotreating, sweetening), then **blend** the components to obtain products that meet specifications.\n\n**Desalting.** Before any heating, the crude is washed with water to remove salts (chlorides) and sediments, which would cause corrosion and fouling of the furnaces and heat exchangers.\n\n**Atmospheric distillation.** The crude is preheated in a heat exchanger train, then brought to about 350-370 °C in a furnace, and sent to a column operating at a pressure close to atmospheric pressure. The components separate according to their **boiling point**: at the top the gases and light naphtha, then heavy naphtha, kerosene, gas oil, and at the bottom the **atmospheric residue**. Side draws, supplemented by small stripping columns, take off each cut. Typical orders of magnitude: gasoline and naphtha from about 30 to 180 °C, kerosene from 150 to 250 °C, gas oil from 250 to 350 °C.\n\n**Vacuum distillation.** The atmospheric residue, too heavy to be heated further without decomposing, is redistilled under reduced pressure. This yields vacuum distillates, the usual feed for catalytic cracking or hydrocracking, and a **vacuum residue** (bitumen, heavy fuel oil, coking feed).\n\n**Conversion and purification units.** **Catalytic reforming** upgrades heavy naphtha into high-octane gasoline and produces hydrogen. **Cracking** breaks heavy molecules into lighter, more valuable ones. **Hydrotreating** removes sulfur and nitrogen in the presence of hydrogen. Acid gases rich in hydrogen sulfide (H₂S) are treated in a sulfur recovery unit.\n\n**Utilities and offsites.** A refinery also includes a tank farm (crude, intermediate and finished products), a safety flare, utilities (steam, electricity, cooling water, instrument air), effluent treatment and a loading station.\n\n**Configurations.** A distinction is made between the **simple** refinery (\"hydroskimming\": distillation, reforming, hydrotreating), whose yield of heavy products remains high, and the **conversion** refinery, equipped with cracking or coking, which makes better use of residues. The choice depends on the crude processed and the target market.\n\n**Worked example** (fictitious, for illustration). A distillation furnace heats 100 t/h of crude (heat capacity of about 2.1 kJ/kg.K) from 150 to 350 °C: Q = (100,000 / 3,600) × 2.1 × 200 ≈ 11.7 MW of absorbed power.\n\n**For a ministry officer.** Being able to read a process flow diagram makes it possible to understand an operator's declarations: a light crude gives more light cuts, a heavy crude more residue; shutdowns of a unit (for example reforming) affect the quality of the gasolines. SOGARA (Société gabonaise de raffinage, the Gabonese Refining Company, in Port-Gentil) is the country's refinery; its exact flow diagram, units in service and capacity are to be confirmed with the operator.",
+   "keyPoints": [
+    "A refinery separates, converts, purifies and then blends to obtain compliant products.",
+    "Distillation separates crude by boiling point: atmospheric first, then under vacuum for the residue.",
+    "Reforming, cracking and hydrotreating upgrade and purify the cuts.",
+    "Desalting protects equipment against corrosion and fouling.",
+    "The configuration (simple or conversion) determines how well residues are upgraded."
+   ],
+   "imgAlt": "Schematic of a distillation column: the feed enters at mid-height; at the top, the vapors pass through a condenser and then a reflux drum, from which the reflux returns to the column and the distillate is drawn off; at the bottom, a reboiler heats the bottoms from which the residue exits; rectifying section at the top and stripping section at the bottom, separated by trays."
+  },
+  "m2": {
+   "title": "Reforming, cracking and hydrotreating",
+   "body": "The cuts coming from distillation do not match market demand: too much heavy residue, low-octane gasoline, excess sulfur. Conversion and purification units correct this imbalance.\n\n**Catalytic reforming.** It transforms a heavy naphtha (about 80-180 °C) into **reformate**, a high-octane gasoline blending base (often around 95 to 100 RON). The main reactions are the dehydrogenation of naphthenes into aromatics, and the isomerization and dehydrocyclization of paraffins. The operation takes place at around 480-520 °C, under moderate pressure, with a **platinum**-based catalyst (sometimes combined with another metal). The process **releases hydrogen**, which is valuable for hydrotreating. The catalyst is sensitive to poisons (sulfur, nitrogen, metals) and becomes covered with coke: periodic or continuous regeneration is necessary. The naphtha is therefore always hydrotreated before reforming.\n\n**Fluid catalytic cracking (FCC).** The feed (vacuum distillate) meets a powdered catalyst (zeolite) in an upward-flowing reactor (\"riser\") at about 500-550 °C. The large molecules break into gasoline, olefin-rich LPG, poor-quality light cycle oil and coke deposited on the catalyst. The catalyst is burned continuously in a regenerator, which supplies the heat needed for the reaction.\n\n**Hydrocracking.** It cracks the feed in the presence of hydrogen and a catalyst, under high pressure. It mainly produces very high-quality kerosene and gas oil, with little sulfur. It consumes a great deal of hydrogen and requires high investment.\n\n**Thermal cracking.** Visbreaking and coking treat residues with heat alone: the former reduces the viscosity of fuel oils, the latter produces distillates and petroleum coke.\n\n**Hydrotreating.** A mixture of feed and hydrogen passes through a catalyst bed (cobalt-molybdenum or nickel-molybdenum) at about 300-400 °C and 30 to 100 bar. Sulfur is converted into H₂S, nitrogen into ammonia, and olefins are saturated. The H₂S-rich gas is washed with amines and then converted into elemental sulfur in the Claus unit. Hydrotreating makes it possible to reach the low sulfur contents required for diesel and gasoline (10 ppm in European specifications).\n\n**Other processes.** Isomerization upgrades light naphtha; alkylation produces a high-quality gasoline from olefinic LPG.\n\n**Worked example** (fictitious). A heavy naphtha at 60 RON is reformed into a reformate at 98 RON. Blended with 40% of isomerate naphtha at 85 RON, the mixture gives, as a first approximation linear by volume, 0.6 × 98 + 0.4 × 85 = 92.8 RON: the gasoline reaches a value close to \"premium\" quality. Octane numbers do not blend perfectly linearly; the calculation remains approximate.\n\n**Relevance for administrative oversight.** These units determine the site's real capacity to produce compliant fuels. An operator without reforming or hydrotreating must import components or finished products to meet specifications. This sheds light on the analysis of production declarations and import needs.",
+   "keyPoints": [
+    "Reforming transforms heavy naphtha into high-octane reformate and releases hydrogen.",
+    "The FCC cracks vacuum distillate into gasoline and LPG; the coke burned in the regenerator supplies the heat.",
+    "Hydrocracking, under hydrogen, gives very high-quality kerosene and gas oil.",
+    "Hydrotreating removes sulfur as H₂S, which is then converted into elemental sulfur by the Claus unit.",
+    "The reforming catalyst is sensitive to poisons: the naphtha is hydrotreated beforehand."
+   ],
+   "imgAlt": "Schematic of a refinery: the crude passes through the desalter and the furnace, then through the atmospheric distillation column, which draws off, from top to bottom, gas, naphtha, kerosene, gas oil and atmospheric residue. The naphtha is hydrotreated and then reformed into a gasoline blending base (with hydrogen); the kerosene and gas oil are hydrotreated; the atmospheric residue goes to vacuum distillation, whose distillate is cracked into gasoline and gas oil and whose vacuum residue yields bitumen and heavy fuel oil."
+  },
+  "m3": {
+   "title": "Yields, material balance and simple calculations",
+   "body": "The **material balance** expresses the conservation of mass: in steady state, what enters the refinery leaves as products, fuel consumed on site, flaring and losses. Written for the whole site or for a single unit, it is the basic tool for checking the consistency of an operator's declarations.\n\n**Useful definitions.**\n- **Mass yield** of a product = mass of the product / mass of crude processed × 100.\n- **Volume yield**: the same ratio by volume. After conversion, the total of the volumes can exceed 100%, because the products are less dense than the feed (volume gain).\n- **Balance gap (losses)** = (inputs − measured outputs) / inputs × 100. A gap of the order of 0.3 to 1% of the feed is generally considered plausible; beyond that, the cause must be sought (measurement errors, leaks, unaccounted flaring).\n- **White products**: gasolines, kerosene, gas oil. **Black products**: fuel oils, residues, bitumen.\n\n**Practical conversions.** 1 tonne of average crude represents about 7.3 barrels (the value varies from 6.9 to 7.5 depending on density). A capacity of 1 million tonnes per year therefore corresponds to about 7.3 × 1,000,000 / 365 ≈ 20,000 barrels per day. To go from volume to mass, multiply by the **density at 15 °C** of each product.\n\n**Balance example** (fictitious figures). A refinery processes 100,000 t of crude over a period. Measured products: LPG 3,000 t, naphtha 15,000 t, kerosene 12,000 t, gas oil 28,000 t, residue 37,000 t, process fuel and flare declared 4,600 t. Total outputs: 99,600 t. The gap is 400 t, or 0.4%: consistent. Cumulative yield of LPG, naphtha, kerosene and gas oil: (3,000 + 15,000 + 12,000 + 28,000) / 100,000, or 58%. If the same operator declared only 94,000 t of outputs, the 6% gap would require verification.\n\n**Role of the nature of the crude.** A light crude gives a lot of naphtha, kerosene and gas oil; a heavy crude gives more residue. The actual yield also depends on the **operating mode**: cut point, severity of conversion, seasonal demand.\n\n**Own consumption.** A refinery burns part of its production (refinery gas, fuel oil) for its furnaces and utilities, typically of the order of 4 to 8% of the crude processed for a complex refinery; this consumption must appear in the balance.\n\n**Component balance.** For a distillation unit processing F tonnes with a light fraction x, with a distillate D at purity xD and a residue B at xB, we write F = D + B and F·x = D·xD + B·xB. With F = 100 t/h, x = 0.40, xD = 0.90 and xB = 0.10, D = 100 × (0.40 − 0.10) / (0.90 − 0.10) = 37.5 t/h.\n\n**Administrative use.** Reconciling crude received, products delivered and stock changes, validated by reliable measurements (tank gauging, calibrated meters), is the basis of oversight by the ministry's departments.",
+   "keyPoints": [
+    "In steady state, inputs = outputs (products, process fuel, flare, losses).",
+    "A balance gap of a few tenths of a percent is plausible; a gap of several points is suspect.",
+    "1 tonne of average crude represents about 7.3 barrels: 1 million t/year equals about 20,000 barrels per day.",
+    "After conversion, the sum of the volume yields can exceed 100%.",
+    "The nature of the crude and the operating mode determine the product distribution."
+   ],
+   "imgAlt": "Bars of a fictitious example giving, for 100 barrels of crude: LPG and gas 3 barrels, gasolines 28, kerosene 8, gas oil 30, heavy fuel oil and residues 28, own consumption and losses 3. A banner states that these yields are fictitious and indicative."
+  },
+  "m4": {
+   "title": "Quality of petroleum products",
+   "body": "A finished product must meet **specifications**: thresholds measured in the laboratory according to standardized methods (ASTM, ISO, EN). Quality protects engines, user safety, the environment and the consumer, and makes sale and transport possible.\n\n**Main characteristics.**\n- **Octane number** (RON, MON) of gasolines: resistance to knock; it is measured on a standardized test engine.\n- **Cetane number** of diesel: ignition quality (ability to self-ignite); the higher it is, the better the starting.\n- **Sulfur content** (in ppm or % by mass): determines sulfur oxide emissions and the service life of emission-control catalysts.\n- **Reid vapor pressure** (RVP) of gasolines: volatility, risk of vapor lock and evaporative emissions.\n- **Distillation curve** (ASTM D86 method): distribution of boiling points.\n- **Density at 15 °C** and **viscosity**: commercial transactions and behavior in engines.\n- **Flash point**: the minimum temperature at which vapors ignite on contact with a flame; it determines the fire-hazard classification.\n- **Cold properties** of diesel: cloud point, pour point.\n- **Jet fuel**: freezing point, smoke point, thermal stability, absence of free water; the reference is the Jet A-1 specification.\n\n**Usual reference texts.** The European specifications EN 228 (gasoline) and EN 590 (diesel) often serve as a model in countries that have no specification of their own; the national specifications applicable in Gabon are to be confirmed with the competent departments of the ministry.\n\n**Control chain.** It comprises: representative sampling (sampling standards, clean bottles, seals), analysis in the refinery laboratory, independent counter-analysis for disputed cases, then issue of a **quality certificate** for each batch. The traceability of the sample (label, date, sampling point) is essential, because a contested result must be capable of being justified.\n\n**Blending.** Finished products result from the blending of components (reformate, isomerate naphtha, FCC components) to achieve octane, RVP and sulfur simultaneously. Residual sulfur or the volatility of an off-specification batch may make it necessary to reprocess the batch.\n\n**Non-compliance.** An off-specification batch is held, downgraded or reprocessed. Law No. 002/2019 provides for penalties for the marketing of non-compliant lubricants (Article 289): a penalty of 500,000 to 10,000,000 FCFA with seizure and destruction.\n\n**Worked example** (fictitious). A gasoline measured at 92.0 RON against a minimum specification of 95 RON is non-compliant: the batch cannot be marketed as \"premium\". A diesel containing 0.5% sulfur by mass contains 5,000 ppm, or 500 times more than the European limit of 10 ppm.\n\n**Role of the officer.** The officer checks that the operator has an equipped and calibrated laboratory, that certificates accompany every delivery and that counter-analyses are possible in the event of a dispute.",
+   "keyPoints": [
+    "Specifications cover octane, cetane, sulfur, volatility, flash point and cold properties.",
+    "Test methods are standardized (ASTM, ISO, EN); the applicable Gabonese specifications are to be confirmed.",
+    "Representative sampling and traceability underpin the validity of a result.",
+    "An off-specification batch is held, downgraded or reprocessed; Article 289 penalizes non-compliant lubricants.",
+    "The quality certificate accompanies each batch delivered."
+   ],
+   "imgAlt": "Table of a fictitious test sheet: gasoline batch A with an octane number of 92.0 against a minimum of 95 (non-compliant) and compliant sulfur; diesel batch B with compliant density, water and cetane but a flash point of 38 °C against more than 55 °C required (non-compliant)."
+  },
+  "m5": {
+   "title": "Refinery performance indicators",
+   "body": "A performance indicator is a regular, unambiguously defined measurement that makes it possible to compare one period with another or one site with another. For a ministry officer, indicators are used to read the operator's activity reports (Article 182 of Law No. 002/2019 for activity reports and information) and to spot discrepancies.\n\n**Production indicators.**\n- **Utilization rate** = quantity of crude processed / nominal capacity × 100. Fictitious example: 16,000 barrels per day processed for 20,000 of capacity, or 80%.\n- **White product yield** and **residue yield**, to be compared with the refinery's flow diagram.\n- **Compliance rate** of batches: share of batches that are compliant at first analysis.\n\n**Reliability indicators.**\n- **Availability** = operating time / calendar time × 100. Example: 330 days of operation out of 365 give 90.4%, or 35 days of planned and unplanned shutdown.\n- **Number of unplanned shutdowns** and average recovery time.\n- **Preventive maintenance completion rate**.\n\n**Energy efficiency indicators.** The **fuel consumed on site** (as a % of crude) and the **energy intensity** (energy consumed relative to equivalent distillation capacity, as in the Solomon Energy Intensity Index) measure efficiency. Any drift increases cost and emissions.\n\n**Economic indicators.** The **refining margin** is the difference between the value of the products obtained and the cost of the crude. Fictitious example: products valued on average at 85 dollars per barrel, crude at 78 dollars, giving 7 dollars per barrel; at 16,000 barrels per day, that makes 112,000 dollars per day before operating costs. The margin depends heavily on the crude price, product prices and the configuration.\n\n**Safety and environment indicators.**\n- **Frequency rate** (FR) = number of lost-time accidents × 1,000,000 / hours worked. Example: 3 lost-time accidents for 1,500,000 hours give an FR of 2.0.\n- **Severity rate**: days lost relative to hours worked.\n- **Losses of containment**, volumes flared, discharges to water, waste.\n\n**Good reading practices.**\n- Always check the **definition** (for example, nominal capacity or effective capacity) and the reference **period**.\n- Compare consistent indicators: a drop in the utilization rate caused by a planned shutdown does not have the same meaning as a drop due to repeated breakdowns.\n- Associate each indicator with a **target** and an **alert threshold**.\n- An indicator does not replace a field visit: an excellent frequency rate may hide a reporting failure.\n\n**Use case.** If SOGARA's utilization rate falls over a sustained period while availability remains high, the cause is probably external (crude supply, demand), not technical.",
+   "keyPoints": [
+    "Utilization rate = crude processed / nominal capacity; availability = operating time / calendar time.",
+    "The refining margin compares the value of the products with the cost of the crude.",
+    "Frequency rate = lost-time accidents × 1,000,000 / hours worked.",
+    "Always check the definition and the reference period of an indicator.",
+    "An indicator must have a target and an alert threshold and be checked against the field."
+   ],
+   "imgAlt": "Fictitious monthly dashboard: four indicators with their targets and green, orange and red thresholds, a numerical result, a gauge and a colored light on each row."
+  },
+  "m6": {
+   "title": "Turnarounds and process safety",
+   "body": "A **turnaround** (\"general shutdown\" or **major maintenance shutdown**) is a planned interruption of a unit or of the whole refinery to inspect, maintain, repair or modify equipment. It generally takes place every three to five years depending on the units, often lasts from a few weeks to two months and mobilizes hundreds of additional workers. It is the riskiest and most costly period in the life of a site.\n\n**Phases of a turnaround.**\n1. **Preparation** (12 to 24 months beforehand): definition of the work scope, tenders, ordering of long-lead parts, critical-path planning.\n2. **Scope freeze**: beyond a certain date, any request for new work is refused or tightly controlled, because it disrupts the schedule and costs.\n3. **Shutdown**: reduction of the throughput, draining, de-oiling, steaming, nitrogen inerting, gas freeing, isolation by blind plates (lockout/isolation).\n4. **Work and inspection**: opening of equipment, non-destructive testing, pressure tests, catalyst replacement, repairs.\n5. **Restart**: pre-startup safety review, leak tests, gradual restart.\n6. **Lessons learned**: review of deviations in duration and cost, new lessons.\n\n**Specific risks.** Work in **confined spaces** (vessels, columns) with a risk of asphyxiation; **hot work** in hydrocarbon areas; **pyrophoric iron sulfide**, which ignites spontaneously on contact with air in sulfur-bearing equipment; simultaneous operations by subcontracting companies; lifting; work at height. The risks are controlled by **work permits**, equipment **isolation (lockout)**, gas measurement, barricading, training and the appointment of a safety officer.\n\n**Process safety.** It relies on several barriers: safe design, hazard study and **HAZOP** analysis (identification of process deviations), safety instrumented systems (emergency shutdown, SIL safety integrity levels), safety valves connected to the **flare**, gas and fire detection, firefighting means and emergency plans. Safety culture and lessons learned from accidents (tank explosions, losses of containment) are essential.\n\n**Legal framework.** Article 3 of Law No. 002/2019 imposes quality, hygiene, health, safety and environment rules. Article 171 requires any person carrying out a hydrocarbon activity to comply with the hygiene, health, safety, security and environmental requirements set by regulation. Article 241 requires the holder to report any incident or accident without delay.\n\n**Worked example** (fictitious). A planned 40-day turnaround overruns by 6 days; if the lost income is 100,000 dollars per day, the overrun costs 600,000 dollars. Hence the value of preparing the scope well.\n\n**Role of the officer.** To request the turnaround schedule, the risk management plans, the list of planned statutory inspections and the market supply plan during the turnaround (imports, stocks), in particular with regard to the obligation to supply the national market as a priority.",
+   "keyPoints": [
+    "A turnaround is prepared 12 to 24 months in advance; the scope freeze protects the schedule.",
+    "The major risks are confined spaces, hot work, pyrophoric iron sulfide and simultaneous operations.",
+    "Work permits, isolation (lockout) and gas measurement are the basic barriers.",
+    "HAZOP, safety valves, flare and safety instrumented systems form the process safety barriers.",
+    "The law requires compliance with HSE rules (Art. 3, 171) and immediate reporting of incidents (Art. 241)."
+   ],
+   "imgAlt": "Barrier model (Swiss cheese) for a hydrocarbon storage tank: patrol round, high-level alarm, containment bund and water deluge; one path stopped by a barrier with no hole and one path passing through four aligned holes all the way to the accident."
+  },
+  "m7": {
+   "title": "Regulatory oversight of downstream by the administration",
+   "body": "**Downstream** activities (refining, storage, transport, distribution) fall under Title IV of Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law). The ministry in charge of Hydrocarbons oversees them through its technical directorates (the ministry's website notably mentions a Direction de l'Aval pétrolier et gazier (Directorate of Oil and Gas Downstream) and a Direction générale des Études et Laboratoires (Directorate General of Studies and Laboratories); the organization has changed in recent years and remains to be confirmed).\n\n**Authorization.** The processing of hydrocarbons, and therefore **refining**, requires an operating authorization embodied in a **decree of the President of the Republic**, on the proposal of the competent authority; other downstream activities are authorized by the competent authority (Article 130). The authorization is **non-assignable and non-transferable** (Article 134).\n\n**Obligations of the holder.**\n- Supply the **national market as a priority** according to the terms set by ministerial order (Article 138).\n- Restore the site at the end of operations (Article 137).\n- Submit the activity reports and information requested (Article 182).\n- Report without delay any disruption, incident or accident (Article 241).\n- Comply with hygiene, health, safety, security and environmental requirements (Article 171).\n\n**Price of crude intended for refining.** Deliveries of crude and natural gas to the national refining industry are invoiced at the price set by regulation (Article 139, second paragraph).\n\n**Tax regime.** Downstream falls under ordinary law (Articles 204 and 236): no specific upstream exemption regime applies to it.\n\n**Inspection.** It is carried out by the officers of the ministry's competent departments (Article 18); those who have taken an oath are special judicial police officers and draw up official reports (Articles 19 and 20). Inspection includes a technical component and an accounting, legal and tax component (Article 243).\n\n**Penalties.** Carrying out a downstream activity without authorization exposes the operator, after formal notice, to a penalty of 1,000,000 to 30,000,000 FCFA (Article 284); failure to comply with local content obligations in downstream, to 5,000,000 to 100,000,000 FCFA (Article 286); the marketing of non-compliant lubricants, to 500,000 to 10,000,000 FCFA with seizure and destruction (Article 289). In the case of a repeat offense, the penalties are doubled (Article 265).\n\n**SOGARA.** The Société gabonaise de raffinage (SOGARA, the Gabonese Refining Company), based in Port-Gentil, is the country's refinery; the ministry lists it among the companies under its supervision. Administrative oversight covers: production and shutdown programs, crude supply, deliveries to the market, stocks, product quality, incidents and environmental compliance. The officer relies on periodic declarations, site visits and reconciliation of figures (material balance, quality certificates). Capacity and production figures must be requested from the operator or the competent departments.\n\n**Practical example.** A head of department receives a report indicating an unplanned shutdown of three weeks. He or she asks for the cause, the impact on market supply, the state of stocks and the restart plan, then records everything in a minute.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Refining requires an operating authorization by decree of the President of the Republic (Art. 130), which is non-assignable (Art. 134).",
+    "The refiner supplies the national market as a priority (Art. 138); the crude price is set by regulation (Art. 139).",
+    "Inspection falls to the ministry's officers, some of whom are special judicial police officers (Art. 18-20).",
+    "Downstream penalties: Art. 284 (no authorization), 286 (local content), 289 (non-compliant lubricants).",
+    "Oversight relies on declarations, site visits and reconciliation of figures."
+   ],
+   "imgAlt": "Flow of an administrative decision in four steps (receipt, review, decision, notification and filing), with the form of the instrument depending on its subject, including the refining authorization by decree of the President of the Republic, followed by hierarchical and judicial appeals."
+  }
+ },
+ "questions": {
+  "min-raffinage-001": {
+   "q": "In the column diagram, the feed enters at mid-height, the distillate leaves at the top and the residue at the bottom. Which physical property explains this separation?",
+   "choices": [
+    "The boiling point of each component",
+    "The color of the product drawn off at each tray of the column",
+    "The sulfur content of each cut measured in the laboratory",
+    "The viscosity of the crude measured at the furnace outlet"
+   ],
+   "explain": "The lightest compounds (low boiling point) vaporize, rise to the condenser and leave as distillate; the heaviest remain at the bottom, where the reboiler heats them. Color, sulfur and viscosity are quality characteristics, not the separation principle.",
+   "imgAlt": "Schematic of a distillation column: the feed enters at mid-height; at the top, the vapors pass through a condenser and then a reflux drum, from which the reflux returns to the column and the distillate is drawn off; at the bottom, a reboiler heats the bottoms from which the residue exits; rectifying section at the top and stripping section at the bottom, separated by trays."
+  },
+  "min-raffinage-002": {
+   "q": "What is the purpose of desalting the crude before it enters the furnace?",
+   "choices": [
+    "To raise the octane number of the light cuts before they are sent to storage",
+    "To reduce the sulfur content of the gas oils before they go to storage",
+    "To recover the hydrogen contained in the crude before it is heated in the furnace",
+    "To remove salts and sediments, which cause corrosion and fouling"
+   ],
+   "explain": "Washing with water removes chlorides and sediments, which cause corrosion and fouling of the exchangers and furnaces. It has no effect on octane or sulfur, and the crude contains no recoverable hydrogen at this stage."
+  },
+  "min-raffinage-003": {
+   "q": "In the column diagram, which product leaves at the very bottom, after the reboiler? In atmospheric distillation of crude, which cut is it?",
+   "choices": [
+    "The distillate, the overhead product, collected in the reflux drum",
+    "The reflux, returned to the top of the column to improve separation",
+    "The feed, which enters at mid-height and immediately leaves again at the bottom",
+    "The residue, the bottom product: the atmospheric residue, sent to vacuum distillation"
+   ],
+   "explain": "The diagram shows \"residue (bottom product)\" below the reboiler; in atmospheric distillation of crude, this is the atmospheric residue (the heaviest products, boiling above about 350-370 °C), which is redistilled under vacuum. The distillate leaves at the top, the reflux returns to the column, and the feed enters at mid-height.",
+   "imgAlt": "Schematic of a distillation column: the feed enters at mid-height; at the top, the vapors pass through a condenser and then a reflux drum, from which the reflux returns to the column and the distillate is drawn off; at the bottom, a reboiler heats the bottoms from which the residue exits; rectifying section at the top and stripping section at the bottom, separated by trays."
+  },
+  "min-raffinage-004": {
+   "q": "In the refinery diagram, the atmospheric residue is sent to a vacuum column. Why is it redistilled under reduced pressure rather than at atmospheric pressure?",
+   "choices": [
+    "To deliberately promote coke deposition in the furnace tubes",
+    "To separate the heavy distillates without decomposing them through heat",
+    "To remove the residual water left by desalting the crude",
+    "To concentrate the salts in the lightest cut of the atmospheric column"
+   ],
+   "explain": "Under vacuum, boiling points drop: this avoids undesirable thermal cracking and fouling. Desalting takes place before distillation (at the start of the diagram), and the aim is neither to produce coke nor to concentrate salts.",
+   "imgAlt": "Schematic of a refinery: the crude passes through the desalter and the furnace, then through the atmospheric distillation column, which draws off, from top to bottom, gas, naphtha, kerosene, gas oil and atmospheric residue. The naphtha is hydrotreated and then reformed into a gasoline blending base (with hydrogen); the kerosene and gas oil are hydrotreated; the atmospheric residue goes to vacuum distillation, whose distillate is cracked into gasoline and gas oil and whose vacuum residue yields bitumen and heavy fuel oil."
+  },
+  "min-raffinage-005": {
+   "q": "A heavy crude replaces a light crude in the refinery, with no change in units. Which consequence is most likely?",
+   "choices": [
+    "An increase in the yield of LPG and naphtha",
+    "A larger share of residue and a decrease in light cuts",
+    "The disappearance of the need for vacuum distillation",
+    "A drop in the furnace outlet temperature"
+   ],
+   "explain": "A heavy crude contains fewer volatile compounds: more residue, less naphtha, kerosene and gas oil. It increases the need for vacuum distillation and conversion, and does not allow heating to be reduced."
+  },
+  "min-raffinage-006": {
+   "q": "A furnace heats 100 t/h of crude (cp = 2.1 kJ/kg.K) from 150 to 350 °C. What power does the crude absorb? (Q = flow rate × cp × temperature difference)",
+   "choices": [
+    "11.7 MW",
+    "About 21.0 MW",
+    "About 42.0 MW",
+    "About 4.20 MW"
+   ],
+   "explain": "Flow rate = 100,000 / 3,600 = 27.8 kg/s; Q = 27.8 × 2.1 × 200 ≈ 11,700 kW, or 11.7 MW. The other values come from unit errors or a forgotten factor (conversion of t/h to kg/s, for example)."
+  },
+  "min-raffinage-007": {
+   "q": "You are reading a process diagram: the kerosene is drawn off from the side at a level between the naphtha and the gas oil. Why this order?",
+   "choices": [
+    "Because its density is the lowest of all the cuts in the column",
+    "Because it is produced after the gas oil in another furnace",
+    "Because its cetane number must be at a maximum",
+    "Its boiling range is intermediate between naphtha and gas oil"
+   ],
+   "explain": "In the column, the cuts are ranked by boiling range: naphtha (30-180 °C), kerosene (150-250 °C), gas oil (250-350 °C). Naphtha is in fact the least dense cut, and all are separated in the same column."
+  },
+  "min-raffinage-008": {
+   "q": "Imagine the refinery in the diagram without its catalytic cracking unit: only distillation, reforming and hydrotreating remain. What can be expected for its output?",
+   "choices": [
+    "Maximum kerosene production from the vacuum residue",
+    "No need for a flare or utilities",
+    "A high yield of heavy products (fuel oil, bitumen), for lack of a unit to convert the vacuum distillate and residue",
+    "A sulfur-free diesel without any unit supplying hydrogen"
+   ],
+   "explain": "Without cracking or coking, the vacuum distillate and residue are not converted: they leave as fuel oils or bitumen. The flare and utilities remain indispensable, and hydrotreating requires hydrogen (here from reforming or a dedicated unit).",
+   "imgAlt": "Schematic of a refinery: the crude passes through the desalter and the furnace, then through the atmospheric distillation column, which draws off, from top to bottom, gas, naphtha, kerosene, gas oil and atmospheric residue. The naphtha is hydrotreated and then reformed into a gasoline blending base (with hydrogen); the kerosene and gas oil are hydrotreated; the atmospheric residue goes to vacuum distillation, whose distillate is cracked into gasoline and gas oil and whose vacuum residue yields bitumen and heavy fuel oil."
+  },
+  "min-raffinage-009": {
+   "q": "You are a head of department and receive the balance of a refinery whose light cuts have been decreasing for a month, with a crude whose supplier has changed. Which first check is the most relevant?",
+   "choices": [
+    "Check the condition of the flare safety valves only",
+    "Demand the immediate shutdown of vacuum distillation",
+    "Compare the analyses (density, distillation) of the two crudes",
+    "Check the date of the last calibration of the cooling water pumps"
+   ],
+   "explain": "A change of crude changes yields by construction: the crude analysis (density, distillation, sulfur) is the first thing to explain the trend. The other actions do not explain a drop in light cuts and are not priorities."
+  },
+  "min-raffinage-010": {
+   "q": "A refinery of 1 million tonnes per year operates at 80% of its capacity, with 7.3 barrels per tonne. What approximate throughput does it process?",
+   "choices": [
+    "About 8,000 barrels per day",
+    "About 16,000 barrels per day",
+    "About 20,000 barrels per day",
+    "About 29,000 barrels per day"
+   ],
+   "explain": "Capacity: 1,000,000 × 7.3 / 365 ≈ 20,000 barrels per day; at 80%, about 16,000. 20,000 would be full capacity, 29,000 an unrealistic overrun, and 8,000 a conversion error."
+  },
+  "min-raffinage-011": {
+   "q": "What is the main product of catalytic reforming?",
+   "choices": [
+    "A high-octane reformate, with release of hydrogen",
+    "A diesel with a high cetane number and rich in sulfur",
+    "A vacuum residue intended for bitumen",
+    "A pure LPG with no trace of olefins"
+   ],
+   "explain": "Reforming transforms heavy naphtha into high-octane aromatic compounds and releases hydrogen. It produces neither diesel nor bitumen, and its gases are mixed light ends."
+  },
+  "min-raffinage-012": {
+   "q": "In the refinery diagram, which feed supplies the fluid catalytic cracking (FCC) unit?",
+   "choices": [
+    "The distillate from vacuum distillation",
+    "The LPG recovered at the top of the atmospheric column",
+    "The light naphtha already hydrotreated for isomerization",
+    "The hydrotreated kerosene, stored as a finished product"
+   ],
+   "explain": "The \"vacuum distillate\" arrow in the diagram feeds the FCC, which upgrades it into gasoline and gas oil. LPG, naphtha and kerosene are lighter products that there is no point in cracking.",
+   "imgAlt": "Schematic of a refinery: the crude passes through the desalter and the furnace, then through the atmospheric distillation column, which draws off, from top to bottom, gas, naphtha, kerosene, gas oil and atmospheric residue. The naphtha is hydrotreated and then reformed into a gasoline blending base (with hydrogen); the kerosene and gas oil are hydrotreated; the atmospheric residue goes to vacuum distillation, whose distillate is cracked into gasoline and gas oil and whose vacuum residue yields bitumen and heavy fuel oil."
+  },
+  "min-raffinage-013": {
+   "q": "In the refinery diagram, the naphtha, kerosene and gas oil each pass through a hydrotreating unit. What is the main role of this unit?",
+   "choices": [
+    "To break heavy molecules into smaller molecules",
+    "To remove sulfur and nitrogen, in the presence of hydrogen and a catalyst",
+    "To sharply increase the octane number of the naphtha",
+    "To separate the crude by boiling point"
+   ],
+   "explain": "Hydrotreating converts sulfur into H₂S and nitrogen into ammonia. Cracking breaks molecules, reforming increases octane and distillation separates by boiling point.",
+   "imgAlt": "Schematic of a refinery: the crude passes through the desalter and the furnace, then through the atmospheric distillation column, which draws off, from top to bottom, gas, naphtha, kerosene, gas oil and atmospheric residue. The naphtha is hydrotreated and then reformed into a gasoline blending base (with hydrogen); the kerosene and gas oil are hydrotreated; the atmospheric residue goes to vacuum distillation, whose distillate is cracked into gasoline and gas oil and whose vacuum residue yields bitumen and heavy fuel oil."
+  },
+  "min-raffinage-014": {
+   "q": "What becomes of the hydrogen sulfide (H₂S) produced by hydrotreating?",
+   "choices": [
+    "It is injected directly into the gasoline tanks to deodorize them",
+    "It is burned without treatment and released into ambient air",
+    "It is captured with amines and then converted into elemental sulfur",
+    "It is recycled as a catalyst in the reformer"
+   ],
+   "explain": "The acid gas is captured with amines and then converted into elemental sulfur, a saleable product. Injecting it into a product or releasing it untreated would be dangerous and prohibited; it is not a reforming catalyst."
+  },
+  "min-raffinage-015": {
+   "q": "In the refinery diagram, the naphtha is hydrotreated before entering catalytic reforming. Why this order?",
+   "choices": [
+    "Because reforming only works at high oxygen pressure",
+    "Because hydrotreating raises the cut point of the naphtha",
+    "Because platinum requires a sulfur-rich feed",
+    "Because sulfur and nitrogen poison the platinum catalyst"
+   ],
+   "explain": "The reforming catalyst is sensitive to poisons (sulfur, nitrogen, metals); hydrotreating removes them upstream. Reforming does not use oxygen and does not need sulfur.",
+   "imgAlt": "Schematic of a refinery: the crude passes through the desalter and the furnace, then through the atmospheric distillation column, which draws off, from top to bottom, gas, naphtha, kerosene, gas oil and atmospheric residue. The naphtha is hydrotreated and then reformed into a gasoline blending base (with hydrogen); the kerosene and gas oil are hydrotreated; the atmospheric residue goes to vacuum distillation, whose distillate is cracked into gasoline and gas oil and whose vacuum residue yields bitumen and heavy fuel oil."
+  },
+  "min-raffinage-016": {
+   "q": "In the FCC, where does the heat needed for the cracking reactions come from?",
+   "choices": [
+    "From the combustion of the coke deposited on the catalyst, in the regenerator",
+    "From an auxiliary furnace fed exclusively with natural gas",
+    "From an electric heating element located in the riser",
+    "From the cooling of the products leaving the column"
+   ],
+   "explain": "The coke deposited on the catalyst is burned continuously in the regenerator; the hot catalyst carries the heat back to the reactor. No separate source makes up for it, and the cooling of the products does not heat the reactor."
+  },
+  "min-raffinage-017": {
+   "q": "An operator wishes to produce more very high-quality diesel and kerosene from heavy distillates. Which process would be the most suitable?",
+   "choices": [
+    "Hydrocracking, at the cost of heavy hydrogen consumption",
+    "Visbreaking, solely to reduce the viscosity of the fuel oil",
+    "Additional desalting of the crude received",
+    "Alkylation of LPG to produce bitumen"
+   ],
+   "explain": "Hydrocracking under hydrogen gives low-sulfur middle distillates but is costly. Visbreaking treats residues, desalting protects equipment, and alkylation produces gasoline, not bitumen."
+  },
+  "min-raffinage-018": {
+   "q": "A naphtha reformed to 98 RON is blended with 40% of isomerate naphtha at 85 RON (60% reformate). What approximate number results, assuming linear blending by volume?",
+   "choices": [
+    "About 91.5 RON",
+    "About 95.0 RON",
+    "About 97.2 RON",
+    "About 92.8 RON"
+   ],
+   "explain": "0.6 × 98 + 0.4 × 85 = 58.8 + 34.0 = 92.8. The other values result from incorrect weighting. Octane numbers blend only approximately linearly: the value is indicative."
+  },
+  "min-raffinage-019": {
+   "q": "After a shutdown, the reformer produces less hydrogen and activity drops. Analysis shows a lot of coke on the catalyst. Which action is the most logical?",
+   "choices": [
+    "Increase the sulfur content of the feed to protect the platinum",
+    "Stop desalting the crude to save water",
+    "Regenerate the catalyst by burning off the coke, after checking the feed quality",
+    "Replace the platinum with an FCC catalyst"
+   ],
+   "explain": "Coke deactivates the catalyst: regeneration (controlled burn-off) and control of the feed to limit poisons. Sulfur is a poison, desalting is unrelated, and FCC catalysts are not suitable for reforming."
+  },
+  "min-raffinage-020": {
+   "q": "A refinery must go from a diesel at 5,000 ppm of sulfur to a diesel at 10 ppm. What is the order of magnitude of the reduction to be achieved?",
+   "choices": [
+    "About 90%",
+    "About 99.8%",
+    "About 50%",
+    "About 99.98%"
+   ],
+   "explain": "(5,000 − 10) / 5,000 = 0.998, or 99.8%. 90% and 50% are insufficient, and 99.98% would correspond to 1 ppm. This effort requires deep hydrotreating (catalyst, pressure, hydrogen)."
+  },
+  "min-raffinage-021": {
+   "q": "In the (fictitious) example in the figure, what share of the 100 barrels of crude is made up of white products (gasolines, kerosene and gas oil)?",
+   "choices": [
+    "94%",
+    "38%",
+    "66%",
+    "58%"
+   ],
+   "explain": "Gasolines 28 + kerosene 8 + gas oil 30 = 66 barrels out of 100, or 66%. 94% wrongly adds the heavy fuel oil and residues, 38% counts only the gasolines and kerosene together with the LPG and losses, and 58% is an addition error.",
+   "imgAlt": "Bars of a fictitious example giving, for 100 barrels of crude: LPG and gas 3 barrels, gasolines 28, kerosene 8, gas oil 30, heavy fuel oil and residues 28, own consumption and losses 3. A banner states that these yields are fictitious and indicative."
+  },
+  "min-raffinage-022": {
+   "q": "How is the mass yield of a product calculated?",
+   "choices": [
+    "Volume of the product divided by volume of the neighboring product",
+    "Mass of the product divided by mass of crude processed, as a percentage",
+    "Mass of the product divided by the nominal capacity in barrels",
+    "Value of the product divided by its selling price"
+   ],
+   "explain": "The mass yield compares the mass of the product with that of the feed. It is measured neither relative to another product, nor to a capacity, nor to a value."
+  },
+  "min-raffinage-023": {
+   "q": "Why can the sum of the volume yields exceed 100% after conversion?",
+   "choices": [
+    "Because the refinery creates matter in the reformer",
+    "Because volume measurements are always overstated",
+    "Because the residual fuel oil is counted twice",
+    "Because the products are less dense than the feed (volume gain)"
+   ],
+   "explain": "By cracking heavy molecules into lighter molecules, less dense products are obtained: for the same mass, the volume increases. It is neither a measurement error nor a creation of matter."
+  },
+  "min-raffinage-024": {
+   "q": "About how many barrels does one tonne of average crude contain?",
+   "choices": [
+    "About 3.2 barrels",
+    "About 12.5 barrels",
+    "About 7.3 barrels",
+    "About 0.15 barrel"
+   ],
+   "explain": "For an average crude, 1 tonne represents around 7.3 barrels (6.9 to 7.5 depending on density). The other values are inconsistent with the density of crudes (about 0.85 t/m³)."
+  },
+  "min-raffinage-025": {
+   "q": "In the figure (fictitious values), the material input and outputs of a refinery are shown in tonnes per day. What is the balance gap?",
+   "choices": [
+    "0.24%, or 12 t/d unaccounted for",
+    "12%, or 600 t/d unaccounted for",
+    "2.4%, or 120 t/d unaccounted for",
+    "There is no gap because the volumes differ"
+   ],
+   "explain": "Gap = (5,000 − 4,880) / 5,000 = 120 / 5,000 = 2.4%. This gap exceeds the usual values (of the order of 0.3 to 1%): verification is warranted. The balance is made by mass, not by volume.",
+   "imgAlt": "Three fictitious refinery indicators: utilization rate (16,000 barrels processed for 20,000 of capacity), availability (330 days of operation out of 365) and material balance (5,000 t/d in, 4,880 t/d out, gap of 120 t/d)."
+  },
+  "min-raffinage-026": {
+   "q": "A refinery processes 100,000 barrels of crude per day, with the yields of the (fictitious) example in the figure. How much diesel does it produce per day?",
+   "choices": [
+    "30,000 barrels per day",
+    "28,000 barrels per day",
+    "3,000 barrels per day",
+    "38,000 barrels per day"
+   ],
+   "explain": "The figure gives 30 barrels of gas oil per 100 barrels of crude, or 30%: 100,000 × 0.30 = 30,000 barrels per day. 28,000 corresponds to the gasolines, 3,000 to the LPG or losses, and 38,000 adds gas oil and kerosene.",
+   "imgAlt": "Bars of a fictitious example giving, for 100 barrels of crude: LPG and gas 3 barrels, gasolines 28, kerosene 8, gas oil 30, heavy fuel oil and residues 28, own consumption and losses 3. A banner states that these yields are fictitious and indicative."
+  },
+  "min-raffinage-027": {
+   "q": "For a distillation: feed of 100 t/h at 40% light, distillate at 90%, residue at 10% light. What is the distillate flow rate?",
+   "choices": [
+    "37.5 t/h",
+    "40.0 t/h",
+    "60.0 t/h",
+    "50.0 t/h"
+   ],
+   "explain": "D = F × (x − xB) / (xD − xB) = 100 × 0.30 / 0.80 = 37.5 t/h. The residue is then 62.5 t/h. 40 would be obtained by ignoring the composition, and 60 is the approximate residue flow rate."
+  },
+  "min-raffinage-028": {
+   "q": "In the figure (fictitious values), a refinery's capacity and crude processed are given in barrels per day. What is its utilization rate?",
+   "choices": [
+    "20%",
+    "125%",
+    "64%",
+    "80%"
+   ],
+   "explain": "16,000 / 20,000 = 0.80. 125% would be the inverse of the ratio, and 20% the unused share.",
+   "imgAlt": "Three fictitious refinery indicators: utilization rate (16,000 barrels processed for 20,000 of capacity), availability (330 days of operation out of 365) and material balance (5,000 t/d in, 4,880 t/d out, gap of 120 t/d)."
+  },
+  "min-raffinage-029": {
+   "q": "A refinery processes 20,000 barrels per day of crude of about 0.85 density (7.3 barrels per tonne). About how many tonnes per day is that?",
+   "choices": [
+    "About 2,740 t/d",
+    "About 17,000 t/d",
+    "About 146,000 t/d",
+    "About 270 t/d"
+   ],
+   "explain": "20,000 / 7.3 ≈ 2,740 t/d. 17,000 would correspond to multiplying by the density without going through the barrels-per-tonne factor; 146,000 is 20,000 × 7.3, the inverse of the operation."
+  },
+  "min-raffinage-030": {
+   "q": "A refinery with no conversion unit at all declares a white product yield of 90%, whereas the (fictitious) example in the figure gives 66% for an average crude, with own consumption of 1% of the crude and a balance gap of 0.1%. What should be done?",
+   "choices": [
+    "Validate the report, since excellent figures are always accurate",
+    "Request the measurements and calibrations, as these figures are implausible",
+    "Immediately demand a financial penalty without any other verification",
+    "Ignore the report as long as no accident has occurred"
+   ],
+   "explain": "Without conversion, the white product yield is bounded by the nature of the crude; 90% is far from the order of magnitude in the figure, and own consumption of 1% is unusually low. The normal approach is to verify the measurements. Validating without checking or penalizing without evidence is equally inappropriate.",
+   "imgAlt": "Bars of a fictitious example giving, for 100 barrels of crude: LPG and gas 3 barrels, gasolines 28, kerosene 8, gas oil 30, heavy fuel oil and residues 28, own consumption and losses 3. A banner states that these yields are fictitious and indicative."
+  },
+  "min-raffinage-031": {
+   "q": "What does the octane number of a gasoline measure?",
+   "choices": [
+    "Its ability to ignite without a spark plug",
+    "Its resistance to knock in the engine",
+    "Its sulfur content in parts per million",
+    "Its freezing temperature"
+   ],
+   "explain": "Octane characterizes resistance to premature self-ignition (knock). The ability to self-ignite relates to the cetane number of diesel; sulfur and freezing are other characteristics."
+  },
+  "min-raffinage-032": {
+   "q": "Which number characterizes the ability of diesel to ignite by compression?",
+   "choices": [
+    "The cetane number",
+    "The RON octane number",
+    "The Reid vapor pressure",
+    "The smoke point"
+   ],
+   "explain": "Cetane measures the self-ignition of diesel. RON relates to gasoline, RVP to the volatility of gasoline, and the smoke point to kerosene."
+  },
+  "min-raffinage-033": {
+   "q": "What does the Reid vapor pressure (RVP) of a gasoline measure?",
+   "choices": [
+    "Its volatility",
+    "Its kinematic viscosity",
+    "Its free water content",
+    "Its frost resistance"
+   ],
+   "explain": "RVP expresses the tendency to evaporate, which matters for cold starting, evaporative emissions and the risk of vapor lock."
+  },
+  "min-raffinage-034": {
+   "q": "What is the role of a quality certificate issued for a batch of finished product?",
+   "choices": [
+    "To guarantee the customer the final selling price of the batch",
+    "To replace the refinery's operating authorization",
+    "To set the quantity of crude to be purchased",
+    "To attest that the batch complies with specifications"
+   ],
+   "explain": "The certificate reports the analysis results of a batch and their compliance. It neither sets the price, nor replaces an authorization, nor determines crude purchases."
+  },
+  "min-raffinage-035": {
+   "q": "A diesel contains 0.5% sulfur by mass. How much is that in ppm?",
+   "choices": [
+    "500 ppm",
+    "50 ppm",
+    "5,000 ppm",
+    "50,000 ppm"
+   ],
+   "explain": "1% = 10,000 ppm, so 0.5% = 5,000 ppm. That is 500 times more than the European limit of 10 ppm."
+  },
+  "min-raffinage-036": {
+   "q": "On the test sheet, gasoline batch A is measured at an octane number below the minimum specification. Which decision is appropriate for this batch?",
+   "choices": [
+    "Sell it as is, with a price reduction for the buyer",
+    "Add water to increase the density",
+    "Hold the batch, then downgrade or reprocess it",
+    "Ignore the gap because it is less than 5%"
+   ],
+   "explain": "An off-specification batch cannot be marketed under the intended grade: it is held, downgraded or reprocessed (by adding high-octane components). The other actions do not correct the defect.",
+   "imgAlt": "Table of a fictitious test sheet: gasoline batch A with an octane number of 92.0 against a minimum of 95 (non-compliant) and compliant sulfur; diesel batch B with compliant density, water and cetane but a flash point of 38 °C against more than 55 °C required (non-compliant)."
+  },
+  "min-raffinage-037": {
+   "q": "During an inspection, the officer finds that the sample is neither labeled nor sealed. What can he or she conclude?",
+   "choices": [
+    "The sample remains valid, since only the numerical result really matters",
+    "Traceability is insufficient: the result will be open to challenge",
+    "The product is necessarily compliant",
+    "The analysis must be redone by the refinery alone, without a witness"
+   ],
+   "explain": "Identification and sealing guarantee that the sample analyzed is indeed that of the batch: without them, the result is open to challenge. It says nothing about the compliance of the product, and an independent counter-analysis is preferable."
+  },
+  "min-raffinage-038": {
+   "q": "Which provision cited in Law No. 002/2019 penalizes the marketing of non-compliant lubricants?",
+   "choices": [
+    "Article 289 (500,000 to 10,000,000 FCFA, seizure and destruction)",
+    "Article 284, with 1,000,000 to 30,000,000 FCFA after formal notice",
+    "Article 286, with 5,000,000 to 100,000,000 FCFA",
+    "Article 265, with automatic doubling for everyone"
+   ],
+   "explain": "Article 289 targets non-compliant lubricants. Article 284 concerns downstream activity without authorization, Article 286 downstream local content, and Article 265 repeat offenses (penalties doubled).",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 289"
+    }
+   ]
+  },
+  "min-raffinage-039": {
+   "q": "A gasoline must meet octane, volatility and sulfur requirements simultaneously. A batch is at 96 RON and 8 ppm sulfur, but its RVP exceeds the summer limit. What is the best analysis?",
+   "choices": [
+    "The batch is compliant, because octane is enough to validate the gasoline",
+    "The batch is compliant, because sulfur is very low",
+    "It must be rejected outright with no possibility of adjustment",
+    "Non-compliant on RVP; the blend can be corrected"
+   ],
+   "explain": "Each characteristic is binding: excess RVP makes the batch non-compliant despite good octane and low sulfur. The blend can be corrected (removal of butanes, for example); outright rejection is not always necessary."
+  },
+  "min-raffinage-040": {
+   "q": "An operator challenges an unfavorable result from the administration's laboratory. Which approach best respects the rules of evidence?",
+   "choices": [
+    "Redo the analysis with a non-standardized method, quicker to obtain",
+    "Replace the sample with a more recent one without traceability",
+    "A counter-analysis on a sealed reference sample, with the same standardized method",
+    "Cancel the result because it is unfavorable"
+   ],
+   "explain": "A sealed reference sample and an identical standardized method guarantee comparability. A non-standardized method or an untraced new sample cannot settle the matter, and a result is not canceled on mere challenge."
+  },
+  "min-raffinage-041": {
+   "q": "The figure presents three refinery indicators, including the utilization rate. How is this utilization rate defined?",
+   "choices": [
+    "Operating time divided by calendar time",
+    "Refining margin divided by the crude price",
+    "Crude processed divided by nominal capacity, as a percentage",
+    "Lost-time accidents divided by hours worked"
+   ],
+   "explain": "The utilization rate compares the actual throughput with the capacity. Operating time gives availability, accidents give the frequency rate.",
+   "imgAlt": "Three fictitious refinery indicators: utilization rate (16,000 barrels processed for 20,000 of capacity), availability (330 days of operation out of 365) and material balance (5,000 t/d in, 4,880 t/d out, gap of 120 t/d)."
+  },
+  "min-raffinage-042": {
+   "q": "What does the availability of a unit measure?",
+   "choices": [
+    "The quantity of products sold for export",
+    "The share of calendar time during which the unit is in operation",
+    "The gross margin made on each barrel",
+    "The number of inspectors present on the site"
+   ],
+   "explain": "Availability = operating time / calendar time × 100. Sales, margin and staffing belong to other indicators."
+  },
+  "min-raffinage-043": {
+   "q": "What is the formula for the frequency rate of lost-time accidents?",
+   "choices": [
+    "Days lost × 100 / average annual headcount",
+    "Accidents × 1,000,000 / hours worked",
+    "Accidents × 365 / refinery capacity",
+    "Hours worked × 1,000,000 / accidents"
+   ],
+   "explain": "The frequency rate relates the number of lost-time accidents to one million hours worked. The other formulas measure severity or make no sense."
+  },
+  "min-raffinage-044": {
+   "q": "What does the refining margin represent?",
+   "choices": [
+    "The export selling price of crude",
+    "The total cost of the turnaround",
+    "The capacity in barrels per day",
+    "The difference between the value of the products obtained and the cost of the crude"
+   ],
+   "explain": "The margin compares the value of the products with the cost of the raw material. It varies with crude and product prices."
+  },
+  "min-raffinage-045": {
+   "q": "In the figure (fictitious values), a refinery's year includes days of operation and days of shutdown. What is its availability?",
+   "choices": [
+    "About 9.6%",
+    "About 100%",
+    "About 110%",
+    "90.4%"
+   ],
+   "explain": "330 / 365 = 0.904. The complement (9.6%) corresponds to downtime. Availability cannot exceed 100%.",
+   "imgAlt": "Three fictitious refinery indicators: utilization rate (16,000 barrels processed for 20,000 of capacity), availability (330 days of operation out of 365) and material balance (5,000 t/d in, 4,880 t/d out, gap of 120 t/d)."
+  },
+  "min-raffinage-046": {
+   "q": "Three lost-time accidents occur over 1,500,000 hours worked. What is the frequency rate?",
+   "choices": [
+    "0.5",
+    "5.0",
+    "2.0",
+    "0.2"
+   ],
+   "explain": "FR = 3 × 1,000,000 / 1,500,000 = 2.0. 0.5 would be the inverse of the result, 5.0 an error on the divisor, 0.2 a scale error."
+  },
+  "min-raffinage-047": {
+   "q": "Products valued at 85 dollars per barrel, crude at 78 dollars, 16,000 barrels per day processed. What is the gross daily margin (fictitious figures)?",
+   "choices": [
+    "7,000 dollars per day",
+    "112,000 dollars per day",
+    "1,360,000 dollars per day",
+    "1,248,000 dollars per day"
+   ],
+   "explain": "Margin = 85 − 78 = 7 dollars per barrel; × 16,000 = 112,000 dollars per day. 1,248,000 corresponds to the cost of the crude, 1,360,000 to the value of the products."
+  },
+  "min-raffinage-048": {
+   "q": "The utilization rate falls over a sustained period, while availability remains high (units in good condition). Which cause is the most likely?",
+   "choices": [
+    "An external cause: insufficient crude supply or weak demand",
+    "A generalized failure of all units",
+    "A safety defect on the flare",
+    "An overproduction of LPG"
+   ],
+   "explain": "Units that are available but lightly loaded point to a lack of feed or outlets. A generalized failure would reduce availability."
+  },
+  "min-raffinage-049": {
+   "q": "A report announces a zero frequency rate over the year. What must the officer do before concluding that safety is excellent?",
+   "choices": [
+    "Check the definition, the reporting of incidents and the field situation",
+    "Conclude that safety is flawless across the whole site",
+    "Request the immediate doubling of the site's safety department staff",
+    "Remove the indicator from future reports"
+   ],
+   "explain": "A zero rate can hide a reporting failure or a restrictive definition (subcontractors excluded). Cross-checking against reported incidents and a site visit are necessary."
+  },
+  "min-raffinage-050": {
+   "q": "A refinery shows a high margin one quarter and a low one the next, with no change in production. Which explanation is the most consistent?",
+   "choices": [
+    "A change in crude and product prices, which determine the margin",
+    "A decrease in the number of barrels per tonne",
+    "A change in the formula of the frequency rate",
+    "A systematic error in the material balance"
+   ],
+   "explain": "The margin depends on prices, not on production alone. The barrels-per-tonne factor and the safety indicators are unrelated, and a balance gap does not produce a change in margin at constant production."
+  },
+  "min-raffinage-051": {
+   "q": "What is a planned refinery turnaround?",
+   "choices": [
+    "An unexpected failure of an isolated transfer pump",
+    "An administrative closure decided after a penalty",
+    "A planned interruption to inspect and maintain",
+    "A change of crude supplier"
+   ],
+   "explain": "A planned turnaround is prepared long in advance. An unexpected failure is an unplanned shutdown; an administrative closure or a change of crude are other events."
+  },
+  "min-raffinage-052": {
+   "q": "What is the purpose of freezing the scope of turnaround work?",
+   "choices": [
+    "To prohibit any inspection of equipment during the turnaround",
+    "To limit late additions to the work program",
+    "To guarantee a restart without testing",
+    "To eliminate the isolation (lockout) of equipment"
+   ],
+   "explain": "After a certain date, any new work is controlled or refused in order to keep the schedule under control. It does not prohibit inspection and does not eliminate either testing or isolation."
+  },
+  "min-raffinage-053": {
+   "q": "What is the danger of pyrophoric iron sulfide?",
+   "choices": [
+    "It neutralizes the reforming catalyst within a few hours",
+    "It ignites spontaneously on contact with air",
+    "It causes diesel to freeze in winter",
+    "It increases the cetane number"
+   ],
+   "explain": "Iron sulfide formed in sulfur-bearing service ignites on contact with air when equipment is opened: it is kept wet or inerted. It does not have the other effects mentioned."
+  },
+  "min-raffinage-054": {
+   "q": "What does HAZOP stand for?",
+   "choices": [
+    "A systematic analysis of process deviations",
+    "A leak test of the flare safety valves",
+    "A method for measuring sulfur in diesel",
+    "A type of catalyst used in the FCC"
+   ],
+   "explain": "HAZOP (hazard and operability study) examines, point by point, what happens if a parameter deviates. It is neither a valve test, nor a product analysis, nor a catalyst."
+  },
+  "min-raffinage-055": {
+   "q": "Before a worker enters a column, which sequence is consistent?",
+   "choices": [
+    "Work permit, opening, then gas measurement if time allows",
+    "Gas measurement only, without isolation",
+    "Immediate opening to speed up the shutdown",
+    "Draining, gas freeing, isolation, gas measurement, then permit"
+   ],
+   "explain": "A confined space requires equipment that is drained, gas-freed, isolated, checked by gas measurement and covered by a work permit. Skipping a step exposes workers to asphyxiation, explosion or poisoning."
+  },
+  "min-raffinage-056": {
+   "q": "A planned 40-day turnaround overruns by 6 days, at 100,000 dollars of lost income per day (fictitious figures). What is the cost of the overrun?",
+   "choices": [
+    "240,000 dollars",
+    "4,000,000 dollars",
+    "600,000 dollars",
+    "6,000,000 dollars"
+   ],
+   "explain": "6 days × 100,000 dollars = 600,000 dollars. 4,000,000 dollars would correspond to the 40 planned days, 6,000,000 dollars to a multiplication by 60."
+  },
+  "min-raffinage-057": {
+   "q": "Which provision of Law No. 002/2019 requires any incident or accident to be reported without delay?",
+   "choices": [
+    "Article 138 (supply of the national market)",
+    "Article 134 (non-assignability of the authorization)",
+    "Article 130 (operating authorization)",
+    "Article 241 (obligations of the holder)"
+   ],
+   "explain": "Article 241 requires the holder to report any disruption, incident or accident without delay. Articles 130, 134 and 138 deal with the authorization, non-assignability and market supply.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 241"
+    }
+   ]
+  },
+  "min-raffinage-058": {
+   "q": "Which provision of the law requires compliance with hygiene, health, safety, security and environmental requirements by any person carrying out a hydrocarbon activity?",
+   "choices": [
+    "Article 137",
+    "Article 171",
+    "Article 289",
+    "Article 18"
+   ],
+   "explain": "Article 171 sets out this principle, the detailed requirements being defined by regulation. Article 137 deals with site restoration, Article 289 with non-compliant lubricants and Article 18 with inspection.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 171"
+    }
+   ]
+  },
+  "min-raffinage-059": {
+   "q": "A head of department receives a request to add 25 jobs to the scope of a turnaround, three weeks before the start, after the freeze. Which response is the most prudent?",
+   "choices": [
+    "Review each request according to its criticality and its effect on the schedule",
+    "Accept all the requests to avoid having to schedule a new turnaround",
+    "Refuse without analysis, including urgent safety work",
+    "Postpone the turnaround by a year without assessment"
+   ],
+   "explain": "After the freeze, only justified work (safety, critical reliability) should be admitted, after an impact analysis. Accepting everything or refusing everything amounts to not managing the risk, and a postponement without analysis can make the situation worse."
+  },
+  "min-raffinage-060": {
+   "q": "In the figure, a depot's stock falls below the safety threshold before the vessel arrives. During the SOGARA turnaround, the national market risks a comparable shortage. Which approach by the administration is the most consistent with Article 138?",
+   "choices": [
+    "Authorize the export of all stocks during the planned turnaround",
+    "Prohibit the turnaround, whatever the technical urgency",
+    "Request nothing, because the turnaround is an internal matter",
+    "Request the supply plan: stocks and imports"
+   ],
+   "explain": "Article 138 requires supplying the national market as a priority: the administration makes sure the turnaround is covered by stocks or imports. Prohibiting the turnaround may compromise safety, and ignoring it does not protect the market.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 138"
+    }
+   ],
+   "imgAlt": "Fictitious curve of a depot's stock: 12,000 m³ at the start, falling by 2,000 m³ per day, safety threshold of 4,000 m³ reached on day 4, stock of 2,000 m³ on day 5, then arrival of a 10,000 m³ vessel; formula: days of cover equals stock divided by daily consumption."
+  },
+  "min-raffinage-061": {
+   "q": "In the diagram of the decision flow, the form of the instrument depends on its subject. Which instrument embodies the operating authorization for a hydrocarbon processing activity (refining)?",
+   "choices": [
+    "A ministerial order issued by the head of the downstream department",
+    "A decision of the refinery director",
+    "A simple letter from the customs directorate",
+    "A decree of the President of the Republic"
+   ],
+   "explain": "Under Article 130, the processing of hydrocarbons requires an operating authorization embodied in a decree of the President of the Republic, on the proposal of the competent authority.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 130"
+    }
+   ],
+   "imgAlt": "Flow of an administrative decision in four steps (receipt, review, decision, notification and filing), with the form of the instrument depending on its subject, including the refining authorization by decree of the President of the Republic, followed by hierarchical and judicial appeals."
+  },
+  "min-raffinage-062": {
+   "q": "Can a downstream authorization be assigned to a third party?",
+   "choices": [
+    "Yes, freely, by simple private contract",
+    "Yes, after a one-year period",
+    "No, it is non-assignable and non-transferable",
+    "Yes, if the new holder is a subcontractor"
+   ],
+   "explain": "Article 134 provides that the authorization to carry out a downstream activity is non-assignable and non-transferable, with no exception provided for.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 134"
+    }
+   ]
+  },
+  "min-raffinage-063": {
+   "q": "Who has priority in the supply from a refinery, according to Law No. 002/2019?",
+   "choices": [
+    "The international market, at the best price",
+    "The national market, according to the terms set by ministerial order",
+    "The refiner's shareholders",
+    "The upstream operator that supplied the crude"
+   ],
+   "explain": "Article 138 requires refineries, petrochemical plants and lubricant plants to supply the national market as a priority, according to the terms defined by order of the competent authority.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 138"
+    }
+   ]
+  },
+  "min-raffinage-064": {
+   "q": "At what price are crude deliveries invoiced to the national refining industry?",
+   "choices": [
+    "At the market price of the day, with no framework at all",
+    "At the price set by regulation",
+    "At a price freely set by the refiner",
+    "At the pump price of fuel"
+   ],
+   "explain": "The second paragraph of Article 139 provides that deliveries of crude and natural gas to the national refining industry are invoiced at the price set by regulation.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 139"
+    }
+   ]
+  },
+  "min-raffinage-065": {
+   "q": "A company carries out a downstream storage activity without authorization. Which penalty does the law provide for, after formal notice?",
+   "choices": [
+    "A penalty of 1,000,000 to 30,000,000 FCFA (Article 284)",
+    "A penalty of 5,000,000 to 100,000,000 FCFA (Article 286)",
+    "A penalty of 500,000 to 10,000,000 FCFA (Article 289)",
+    "A penalty of 50,000,000 to 2,500,000,000 FCFA (Article 269)"
+   ],
+   "explain": "Article 284 penalizes carrying out a downstream activity without authorization. Article 286 targets downstream local content, Article 289 non-compliant lubricants, and Article 269 flaring.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 284"
+    }
+   ]
+  },
+  "min-raffinage-066": {
+   "q": "Which tax regime applies, in principle, to the holder of a downstream authorization?",
+   "choices": [
+    "A tax exemption regime of five renewable years",
+    "The production sharing regime applicable to upstream",
+    "A regime exempt from all taxation",
+    "Ordinary law, with taxes on finished products"
+   ],
+   "explain": "Articles 204 and 236 indicate that downstream falls under ordinary law; the law's specific regime targets upstream.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Articles 204 and 236"
+    }
+   ]
+  },
+  "min-raffinage-067": {
+   "q": "What is the status of the ministry officers who have taken an oath to inspect the sector?",
+   "choices": [
+    "Magistrates sitting in an investigating chamber",
+    "Customs officers without power to record offenses",
+    "Special judicial police officers, whose official reports are authoritative until proven otherwise",
+    "Private experts appointed by the operator"
+   ],
+   "explain": "Under Articles 18 to 20, sworn officers have the status of special judicial police officers and their official reports are authoritative until proven otherwise.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Articles 18 to 20"
+    }
+   ]
+  },
+  "min-raffinage-068": {
+   "q": "The refinery's annual activity report is judged incomplete. Which legal basis allows the information to be demanded?",
+   "choices": [
+    "Article 130 on the authorization decree",
+    "Article 182 on the provision of activity reports and information",
+    "Article 134 on non-assignability",
+    "Article 289 on lubricants"
+   ],
+   "explain": "Article 182 requires the holder to provide activity reports and information. The other articles deal with the authorization, non-assignability and non-compliant lubricants.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 182"
+    }
+   ]
+  },
+  "min-raffinage-069": {
+   "q": "You are a head of department. The refinery did not report an unplanned shutdown of three weeks and the market ran short of products. Which approach is the most consistent with the law?",
+   "choices": [
+    "Ignore the event while waiting for the operator's next annual report",
+    "Ask for the cause and impact, draw up an official report, then issue formal notice",
+    "Immediately withdraw the operating authorization by ministerial order",
+    "Negotiate a verbal penalty with nothing in writing"
+   ],
+   "explain": "Inspection relies on a written official report and formal notice before any penalty (Article 284, by analogy of procedure); Article 241 also requires any incident to be reported without delay. Immediate withdrawal by ministerial order does not respect the procedure, and a verbal arrangement has no evidentiary value.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 241"
+    }
+   ]
+  },
+  "min-raffinage-070": {
+   "q": "A downstream operator repeats an offense after being penalized for a breach. What consequence does the law provide for?",
+   "choices": [
+    "Doubled penalties, possible withdrawal of the authorization",
+    "The penalties remain the same but are spread over time",
+    "The offense is erased after one year",
+    "Only a symbolic fine is provided for"
+   ],
+   "explain": "Article 265 provides that, in the case of a repeat offense, the penalties are doubled, and the repeat offense may also be sanctioned by withdrawal of the authorization and a ban on operating.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector",
+     "art": "Article 265"
+    }
+   ]
+  }
+ }
+}

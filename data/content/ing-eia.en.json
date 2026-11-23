@@ -1,0 +1,551 @@
+{
+ "themes": {
+  "Architectures électriques": "Electrical architectures",
+  "Protections et qualité d'énergie": "Protection and power quality",
+  "DCS, SCADA et réseaux": "DCS, SCADA and networks",
+  "Sécurité fonctionnelle SIL": "Functional safety and SIL",
+  "Études, normes et mise en service": "Studies, standards and commissioning"
+ },
+ "modules": {
+  "m1": {
+   "title": "Electrical architecture of an industrial site",
+   "body": "The EIA engineer (electrical, instrumentation and automation) designs the electrical architecture starting from the **power balance**: the sum of installed powers weighted by utilization and simultaneity factors. From it, the engineer derives the ratings of the sources and transformers.\n\nAn isolated oil or mining site is often supplied by **generator sets** or gas turbines (internal network), sometimes coupled to a public grid. Distribution is at **MV** (the medium-voltage range, for example 6.6 kV or 20 kV) and then at LV (400 V). The single-line diagram shows sources, transformers, busbars, circuit breakers and feeders.\n\nA **double-ended switchboard** has two incomers and a normally open bus-tie breaker: each source supplies its own half-busbar; if one source is lost, the bus-tie closes to provide mutual backup. The transformer vector group is written, for example, **Dyn11**: delta primary, star secondary with neutral brought out, clock number 11.\n\nThe **short-circuit** current determines the breaking capacity of the switchgear. For a power transformer of rating S and short-circuit voltage uk, the three-phase secondary short-circuit current is approximately In / uk (upstream network assumed to have infinite power): a 1,000 kVA, 400 V transformer with uk = 5% gives In ≈ 1,443 A and Isc ≈ 28.9 kA.\n\nThe MV **neutral earthing system** is often limited by a neutral grounding resistor (NGR) to keep the phase-to-earth fault current under control. On an isolated network, **load shedding** disconnects non-essential loads when a generator is lost and the frequency drops, in order to save the network. PLCs, the DCS and safety systems are supplied by **uninterruptible power supplies (UPS)** because the standby generator starts with a delay.\n\nLV switchboards are designed according to IEC 61439; installations according to IEC 60364 (NF C 15-100 in France).\n\n**In the field**\n- Read the single-line diagram before intervening: identify the source, the visible disconnector and the circuit breaker to be opened first.\n- Write down the switching orders on site: open the circuit breaker, then the disconnector; close in the reverse order.\n- Check the temperature gauges and the oil level of the transformers on every round.",
+   "keyPoints": [
+    "Power balance with utilization and simultaneity factors",
+    "Double-ended switchboard: normally open bus-tie, mutual backup",
+    "Secondary Isc ≈ In / uk",
+    "Load shedding and UPS: continuity of service for the control system"
+   ],
+   "imgAlt": "Single-line diagram of an MV/LV industrial network"
+  },
+  "m2": {
+   "title": "Electrical protection, harmonics and ATEX",
+   "body": "A protection plan meets three requirements: **selectivity**, **speed** and **sensitivity**. With **time-graded selectivity**, the protection closest to the fault trips, and the upstream protection is time-delayed as backup. Other approaches include current-graded, logic and differential selectivity.\n\nDigital relays are designated by the ANSI/IEEE C37.2 codes:\n- **50/51**: instantaneous / time-delayed overcurrent;\n- **50N/51N**: earth fault;\n- **27** and **59**: undervoltage and overvoltage;\n- **81**: frequency;\n- **49**: thermal image;\n- **32**: reverse power (a generator that would turn into a motor);\n- **87T**, **87B**, **87G**: differential protection of a transformer, a busbar and a generator;\n- **86**: lockout relay.\n\n**Paralleling a generator** with a network requires synchronization: same voltage, same frequency, same phase sequence and phase coincidence.\n\n**Harmonics** are currents at frequencies that are multiples of 50 Hz, produced by non-linear loads. A drive with a 6-pulse rectifier mainly injects harmonic orders 5, 7, 11 and 13 (orders 6k ± 1). They heat transformers, cables and capacitors and can trip protections; they are limited by reactors, filters or 12-pulse rectifiers. The power factor is calculated as cosφ = P / S: a load of 800 kW and 600 kvar represents 1,000 kVA and cosφ = 0.8.\n\nIn an **ATEX zone**, design follows IEC 60079: the classification of gas zones falls under IEC 60079-10-1, and the selection of equipment (Ex d, Ex e, Ex i, Ex p) under IEC 60079-14. Intrinsic safety often simplifies instrumentation in zone 1, at the cost of an energy budget that must be checked (entity parameters Ui, Ii, Pi, Ci, Li).\n\n**In the field**\n- When a trip occurs, record the relay label and the values before any reset.\n- If two circuit breakers trip together, suspect a selectivity problem and review the curves before resetting.\n- On a drive, measure the harmonics before blaming the transformer or the cable.",
+   "keyPoints": [
+    "ANSI codes: 50/51, 27/59, 49, 32, 81, 86, 87",
+    "Time-graded selectivity: upstream delayed",
+    "6-pulse rectifier: harmonics 5, 7, 11, 13",
+    "cosφ = P / S; ATEX classification per IEC 60079-10-1"
+   ],
+   "imgAlt": "Single-line diagram of a transformer with its protections"
+  },
+  "m3": {
+   "title": "Control systems: DCS, SCADA, PLCs and networks",
+   "body": "A **DCS** (Distributed Control System) runs a continuous process on a site: distributed controllers, often redundant, acquire measurements and drive the valves, with operator stations in the control room. A **SCADA** system supervises geographically dispersed facilities, such as a pipeline or wells, through **RTUs** (remote terminal units) or PLCs, via radio, satellite or fibre. The boundaries between the two are narrowing, but the logic remains: DCS for the integration of a local process, SCADA for wide-area supervision.\n\n**Redundancy** applies to controllers (hot standby, bumpless takeover), power supplies, networks and sometimes I/O. A **ring industrial Ethernet network**, with a protocol such as MRP or RSTP, tolerates the loss of one link. Common protocols: Modbus, Profibus, Profinet, Foundation Fieldbus, HART, IEC 61850 for electrical substations, and **OPC UA** for vendor-independent data exchange.\n\n**Signal scaling** remains fundamental: for a 0-25 bar transmitter, a signal of 17.6 mA gives P = 25 × (17.6 − 4) / 16 = 21.25 bar.\n\n**Alarm management** follows the ISA-18.2 standard (IEC 62682): an alarm must be relevant, actionable and prioritize actions; alarm flooding is an accident factor. **Industrial cybersecurity** is based on the IEC 62443 series: segmentation into zones and conduits, firewalls, access management and patch management.\n\nPLCs are programmed according to IEC 61131-3 (LD, FBD, ST, SFC). Architecture design takes into account cycle times, the target availability, the interfaces with vendor packages (compressors, turbines) and remote maintainability.\n\n**In the field**\n- When a measurement reads less than 3.6 mA, think of a loop fault (broken wire) before blaming the process.\n- Read alarms by priority: an alarm avalanche is rationalized after the incident, together with operations.\n- Do not accept any external workstation on a control network without the site procedure.",
+   "keyPoints": [
+    "DCS: local process; SCADA: dispersed sites with RTUs",
+    "Redundant Ethernet ring (MRP/RSTP) tolerates one cut",
+    "4-20 mA scaling: P = Pmax × (I − 4) / 16",
+    "ISA-18.2 for alarms, IEC 62443 for cybersecurity"
+   ],
+   "imgAlt": "4-20 mA loop connecting a transmitter to a DCS analog input"
+  },
+  "m4": {
+   "title": "Functional safety: SIL and safety instrumented systems",
+   "body": "**Functional safety** aims to reduce risk through reliable automatic functions. The reference standards are **IEC 61508** (generic framework) and **IEC 61511** (process industries). A **safety instrumented function (SIF)** chains a sensor, a logic solver and a final element, for example an emergency shutdown valve. The **SIS** is the system that groups them; it must be **independent of the basic process control system (BPCS)**.\n\nThe **SIL** (safety integrity level, from 1 to 4) expresses the required risk reduction. In low demand mode, the **average probability of dangerous failure on demand (PFDavg)** is: SIL 1 between 10⁻² and 10⁻¹, SIL 2 between 10⁻³ and 10⁻², SIL 3 between 10⁻⁴ and 10⁻³. The **risk reduction factor** is RRF = 1 / PFD: a PFD of 10⁻³ gives an RRF of 1,000.\n\nThe required SIL is determined by a risk analysis: matrix, risk graph or **LOPA** (layer of protection analysis), which assesses whether the independent protection layers are sufficient. A SIF must only be credited with the risk reduction that its architecture, failure rates, tests and hardware fault tolerance (HFT) justify. An HFT of 1 means that the hardware can withstand one failure without losing the function.\n\n**1oo2** architectures favour safety (one sensor is enough to trip) at the price of more spurious trips; **2oo3** balances safety and availability. The **proof test** reveals hidden dangerous failures. The **F&G** (fire and gas) system detects and triggers alarms, emergency shutdown (ESD) and extinguishing. The **cause-and-effect matrix** documents the logic.\n\n**In the field**\n- An inhibit or a bypass is a deviation: written authorization, compensating measures, limited duration, return to normal recorded.\n- Never share inputs or outputs between control (BPCS) and safety (SIS).\n- Respect the proof test interval: the calculated SIL assumes that the tests are done on schedule.",
+   "keyPoints": [
+    "IEC 61508 generic, IEC 61511 process",
+    "SIL 2: PFDavg from 10⁻³ to 10⁻²; RRF = 1 / PFD",
+    "SIS independent of the BPCS; LOPA to determine the required SIL",
+    "1oo2: safety; 2oo3: safety and availability"
+   ],
+   "imgAlt": "Risk matrix crossing probability and severity"
+  },
+  "m5": {
+   "title": "Studies, standards and commissioning",
+   "body": "An EIA project runs in phases: feasibility study, front-end engineering design (FEED), detailed engineering, procurement, construction, **commissioning** and operation. Typical deliverables: power balance, single-line diagrams, short-circuit and selectivity studies, cable calculation notes, cable and instrument lists, ATEX classification plans, loop diagrams, **cause-and-effect matrices**, functional specifications.\n\n**Cable sizing** checks the current-carrying capacity, the voltage drop and the short-circuit withstand. The resistance of a copper conductor is R = ρ × L / S, with ρ ≈ 0.0175 Ω·mm²/m. For 100 m of 25 mm² cable carrying 50 A in three-phase, the voltage drop is √3 × R × I ≈ 1.73 × 0.07 × 50 ≈ 6.1 V, i.e. about 1.5% of 400 V.\n\nStandards structure the work: **IEC 60364** (LV installations), **IEC 61439** (LV switchgear and controlgear assemblies), **IEC 60079** (explosive atmospheres, zone classification in 60079-10-1), IEC 61508/61511 (functional safety), IEC 61131-3 (PLCs), ISA 5.1 (symbols), ISA-18.2 (alarms), IEC 62443 (cybersecurity).\n\n**Commissioning** follows a sequence: **FAT** (factory acceptance tests at the supplier's premises), installation, inspection and mechanical checks (pre-commissioning), **loop check** (end-to-end check of each loop, from the sensor to the DCS display), functional tests, protection tests by **secondary injection** of current and voltage with a test set, then **SAT** (site acceptance tests) and handover to operations. Deviations are recorded in a punch list. The as-built documentation is handed over to the operator.\n\n**In the field**\n- Carry out the FAT: a fault found at the factory costs a fraction of what it costs on site.\n- For a loop check, inject 4, 12 and 20 mA and check the display and the alarms at the DCS.\n- Measure the insulation of cables and motors before the first energization, and record the values.",
+   "keyPoints": [
+    "Cable: current-carrying capacity, voltage drop, short-circuit withstand",
+    "FAT at the factory, SAT on site, end-to-end loop check",
+    "Protection tests by secondary injection",
+    "Key standards: IEC 60364, 61439, 60079, 61511, 62443"
+   ],
+   "imgAlt": "Pyramid of standards and reference documents"
+  }
+ },
+ "questions": {
+  "ing-eia-001": {
+   "q": "On the single-line diagram, you need to isolate transformer T1 for maintenance work. Which device breaks load and fault currents, and which one provides the visible isolation, operated off-load?",
+   "choices": [
+    "Disconnector Q1 breaks under load and on fault; circuit breaker Q2 provides the visible isolation, operated off-load",
+    "The current transformer CT breaks on fault; disconnector Q1 measures the busbar voltage",
+    "Circuit breaker Q3 breaks the MV network under load; battery Q6 provides the visible isolation off-load",
+    "Circuit breaker Q2 breaks under load and on fault; disconnector Q1 provides visible isolation, operated off-load"
+   ],
+   "explain": "The circuit breaker has a breaking capacity; the disconnector has none and is opened off-load to provide a visible isolation. Switching order: open the circuit breaker, then the disconnector.",
+   "imgAlt": "Single-line diagram: 20 kV MV network, disconnector Q1, circuit breaker Q2, current transformer CT, transformer T1 20 kV/400 V Dyn11, 400 V LV busbar, 55 kW motor feeder (Q3), lighting (Q4), sockets (Q5) and capacitor bank (Q6)"
+  },
+  "ing-eia-002": {
+   "q": "An MV switchboard with two incomers A and B has a normally open bus-tie breaker. Incomer A is lost (alarm and incomer breaker opens). What sequence is expected from the mutual backup scheme?",
+   "choices": [
+    "The bus-tie stays open to protect incomer B, and half-busbar A remains de-energized until a manual intervention",
+    "After confirmed opening of A and with no downstream fault, the bus-tie closes: B takes over half-busbar A, with load shedding if necessary",
+    "The bus-tie closes as soon as the loss is detected, before incomer A opens, to avoid any interruption of the half-busbar",
+    "Both incomers are reclosed in parallel onto half-busbar A, with or without a downstream fault, to restore voltage"
+   ],
+   "explain": "Mutual backup is interlocked: the faulted incomer is opened first, then the bus-tie is closed; any paralleling onto an upstream fault is avoided."
+  },
+  "ing-eia-003": {
+   "q": "On an isolated network supplied by three 5 MW generators, one generator trips; the frequency drops from 50 to 48.2 Hz in one second. Which function prevents the network from collapsing?",
+   "choices": [
+    "Switching in capacitors to raise the voltage of the isolated network",
+    "Reactive power compensation by capacitor banks at the head of the network",
+    "Raising the voltage setpoint of the remaining generators",
+    "Automatic shedding of non-essential loads on frequency thresholds"
+   ],
+   "explain": "A rapid frequency drop indicates an active power deficit; only load shedding restores the balance fast enough."
+  },
+  "ing-eia-004": {
+   "q": "Loss of the grid at 3 a.m. The generator set starts in 10 seconds. Which equipment guarantees an uninterrupted supply to the DCS and its PLCs during this time?",
+   "choices": [
+    "The generator set alone, whose start-up takes 10 seconds",
+    "A standby transformer switched in automatically on loss of the grid",
+    "An uninterruptible power supply (UPS) with batteries, which supplies the DCS without interruption",
+    "A capacitor bank placed on the LV busbar of the switchboard"
+   ],
+   "explain": "Only the UPS ensures continuity of supply while the generator set starts."
+  },
+  "ing-eia-005": {
+   "q": "The substation diagram shows a Dyn11 coupling transformer. What does this marking mean, and what is its benefit for the neutral?",
+   "choices": [
+    "Star primary, delta secondary, clock number 11; no neutral available on the secondary",
+    "Delta primary and secondary, clock number 11; neutral recreated by a neutral point coil",
+    "Delta primary, star secondary with neutral brought out, clock number 11; neutral earthed",
+    "Zigzag primary, star secondary, clock number 11; neutral not brought out on the secondary"
+   ],
+   "explain": "D = delta primary, yn = star secondary with neutral brought out; clock number 11 gives the 30° phase shift. The LV neutral allows 230/400 V distribution.",
+   "imgAlt": "MV/LV substation: MV circuit breaker Q1, CT, VT 20,000 V/100 V, transformer T1 630 kVA Dyn11 (delta primary, star secondary with neutral earthed), LV circuit breaker Q2, 400 V LV busbar, feeders"
+  },
+  "ing-eia-006": {
+   "q": "The transformer in the figure is rated 630 kVA, 20 kV / 400 V, with a short-circuit voltage uk = 4%. What is the three-phase short-circuit current at the secondary (upstream network of infinite power)?",
+   "choices": [
+    "About 9.1 kA (In ÷ 0.1, wrong uk)",
+    "About 22.7 kA (In ÷ uk, In ≈ 909 A)",
+    "About 45 kA (2 × In ÷ uk, extra factor of 2)",
+    "About 14.5 kA (In × 16, wrong formula)"
+   ],
+   "explain": "In = 630 / (√3 × 0.4) ≈ 909 A; Isc = In / uk = 909 / 0.04 ≈ 22.7 kA. The LV breaking capacity must be higher.",
+   "imgAlt": "MV/LV substation: MV circuit breaker Q1, CT, VT 20,000 V/100 V, transformer T1 630 kVA Dyn11 (delta primary, star secondary with neutral earthed), LV circuit breaker Q2, 400 V LV busbar, feeders"
+  },
+  "ing-eia-007": {
+   "q": "A solid phase-to-earth fault on the stator of a 6.6 kV MV generator would produce several kA. Why is the neutral earthed through a resistor (NGR)?",
+   "choices": [
+    "To increase the fault current to several tens of kA in order to trigger a faster trip",
+    "To compensate the reactive power of the generator and raise its power factor under load",
+    "To filter the 3rd-order harmonics generated by the generator and the MV network",
+    "To limit the fault current to a few hundred amperes while keeping detection and selectivity"
+   ],
+   "explain": "The NGR reduces damage to the machine's iron core and the stresses, while keeping a current that the earth fault protection can detect.",
+   "imgAlt": "MV/LV substation: MV circuit breaker Q1, CT, VT 20,000 V/100 V, transformer T1 630 kVA Dyn11 (delta primary, star secondary with neutral earthed), LV circuit breaker Q2, 400 V LV busbar, feeders"
+  },
+  "ing-eia-008": {
+   "q": "On the photo of a power transformer, you see fin radiators to the right of the tank. What is their role?",
+   "choices": [
+    "Filter the network harmonics to reduce winding heating",
+    "Dissipate the heat of the transformer oil by exchange with the ambient air",
+    "Measure the fault current and command the tripping of the upstream circuit breaker",
+    "Insulate the transformer terminals and provide dielectric withstand outdoors"
+   ],
+   "explain": "The heated oil circulates through the radiators; fans, where fitted, speed up the cooling.",
+   "imgAlt": "Outdoor power transformer: corrugated insulating bushings on the cover, fin radiators on the right, temperature gauges on the tank and control cabinet"
+  },
+  "ing-eia-009": {
+   "q": "During your round on this transformer, you see gauges on the tank. What do you record first?",
+   "choices": [
+    "The voltage at the bushing terminals, measured with a portable voltmeter on the energized equipment",
+    "Oil and winding temperatures, oil level, any leaks and abnormal noise",
+    "Only the condition of the paint and the cleanliness of the tank, the rest being checked at the annual shutdown",
+    "The local atmospheric pressure and the ambient air temperature recorded near the tank"
+   ],
+   "explain": "These measurements detect an overload, a leak or an internal fault before a failure occurs.",
+   "imgAlt": "Outdoor power transformer: corrugated insulating bushings on the cover, fin radiators on the right, temperature gauges on the tank and control cabinet"
+  },
+  "ing-eia-010": {
+   "q": "The 55 kW motor on feeder Q3 is rated 400 V with cos φ = 0.86 and an efficiency of 0.93. What is its approximate rated current?",
+   "choices": [
+    "About 92 A: P ÷ (√3 × U × cos φ), efficiency omitted",
+    "About 79 A: P ÷ (√3 × U), cos φ and η omitted",
+    "About 99 A: P ÷ (√3 × U × cos φ × η), efficiency included",
+    "About 55 A: rule of thumb of 1 A per kW"
+   ],
+   "explain": "I = P / (√3 × U × cos φ × η) = 55,000 / (1.73 × 400 × 0.86 × 0.93) ≈ 99 A. The cable and the protection are sized from this current.",
+   "imgAlt": "Single-line diagram: 20 kV MV network, disconnector Q1, circuit breaker Q2, current transformer CT, transformer T1 20 kV/400 V Dyn11, 400 V LV busbar, 55 kW motor feeder (Q3), lighting (Q4), sockets (Q5) and capacitor bank (Q6)"
+  },
+  "ing-eia-011": {
+   "q": "On the diagram, a short circuit on feeder Q4 (lighting) makes circuit breaker Q4 and MV circuit breaker Q2 trip at the same time. What is your hypothesis and what do you do?",
+   "choices": [
+    "Lack of selectivity: the upstream device is not time-delayed; review the protection plan",
+    "Circuit breaker Q4 is oversized; replace it with a lower rating suited to lighting",
+    "The transformer is permanently overloaded; reduce the load on the LV feeders as a priority",
+    "This is normal: the upstream device must trip at the same time as the downstream one to ensure personnel safety"
+   ],
+   "explain": "The protection closest to the fault must trip alone; the upstream device is only a backup with a time delay.",
+   "imgAlt": "Single-line diagram: 20 kV MV network, disconnector Q1, circuit breaker Q2, current transformer CT, transformer T1 20 kV/400 V Dyn11, 400 V LV busbar, 55 kW motor feeder (Q3), lighting (Q4), sockets (Q5) and capacitor bank (Q6)"
+  },
+  "ing-eia-012": {
+   "q": "After the sudden loss of a large load on an isolated network, the busbar voltage rises to 115% of Un. Which ANSI protection reacts, and for what function?",
+   "choices": [
+    "59: overvoltage, which trips on busbar overvoltage",
+    "27: undervoltage, which trips on a busbar voltage dip",
+    "51N: earth overcurrent, which detects an insulation fault to earth",
+    "87B: busbar differential, which detects a fault inside the busbar"
+   ],
+   "explain": "59 = overvoltage; 27 = undervoltage; 51N = earth overcurrent; 87B = busbar differential."
+  },
+  "ing-eia-013": {
+   "q": "A pump motor trips every day at 3 p.m., with currents close to rated but starts close together. Which ANSI protection tripped, and what do you check?",
+   "choices": [
+    "87 (differential); check the condition of the busbar and the current measurement circuits",
+    "49 (thermal image); check the consecutive starts, the load and the settings",
+    "78 (loss of synchronism); check the network frequency and the speed governor",
+    "32 (reverse power); check the direction of rotation and the discharge piping"
+   ],
+   "explain": "The thermal image integrates the heating due to starts and overloads, even with currents close to rated."
+  },
+  "ing-eia-014": {
+   "q": "The turbine of a paralleled generator fails; the generator remains connected and absorbs a few percent of its rated power from the network. Which protection must disconnect it?",
+   "choices": [
+    "27: undervoltage, which detects the collapse of the terminal voltage",
+    "32: reverse power, which detects the motoring operation of the generator",
+    "81: frequency, which detects a frequency deviation of the paralleled network",
+    "87: differential, which detects an internal fault in the stator winding"
+   ],
+   "explain": "A generator that becomes a motor can damage the driving machine: 32 detects the reversal of the active power flow."
+  },
+  "ing-eia-015": {
+   "q": "A variable frequency drive with a 6-pulse rectifier supplies a 200 kW pump; the measured THDi is 32% and the supply transformer is overheating. Which harmonic orders dominate, and what do you propose?",
+   "choices": [
+    "Orders 5, 7, 11, 13; install a line reactor or a filter, or a 12-pulse drive",
+    "Orders 2, 4, 6, 8; add an extra capacitor at the head of the switchboard to absorb the current",
+    "Order 3 only; remove the neutral conductor to interrupt the circulating current",
+    "Order 1 only; lower the drive's supply voltage to reduce the heating"
+   ],
+   "explain": "A 6-pulse rectifier mainly generates 5, 7, 11, 13; reactors, filters or multipulse rectifiers reduce the THDi."
+  },
+  "ing-eia-016": {
+   "q": "When paralleling a generator, the voltages are equal but the synchroscope is rotating fast. What do you adjust before closing the circuit breaker?",
+   "choices": [
+    "The generator's excitation voltage, to make the phases coincide before closing",
+    "The neutral of the coupling transformer, to slow down the synchroscope rotation",
+    "The setting of protection 49, to allow closing despite the frequency difference",
+    "The speed of the set, via the governor, to equalize the frequencies before phase coincidence"
+   ],
+   "explain": "Paralleling requires the same voltage, the same frequency, the same phase sequence and phase coincidence: a fast synchroscope indicates a frequency difference."
+  },
+  "ing-eia-017": {
+   "q": "An internal fault appears on the MV busbar of a switchboard. Which protection is the most suitable for fast and selective clearing?",
+   "choices": [
+    "49: thermal image, which clears the internal fault after the conductors heat up",
+    "27: undervoltage, which trips as soon as the switchboard voltage drops",
+    "87B: busbar differential, fast and selective on internal faults",
+    "32: reverse power, which trips on reversal of the power flow"
+   ],
+   "explain": "The busbar differential compares incoming and outgoing currents and trips instantaneously on an internal fault."
+  },
+  "ing-eia-018": {
+   "q": "An installation absorbs 800 kW of active power and 600 kvar of reactive power. What is its power factor?",
+   "choices": [
+    "0.6: Q ÷ S, with S = 1,000 kVA",
+    "0.8: P ÷ S, with S = √(800² + 600²) = 1,000 kVA",
+    "0.75: Q ÷ P, i.e. tan φ and not cos φ",
+    "0.7: average of the ratios P ÷ S and Q ÷ S"
+   ],
+   "explain": "S = √(800² + 600²) = 1,000 kVA; cos φ = P / S = 0.8."
+  },
+  "ing-eia-019": {
+   "q": "On capacitor bank Q6 of the diagram, you want to go from cos φ = 0.8 to 0.95 on 800 kW. About how much compensation reactive power is needed?",
+   "choices": [
+    "About 600 kvar: P × tan φ1, without subtracting the final level",
+    "About 120 kvar: P × (0.95 − 0.8), cos φ taken as tan φ",
+    "About 760 kvar: P × 0.95, target cos φ taken as Q",
+    "About 337 kvar: P × (tan φ1 − tan φ2) with cos φ of 0.8 then 0.95"
+   ],
+   "explain": "Qc = P × (tan φ1 − tan φ2) = 800 × (0.75 − 0.329) ≈ 337 kvar.",
+   "imgAlt": "Single-line diagram: 20 kV MV network, disconnector Q1, circuit breaker Q2, current transformer CT, transformer T1 20 kV/400 V Dyn11, 400 V LV busbar, 55 kW motor feeder (Q3), lighting (Q4), sockets (Q5) and capacitor bank (Q6)"
+  },
+  "ing-eia-020": {
+   "q": "The store offers a standard IP55 motor to replace a motor in zone 1 (gas group IIB, T3). What do you check on the nameplate of a motor intended for this zone?",
+   "choices": [
+    "Only the IP55 rating, which is enough in zone 1 if the motor is well sealed against dust and water",
+    "Only the power in kW and the speed, as for a standard motor in an unclassified area",
+    "The Ex marking: suitable protection method, gas group IIB or IIC and temperature class T3 or better",
+    "The insulation class F of the winding and the presence of a metal fan cover"
+   ],
+   "explain": "Equipment in an ATEX zone must bear a marking covering the protection method, the gas group and the temperature class."
+  },
+  "ing-eia-021": {
+   "q": "You must supervise a 120 km oil pipeline with six dispersed stations and no common network. Which type of system do you choose?",
+   "choices": [
+    "A local DCS in each cabin, with no central supervision or reporting to a single station",
+    "A paper-based round system, with weekly manual readings sent to the control centre",
+    "A SCADA system linking the RTUs or PLCs of each station to the centre via a long-distance link",
+    "A single plant local network, extended by copper Ethernet cabling over the 120 km route"
+   ],
+   "explain": "SCADA supervises dispersed sites; a DCS runs a continuous process on a single site."
+  },
+  "ing-eia-022": {
+   "q": "The active DCS controller of a unit fails during production. What does a hot standby redundant configuration provide?",
+   "choices": [
+    "A bumpless takeover by the synchronized standby controller, without stopping the process",
+    "A doubling of the I/O scan rate of the active controller",
+    "Enhanced cybersecurity through automatic duplication of the controllers' passwords",
+    "Automatic reversal of the control action in the event of a controller fault"
+   ],
+   "explain": "The standby controller tracks the state of the active controller and takes over without interruption."
+  },
+  "ing-eia-023": {
+   "q": "A machine cuts an Ethernet cable in a ring of six electrical substations, but all of them remain supervised. Which architecture explains this?",
+   "choices": [
+    "A ring with a redundancy protocol (MRP or RSTP) that reroutes traffic the other way round",
+    "A linear bus with a single termination, where each substation relays traffic to the next",
+    "A single point-to-point link between each substation and the control room, with no secondary path",
+    "A star around a single central switch, with no second path or redundant switch"
+   ],
+   "explain": "The ring offers two paths; the protocol reconfigures the network within milliseconds to seconds."
+  },
+  "ing-eia-024": {
+   "q": "During an incident, 120 alarms appear in 10 minutes and the operator can no longer tell what is urgent. Which standard and approach reduce these alarm floods?",
+   "choices": [
+    "IEC 61511: replace the PLCs with faster models to process alarms better",
+    "ISA-18.2 (IEC 62682): rationalization, prioritization and suppression of unnecessary alarms",
+    "IEC 62443: isolate the control network to reduce the number of alarms reported",
+    "ISA 5.1: change the symbols and tags of alarms on the P&ID drawings"
+   ],
+   "explain": "ISA-18.2 governs the alarm lifecycle: only alarms requiring an action should exist."
+  },
+  "ing-eia-025": {
+   "q": "A 0-25 bar pressure transmitter delivers 17.6 mA. What pressure should the DCS display after scaling?",
+   "choices": [
+    "17.6 bar: direct reading of the current in mA",
+    "21.25 bar: (17.6 − 4) ÷ 16 × 25, live zero accounted for",
+    "22.0 bar: 17.6 ÷ 20 × 25, live zero ignored",
+    "13.6 bar: 17.6 − 4, without scaling"
+   ],
+   "explain": "Pressure = (I − 4) / 16 × span = 13.6 / 16 × 25 = 21.25 bar.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 12 mA = 50%, 20 mA = 100%; 250 Ω load giving 1 to 5 V; NAMUR fault if the current is below 3.6 mA or above 21 mA"
+  },
+  "ing-eia-026": {
+   "q": "The DCS reads 3.0 mA on a pressure transmitter loop. What is your conclusion?",
+   "choices": [
+    "The pressure is zero: normal measurement at 0% of span, the signal simply being low",
+    "The pressure is 3% of span: 3 mA corresponds to 3% of the 4-20 mA signal",
+    "The transmitter is saturated high: the measured current exceeds the 20 mA value",
+    "Value below 3.6 mA (NAMUR NE 43): loop fault (broken wire, transmitter fault)"
+   ],
+   "explain": "A valid measurement ranges from 4 to 20 mA; below 3.6 mA, the DCS must signal a fault.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 12 mA = 50%, 20 mA = 100%; 250 Ω load giving 1 to 5 V; NAMUR fault if the current is below 3.6 mA or above 21 mA"
+  },
+  "ing-eia-027": {
+   "q": "On the loop in the figure, the transmitter delivers 12 mA. What voltage is read across the 250 Ω resistor, and what percentage of span does it correspond to?",
+   "choices": [
+    "1 V; 0% (bottom of range value, at 4 mA)",
+    "5 V; 100% (top of range value, at 20 mA)",
+    "3 V; 50% (12 mA × 250 Ω, middle of range)",
+    "2 V; 25% (value obtained at 8 mA)"
+   ],
+   "explain": "U = 250 × 0.012 = 3 V; 12 mA is the middle of 4-20 mA, i.e. 50% of span.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 12 mA = 50%, 20 mA = 100%; 250 Ω load giving 1 to 5 V; NAMUR fault if the current is below 3.6 mA or above 21 mA"
+  },
+  "ing-eia-028": {
+   "q": "A contractor proposes to plug their laptop directly into the PLC network to change a parameter. What do you answer?",
+   "choices": [
+    "Agreed: the laptop of a qualified contractor is deemed safe and can be plugged into the PLC network",
+    "Agreed if they temporarily disable their antivirus so as not to block the programming tools",
+    "Agreed provided they use a shielded Ethernet cable and connect to an office switch",
+    "Refused: follow the site procedure (dedicated workstation, DMZ, antivirus, authorization), in accordance with IEC 62443"
+   ],
+   "explain": "Control networks are protected zones: an uncontrolled workstation can introduce malware into them."
+  },
+  "ing-eia-029": {
+   "q": "The link with a remote pipeline station is lost for 3 hours. What does the RTU or site PLC do, in principle?",
+   "choices": [
+    "It automatically stops the station as soon as the link is lost and waits for the centre's order to restart",
+    "It continues its local safety logic and stores the data until the link is restored",
+    "It erases its local history and restarts its logic with factory values at each reconnection",
+    "It switches all valves to the open position to maintain flow to the next station"
+   ],
+   "explain": "Well-designed field equipment remains autonomous for safety and control functions; supervision is then resynchronized."
+  },
+  "ing-eia-030": {
+   "q": "You are writing the specification of a safety instrumented system for a process unit. Which standard is the reference for the process industries?",
+   "choices": [
+    "IEC 61511, the process-sector derivative of IEC 61508 for safety instrumented systems",
+    "IEC 60079, the series on explosive atmospheres and electrical equipment in classified areas",
+    "IEC 62443, the series on cybersecurity of industrial automation and control systems",
+    "IEC 61439, the standard on low-voltage switchgear and controlgear assemblies and their verification"
+   ],
+   "explain": "IEC 61508 is the generic framework; IEC 61511 applies it to the process industries."
+  },
+  "ing-eia-031": {
+   "q": "The calculation for a low-demand safety function gives PFDavg = 4 × 10⁻³. Which SIL does it achieve, before checking the other requirements?",
+   "choices": [
+    "SIL 2: PFDavg range from 10⁻³ to 10⁻², RRF from 100 to 1,000",
+    "SIL 1: PFDavg range from 10⁻² to 10⁻¹, RRF from 10 to 100",
+    "SIL 3: PFDavg range from 10⁻⁴ to 10⁻³, RRF from 1,000 to 10,000",
+    "SIL 4: PFDavg range from 10⁻⁵ to 10⁻⁴, RRF from 10,000 to 100,000"
+   ],
+   "explain": "In low demand mode, SIL 1: 10⁻² to 10⁻¹; SIL 2: 10⁻³ to 10⁻²; SIL 3: 10⁻⁴ to 10⁻³; SIL 4: 10⁻⁵ to 10⁻⁴. Architecture (HFT) and systematic requirements come in addition."
+  },
+  "ing-eia-032": {
+   "q": "A safety function has a PFD of 10⁻³. What is its risk reduction factor (RRF)?",
+   "choices": [
+    "100: value obtained for a PFD of 10⁻²",
+    "10,000: value obtained for a PFD of 10⁻⁴",
+    "10: value obtained for a PFD of 10⁻¹",
+    "1,000: RRF = 1 ÷ PFD = 1 ÷ 10⁻³, i.e. a factor of one thousand"
+   ],
+   "explain": "RRF = 1 / PFD = 1 / 10⁻³ = 1,000: the function reduces the risk by a factor of one thousand."
+  },
+  "ing-eia-033": {
+   "q": "LOPA: an overpressure scenario has an initiating frequency of 0.1 per year; the operator alarm (PFD 0.1) and the PSV (PFD 0.01) are already independent protection layers; the tolerable criterion is 10⁻⁵ per year. What SIL must the additional instrumented function have?",
+   "choices": [
+    "SIL 2: required PFD of 10⁻², ignoring the credit of the layers already in place",
+    "SIL 3: required PFD of 10⁻³, counting only the PSV as an independent layer",
+    "No function: the mitigated frequency of 10⁻⁴ per year is already below the criterion of 10⁻⁵ per year",
+    "SIL 1: mitigated frequency of 10⁻⁴ per year, hence a required PFD of about 0.1"
+   ],
+   "explain": "Frequency after layers = 0.1 × 0.1 × 0.01 = 10⁻⁴; it must be divided by 10 to reach 10⁻⁵, i.e. PFD ≈ 0.1: SIL 1."
+  },
+  "ing-eia-034": {
+   "q": "To save on cables, the automation technician proposes using the same input card as the DCS for the very high level transmitter that commands the safety shutdown. What do you answer?",
+   "choices": [
+    "No: the SIS remains separate and independent from the BPCS, to avoid a common-cause failure",
+    "Yes: the DCS card, more proven in operation, is more reliable than a card dedicated to the SIS",
+    "Yes, if the cables of the safety function follow a different route from those of the control",
+    "Yes: independence between SIS and BPCS is only required from SIL 4 of the standard"
+   ],
+   "explain": "Independence between control and safety avoids common-cause failure."
+  },
+  "ing-eia-035": {
+   "q": "A 1oo2 function (two sensors, only one needed) causes three very costly spurious trips per year. What do you propose to reduce these trips without losing safety?",
+   "choices": [
+    "Switch to 1oo1: a single sensor, hence half as many causes of spurious trips",
+    "Switch to a 2oo3 architecture: fewer spurious trips, tolerance to one failure",
+    "Inhibit one of the two sensors during operation to avoid spurious trips",
+    "Double the frequency of proof tests to detect sensor drift sooner"
+   ],
+   "explain": "2oo3 voting combines safety and availability: a failed sensor does not trip on its own, nor does it prevent a trip."
+  },
+  "ing-eia-036": {
+   "q": "For a 1oo1 function in low demand mode, the operator wants to extend the proof test interval from 2 to 4 years. How does the PFDavg change approximately?",
+   "choices": [
+    "It is halved, because the longer interval leaves fewer dangerous demands",
+    "It remains unchanged, because the PFDavg only depends on the sensor's failure rate",
+    "It is multiplied by 100, because the failure drift is exponential with the interval",
+    "It roughly doubles (PFDavg ≈ λDU × TI ÷ 2): the target SIL may no longer be achieved"
+   ],
+   "explain": "The PFDavg is proportional to the test interval: doubling the interval roughly doubles the PFDavg."
+  },
+  "ing-eia-037": {
+   "q": "On a platform, a gas detector reads 0 mA (line fault) and the operator wants to inhibit it to avoid the alarm. What do you do?",
+   "choices": [
+    "Inhibit it with no time limit until the next scheduled shutdown of the unit, with no other formality",
+    "Ignore the line fault alarm as long as the other detectors in the area remain healthy",
+    "Inhibit it according to the site procedure (authorization, compensating measures, limited duration) and repair it",
+    "Remove the detector from the cause-and-effect matrix until it is replaced by a new model"
+   ],
+   "explain": "An inhibit is a temporary, controlled and recorded deviation, with compensating measures."
+  },
+  "ing-eia-038": {
+   "q": "During a start-up, the operator wants to bridge the very high level shutdown of the vessel in order to \"get past the hurdle\". What is the good practice?",
+   "choices": [
+    "A bypass requires formal authorization, compensating measures, limited duration and traceability",
+    "The bypass is free during the start-up phase, because the unit is not yet in normal production",
+    "The bypass is allowed as long as an operator monitors the vessel level in the control room",
+    "The bypass is tolerated if it is reported verbally to the shift supervisor, with no formal record"
+   ],
+   "explain": "A bypass removes a barrier: it is governed by a deviation procedure."
+  },
+  "ing-eia-039": {
+   "q": "The supplier offers to deliver the control cabinet without an FAT \"to save two weeks\". What do you answer?",
+   "choices": [
+    "Refused: the factory FAT detects faults before shipment, at a lower cost than discovering them at the SAT",
+    "Agreed: the SAT on site will be enough to detect faults and avoids delaying the delivery of the cabinet",
+    "Agreed if the supplier gives a verbal guarantee that the cabinet complies with the specification",
+    "Agreed provided the SAT is dropped, the two tests being redundant with the supplier's tests"
+   ],
+   "explain": "FAT = factory tests before delivery; SAT = tests on site after installation. The two complement each other."
+  },
+  "ing-eia-040": {
+   "q": "For the loop check of the loop in the figure (0-25 bar transmitter), you inject 12 mA in place of the transmitter. What value should the DCS display?",
+   "choices": [
+    "12 bar: direct reading of the injected current",
+    "15 bar: 12 ÷ 20 × 25, live zero ignored",
+    "12.5 bar: (12 − 4) ÷ 16 × 25, i.e. 50% of span",
+    "25 bar: full scale, reached at 20 mA"
+   ],
+   "explain": "12 mA corresponds to 50% of span: 0.5 × 25 = 12.5 bar. The test validates the complete chain up to the display.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 12 mA = 50%, 20 mA = 100%; 250 Ω load giving 1 to 5 V; NAMUR fault if the current is below 3.6 mA or above 21 mA"
+  },
+  "ing-eia-041": {
+   "q": "A 25 mm² copper three-phase cable, 100 m long, supplies a 50 A load (ρ = 0.0175 Ω·mm²/m, √3 ≈ 1.73). What is the line-to-line voltage drop, and is it acceptable on 400 V?",
+   "choices": [
+    "About 3.5 V, i.e. 0.9% of 400 V: acceptable, √3 omitted",
+    "About 12 V, i.e. 3% of 400 V: above the 2% threshold",
+    "About 61 V, i.e. 15% of 400 V: unacceptable, factor of 10 too high",
+    "About 6.1 V, i.e. 1.5% of 400 V: acceptable (2% threshold)"
+   ],
+   "explain": "ΔU = √3 × ρ × L × I / S = 1.73 × 0.0175 × 100 × 50 / 25 ≈ 6.1 V. The permissible voltage drop criterion depends on the site's reference documents."
+  },
+  "ing-eia-042": {
+   "q": "Power balance: 4.2 MW of installed power, an average utilization factor of 0.7 and a simultaneity factor of 0.8. What demand power do you adopt?",
+   "choices": [
+    "About 2.35 MW: 4.2 × 0.7 × 0.8, i.e. corrected installed power",
+    "4.2 MW: gross sum of installed powers, without factors",
+    "3.4 MW: 4.2 × 0.8, without utilization factor",
+    "2.94 MW: 4.2 × 0.7, without simultaneity factor"
+   ],
+   "explain": "The installed powers are weighted by utilization and simultaneity; a margin for future expansion is then added."
+  },
+  "ing-eia-043": {
+   "q": "During integrated tests, you simulate a high gas level: valve XV-101 must close, the pump must stop and the alarm must sound. Which document lists the expected actions for each detection?",
+   "choices": [
+    "The cable list, which records the links between cabinets and field equipment",
+    "The site plan, which locates the equipment in the platform layout",
+    "The cause-and-effect matrix, which lists the expected actions for each detection",
+    "The calibration sheet, which records the measurement deviations of field instruments"
+   ],
+   "explain": "The cause-and-effect matrix links each detection to the safety actions; it is the basis for the integrated tests."
+  },
+  "ing-eia-044": {
+   "q": "For a hazardous area classification study around a single-seal pump handling gaseous hydrocarbons, you cite the reference IEC standard. Which one?",
+   "choices": [
+    "IEC 60364: low-voltage electrical installations, sizing and protection rules",
+    "IEC 61131: programmable controllers, programming languages and hardware requirements",
+    "IEC 60079-10-1: classification of hazardous areas, explosive gas atmospheres",
+    "IEC 61439: low-voltage switchgear and controlgear assemblies, design and verification"
+   ],
+   "explain": "IEC 60079-10-1 deals with the classification of zones for gas; 60079-10-2 concerns dust."
+  },
+  "ing-eia-045": {
+   "q": "You receive a new digital protection relay for an MV feeder. How do you verify the overcurrent threshold and the time delay?",
+   "choices": [
+    "With a 5 kV megohmmeter, measuring the insulation resistance of the measuring winding",
+    "By secondary current injection with a test set, and measurement of the trip time",
+    "With a thermal camera, observing the heating of the relay during operation",
+    "With an oscilloscope connected to the energized MV busbar during a real incident"
+   ],
+   "explain": "Secondary injection validates the settings and the trips without putting the network into fault."
+  },
+  "ing-eia-046": {
+   "q": "The supplier delivers an LV switchboard without a conformity verification certificate. Which IEC standard covers low-voltage switchgear and controlgear assemblies?",
+   "choices": [
+    "IEC 60079-0: general requirements for equipment intended for explosive atmospheres",
+    "IEC 62443: cybersecurity of industrial automation and control systems",
+    "IEC 61439: design and verification of LV switchgear and controlgear assemblies",
+    "IEC 61511: functional safety of process safety instrumented systems"
+   ],
+   "explain": "IEC 61439 requires design verifications and routine tests of LV switchboards."
+  },
+  "ing-eia-047": {
+   "q": "A 400 V motor has been idle for six months in a damp shelter. What check do you perform before re-energizing it?",
+   "choices": [
+    "An insulation test with a megohmmeter; if the value is low, drying before energization",
+    "No test: a sealed IP55 motor is not affected by the humidity of a shelter over six months",
+    "A 5 kV insulation test on this 400 V motor, to validate its dielectric withstand",
+    "A simple temperature measurement with an infrared gun on the frame before starting"
+   ],
+   "explain": "Moisture lowers the insulation resistance; the megohmmeter reveals it before any breakdown at start-up."
+  }
+ }
+}

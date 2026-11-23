@@ -1,0 +1,586 @@
+{
+ "themes": {
+  "Conduite quotidienne": "Daily operations",
+  "Arbitrages et priorités": "Trade-offs and priorities",
+  "Anomalies, trips et urgences procédé": "Abnormal conditions, trips and process emergencies",
+  "Démarrages et remises en service": "Start-ups and return to service",
+  "Interface maintenance et HSE": "Maintenance and HSE interface",
+  "Optimisation, allocation et passation de quart": "Optimization, allocation and shift handover"
+ },
+ "modules": {
+  "m1": {
+   "title": "Day-to-day running of a production unit",
+   "body": "The production supervisor runs the unit through **shift discipline**: he knows his numbers, his limits and his crews. A typical shift starts by reading the previous day's **daily production report**. Example: 12,000 BOPD (≈ 1,908 m³/d) of oil, 3,000 BWPD (≈ 477 m³/d) of water, i.e. a water cut of 20%, and 6 MMscfd of gas (≈ 169,902 Sm³/d). The **GOR** is 500 scf/stb, or ≈ 89.1 Sm³/Sm³. A figure that departs from the previous day without a known cause is a question to ask at the start of the shift.\n\n**The operating envelope** is the range within which equipment is actually run: it is narrower than the design limits. For example, a separator with a MAWP of 10 barg (145 psig) has a normal pressure of 6 to 8 barg (87 to 116 psig), a PAH alarm at 9 barg and a PSV set at 10 barg. You operate inside the envelope, never at its limits. You do not push a well beyond its sand-free or coning-free rate just to \"make the number\".\n\n**Alarms**: you read them, understand them, act according to the procedure, and log them. You do not acknowledge them to \"clean up\" the screen, and you do not inhibit them because they keep coming back. A level that rises slowly with the LV stuck at 100% is dealt with **before** the LAHH, not after: you take manual control, reduce the inlet at the choke, and have the downstream side checked. **Trends** reveal slow drifts: a WHP losing 150 psi (≈ 10.3 bar) over 5 days at an unchanged choke says something about the reservoir.\n\n**Rounds** remain indispensable: the DCS cannot smell a gas leak, cannot hear an overheating bearing, and cannot see a weeping flange. A loop in manual is monitored, logged and returned to automatic. The supervisor leads by example: closed-loop radio communication (repeating back orders), compliance with PTWs, zero exceptions on protections.\n\n**On site**\n- Start of shift: previous day's DPR, active alarms, inhibitions, open permits, equipment awaiting repair, weather and marine conditions (offshore).\n- Every gap greater than 5% between the well test and allocated production is questioned.\n- Smell of gas with no alarm: move away, raise the alert, measure with the portable detector.\n\n**Key terminology**\n- daily production report (DPR)\n- operating envelope\n- MAWP\n- rounds\n- trend\n- switch to manual\n- sand production\n- coning (water or gas)",
+   "keyPoints": [
+    "The operating envelope is a limit, never a target; design limits are wider (MAWP 10 barg = 145 psig).",
+    "Alarms: read, understand, act according to the procedure, log; look for the first-out alarm in a cascade.",
+    "Daily production report (DPR): 12,000 BOPD (1,908 m³/d), GOR 500 scf/stb; an unexplained deviation is questioned straight away."
+   ],
+   "imgAlt": "Three-phase separator with gas, oil and water outlets"
+  },
+  "m2": {
+   "title": "Trade-offs and priorities",
+   "body": "A supervisor makes trade-offs all day long. The **order of priority** is constant: **people, environment, asset integrity, then production**. When two requests arrive at the same time, for example a non-urgent hot work permit and the urgent depressurization of a gas line at 900 psi (≈ 62 bar), the safety emergency takes precedence, and the postponement of the other is explicit and logged.\n\nWhen the **constraint** is physical (compression, water treatment or storage capacity), you maximize the gain per unit of constraint. Example: compression is limited to 9 MMscfd (≈ 254,853 Sm³/d). Well A produces 8,000 BOPD with 8 MMscfd of gas (1,000 BOPD per MMscfd); well B produces 5,000 BOPD with 2 MMscfd (2,500 BOPD per MMscfd). Keeping B at full rate (5,000 BOPD) and giving the remaining 7 MMscfd to A yields 12,000 BOPD (≈ 1,908 m³/d); conversely, A at full rate and B choked back yields 10,500 BOPD (≈ 1,670 m³/d). You gain 1,500 BOPD (≈ 239 m³/d) by serving first the well that is most \"profitable\" in terms of gas, without ever exceeding capacity (otherwise the compressor trips).\n\n**Maintenance versus production.** A planned isolation that costs 4,000 BOPD for 8 h represents 1,333 bbl (≈ 212 m³): that is the value to set against the risk, not a reason to cancel the isolation or to work without it. The trade-off is a risk decision, shared with maintenance and the site manager, and documented.\n\n**Someone asks you to bypass a procedure** \"just for tonight\"? You refuse, explain, offer the compliant alternative and escalate. A tank with off-spec BS&W does not leave before an **offloading**: you recirculate or treat it, inform the customer, and never dilute it on the quiet. Critical operations (line alignment, opening under pressure) are done with **independent verification**.\n\nSeveral alarms in a cascade: you look for the first one, deal with the priorities, and do not acknowledge them all at once.\n\n**On site**\n- Important decisions go into the shift log with their justification: they will be reviewed.\n- Deferred production is quantified in BOPD AND in m³/d so that head office and the field speak the same language.\n- A verbal exception to a safety rule does not exist.\n\n**Key terminology**\n- constraint / bottleneck\n- deferred production\n- offloading / lifting\n- off-spec\n- first-out alarm\n- independent verification\n- to escalate\n- compression capacity",
+   "keyPoints": [
+    "Constant order: people, environment, integrity, production.",
+    "Under a gas constraint (9 MMscfd): B at full rate then A = 12,000 BOPD, versus 10,500 BOPD if A is served first.",
+    "Planned isolation: 4,000 BOPD × 8 h = 1,333 bbl (212 m³) to weigh against the risk, never to be cancelled without analysis."
+   ],
+   "imgAlt": "Risk matrix of probability by severity"
+  },
+  "m3": {
+   "title": "Abnormal conditions, trips and process emergencies",
+   "body": "A **trip** is an automatic shutdown triggered by a protection when a threshold is exceeded (PSLL, LSHH, vibration, loss of oil, etc.). It is a protective action: you do not \"restart\" without understanding the cause. Sequence: **stabilize, diagnose, check that there is no leak, reset according to the procedure**.\n\nWorked example: compressor K-201 trips on a site producing 12,000 BOPD (≈ 1,908 m³/d) and 6 MMscfd (≈ 169,902 Sm³/d). The gas goes to the flare, and HP pressure rises from 18 to 22 bar (261 to 319 psi). The deferred production if wells are shut in is 500 bbl/h (≈ 79.5 m³/h). An operator who proposes an immediate reset \"because it's surely spurious\" must hear: prove it first.\n\nThe **flare KO drum** retains liquids before the flare. Monitoring its level, the flame colour and the flame height is part of managing a trip. A **PSV** that has lifted and then reseated is an event: you look for the cause of the overpressure and have the valve checked; you never change the set pressure or isolate the vent \"to avoid it happening again\".\n\n**Gas confirmed** by two detectors: you trigger the alarm, move personnel to safety, and nobody goes to look \"to confirm\". As a reminder, 25% of the LEL of methane (5% vol.) corresponds to 1.25% vol.\n\n**Blackout**: you make the process safe, then restart the utilities and loads **in sequence**, not all together, otherwise you risk bringing the grid down again. A pump that vibrates: you reduce the load or switch to the standby pump, and you do not raise the vibration threshold.\n\nA **near-miss** is reported by everyone, without blame: that is what makes it possible to avoid the accident. Every trip and every abnormal condition goes into the log with the time, the values (BOPD, pressures) and the actions taken.\n\n**On site**\n- After a trip: record the HP/MP/LP pressures, the flare KO drum level, the flare rate in MMscfd, and the wells to be shut in.\n- A reset is done with the control room and the field, never remotely \"just to see\".\n- A compressor restarted too early can lose in one hour more than it gained.\n\n**Key terminology**\n- trip\n- flare KO drum\n- PSV (relief valve)\n- gas detector\n- blackout\n- genset\n- near-miss\n- restart / start-up",
+   "keyPoints": [
+    "Trip: stabilize, understand, decide; no restart without an identified cause.",
+    "Compressor K-201 tripped at 6 MMscfd (169,902 Sm³/d): flare, rising HP pressure, monitoring of the flare KO drum.",
+    "Gas confirmed: alarm, make safe, nobody goes \"to have a look\"; a PSV that has lifted is an event."
+   ],
+   "imgAlt": "Control room of a production facility"
+  },
+  "m4": {
+   "title": "Start-ups, return to service and the maintenance/HSE interface",
+   "body": "A **start-up** or **return to service** is the riskiest phase in the life of a unit. You follow the start-up **checklist**: permissives satisfied, lines aligned, protections active, lock-outs lifted, permits closed. You **purge or inert** with nitrogen before introducing hydrocarbons into an open circuit, because air + gas can enter the explosive range.\n\nLoading up is done **in steps**. Pressure: for example 5 bar (≈ 72.5 psi) every 5 min, with a leak check at each step. Production: if the target is 12,000 BOPD (≈ 1,908 m³/d), you ramp up to 25% (3,000 BOPD = 477 m³/d), 50% (6,000 BOPD = 954 m³/d), 75% (9,000 BOPD = 1,431 m³/d) and then 100%, watching the separator, compressor and flare at each stage. A small flange leak during the climb to 45 bar (653 psi): you **depressurize, isolate, repair under permit, and repeat the test**. You do not re-tighten under pressure.\n\nA **centrifugal pump** is started primed, with the suction open and the discharge almost closed. A **permissive** (for example, low compressor oil pressure of 1.2 bar against 1.5 bar required) protects the machine: you do not bypass it \"just to start\"; you look for the cause and, if a waiver is needed, it follows the formal procedure.\n\n**Maintenance / HSE interface.** The **PTW** is issued by someone who has been on site to check the area, the equipment and the isolations. **Lock-out** (LOTO) ends with verification of zero energy. An isolation valve that passes (for example a leak of 150 BOPD ≈ 24 m³/d) does not isolate: double isolation or a blind flange before any intervention. Hot work does not coexist with a gas leak. In a classified area, only equipment certified for the zone is allowed: no ordinary phones.\n\n**Handing back to operations** is documented: tests done, lock-outs removed, permits closed, joint inspection, **PSSR** (pre-start-up safety review). Unplanned work remains subject to risk analysis, a permit and coordination.\n\n**On site**\n- No line is returned to service without a signed checklist and a joint operations/maintenance inspection.\n- A \"it's only passing a little\" about an isolation valve translates as: we do not intervene.\n- No signed permit, no work: even for a contractor that \"everyone knows\".\n\n**Key terminology**\n- start-up checklist\n- permissive / interlock\n- LOTO (lock-out / tag-out)\n- leaking / passing valve\n- blind flange (spade)\n- PSSR\n- inerting / purging\n- hand-back to operations",
+   "keyPoints": [
+    "Checklist and permissives satisfied before any start-up; purge or inert before introducing hydrocarbons.",
+    "Ramp up in steps (25/50/75/100% of 12,000 BOPD, i.e. 477 → 1,908 m³/d) with leak checks.",
+    "Do not bypass a permissive and do not tighten under pressure: depressurize, isolate, repair, retest."
+   ],
+   "imgAlt": "Lock-out with padlock and tag, steps through to verification of zero energy"
+  },
+  "m5": {
+   "title": "Optimization, allocation and shift handover",
+   "body": "**Optimization** is done within the envelope: choke, gas lift, distribution between wells, never at the expense of integrity. A **well test** (a 12 h or 24 h test at the test separator) gives the individual production: for example 960 bbl of oil in 12 h = 1,920 BOPD (≈ 305 m³/d). It is used for reservoir monitoring, optimization and **allocation**.\n\n**Allocation** distributes the measured fiscal production (LACT unit) among the wells according to reconciled tests. Example: three wells test at 4,200, 3,600 and 2,700 BOPD, i.e. 10,500 BOPD in total, whereas fiscal metering shows 10,000 BOPD (≈ 1,590 m³/d). Allocation factor = 10,000 ÷ 10,500 = 0.9524. The well at 3,600 BOPD therefore receives 3,429 BOPD (≈ 545 m³/d). You do not distribute in equal shares, by seniority, or according to each well's \"requests\". **Shrinkage** (loss of volume on degassing) explains part of the differences between tanks and metering.\n\nOpening the choke increases the rate but raises the risk of **sand** and of water or gas **coning**: a well pushed from 2,000 to 3,000 BOPD (≈ 318 → 477 m³/d) may cross its envelope. In **gas lift**, there is an optimal gas rate: beyond it, oil production can fall (friction, slugs) while the gas costs compression. Example: 1 → 2 MMscfd injected (28,317 → 56,634 Sm³/d) and oil dropping from 1,500 to 1,350 BOPD (239 → 215 m³/d).\n\nWhen the **water cut** rises, for example from 40 to 70% on 10,000 BLPD (≈ 1,590 m³/d): oil goes from 6,000 to 3,000 BOPD (954 → 477 m³/d) and water from 4,000 to 7,000 BWPD (636 → 1,113 m³/d): the bottleneck moves to water treatment and to water disposal or reinjection.\n\n**Shift handover** is a barrier: written, verbal and a joint walk-round. It covers the state of the equipment, the permits in progress, the inhibitions and overrides, and the instructions. A \"nothing to report\" contradicted by the log (high-level inhibition, active hot work permit) is clarified before the outgoing supervisor leaves.\n\n**On site**\n- A non-representative well test (well not stabilized, 3 h test) is not used for allocation.\n- Allocation is rerun every day from the fiscal metering; gaps > 5% are investigated.\n- At handover, you walk round together: inhibitions and permits are checked in the field.\n\n**Key terminology**\n- well test\n- production allocation\n- fiscal metering (LACT unit)\n- water cut\n- shift handover\n- daily production report\n- water / gas coning\n- gas lift",
+   "keyPoints": [
+    "Optimize within the envelope: choke, gas lift, distribution; never at the expense of safety or integrity.",
+    "Allocation: factor 10,000 ÷ 10,500 = 0.9524; a well tested at 3,600 BOPD receives 3,429 BOPD.",
+    "Gas lift: beyond the optimum, more gas can reduce oil; rising water cut = bottleneck in water treatment."
+   ],
+   "imgAlt": "Gas lift valve in a production string"
+  }
+ },
+ "questions": {
+  "sup-prod-001": {
+   "q": "Control room, 03:20: PAH alarm on the HP separator at 21 bar (305 psi) with 6,800 BOPD (≈ 1,081 m³/d) flowing. The operator proposes to acknowledge it \"to clear the screen\". What is the right attitude?",
+   "choices": [
+    "Acknowledge it straight away to clear the screen, then deal with it later in the shift",
+    "Inhibit it for the rest of the shift if it keeps coming back on the same loop",
+    "Wait for a second operator to confirm it before taking any action",
+    "Read it, understand it, act according to the procedure and log it"
+   ],
+   "explain": "An alarm is a message to be dealt with: PAH at 21 bar (305 psi) with 6,800 BOPD (1,081 m³/d) flowing, so you look for why pressure is rising (PCV, compressor, inlet) before the PSHH. Acknowledging or inhibiting without analysis leads you to ignore the signal that mattered.",
+   "imgAlt": "Control room of a production facility"
+  },
+  "sup-prod-002": {
+   "q": "The DCS shows everything normal on the manifold, yet the field operator reports a weeping flange and an abnormal noise at booster pump P-102 (85 m³/h ≈ 535 bbl/h). Why do we keep doing rounds despite a high-performance DCS?",
+   "choices": [
+    "To detect developing leaks, noises, vibrations and smells that sensors do not pick up",
+    "Because the DCS becomes unreliable as soon as a valve is put in manual on the unit",
+    "To keep the night operators busy, maintain a field presence on board and reassure the day crews",
+    "To replace the statutory inspections of the site's pressure equipment"
+   ],
+   "explain": "Human senses complement instrumentation: bearing noise, smell, weeping. The round often detects the first anomaly, before the alarm, on equipment whose loss quickly becomes costly (booster 85 m³/h = 535 bbl/h)."
+  },
+  "sup-prod-003": {
+   "q": "On an HP separator handling 20,000 BLPD (≈ 3,180 m³/d), the liquid level rises from 40% to 85% and stays high. What consequence do you fear on the gas side?",
+   "choices": [
+    "A lack of liquid at the suction of the export pump downstream of the separator",
+    "A drop in the separator's oil pressure, with no other consequence",
+    "Liquid carry-over into the gas line to the compressor",
+    "Better gas separation thanks to the longer residence time"
+   ],
+   "explain": "When the level is too high, the gas space shrinks and liquid is carried downstream (carry-over), which can destroy a compressor. At 20,000 BLPD (3,180 m³/d), the margin is used up quickly: control, LAH and LAHH are the barriers.",
+   "imgAlt": "Three-phase separator with gas, oil and water outlets"
+  },
+  "sup-prod-004": {
+   "q": "Separator data sheet: MAWP 10 barg (145 psig), normal pressure 6 to 8 barg (87 to 116 psig), maximum operating pressure 8.5 barg (123 psig). What does this operating envelope represent?",
+   "choices": [
+    "The shift's operating limits, narrower than the design limits",
+    "The design limits, reachable at peak production without an alarm or during a demand spike",
+    "The adjustment range of the low alarms alone for the equipment in service",
+    "The limits set by the sales contract with the export customer"
+   ],
+   "explain": "The envelope leaves a margin relative to design: normal 6 to 8 barg, maximum operating 8.5 barg (123 psig) for a MAWP of 10 barg (145 psig). You operate inside it and never treat it as a target."
+  },
+  "sup-prod-005": {
+   "q": "HP separator, 9,000 BOPD (≈ 1,431 m³/d): the level is rising slowly (LIC at 72%, SP 50%), the loop is in auto, the LV seems stuck at 100%, the LAH has just come in and the LAHH (85%) is close. What does the supervisor do?",
+   "choices": [
+    "Wait for the LAHH: the automatic shutdown exists precisely for this case",
+    "Take manual control, reduce the inflow at the choke and have the LV checked in the field",
+    "Inhibit the LAHH to avoid a shutdown while the problem is being fixed",
+    "Raise the separator pressure to compensate for the rising level in the vessel"
+   ],
+   "explain": "The supervisor anticipates: you do not wait for the last barrier. With 9,000 BOPD (1,431 m³/d) at the inlet and the LV at 100%, the outlet is restricted: reduce the inflow, send an operator to the LV and to the downstream line. Inhibiting the automatic shutdown removes the protection; raising the pressure does not address the cause.",
+   "imgAlt": "Three-phase separator with gas, oil and water outlets"
+  },
+  "sup-prod-006": {
+   "q": "During a round, you smell gas near compressor K-201 (3 MMscfd ≈ 85,000 Sm³/d), with no alarm at all. What do you do?",
+   "choices": [
+    "Look for the leak with a flame to locate it quickly and deal with it",
+    "Ignore the smell, since the fixed detectors have not signalled anything at all",
+    "Move closer to identify the source before alerting the control room",
+    "You move away, alert the control room and check with the portable detector"
+   ],
+   "explain": "The absence of an alarm does not rule out a local leak (even 1% vol. of methane = 20% of the LEL). You move away, alert, measure, deal with it. A flame is an ignition source."
+  },
+  "sup-prod-007": {
+   "q": "Head office asks for +5% production for the weekend: from 12,000 to 12,600 BOPD (≈ 1,908 → 2,003 m³/d), by pushing wells beyond their sand-free rate limit set at 2,000 BOPD (≈ 318 m³/d). What does the supervisor do?",
+   "choices": [
+    "Push the wells: head office knows the stakes and owns the weekend decision, and it will be regularized afterwards",
+    "Push the wells only at night, when sand is easier to monitor",
+    "Apply the request, then report it to engineering after the weekend",
+    "Refuse in writing to go outside the envelope and propose optimizations within the limits"
+   ],
+   "explain": "+5% of 12,000 BOPD = 600 BOPD (≈ 95 m³/d): the target is pursued differently (optimized gas lift, reduced downtime, well tests) without crossing the sand-free limit of 2,000 BOPD. You do not leave the envelope to hit a number; you justify it in writing."
+  },
+  "sup-prod-008": {
+   "q": "Loop FIC-103 on the export pump (90 m³/h ≈ 566 bbl/h) has been switched to manual at 45% output. What precaution is required?",
+   "choices": [
+    "Stop paying attention to it: manual mode is more reliable than automatic",
+    "Monitor it, log it and put it back in automatic as soon as possible",
+    "Leave it in manual all day, with no particular monitoring of the measurement",
+    "Mention it only in the next shift's log, at the morning handover, if you remember"
+   ],
+   "explain": "In manual, nothing automatically corrects deviations any more: the flow (90 m³/h = 566 bbl/h) can drift if line pressure changes. You monitor closely, log it and return to automatic.",
+   "imgAlt": "Flow control loop with transmitter, controller and valve"
+  },
+  "sup-prod-009": {
+   "q": "The WHP trend of well P-05 shows 2,200 → 2,050 psi (152 → 141 bar) over 5 days, with the choke unchanged at 36/64\". What are DCS trends used for in this case?",
+   "choices": [
+    "To replace field rounds with continuous well monitoring",
+    "To calculate operators' time spent in the control room",
+    "To detect slow drifts before an alarm is triggered",
+    "To set alarm thresholds without analysing the measurement history"
+   ],
+   "explain": "A loss of 150 psi (≈ 10.3 bar) in 5 days at constant choke, with no alarm at all, shows up on the trend: possible depletion or change in water cut, to be escalated to engineering. Trends reveal drifts before the alarm."
+  },
+  "sup-prod-010": {
+   "q": "Head office is pushing to hold 15,000 BOPD (≈ 2,385 m³/d) this month, while a safety anomaly is open on the separator. What is the supervisor's constant order of priority?",
+   "choices": [
+    "Production, integrity, environment, then people's safety",
+    "Environment, production, integrity, then people's safety",
+    "Integrity, production, people, then the facility's environment",
+    "People, environment, integrity, then production"
+   ],
+   "explain": "People's safety comes before everything, followed by the environment and integrity; production (15,000 BOPD, 2,385 m³/d) comes last in a conflict of priorities.",
+   "imgAlt": "Risk matrix of probability by severity"
+  },
+  "sup-prod-011": {
+   "q": "A 300,000 bbl (≈ 47,700 m³) cargo is expected tomorrow. Maintenance requests the planned isolation of export line B (4,000 BOPD affected for 8 h). Operations would like to keep the line in service. What does the supervisor do?",
+   "choices": [
+    "Cancel the planned isolation to secure the cargo, without informing maintenance",
+    "Weigh the risk, honour the isolation if safety justifies it, escalate and log",
+    "Have maintenance work without isolation to hold the production schedule, and catch up later",
+    "Leave maintenance and operations to sort it out between themselves on the line concerned"
+   ],
+   "explain": "The deferred production is 4,000 BOPD × 8 h ÷ 24 = 1,333 bbl (≈ 212 m³), to be compared with the 300,000 bbl (47,700 m³) cargo and with the risk. The trade-off is a risk decision, shared and documented: working without isolation or cancelling without dialogue creates a hazard or a lasting conflict."
+  },
+  "sup-prod-012": {
+   "q": "Two requests arrive at the same time: a non-urgent hot work permit and the urgent depressurization of a line containing gas at 900 psi (≈ 62 bar). What does the supervisor prioritize?",
+   "choices": [
+    "The urgent depressurization, linked to immediate safety, postponing the hot work permit",
+    "The hot work permit, because it is planned and the team is already mobilized",
+    "Both in parallel, with the same operator assigned to both tasks",
+    "The first request received, whatever its nature or urgency"
+   ],
+   "explain": "A safety emergency (gas at 900 psi, 62 bar) takes precedence over a planned task; the postponement of the hot work is explicit and logged. Doing both with a single operator creates an error, and hot work near a gas depressurization is out of the question."
+  },
+  "sup-prod-013": {
+   "q": "Compression capacity is limited to 9 MMscfd (≈ 254,853 Sm³/d). Well A produces 8,000 BOPD and requires 8 MMscfd of compressed gas; well B produces 5,000 BOPD and requires 2 MMscfd (assume oil is proportional to the gas that can be compressed). Which strategy maximizes oil?",
+   "choices": [
+    "Keep B wide open and choke A back to 7 MMscfd: 12,000 BOPD (≈ 1,908 m³/d)",
+    "Keep A wide open and choke B back to 1 MMscfd: 10,500 BOPD (≈ 1,670 m³/d)",
+    "Shut in B and give all the compression to A: 8,000 BOPD (≈ 1,272 m³/d)",
+    "Open both wells fully for 13,000 BOPD, accepting the risk of a compressor shutdown"
+   ],
+   "explain": "Oil per MMscfd of compression: A = 1,000 BOPD, B = 2,500 BOPD. B at full rate uses 2 MMscfd, leaving 7 for A: 5,000 + 7,000 = 12,000 BOPD (1,908 m³/d). A first: 8,000 + 2,500 = 10,500 BOPD (1,670 m³/d), so prioritizing B gains 1,500 BOPD (239 m³/d). Both at full rate require 10 MMscfd > 9: compressor shutdown.",
+   "imgAlt": "Gas compressor at a production facility"
+  },
+  "sup-prod-014": {
+   "q": "A project manager verbally asks you to bypass the LSHH on the test separator \"just for tonight\" to finish a 24 h well test (6 h are missing, well production 1,900 BOPD ≈ 302 m³/d). What do you do?",
+   "choices": [
+    "Accept if you know the person well and they take the risk on themselves",
+    "Refuse, explain, offer the compliant alternative and escalate",
+    "Accept if the operation lasts less than an hour and remains under supervision",
+    "Accept while asking their manager for a written record afterwards"
+   ],
+   "explain": "A verbal order contrary to a safety procedure is not acceptable. 6 h of test are missing on 1,900 BOPD (302 m³/d): you reschedule or extend the test, you do not remove a barrier. A brief exception, or one regularized later, weakens all the barriers."
+  },
+  "sup-prod-015": {
+   "q": "04:12, several alarms within seconds: LAHH on the HP separator, PAHH, then trip of compressor K-201. Production at 10,000 BOPD (≈ 1,590 m³/d). Which approach is the most effective?",
+   "choices": [
+    "Acknowledge them all to clear the screen and start from a clean page",
+    "Deal with the last one to arrive, which is the most recent and therefore the most informative, to save time",
+    "Wait for the system to group them on its own before intervening on the process",
+    "Deal with the priorities and look for the first-out alarm to act on the cause"
+   ],
+   "explain": "In a cascade, the subsequent alarms are often consequences: here the LAHH that appeared first explains the PAHH and then the trip. The first-out alarm and the priority guide the action, especially with 10,000 BOPD (1,590 m³/d) at stake.",
+   "imgAlt": "Control room of a production facility"
+  },
+  "sup-prod-016": {
+   "q": "A tanker is waiting; stock is low. Tank T-2 gauges 62,000 bbl (≈ 9,858 m³) with a BS&W of 1.2% against a specification of 0.5%. The schedule is tight. What does the supervisor decide?",
+   "choices": [
+    "Ship as is: the customer will blend this crude with other cargoes on arrival",
+    "Dilute with clean crude just before loading, without telling the customer",
+    "Do not ship off-spec without the agreement of quality and the customer: recirculate or treat the tank",
+    "Load first and declare the off-spec afterwards, once the vessel has left"
+   ],
+   "explain": "Water in the tank: 62,000 × 1.2% = 744 bbl (118 m³) against 310 bbl (49 m³) at 0.5%: about 434 bbl (69 m³) too much. Shipping off-spec makes the site liable: treat, inform, and never blend in secret.",
+   "imgAlt": "Product storage tank farm"
+  },
+  "sup-prod-017": {
+   "q": "You are about to open the test header to the test separator under 1,200 psi (≈ 83 bar), after an alignment change. Why is this critical operation verified twice?",
+   "choices": [
+    "To detect human error through an independent check before the action",
+    "To double the staff mobilized on each critical operation of the shift",
+    "To deliberately slow operations down to limit production risks",
+    "To save energy on the lines affected by the operation"
+   ],
+   "explain": "An independent double check is a barrier against individual error, especially when the consequences are serious: opening at 1,200 psi (83 bar), alignment to the wrong header, leak or overpressure."
+  },
+  "sup-prod-018": {
+   "q": "Compressor K-201 stops on its own on an oil PSLL while the field is producing 12,000 BOPD (≈ 1,908 m³/d). What is a trip?",
+   "choices": [
+    "A manual shutdown decided by the supervisor to carry out planned maintenance",
+    "A low-priority alarm signalling a slow drift with no action required",
+    "An automatic shutdown triggered by a protection when a threshold is exceeded",
+    "A communication failure between the control room and the field"
+   ],
+   "explain": "A trip is a protective action (PSLL: very low oil pressure). You do not \"restart\" without understanding what caused it, especially as 12,000 BOPD (1,908 m³/d) depend on gas handling."
+  },
+  "sup-prod-019": {
+   "q": "After the trip of compressor K-201 (6 MMscfd ≈ 169,902 Sm³/d to the flare), which sequence is the most correct?",
+   "choices": [
+    "Reset immediately and restart, to limit the production losses of the shift and of the contract",
+    "Wait for the next handover to decide, leaving the compressor shut down",
+    "Bypass the protection that tripped, long enough to restart the compressor",
+    "Stabilize, diagnose, check that there is no leak, reset according to the procedure"
+   ],
+   "explain": "With 6 MMscfd (169,902 Sm³/d) going to the flare, you stabilize first (pressures, flare KO drum level), diagnose, check that there is no leak and reset according to the procedure. Resetting blindly exposes you to repeating the event."
+  },
+  "sup-prod-020": {
+   "q": "The main gas compressor trips, the flare climbs to 6 MMscfd (≈ 169,902 Sm³/d), and HP pressure goes from 18 to 22 bar (261 → 319 psi). An operator proposes an immediate reset because the trip looks spurious to him. What does the supervisor do?",
+   "choices": [
+    "Restart right away: if the trip is spurious, looking for the cause is pointless",
+    "Stabilize, monitor the flare and pressures, and reset only after diagnosis",
+    "Reduce the flare opening to limit releases while a restart is attempted",
+    "Wait for the site manager to arrive before taking any action on the process"
+   ],
+   "explain": "+4 bar (58 psi) in a short time: stabilization is the priority (reduce the inlet, monitor the flare KO drum and the flare), then understanding. A \"spurious\" trip has to be proven; otherwise you restart on a real cause. The flare is a safety system: you do not restrict it.",
+   "imgAlt": "Flare in operation at a production facility"
+  },
+  "sup-prod-021": {
+   "q": "Two detectors confirm gas in the compressor module (≈ 25% LEL, i.e. 1.25% vol. of methane); an operator is a few metres away. What is the right course of action?",
+   "choices": [
+    "Go and check the source of the leak on site to confirm it visually",
+    "Inhibit one of the two detectors to see whether the other's reading persists",
+    "Trigger the alarm, move personnel to safety, return only with authorization",
+    "Wait for confirmation from a third detector before triggering the alarm or alerting the control room"
+   ],
+   "explain": "25% of the LEL × 5% = 1.25% vol.: gas confirmed by two detectors is treated as real. You make safe first, then trigger the alarm; checking \"to have a look\" exposes people.",
+   "imgAlt": "Gas compressor at a production facility"
+  },
+  "sup-prod-022": {
+   "q": "The 20 m³ (≈ 126 bbl) flare KO drum is at 70% level while the flare is burning 6 MMscfd (≈ 169,902 Sm³/d). Which equipment protects the flare system against liquid carry-over?",
+   "choices": [
+    "The flare KO drum, which retains liquids",
+    "The flare gas compressor located on the recovery line",
+    "The bottom pump of the drain vessel on the drain network",
+    "The finished-product storage, which acts as a buffer for the flare"
+   ],
+   "explain": "The flare KO drum separates liquids from the gas sent to the flare, to prevent flaming rain-out. 20 m³ = 126 bbl; at 70%, it contains 14 m³ (≈ 88 bbl): its level is part of the monitoring, with a pump-out pump in service.",
+   "imgAlt": "Flare in operation at a production facility"
+  },
+  "sup-prod-023": {
+   "q": "PSV-301, set at 10 barg (145 psig), opened at 10.2 barg (148 psig) and then reseated correctly. What does the supervisor do?",
+   "choices": [
+    "Look for the cause of the overpressure and have the valve checked",
+    "Ignore the event: the valve worked as intended and reseated",
+    "Increase the set pressure to avoid any reopening on a future pressure rise",
+    "Isolate the relief line to the flare to protect the valve"
+   ],
+   "explain": "A PSV opening is an event: at 10.2 barg (148 psig), the cause of the overpressure must be understood and the valve checked. Changing the set pressure or isolating the discharge removes the protection.",
+   "imgAlt": "Pressure vessel protected by a safety valve"
+  },
+  "sup-prod-024": {
+   "q": "A power cut hits a site supplied by gensets at night: the pumps stop and pressures drift. The site was producing 8,000 BOPD (≈ 1,272 m³/d), i.e. 333 bbl/h (≈ 53.0 m³/h). What does the supervisor do?",
+   "choices": [
+    "Restart all loads at once to recover production as fast as possible, if the grid allows",
+    "Wait until morning to restart, leaving the process as it is",
+    "Put the process in a safe state, then restart the utilities and loads in sequence",
+    "Force the low-voltage protections to restart the pumps faster"
+   ],
+   "explain": "Every hour lost costs 333 bbl (≈ 53.0 m³), but a simultaneous restart creates inrush currents that can bring the grid down again. You first make the process safe (isolate the wells, depressurize according to the procedure), then restart in the planned sequence."
+  },
+  "sup-prod-025": {
+   "q": "Export pump P-101 (120 m³/h ≈ 755 bbl/h) goes from 2.8 to 6.5 mm/s of vibration (alarm at 4.5 mm/s). Which course of action is correct?",
+   "choices": [
+    "Raise the vibration alarm threshold to avoid the pump tripping",
+    "Reduce the load or switch to the standby pump, then have the pump diagnosed",
+    "Disable the vibration protection until the end of the shift",
+    "Let it run until it fails to find out whether it is serious or not"
+   ],
+   "explain": "6.5 mm/s is well above the alarm (4.5). Raising a threshold masks the symptom. You reduce the risk, switch to the standby pump to keep the 120 m³/h (755 bbl/h) going to export, and diagnose."
+  },
+  "sup-prod-026": {
+   "q": "On a round, an operator sees a drain valve on the test separator open by itself under 200 psi (≈ 13.8 bar); he closes it, nobody is hurt and nothing leaked. What is a near-miss to be reported?",
+   "choices": [
+    "An accident that caused lost time for the injured person during the night shift",
+    "An accident with no legal consequence or material damage",
+    "An event that could have caused injury or damage, but did not",
+    "An event already reported by a third party present on site"
+   ],
+   "explain": "A near-miss is an event that could have caused damage but did not: at 200 psi (13.8 bar), a drain that opens by itself is a weak signal to be reported, without blame, so that lessons can be learned."
+  },
+  "sup-prod-027": {
+   "q": "Field restart after a shutdown: target 15,000 BOPD (≈ 2,385 m³/d) in steps. Why do we use a start-up checklist?",
+   "choices": [
+    "To justify the seniority and experience of the shift operators",
+    "To replace the work permit during planned start-ups",
+    "To guarantee a complete sequence and the verification of permissives",
+    "To speed up the start-up by grouping or skipping certain steps"
+   ],
+   "explain": "The checklist prevents omissions in a high-risk phase (permissives, alignments, protections), from zero up to the targeted 15,000 BOPD (2,385 m³/d). It does not exempt any step of the procedure."
+  },
+  "sup-prod-028": {
+   "q": "Before returning an export line to service after maintenance (leak test at 8 barg ≈ 116 psig), which set of checks is the most complete?",
+   "choices": [
+    "A visual check of the outside of the line, the flanges and the supports",
+    "Verbal confirmation from the subcontractor and the signature of the person who did the work",
+    "Gradual opening of the upstream valve while monitoring the pressure",
+    "Lock-outs lifted, permits closed, lines aligned, leak test done"
+   ],
+   "explain": "Returning to service requires evidence: isolations lifted, permits closed, alignment, leak test at 8 barg (116 psig), protections active. Verbal assurance or a visual check alone is not enough."
+  },
+  "sup-prod-029": {
+   "q": "Pressurizing after a shutdown: at 45 bar (653 psi), a test reveals a small leak at a flange. The schedule is tight and the team leader proposes to re-tighten under pressure. What does the supervisor decide?",
+   "choices": [
+    "Re-tighten under pressure with gloves and a portable detector nearby",
+    "Ignore the leak if it is small and check the pressure gauge regularly",
+    "Depressurize and isolate, repair under permit, repeat the test before pressurizing again",
+    "Continue pressurizing to see whether the leak gets worse or not"
+   ],
+   "explain": "At 45 bar (653 psi), working on a hydrocarbon leak is an unnecessary risk. You depressurize, isolate, repair under permit, retest, and pressurize again in steps.",
+   "imgAlt": "Gas compressor at a production facility"
+  },
+  "sup-prod-030": {
+   "q": "Before starting the transfer pump (120 m³/h ≈ 755 bbl/h), which condition must be met?",
+   "choices": [
+    "The pump is primed, with the suction open, so that it does not run dry",
+    "Start briefly dry to expel the air from the suction line",
+    "Close the suction to avoid turbulence in the pump casing",
+    "Fully open the discharge before starting in all cases"
+   ],
+   "explain": "A pump running dry is damaged very quickly: the seal and bearings are cooled and lubricated by the pumped liquid. You start it primed, with the suction open and the discharge almost closed, then ramp up towards 120 m³/h (755 bbl/h)."
+  },
+  "sup-prod-031": {
+   "q": "On the H-Q curve of the export pump, the current point is at 60 m³/h (≈ 377 bbl/h) for 40 m. If you open the discharge and the flow goes to 90 m³/h (≈ 566 bbl/h), what does the head do?",
+   "choices": [
+    "It increases in proportion to the pump flow",
+    "It decreases as the flow increases, following the pump curve",
+    "It stays constant whatever the flow demanded",
+    "It drops to zero as soon as the flow exceeds the rated point"
+   ],
+   "explain": "The H-Q curve of a centrifugal pump is falling: from 60 to 90 m³/h (377 → 566 bbl/h, i.e. 1,440 → 2,160 m³/d), the head developed drops. The operating point is the intersection with the system curve.",
+   "imgAlt": "Head-flow curve of a centrifugal pump"
+  },
+  "sup-prod-032": {
+   "q": "The 4-inch gas lift line was opened for maintenance. Before returning it to service with gas at 1,500 psi (≈ 103 bar), what do you do?",
+   "choices": [
+    "Slowly open the upstream valve and watch the pressure rise on the gauge, then start up",
+    "Inject the pressurized gas directly into the line to push the air out",
+    "Wait for the air to escape by itself through the line's open vents",
+    "Purge or inert the line to remove the air before introducing hydrocarbons"
+   ],
+   "explain": "Air in a hydrocarbon circuit can create an explosive atmosphere. Purging or inerting is a prerequisite, followed by a leak test, then pressurizing in steps up to 1,500 psi (103 bar).",
+   "imgAlt": "Gas compressor at a production facility"
+  },
+  "sup-prod-033": {
+   "q": "After a trip, the restart is urgent to meet a cargo. The oil pressure permissive on K-201 refuses the start (1.2 bar against 1.5 bar required). An operator proposes to bypass it \"just to start\"; the shutdown costs 500 bbl/h (≈ 79.5 m³/h). What does the supervisor do?",
+   "choices": [
+    "Bypass it: the machine will be closely monitored by an operator on site",
+    "Bypass it only for the duration of the start-up, then reinstate the permissive",
+    "Replace the sensor with another without prior checking or calibration",
+    "Refuse the bypass, look for the cause and go through the formal waiver if needed"
+   ],
+   "explain": "1.2 bar against 1.5 bar required: the oil does not lubricate enough, and a bypass exposes the compressor to breakdown. The deferred production (500 bbl/h ≈ 79.5 m³/h for 12,000 BOPD) is real, but a waiver follows the formal procedure, not a bypass."
+  },
+  "sup-prod-034": {
+   "q": "During the start-up, you raise the separator pressure in steps of 5 bar (≈ 72.5 psi) every 5 minutes. Why do we raise pressure in steps?",
+   "choices": [
+    "To consume less compression energy during pressurization",
+    "To check for leaks at each step before reaching full pressure",
+    "To prolong the start-up for the crews' training",
+    "To compensate for the slow response of the gauges on the gas line"
+   ],
+   "explain": "A 5 bar (72.5 psi) step makes it possible to spot a leak at moderate pressure and deal with it before full load, instead of discovering it at 20 bar."
+  },
+  "sup-prod-035": {
+   "q": "Lock-out of booster pump P-102 (120 m³/h ≈ 755 bbl/h): which step verifies that the circuit is actually de-energized?",
+   "choices": [
+    "Fitting the lock-out tag on the isolation device",
+    "Verification of zero energy before intervention",
+    "Signing of the work permit by the issuer and the performing authority",
+    "The next day's checking round on all locked-out equipment"
+   ],
+   "explain": "The padlock and tag prevent re-energization, but only verification demonstrates the absence of energy (electrical, residual pressure, product) at the time of the intervention.",
+   "imgAlt": "Lock-out with padlock, tag and verification of zero energy"
+  },
+  "sup-prod-036": {
+   "q": "Cold work permit for booster pump P-102. What is the responsibility of the PTW issuer?",
+   "choices": [
+    "Check the area, the equipment and the isolations on site before signing",
+    "Sign remotely on the basis of the file presented by the performing authority",
+    "Delegate the signature to the performing authority to save time on the job",
+    "Sign after work has started, once the area has been secured by the team"
+   ],
+   "explain": "A permit signed without being present in the field is a formality. The issuer observes reality: area barricaded, isolations verified, equipment identified (P-102)."
+  },
+  "sup-prod-037": {
+   "q": "Maintenance wants to work on the export pump. Operations notes that the upstream isolation valve is \"passing\": about 150 BOPD (≈ 24 m³/d) continue to flow through. The team leader states that \"it's negligible\". What does the supervisor decide?",
+   "choices": [
+    "Refuse until the isolation is reliable: double isolation or blind flange",
+    "Authorize with enhanced monitoring of the leak rate during the intervention",
+    "Authorize if the workers wear respiratory protection suitable for crude",
+    "Authorize at night, when fewer people are exposed on the unit"
+   ],
+   "explain": "150 BOPD = 6.3 bbl/h (≈ 1.0 m³/h) of crude flowing through: a passing valve does not isolate. You do not allow work on a circuit that may be under pressure or contain product; PPE does not replace a reliable isolation.",
+   "imgAlt": "Maintenance team working on heavy equipment"
+  },
+  "sup-prod-038": {
+   "q": "Maintenance has finished the work on the export pump (100 m³/h ≈ 629 bbl/h). How is the equipment handed back to operations?",
+   "choices": [
+    "By a simple phone call from maintenance to the control room",
+    "As soon as the equipment is visibly clean and the area is tidy",
+    "With proof of the tests, removal of the lock-outs and a joint inspection",
+    "When the day supervisor returns, at the morning handover"
+   ],
+   "explain": "Handing back to operations is a documented act: tests done, lock-outs removed, permits closed, joint inspection before the start (100 m³/h = 629 bbl/h expected). It closes the loop of responsibility."
+  },
+  "sup-prod-039": {
+   "q": "A contractor wants to start work on the test header before the PTW is fully signed because \"everyone knows each other\". What do you answer?",
+   "choices": [
+    "Work starts only after the permit is signed and the briefing is held",
+    "It is acceptable for a short task that the team knows well",
+    "It is acceptable if the contractor already did the job the day before",
+    "It is acceptable if an operator watches the job during execution"
+   ],
+   "explain": "The permit is the condition for starting: without a complete signature and a briefing, the task is not authorized, even on a line under test at 150 psi (10.3 bar)."
+  },
+  "sup-prod-040": {
+   "q": "Hot work is under way 15 m from a gas line at 900 psi (≈ 62 bar): a subcontractor reports the start of a leak on this line. What does the supervisor do?",
+   "choices": [
+    "Finish the weld in progress before dealing with the leak reported by the subcontractor",
+    "Move the welding station a few metres away and keep welding",
+    "Ask the subcontractor to seal the leak with a suitable product",
+    "Have the hot work stopped, make safe, isolate the leak, inform"
+   ],
+   "explain": "A gas leak at 900 psi (62 bar) and an ignition source cannot coexist: immediate stop of the hot work, making safe, isolating the leak, informing the control room.",
+   "imgAlt": "Gas compressor at a production facility"
+  },
+  "sup-prod-041": {
+   "q": "A visitor enters with his ordinary phone in the test header area (Ex classified area). Which rule is the most relevant?",
+   "choices": [
+    "Any ordinary electrical equipment is allowed if it is switched off before entry",
+    "Only equipment suitable for the zone is allowed, not an ordinary phone",
+    "Ordinary devices are allowed after careful external cleaning",
+    "Only visitors and subcontractors are subject to this zone rule"
+   ],
+   "explain": "In classified areas, ignition sources are controlled: equipment certified for the zone, ordinary devices prohibited, including for site personnel.",
+   "imgAlt": "ISO 7010 signs: prohibition, warning, mandatory action, rescue"
+  },
+  "sup-prod-042": {
+   "q": "Unplanned work must be carried out urgently on the export line (5,000 BOPD ≈ 795 m³/d affected). Which requirement remains non-negotiable?",
+   "choices": [
+    "Risk analysis, permit and coordination with other activities",
+    "Carrying out the work without a permit, if the urgency is acknowledged by the supervisor",
+    "Entrusting it to the most senior person with no formality other than a verbal agreement",
+    "Doing it during the shift change, when the area is quiet"
+   ],
+   "explain": "Urgency (5,000 BOPD, 795 m³/d at stake) does not exempt you from the barriers: it requires applying them quickly. The shift change is a moment when the risk of losing information is high."
+  },
+  "sup-prod-043": {
+   "q": "12 h test of well P-04 at the test separator: 960 bbl of oil measured. What production do you record for the well, and what is this well test for?",
+   "choices": [
+    "960 BOPD (≈ 153 m³/d); to clean the production lines with nitrogen",
+    "11,520 BOPD (≈ 1,832 m³/d); to reduce reservoir pressure",
+    "1,920 BOPD (≈ 305 m³/d); to measure the individual production of a well",
+    "80 BOPD (≈ 13 m³/d); to replace preventive maintenance of the well"
+   ],
+   "explain": "12 h → 24 h: 960 bbl × 2 = 1,920 BOPD, i.e. 1,920 × 0.159 = 305 m³/d. The well test individualizes production (oil, gas, water) for reservoir monitoring, optimization and allocation. The other proposals have nothing to do with measurement."
+  },
+  "sup-prod-044": {
+   "q": "You open the choke of a well from 32/64\" to 40/64\": the rate rises from 2,000 to 3,000 BOPD (≈ 318 → 477 m³/d). Which risk must be watched?",
+   "choices": [
+    "A rise in WHP, which always improves flow stability",
+    "An overload of the control room's electrical supply",
+    "A drop in the production water cut, which reduces the useful flow",
+    "Sand production or water or gas coning depending on the well's envelope"
+   ],
+   "explain": "Area ∝ d²: (40/32)² = 1.56, i.e. +56% flow area, and +1,000 BOPD (≈ 159 m³/d). A high rate can destabilize the reservoir around the well (coning) or bring in sand: optimization stays within the limits set by engineering.",
+   "imgAlt": "Wellhead with valves and production choke"
+  },
+  "sup-prod-045": {
+   "q": "You raise gas lift injection from 1 to 2 MMscfd (28,317 → 56,634 Sm³/d). What can happen beyond the optimum?",
+   "choices": [
+    "Oil production always increases, in proportion to the gas injected",
+    "Oil production can decrease, while the gas costs compression",
+    "Reservoir pressure rises with the amount of gas injected",
+    "Water disappears from production as soon as the gas rate increases"
+   ],
+   "explain": "The gas lift performance curve has an optimum: beyond it, friction and slugs reduce oil, for example from 1,500 to 1,350 BOPD (239 → 215 m³/d), i.e. 150 BOPD (24 m³/d) lost, while the additional gas (1 MMscfd) costs compression.",
+   "imgAlt": "Gas lift valve in a production string"
+  },
+  "sup-prod-046": {
+   "q": "Fiscal metering (LACT) shows 10,000 BOPD. The latest well tests give P-1: 4,200, P-2: 3,600, P-3: 2,700 BOPD (total 10,500 BOPD). What is the oil allocated to P-2?",
+   "choices": [
+    "3,600 BOPD (≈ 572 m³/d): the raw well test value, without reconciliation",
+    "3,333 BOPD (≈ 530 m³/d): an equal split between the three wells",
+    "3,780 BOPD (≈ 601 m³/d): the test value × the inverted factor",
+    "3,429 BOPD (≈ 545 m³/d): the test value × the allocation factor"
+   ],
+   "explain": "Allocation factor = 10,000 ÷ 10,500 = 0.9524. P-2 = 3,600 × 0.9524 = 3,429 BOPD = 3,429 × 0.159 = 545 m³/d. Check: 4,000 + 3,429 + 2,571 = 10,000 BOPD (rounded)."
+  },
+  "sup-prod-047": {
+   "q": "06:00 shift handover: production 11,800 BOPD (≈ 1,876 m³/d). What must a complete shift handover contain?",
+   "choices": [
+    "State of the equipment, work in progress (permits), inhibitions and instructions",
+    "Only the production status and the volumes shipped during the shift",
+    "Only staff remarks and leave requests",
+    "Only the general instructions passed on by head office and management"
+   ],
+   "explain": "The handover covers equipment status, permits, inhibitions and instructions: everything that can create a risk if ignored. The 11,800 BOPD (1,876 m³/d) is just one figure among others.",
+   "imgAlt": "Control room of a production facility"
+  },
+  "sup-prod-048": {
+   "q": "The outgoing supervisor says \"nothing to report\" and is about to leave. In the log, you see an inhibited high-level alarm on the FWKO and an active hot work permit. The field is producing 9,500 BOPD (≈ 1,511 m³/d). What do you do?",
+   "choices": [
+    "Accept the \"nothing to report\": he knows his shift and his unit, as before",
+    "Keep him on site and check the inhibition and the permit in the field",
+    "Check later in the night, only if an event occurs on the unit",
+    "Cancel the hot work permit and the inhibition without telling him"
+   ],
+   "explain": "A \"nothing to report\" contradicted by the log is worthless. The handover is a barrier: see it through, check in the field (hot work next to an FWKO whose level alarm is inhibited, with 9,500 BOPD = 1,511 m³/d in production) and answer for the risk."
+  },
+  "sup-prod-049": {
+   "q": "At handover, why back up the verbal exchange with a written record (DPR, shift logbook) and a joint walk-round?",
+   "choices": [
+    "It lengthens the handover to demonstrate greater rigour",
+    "It relieves the outgoing team of its responsibility after departure",
+    "Verbal alone loses information; the walk-round confirms the real state",
+    "The control system does not retain shift information"
+   ],
+   "explain": "What is spoken is forgotten, what is written can be reread, the walk-round confirms: for example, a well shut in at 1,800 BOPD (286 m³/d) forgotten in the verbal handover stays shut in all night. The three together reduce information loss at shift change."
+  },
+  "sup-prod-050": {
+   "q": "The field water cut goes from 40% to 70% on 10,000 BLPD (≈ 1,590 m³/d): oil falls from 6,000 to 3,000 BOPD (954 → 477 m³/d) and water rises from 4,000 to 7,000 BWPD (636 → 1,113 m³/d). Which consequence is the most direct for the facility?",
+   "choices": [
+    "A drop in the energy needs of the separation facility",
+    "An increased load on water treatment and separation",
+    "A reduction in the number of wells needed to meet the target",
+    "A rise in WHP and in the oil rate of the wells concerned"
+   ],
+   "explain": "More water produced (4,000 → 7,000 BWPD, i.e. +3,000 BWPD ≈ +477 m³/d) means more volume to separate, treat and dispose of or reinject: the bottleneck moves to water treatment while oil falls."
+  }
+ }
+}

@@ -1,0 +1,595 @@
+{
+ "themes": {
+  "Cycle de vie et réserves (PRMS)": "Field Life Cycle and Reserves (PRMS)",
+  "Déclin, bilan matière et récupération": "Decline, Material Balance and Recovery",
+  "Économie de projet": "Project Economics",
+  "Développement et contrats": "Development and Contracts",
+  "Incertitude et décision": "Uncertainty and Decision-Making"
+ },
+ "modules": {
+  "m1": {
+   "title": "Field life cycle and reserves (PRMS)",
+   "body": "The life of an oil field runs through five phases: **exploration** (seismic, exploration wells to test a trap), **appraisal** (wells and tests to delineate the discovery and measure contacts, thicknesses and properties), **development** (concept selection, drilling of production wells, construction of facilities), **production** (ramp-up, plateau, decline) and **abandonment** (plugging of wells, decommissioning, site restoration). Decisions are made at successive \"gates\": each one reduces uncertainty, but commits more money.\n\nThe volume of oil in place is calculated with the volumetric method: STOIIP = 7,758 × A × h × φ × (1 − Sw) / Bo, where A is in acres, h in feet, φ is porosity, Sw is water saturation and Bo is the formation volume factor (the constant 7,758 converts acre-feet into barrels). The recoverable volume is obtained by multiplying by the recovery factor.\n\n**Reserves** are not the volume in place. In the PRMS system (SPE, WPC, AAPG, SPEE), a distinction is made between prospective resources (undiscovered), contingent resources (discovered, but the project is not yet commercially viable or committed) and **reserves**: quantities that are commercially recoverable, from known accumulations, by a defined development project, as of a given date and under defined conditions.\n\nReserves are classified according to the confidence placed in the estimate:\n- **1P** (proved): at least a 90% probability that the quantities recovered will equal or exceed the estimate (P90);\n- **2P** (proved + probable): best estimate, 50% probability (P50);\n- **3P** (proved + probable + possible): at least a 10% probability (P10).\n\nReserves depend on economics: if the price falls or costs rise, the **economic limit** (the point at which annual net cash flow becomes zero) is reached sooner, and volumes may be reclassified as contingent resources. They also depend on commitment: without internal approval, a sales contract or export infrastructure, the project remains contingent.\n\nThe petroleum engineer therefore always distinguishes between volume in place, recoverable volume, reserves and cumulative production, and states the uncertainty associated with each number.",
+   "keyPoints": [
+    "Five phases: exploration, appraisal, development, production, abandonment.",
+    "STOIIP = 7,758 × A(acres) × h(ft) × φ × (1 − Sw) / Bo.",
+    "PRMS reserves: defined and commercially viable project; 1P = P90, 2P = P50, 3P = P10.",
+    "A project that is not economic or not committed falls under contingent resources."
+   ],
+   "imgAlt": "Seismic section with horizons and faults delineating a trap"
+  },
+  "m2": {
+   "title": "Material balance and decline curves",
+   "body": "The **material balance** applies conservation of mass to the reservoir treated as a single tank (the \"tank\" model, with no spatial dimension): the volume of produced fluids, measured at reservoir conditions, equals the expansion of the system. For a volumetric gas reservoir with no active aquifer, the relationship is linear: p/Z = (pi/Zi) × (1 − Gp/G). Plotting p/Z against cumulative production Gp, extrapolation to p/Z = 0 gives the gas in place G; a curve that bends above the straight line signals water influx.\n\nFor oil, the Havlena-Odeh equation is written F = N × (Eo + m·Eg + Efw) + We. F is the underground withdrawal, N the initial oil in place, Eo the expansion of the oil and its dissolved gas, m the ratio of gas cap to oil, Eg the expansion of the gas cap, Efw that of the connate water and the rock, and We the aquifer influx. The method requires a reliable pressure and production history; it does not replace simulation, but provides an independent check of volumes.\n\n**Decline curves** (Arps) extrapolate the rate once the production regime is established:\n- exponential (b = 0): q = qi × exp(−D·t), with a constant decline rate D; the cumulative production down to the limiting rate is Np = (qi − qlim) / D;\n- hyperbolic (0 < b < 1): the decline rate decreases over time;\n- harmonic (b = 1): the limiting case of the hyperbolic.\n\nThese models assume stable conditions (bottomhole pressure, number of wells, surface constraints). A new choke, the installation of an ESP, an infill well or a prolonged shut-in breaks the assumption and distorts the extrapolation. The economic limiting rate, set by operating costs, determines field life and therefore the EUR (estimated ultimate recovery = current cumulative production + remaining reserves).\n\nIn practice, volumetrics (static), material balance (overall dynamic) and decline curves (well or field) are combined. If the results diverge, the gap reveals a wrong assumption: poorly estimated volume in place, an overlooked aquifer, compartmentalization or partial connectivity.",
+   "keyPoints": [
+    "Volumetric gas: p/Z is linear in Gp, extrapolation to p/Z = 0 gives G.",
+    "Havlena-Odeh: F = N(Eo + m·Eg + Efw) + We.",
+    "Arps: b = 0 exponential, 0 < b < 1 hyperbolic, b = 1 harmonic.",
+    "Exponential: Np = (qi − qlim)/D; decline assumes stable operating conditions."
+   ],
+   "imgAlt": "IPR curve showing the relationship between bottomhole pressure and flow rate"
+  },
+  "m3": {
+   "title": "Primary, secondary and enhanced oil recovery (EOR)",
+   "body": "The **recovery factor** breaks down into three efficiencies: RF = ED × EA × EV, where ED is the microscopic displacement efficiency (related to residual oil saturation), EA the areal sweep efficiency and EV the vertical sweep efficiency. Excellent sweep does not erase a high residual saturation, and vice versa.\n\n**Primary recovery**: the reservoir produces using its natural energy. The mechanisms are the expansion of oil, connate water and rock above the bubble point pressure, solution gas that is released below it, the gas cap, an active aquifer, gravity drainage and sometimes compaction. Solution gas drive is the least efficient (on the order of 5 to 30% of the oil in place), while a strong aquifer is the most efficient.\n\n**Secondary recovery**: water (waterflood) or immiscible gas is injected to maintain pressure and displace the oil. The **mobility ratio** M = (krw/μw) / (kro/μo) governs the sweep: M > 1 is unfavorable (fingering, early breakthrough). The voidage replacement ratio and the quality of the injected water (solids, oxygen, bacteria, compatibility) are monitored to avoid plugging of the injectors and corrosion.\n\n**EOR** (enhanced oil recovery): the properties of the fluids or the rock are modified to reduce residual saturation or improve mobility:\n- injection of CO2 or miscible gas;\n- thermal methods (steam, combustion) for heavy oils;\n- chemical methods: polymers (improving the mobility ratio), surfactants, alkali.\n\nEOR requires pilots, screening based on viscosity, permeability, depth and temperature, and above all a solid economic case: cost of the injectant, treatment of produced fluids, corrosion, CO2 recycling. It must be prepared early, because its value declines as the field ages and the infrastructure is decommissioned.\n\nOn a mature field, the choice between waterflooding, infill drilling and EOR is settled by the cost of the incremental barrel and by the value of the option to wait.",
+   "keyPoints": [
+    "RF = ED × EA × EV (displacement, areal sweep, vertical sweep).",
+    "Primary: expansion, solution gas, gas cap, aquifer, gravity; solution gas drive recovers the least.",
+    "Secondary: water or gas injection to maintain pressure; M > 1 is unfavorable.",
+    "EOR: CO2/miscible gas, thermal, polymers, surfactants; screening and a pilot are essential."
+   ],
+   "imgAlt": "Pumping unit on a producing onshore field"
+  },
+  "m4": {
+   "title": "Project economics and petroleum contracts",
+   "body": "Economic evaluation is based on annual **cash flows**: revenues (production × price), less royalties, OPEX, CAPEX and taxes. Timing matters: a future dollar is worth less than a dollar today. The **NPV** (net present value) is the sum of discounted cash flows: NPV = Σ Ft / (1 + r)^t. A positive NPV creates value at the chosen discount rate. The **IRR** is the rate that sets the NPV to zero; it is compared with the required return. The **payback period** is the point at which cumulative cash flow returns to zero; it ignores everything that follows and does not measure value.\n\nWith a limited budget, projects are ranked by profitability index (NPV / CAPEX). With no capital constraint, for mutually exclusive projects, the highest NPV is chosen, not the highest IRR.\n\nThe **unit technical cost** is (CAPEX + OPEX over the life of the project) / reserves; the **breakeven price** is the price at which the NPV is zero. Sunk costs are excluded from decisions: only the incremental matters. Accounting depreciation is not a cash outflow, but it reduces taxable profit: tax falls, and net cash flow increases. Abandonment provisions (ABEX) are part of the economics; omitting them overstates the value of mature fields.\n\nAs for **petroleum contracts**, there are two main families:\n- the **concession** (or license): the holder owns the oil produced and pays a royalty, calculated on production or gross revenues with no deduction of costs, as well as taxes;\n- the **production sharing contract** (PSC): the State remains the owner; a share of production, often capped as a percentage, reimburses the contractor's costs (**cost oil**), and the balance (**profit oil**) is shared between the State and the contractor according to a split, with possible taxes.\n\nThe precise terms vary by country and by period; the engineer must master the mechanism and leave the drafting to lawyers and commercial staff. A joint operating agreement (JOA) governs relations between partners and designates the operator; a unitization agreement allocates interests when a reservoir straddles several licenses.",
+   "keyPoints": [
+    "NPV = Σ Ft/(1+r)^t; the IRR sets the NPV to zero; payback does not measure value.",
+    "Mutually exclusive projects without capital constraint: maximum NPV; limited capital: NPV/CAPEX.",
+    "Sunk costs are ignored; ABEX must be included.",
+    "Concession: royalty + tax; PSC: cost oil, then profit oil sharing."
+   ],
+   "imgAlt": "Bar chart of annual cash flows"
+  },
+  "m5": {
+   "title": "Offshore and onshore development, uncertainty",
+   "body": "The development of a field results from a trade-off between volumes, production profile, costs and risks. Onshore, wells are inexpensive, numerous and quick to drill, logistics are simple and facilities are modular: value comes from well density and continuous optimization. Offshore, each well costs much more and ties up an expensive drilling unit: fewer, more productive wells are drilled, and the reliability of the facilities is crucial because any intervention is heavy.\n\nThe classic offshore concepts are the fixed jacket platform (shallow to medium water depth), the floating platform (TLP, spar), the **FPSO** (floating production, storage and offloading unit) when there is no export pipeline and the field is remote, and the **subsea tie-back** to an existing facility for small nearby discoveries, at the price of flow assurance issues (hydrates, waxes, long flowlines). The choice depends on water depth, distance from shore, volumes, metocean conditions, the supply chain and the schedule. The critical path runs from engineering to construction, then to installation and hook-up; drilling proceeds in parallel.\n\n**Uncertainty** is handled with ranges rather than single values: deterministic scenarios (low, mid, high) or Monte Carlo simulation, which draws the parameters (area, thickness, porosity, saturation, recovery factor) from distributions. The product of independent variables tends toward a lognormal distribution; ignoring correlations artificially reduces the spread. Overconfidence (P90-P10 ranges that are too narrow) is the most widespread bias.\n\nThe **expected monetary value** (EMV) weights outcomes by their probabilities. The **value of information** compares the decision with and without the additional information (appraisal well, production test): information is only valuable if it can change the decision. The geological probability of success is the product of the probabilities (source rock, reservoir, trap, seal); it is distinguished from commercial success.\n\nThe final decision rests on the NPV, the NPV/CAPEX, robustness to the low case, maximum financial exposure and consistency with the portfolio.",
+   "keyPoints": [
+    "Offshore: few, highly productive wells; onshore: many inexpensive wells.",
+    "FPSO for a remote field without export; tie-back for a small nearby discovery (flow assurance).",
+    "Monte Carlo: the product of variables gives a lognormal distribution; ignored correlations underestimate the spread.",
+    "EMV and value of information: information is worth paying for only if it can change the decision."
+   ],
+   "imgAlt": "Floating production, storage and offloading unit (FPSO) at sea"
+  }
+ },
+ "questions": {
+  "ing-petrole-001": {
+   "q": "What is the correct sequence of the main phases in the life of an oil field?",
+   "imgAlt": "Photograph of an offshore oil platform",
+   "choices": [
+    "Development, exploration, appraisal, production, then abandonment",
+    "Exploration, development, appraisal, abandonment, then production",
+    "Exploration, appraisal, development, production, abandonment",
+    "Appraisal, exploration, production, development, final abandonment"
+   ],
+   "explain": "You explore to find, appraise to delineate the discovery, develop, produce, and then abandon the wells and decommission the facilities."
+  },
+  "ing-petrole-002": {
+   "q": "On a seismic section, what is the main thing you are trying to identify in the exploration phase?",
+   "imgAlt": "Depth seismic section with reflecting horizons and a fault bounding a dome-shaped structure",
+   "choices": [
+    "Structural traps (horizons, faults, closures) that may contain hydrocarbons",
+    "The exact oil and water content of each layer, with its precise saturation",
+    "The initial flow rate each future well drilled on the structure will deliver, and its decline",
+    "The corrosivity of the reservoir fluids and the risk of scale deposits in wells"
+   ],
+   "explain": "Seismic images the geometry of the subsurface and makes it possible to spot traps. Fluid content, flow rate and corrosivity can only be read with wells, logs and tests."
+  },
+  "ing-petrole-003": {
+   "q": "What is the main objective of an appraisal well drilled after a discovery?",
+   "imgAlt": "Diagram of a drilling rig with derrick, drawworks, rotary table and drill string",
+   "choices": [
+    "To put the field on production as soon as possible to generate quick revenue",
+    "To replace a failed production well with a well drilled in its immediate vicinity",
+    "To inject water to maintain pressure and displace the oil toward the producers",
+    "To delineate the reservoir and measure its properties (contacts, thicknesses, permeability)"
+   ],
+   "explain": "Appraisal reduces uncertainty on volumes and productivity before the heavy investment of development."
+  },
+  "ing-petrole-004": {
+   "q": "In the PRMS system, what does \"1P reserves\" mean?",
+   "choices": [
+    "Probable reserves: quantities equal to the mean value of all the estimates",
+    "Proved reserves: at least a 90% probability of recovering the estimate (P90)",
+    "Possible reserves: quantities with a 10% probability of being exceeded (P10)",
+    "Reserves already produced since the start of operations, cumulative to the report date"
+   ],
+   "explain": "1P corresponds to the conservative estimate, P90. P50 is the best estimate (2P) and P10 the high estimate (3P)."
+  },
+  "ing-petrole-005": {
+   "q": "In the PRMS classification, what distinguishes a reserve from a contingent resource?",
+   "choices": [
+    "The reserve has been discovered by drilling, the contingent resource has not",
+    "The reserve belongs to a development project that is defined, commercial and committed under the PRMS criteria",
+    "The reserve is always oil, whereas the contingent resource is gas",
+    "The reserve is measured in stock-tank barrels, the contingent resource in reservoir barrels"
+   ],
+   "explain": "Both concern discovered accumulations; what makes a reserve is the existence of a defined, economic and committed project under the PRMS criteria."
+  },
+  "ing-petrole-006": {
+   "q": "For a field, the simulations give: P90 = 40 MMstb, P50 = 65 MMstb, P10 = 110 MMstb (recoverable volumes). Which value should be used for the 2P reserves?",
+   "choices": [
+    "40 MMstb",
+    "110 MMstb",
+    "71.7 MMstb (arithmetic mean of 40, 65 and 110)",
+    "65 MMstb"
+   ],
+   "explain": "In a probabilistic approach, 2P corresponds to the P50 best estimate. The arithmetic mean of the three values has no statistical meaning here."
+  },
+  "ing-petrole-007": {
+   "q": "Practical case: volume of oil in place in a reservoir.\nArea A = 1,000 acres; net pay thickness h = 50 ft; porosity φ = 0.20; water saturation Sw = 0.30; Bo = 1.25 rb/STB.\nSTOIIP = 7,758 × A × h × φ × (1 − Sw) / Bo.\nWhat is the STOIIP?",
+   "imgAlt": "Well log with a reservoir interval of 50 feet of net pay thickness",
+   "choices": [
+    "About 43.4 million STB, using (1 − Sw) and dividing by Bo",
+    "About 54.3 million STB, without dividing by the Bo factor",
+    "About 18.6 million STB, using Sw instead of (1 − Sw)",
+    "About 67.9 million STB, by multiplying by Bo"
+   ],
+   "explain": "7,758 × 1,000 × 50 × 0.20 × 0.70 = 54.3 million rb; divided by Bo = 1.25, this gives 43.4 million STB. 54.3 forgets Bo; 67.9 multiplies by Bo instead of dividing; 18.6 uses Sw instead of (1 − Sw)."
+  },
+  "ing-petrole-008": {
+   "q": "On a well log, a porous interval shows low gamma ray, high neutron-density porosity and a resistivity far higher than that of the neighboring aquifer (about 1 ohm.m). Which interpretation is the most likely?",
+   "imgAlt": "Well log with gamma ray, resistivity and porosity tracks over a reservoir interval",
+   "choices": [
+    "A low-permeability caprock shale with a high shale content",
+    "A high-salinity, low-resistivity aquifer reservoir",
+    "A reservoir (clean sandstone or carbonate) saturated with hydrocarbons",
+    "An interval cemented behind the casing, with no mobile fluid"
+   ],
+   "explain": "Low gamma = clean rock, high porosity = reservoir, resistivity clearly higher than that of water = hydrocarbons (oil and gas are resistive). A shale would have a high gamma."
+  },
+  "ing-petrole-009": {
+   "q": "An operator adds up the P90s of five independent fields to announce the portfolio's 1P reserves. What can be said?",
+   "choices": [
+    "It is more optimistic than the portfolio P90, because the fields add up",
+    "It is equal to the portfolio P90, regardless of whether the fields are independent",
+    "It is equal to the portfolio P50, by symmetry of the distributions",
+    "The sum of the P90s is more conservative (lower) than the P90 of the sum"
+   ],
+   "explain": "For independent variables, the spread of the sum is smaller than the sum of the spreads: the P90 of the total exceeds the sum of the P90s. Arithmetic summation is the PRMS convention for reserves, and it remains conservative."
+  },
+  "ing-petrole-010": {
+   "q": "A discovered field has a development project whose NPV, at the selected crude price, is negative (−$15 M). No investment decision has been taken. How should its volumes be classified?",
+   "choices": [
+    "Proved reserves, since the reservoir is discovered and delineated by a well",
+    "Probable reserves, because the project is not yet committed by a decision",
+    "Contingent resources: the project is not commercial, so there are no reserves",
+    "Prospective resources, because the field is not yet in production"
+   ],
+   "explain": "Without a commercially viable and committed project, the volumes are not reserves. Being discovered, they are contingent; prospective resources concern accumulations that have not yet been discovered."
+  },
+  "ing-petrole-011": {
+   "q": "Practical case: fluid contacts.\nWell A: oil-phase pressure = 4,095 psi at 7,500 ft TVDSS, oil gradient 0.35 psi/ft.\nWell B (aquifer zone): water pressure = 4,335 psi at 8,100 ft TVDSS, water gradient 0.45 psi/ft.\nWhere is the free oil-water contact (intersection of the two pressure lines)?",
+   "imgAlt": "Pressure versus depth chart with an oil line at 0.35 psi/ft and a water line at 0.45 psi/ft that intersect at the contact",
+   "choices": [
+    "7,650 ft TVDSS, midway between the two wells",
+    "7,800 ft TVDSS, at the intersection of the two pressure lines",
+    "7,950 ft TVDSS, at the average depth of the two measurements",
+    "8,100 ft TVDSS, at the depth of the aquifer measurement"
+   ],
+   "explain": "Oil: P = 4,095 + 0.35 (z − 7,500); water: P = 4,335 + 0.45 (z − 8,100). Setting them equal gives z = 7,800 ft, pressure 4,200 psi. The other values do not make the two pressures equal."
+  },
+  "ing-petrole-012": {
+   "q": "Which of these mechanisms is NOT a natural drive mechanism (primary recovery)?",
+   "imgAlt": "Photograph of a pumping unit on an onshore field",
+   "choices": [
+    "Water injection from the surface through injector wells",
+    "Expansion of solution gas when the pressure falls below the bubble point",
+    "The active aquifer advancing as oil is withdrawn",
+    "The gas cap expanding as production proceeds"
+   ],
+   "explain": "Water injection is a secondary recovery intervention. The other three are natural energy sources of the reservoir."
+  },
+  "ing-petrole-013": {
+   "q": "What is secondary recovery by water injection mainly used for?",
+   "imgAlt": "Onshore wellhead on a field in operation",
+   "choices": [
+    "To maintain reservoir pressure and displace the oil toward the producers",
+    "To increase the oil's viscosity to improve its flow toward the wells",
+    "To reduce the connate water saturation of the reservoir rock near the injectors",
+    "To replace gas lift in production wells with a high water cut"
+   ],
+   "explain": "Water injection compensates for the voidage created by production and pushes the oil toward the wells. It does not change the oil's viscosity."
+  },
+  "ing-petrole-014": {
+   "q": "Which of these methods is an EOR (enhanced oil recovery) method?",
+   "choices": [
+    "Hydraulic fracturing of a production well",
+    "CO2 injection under miscible conditions",
+    "Replacement of an ESP pump",
+    "Reducing the production choke"
+   ],
+   "explain": "EOR modifies the properties of the fluids or the rock (miscibility, viscosity, interfacial tension). Fracturing, ESP and choke are well actions."
+  },
+  "ing-petrole-015": {
+   "q": "Among these drive mechanisms, which one generally gives the lowest ultimate recovery factor?",
+   "choices": [
+    "A strong aquifer",
+    "Gravity drainage in a steeply dipping reservoir",
+    "A well-swept waterflood",
+    "Solution gas drive"
+   ],
+   "explain": "With solution gas drive, pressure drops quickly and the liberated gas escapes without displacing the oil: low recovery factors, on the order of 5 to 30%."
+  },
+  "ing-petrole-016": {
+   "q": "Practical case: reserves from a decline curve.\nA well follows an exponential decline. Current rate qi = 1,000 bbl/d; economic limiting rate qlim = 100 bbl/d; nominal decline rate D = 0.30 yr⁻¹.\nWhat is the remaining cumulative production down to the limiting rate (Np = (qi − qlim)/D, 365 d/yr)?",
+   "choices": [
+    "About 0.33 million barrels",
+    "About 3.00 million barrels",
+    "About 1.10 million barrels",
+    "About 1.22 million barrels"
+   ],
+   "explain": "(1,000 − 100) bbl/d / 0.30 yr⁻¹ = 3,000 bbl/d·yr; multiplied by 365, this gives 1.095 MMbbl. 3.00 forgets the days-to-years conversion; 1.22 uses qi/D instead of (qi − qlim)/D."
+  },
+  "ing-petrole-017": {
+   "q": "Practical case: well life.\nExponential decline: qi = 800 bbl/d, qlim = 50 bbl/d, D = 0.25 yr⁻¹.\nHow long does it take for the rate to reach qlim (t = ln(qi/qlim)/D)?",
+   "choices": [
+    "About 3 years, i.e. ln(2) / 0.25, the half-life of the rate",
+    "About 6 years, i.e. ln(4) / 0.25, a rate divided by 4",
+    "About 11 years, i.e. ln(16) / 0.25 since qi / qlim = 16",
+    "About 64 years, i.e. 16 / 0.25 without using the logarithm"
+   ],
+   "explain": "ln(800/50) = ln 16 = 2.77; divided by 0.25 yr⁻¹, this gives 11.1 years. 64 is the ratio 16 divided by 0.25 without a logarithm."
+  },
+  "ing-petrole-018": {
+   "q": "In Arps' law, what does the decline exponent b = 1 represent?",
+   "choices": [
+    "An exponential decline, where the decline rate remains constant over time",
+    "A linear decline with time, until the well is depleted",
+    "No decline, i.e. a production plateau maintained until abandonment",
+    "A harmonic decline (b = 1), where the decline rate decreases along with the flow rate"
+   ],
+   "explain": "b = 0 gives exponential, 0 < b < 1 hyperbolic, and b = 1 harmonic."
+  },
+  "ing-petrole-019": {
+   "q": "Practical case: material balance of a volumetric gas reservoir.\nInitial p/Z = 4,000 psi. After cumulative production Gp = 10 Bscf, p/Z = 3,000 psi. No water influx.\nWhat is the gas in place G?",
+   "choices": [
+    "40 Bscf (p/Z extrapolated to zero: 4,000 / 100 per Bscf)",
+    "30 Bscf (final p/Z of 3,000 psi divided by 100 per Bscf)",
+    "50 Bscf (10 Bscf produced added to the 40 Bscf in place)",
+    "33 Bscf (10 Bscf divided by a 30% pressure drop)"
+   ],
+   "explain": "p/Z = 4,000 × (1 − Gp/G). With 3,000 psi: 0.75 = 1 − 10/G, hence G = 40 Bscf. The p/Z versus Gp line crosses the p/Z = 0 axis at Gp = 40 Bscf."
+  },
+  "ing-petrole-020": {
+   "q": "An undersaturated oil reservoir, with no aquifer or gas cap, produces above its bubble point pressure. What is the main source of production energy?",
+   "choices": [
+    "Free gas from the gas cap, which expands as withdrawal proceeds",
+    "Expansion of the oil, connate water and rock, under a large pressure drop",
+    "Influx from a bottom aquifer that holds pressure at its initial level",
+    "Gravity drainage of the oil toward the bottom of the structure, with no pressure loss"
+   ],
+   "explain": "With no external support and no free gas, only the low compressibility of the fluids and the rock provides energy; pressure drops quickly with production."
+  },
+  "ing-petrole-021": {
+   "q": "Practical case: breakdown of the recovery factor.\nFor a waterflood: displacement efficiency ED = 0.60; areal sweep efficiency EA = 0.70; vertical sweep efficiency EV = 0.80.\nWhat recovery factor should be expected (RF = ED × EA × EV)?",
+   "choices": [
+    "About 60%, i.e. displacement efficiency alone",
+    "About 34%, i.e. the product 0.60 × 0.70 × 0.80 = 0.336",
+    "About 21%, i.e. 0.60 × 0.70 × 0.50 vertical sweep",
+    "About 70%, i.e. areal sweep alone"
+   ],
+   "explain": "0.60 × 0.70 × 0.80 = 0.336. You cannot take the best single factor (60%): the three efficiencies multiply."
+  },
+  "ing-petrole-022": {
+   "q": "What does the NPV (net present value) of a project measure?",
+   "choices": [
+    "The sum of discounted net cash flows, including initial investments and OPEX",
+    "The total of undiscounted net cash flows, including investments",
+    "The time needed to pay back the CAPEX from annual net cash flows",
+    "The discount rate at which the project's net present value becomes zero"
+   ],
+   "explain": "The NPV adds up discounted cash flows, counting CAPEX and OPEX. The rate that sets the NPV to zero is the IRR; the time to pay back is the payback."
+  },
+  "ing-petrole-023": {
+   "q": "The IRR (internal rate of return) of a project is:",
+   "choices": [
+    "The interest rate on the project's debt",
+    "The ratio between the NPV and the CAPEX",
+    "The discount rate at which the NPV is zero",
+    "The average annual return over the first five years"
+   ],
+   "explain": "The IRR is compared with the required rate of return; the NPV/CAPEX ratio is the profitability index."
+  },
+  "ing-petrole-024": {
+   "q": "Practical case: NPV calculation.\nA project requires $100 M at year 0, then generates a net cash flow of $60 M at the end of year 1 and $60 M at the end of year 2.\nDiscount rate: 10%.\nWhat is the NPV?",
+   "choices": [
+    "About +$20.0 M",
+    "About −$4.1 M",
+    "About +$9.5 M",
+    "About +$4.1 M"
+   ],
+   "explain": "60/1.10 + 60/1.21 = 54.5 + 49.6 = $104.1 M; less $100 M of CAPEX, the NPV is +$4.1 M. $20 M is the undiscounted sum (120 − 100)."
+  },
+  "ing-petrole-025": {
+   "q": "Practical case: payback period.\nCAPEX of $120 M at year 0. Annual net cash flows: year 1 = $30 M, year 2 = $40 M, year 3 = $50 M, year 4 = $50 M (bar chart).\nWhat is the undiscounted payback period?",
+   "imgAlt": "Bar chart: $120 M investment at year 0 then cash flows of 30, 40, 50 and 50 $M in years 1 to 4",
+   "choices": [
+    "2 years",
+    "4 years",
+    "2.4 years",
+    "3 years"
+   ],
+   "explain": "Cumulative cash flows: 30, 70, 120 $M: the CAPEX is paid back exactly at the end of year 3. Payback says nothing about the value created afterward."
+  },
+  "ing-petrole-026": {
+   "q": "Practical case: unit technical cost.\nCAPEX = $450 M; cumulative OPEX over the field life = $750 M; 2P reserves = 60 MMbbl.\nWhat is the unit technical cost (UTC), excluding taxes and without discounting?",
+   "choices": [
+    "$20/bbl",
+    "$7.5/bbl",
+    "$12.5/bbl",
+    "$28/bbl"
+   ],
+   "explain": "UTC = (450 + 750) / 60 = $20/bbl. 7.5 is the CAPEX alone per barrel; 12.5 the OPEX alone."
+  },
+  "ing-petrole-027": {
+   "q": "Practical case: breakeven price with royalty.\nThe unit technical cost is $20/bbl. A 10% royalty applies to gross production (sales price × volumes), with no income tax and no discounting.\nWhat minimum sales price covers the cost?",
+   "choices": [
+    "$22.0/bbl, i.e. $20/bbl simply marked up by 10% for royalty",
+    "About $22.2/bbl, i.e. 20 / (1 − 0.10) after royalty",
+    "$18.0/bbl, i.e. $20/bbl reduced by the 10% royalty",
+    "$30.0/bbl, i.e. $20/bbl marked up by a 50% margin"
+   ],
+   "explain": "The contractor keeps 90% of the price: 0.90 × P = 20, so P = $22.2/bbl. 22.0 adds 10% to the cost instead of dividing by 0.90."
+  },
+  "ing-petrole-028": {
+   "q": "All else being equal, what happens to the NPV of a project with an initial CAPEX followed by positive cash flows when the discount rate increases?",
+   "choices": [
+    "It increases",
+    "It remains unchanged",
+    "It decreases",
+    "It always becomes negative"
+   ],
+   "explain": "A higher rate reduces the present value of future cash flows. The NPV decreases; it only becomes negative if the rate exceeds the IRR."
+  },
+  "ing-petrole-029": {
+   "q": "A field has already cost $800 M of development. $50 M of infill drilling is being studied. Which data should be used for the decision?",
+   "choices": [
+    "The incremental future cash flows linked to the infill drilling alone",
+    "The total cost of the field, including the $800 M already spent, to be prudent",
+    "The $800 M already spent, to be recovered through the new wells",
+    "Future revenues without the costs, since the facilities already exist"
+   ],
+   "explain": "Sunk costs are ignored: the decision compares future costs and benefits that depend on the choice."
+  },
+  "ing-petrole-030": {
+   "q": "Practical case: two mutually exclusive projects, no capital constraint.\nProject A: CAPEX $100 M, NPV $50 M, IRR 25%.\nProject B: CAPEX $300 M, NPV $80 M, IRR 18%.\nThe reference discount rate is 10%. Which should be chosen?",
+   "choices": [
+    "Project A, because its 25% IRR is the higher of the two projects",
+    "Project A, because it requires less capital for a high return",
+    "Project B, because its NPV is the highest and capital is not limited",
+    "Neither, because B's IRR (18%) is lower than A's (25%)"
+   ],
+   "explain": "Without a capital constraint, NPV is maximized, because it measures the value created. The IRR is a rate, not an amount; the NPV/CAPEX index would only take precedence if capital were rationed."
+  },
+  "ing-petrole-031": {
+   "q": "In the after-tax cash flow calculation of an oil project, tax depreciation (DD&A):",
+   "choices": [
+    "Is a real cash outflow that must be deducted from cash flows",
+    "Has no effect on after-tax cash flows, since it is a purely accounting entry",
+    "Directly increases cash flow because it is added to project revenues",
+    "Is not a cash outflow, but it reduces taxable profit and therefore tax"
+   ],
+   "explain": "Depreciation is an accounting charge with no cash disbursement: by reducing the tax base, it lowers the tax paid and therefore improves net cash flow."
+  },
+  "ing-petrole-032": {
+   "q": "What does the acronym FPSO stand for?",
+   "imgAlt": "Photograph of an FPSO, an offshore production and storage vessel",
+   "choices": [
+    "A fixed production platform set on a jacket in shallow water",
+    "A floating production, storage and offloading unit for crude oil",
+    "A pipelay vessel for tying in subsea wells",
+    "A directional drilling system used in very deep water and at high pressure"
+   ],
+   "explain": "The FPSO produces, stores the oil in its tanks and transfers it to shuttle tankers. It avoids a long export pipeline."
+  },
+  "ing-petrole-033": {
+   "q": "For a field far from shore, in deep water and with no export pipeline, what decisive advantage does an FPSO have over a fixed platform?",
+   "imgAlt": "Offshore oil platform",
+   "choices": [
+    "It removes the need to drill subsea wells to produce the field",
+    "It eliminates metocean risks at the production site",
+    "It includes storage and can be redeployed to another site once the field is depleted",
+    "It costs less CAPEX than a fixed platform, whatever the size of the field"
+   ],
+   "explain": "Integrated storage and reuse are the strengths of the FPSO. Wells are still needed; risks are managed, not eliminated; CAPEX depends on the case."
+  },
+  "ing-petrole-034": {
+   "q": "A small discovery is located 15 km from an existing offshore facility that has spare processing capacity. Which development option is the most natural?",
+   "choices": [
+    "A subsea tie-back to the existing facility",
+    "A new dedicated FPSO",
+    "A new fixed platform with its own processing facilities",
+    "Abandonment, since no option is economic at this distance"
+   ],
+   "explain": "The tie-back reuses processing, export and services, which greatly reduces CAPEX. Flow assurance (hydrates, waxes) must be checked."
+  },
+  "ing-petrole-035": {
+   "q": "Compared with an onshore development, what is a structural characteristic of offshore development?",
+   "imgAlt": "Onshore wellhead",
+   "choices": [
+    "Cheaper wells because there are no roads or land-based pad to build",
+    "Facilities that are easier to modify after the field comes on stream",
+    "A larger number of wells, because the space available at sea is unlimited",
+    "Much more expensive wells (rig, logistics), hence fewer but more productive wells"
+   ],
+   "explain": "Rig cost, logistics and access constraints make each offshore well a heavy investment; the number of wells and their productivity are therefore optimized."
+  },
+  "ing-petrole-036": {
+   "q": "Practical case: critical path to first oil (Gantt chart).\nA: engineering, 8 months. B: topside construction, 20 months, after A. C: drilling of 6 wells, 14 months, starting at month 6 (independent of B). D: installation and hook-up, 6 months, after B.\nWhat is the theoretical time to first oil, given that C must also be completed?",
+   "imgAlt": "Gantt chart: engineering, construction, drilling in parallel, then installation",
+   "choices": [
+    "28 months (A + B = 8 + 20, without hook-up D)",
+    "34 months (A + B + D = 8 + 20 + 6, C not being critical)",
+    "48 months (A + B + C + D = 8 + 20 + 14 + 6 in series)",
+    "40 months (B + C + D = 20 + 14 + 6 without engineering)"
+   ],
+   "explain": "Critical path A, B, D: 8 + 20 + 6 = 34 months. C finishes at month 20, well before, and therefore has float. 48 would add all the durations in series."
+  },
+  "ing-petrole-037": {
+   "q": "In a production sharing contract (PSC), who owns the hydrocarbons in the subsurface?",
+   "choices": [
+    "The oil contractor, as in a classic concession regime",
+    "The State, with the contractor receiving only its share of production",
+    "The surface landowner, under local land law",
+    "The drilling contractor that drilled the wells on the field"
+   ],
+   "explain": "The PSC leaves ownership of the resources with the State. The contractor recovers its costs (cost oil) and a share of the profit oil."
+  },
+  "ing-petrole-038": {
+   "q": "Practical case: production sharing.\nAnnual production 10 MMbbl, price $70/bbl, i.e. $700 M. No royalty. Costs to be recovered this year: $400 M; cost oil is capped at 50% of production. Profit oil is split 60% State, 40% contractor, with no tax.\nWhat is the contractor's share (cost oil + its share of profit oil)?",
+   "choices": [
+    "$400 M (costs recovered in full, with no profit oil share)",
+    "$420 M (350 cost oil + 70 profit oil at 20%)",
+    "$560 M (80% of the $700 M revenue, contractor's share)",
+    "$490 M (350 capped cost oil + 140 profit oil)"
+   ],
+   "explain": "Cost oil = min(400; 350) = $350 M ($50 M carried forward). Profit oil = 700 − 350 = $350 M; contractor: 40% = $140 M. Total contractor = 350 + 140 = $490 M; State = $210 M."
+  },
+  "ing-petrole-039": {
+   "q": "In a concession regime, the royalty is most often:",
+   "choices": [
+    "A levy on production or gross revenues, with no deduction of costs",
+    "A tax on net profit calculated after deduction of cost depreciation",
+    "A reimbursement to the operator of exploration costs incurred before the discovery",
+    "A State contribution to the operator's capital expenditure on the field"
+   ],
+   "explain": "The royalty is due even if the project is not yet profitable, because it does not depend on costs. Income tax is separate."
+  },
+  "ing-petrole-040": {
+   "q": "A reservoir straddles two licenses held by different companies. Which mechanism is the classic one for developing it coherently?",
+   "choices": [
+    "Competitive drilling on each side of the boundary between the two licenses",
+    "Relinquishment of the less promising license in favor of the other company",
+    "A unitization agreement setting each party's shares and a single operator",
+    "Compulsory merger of the two companies holding the neighboring licenses"
+   ],
+   "explain": "Unitization avoids competitive and wasteful drilling, and allocates interests according to the amount of hydrocarbons in each license."
+  },
+  "ing-petrole-041": {
+   "q": "Practical case: an economic model of a mature offshore field omits the abandonment costs (decommissioning of the wells and the platform), estimated at $200 M at end of life.\nWhat is the consequence?",
+   "imgAlt": "Old offshore oil platform at end of life",
+   "choices": [
+    "It underestimates the NPV because abandonment takes place at the end",
+    "It has no effect since these costs come after the last production",
+    "It overestimates only the annual OPEX",
+    "It overestimates the NPV and the value of the reserves"
+   ],
+   "explain": "Abandonment is a real cash outflow that reduces the value of the field and brings forward the economic limit. Omitting ABEX inflates the NPV, even when discounted."
+  },
+  "ing-petrole-042": {
+   "q": "What is the difference between a deterministic and a probabilistic approach to uncertainty?",
+   "choices": [
+    "The deterministic approach gives a more precise result because it rules out uncertain assumptions",
+    "The probabilistic approach requires no starting assumption about the uncertain parameters",
+    "The deterministic approach uses point cases; the probabilistic approach uses distributions",
+    "The deterministic approach applies only to reserves, the probabilistic only to project economic evaluations"
+   ],
+   "explain": "Both methods depend on their assumptions; Monte Carlo simulation propagates the distributions to obtain a distribution of results."
+  },
+  "ing-petrole-043": {
+   "q": "STOIIP is calculated by multiplying independent parameters (area, thickness, porosity, saturation, 1/Bo). Toward which shape does the distribution of the result tend?",
+   "choices": [
+    "A normal distribution, perfectly symmetric around the most likely STOIIP value",
+    "A lognormal distribution, skewed with a long tail toward high values",
+    "A uniform distribution, where all values have the same probability of occurring",
+    "A distribution with no variance, of the Cauchy type, with extremely heavy tails"
+   ],
+   "explain": "The logarithm of a product is a sum; by the central limit theorem, this sum is close to normal, so the product is lognormal."
+  },
+  "ing-petrole-044": {
+   "q": "Practical case: expected monetary value of an exploration well.\nWell cost: $40 M (spent in all cases). Probability of commercial discovery: 25%. In case of success, development NPV (excluding the well cost): $150 M. In case of failure: no further value.\nWhat is the EMV of the well, and what can be concluded?",
+   "imgAlt": "Seismic section with a structural prospect targeted by an exploration well",
+   "choices": [
+    "EMV = −$2.5 M (0.25 × 150 − 40): marginal well",
+    "EMV = +$37.5 M (0.25 × 150): the well is profitable",
+    "EMV = +$110 M (150 − 40): the well is highly profitable",
+    "EMV = −$40 M (cost alone): certain loss on the well"
+   ],
+   "explain": "EMV = 0.25 × 150 − 40 = −$2.5 M. Forgetting the well cost gives +$37.5 M; the well does not lose $40 M for certain, it has a 25% chance of discovery."
+  },
+  "ing-petrole-045": {
+   "q": "Geological probabilities of a prospect: source rock 0.9; reservoir 0.7; trap 0.8; seal 0.5, assumed independent. What is the geological probability of success?",
+   "choices": [
+    "About 25%, i.e. the product 0.9 × 0.7 × 0.8 × 0.5",
+    "About 73%, i.e. the arithmetic mean of the four factors",
+    "About 50%, i.e. the most limiting factor alone",
+    "About 90%, i.e. the most favorable factor alone"
+   ],
+   "explain": "0.9 × 0.7 × 0.8 × 0.5 = 0.252. All the elements must be present; the mean (0.725) is a common mistake."
+  },
+  "ing-petrole-046": {
+   "q": "The value of information from an additional appraisal well is positive when:",
+   "imgAlt": "Well log of an appraisal well",
+   "choices": [
+    "The well costs less than the total development CAPEX of the field",
+    "The possible results can change the development decision",
+    "The well is drilled with a drilling rig already available on site",
+    "The result is known in advance but must be documented for the partners"
+   ],
+   "explain": "Information is only valuable if it can change the decision (abandon a losing project, adjust the concept). If the decision stays the same whatever the result, the value is zero."
+  },
+  "ing-petrole-047": {
+   "q": "Which subsurface uncertainty affects the production profile most directly, more than the volume in place?",
+   "choices": [
+    "The average thickness of the shale seal above the reservoir",
+    "The exact delivery date of the platform to the field site",
+    "The crude price used for the economic evaluation of the development",
+    "Connectivity between compartments and fault transmissibility"
+   ],
+   "explain": "Volume in place and profile are two different things: connectivity and dynamic properties govern the drainage rate and the sweep."
+  },
+  "ing-petrole-048": {
+   "q": "The P90-P10 ranges announced by a team are systematically narrower than the spreads observed after drilling. What bias does this reflect?",
+   "choices": [
+    "Excess caution in estimating the reservoir parameters",
+    "A purely computational bias in the simulation software",
+    "Overconfidence: the team underestimates the real uncertainty",
+    "A correct application of the probabilistic method by the study team"
+   ],
+   "explain": "If results regularly fall outside the announced range, uncertainty has been underestimated. Calibration through a look-back review makes it possible to correct this bias."
+  },
+  "ing-petrole-049": {
+   "q": "Practical case: decision tree.\nOption 1, develop now: 50% chance of NPV +$120 M (high case), 50% of NPV −$20 M (low case).\nOption 2, first drill an appraisal well at $15 M: if it reveals the low case, abandon without developing (NPV 0); if it reveals the high case, develop (NPV +$120 M).\nWhich option maximizes expected monetary value?",
+   "choices": [
+    "Option 2 (EMV = $60 M before cost, hence higher)",
+    "Option 2 (EMV = $45 M versus $40 M)",
+    "Option 1 (EMV = $50 M versus $45 M)",
+    "Both options are equivalent"
+   ],
+   "explain": "Option 1: 0.5 × 120 + 0.5 × (−20) = $50 M. Option 2: 0.5 × 120 + 0.5 × 0 − 15 = $45 M. The value of information (60 − 50 = $10 M) is lower than its cost ($15 M)."
+  },
+  "ing-petrole-050": {
+   "q": "On a 5 × 5 risk matrix, a project risk is rated probability 4/5 and severity 4/5. The red zone corresponds to a probability × severity score ≥ 15. In which zone does this risk fall?",
+   "imgAlt": "5 by 5 risk matrix with green, yellow and red zones, the red zone starting at a score of 15",
+   "choices": [
+    "In the green zone (score 8): acceptable risk with no further action",
+    "In the yellow zone: to be monitored without immediate mitigation measures",
+    "Off the matrix, because both axes exceed the value 3 of the grid",
+    "In the red zone (score 16): mitigation measures are required"
+   ],
+   "explain": "4 × 4 = 16, above the threshold of 15: red zone. The risk must be reduced or, at a minimum, be the subject of an explicit decision at an appropriate level."
+  },
+  "ing-petrole-051": {
+   "q": "In a Monte Carlo simulation of STOIIP, the positive correlation between thickness and porosity (the two vary together) is ignored. What is the effect on the P90-P10 range?",
+   "choices": [
+    "It is underestimated, because independence makes the extremes offset each other",
+    "It is overestimated, because extremes become more frequent than in reality",
+    "It is unchanged, only the mean STOIIP is affected by this choice",
+    "The simulation becomes impossible until a correlation matrix is provided"
+   ],
+   "explain": "When two parameters vary in the same direction, their extremes compound: the spread of the product is larger. Ignoring the correlation makes the range too narrow."
+  }
+ }
+}

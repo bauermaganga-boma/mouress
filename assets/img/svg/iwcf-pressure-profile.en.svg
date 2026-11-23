@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="ttl">
+<title id="ttl">Pressure profile for the Driller's method: first circulation with original mud, drill pipe pressure constant at ICP and annulus pressure SICP rising then dropping to SIDPP once the gas is circulated out through the choke; second circulation with kill mud KMW, drill pipe pressure decreasing from ICP to FCP then staying constant, SICP held at SIDPP then brought to zero; pressure in psi versus pump strokes</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0L10,5L0,10z" fill="#061F44"/></marker>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#061F44}
+.h{font-size:20px;font-weight:bold;text-anchor:middle}
+.b{font-weight:bold}.c{text-anchor:middle}.e{text-anchor:end}.o{fill:#B85C0A;font-weight:bold}
+.s{fill:none;stroke:#061F44;stroke-width:2.5}
+.gd{stroke:#C9CED8;stroke-width:1;fill:none}
+</style>
+</defs>
+<rect width="800" height="500" fill="#FCFBF8"/>
+<text x="400" y="30" class="h">Pressure profile: Driller's method</text>
+
+<!-- grille et axes -->
+<path class="gd" d="M70,293.3H780M70,186.7H780M70,80H780M600,80V400" />
+<path d="M430,76V400" stroke="#061F44" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+<line x1="70" y1="400" x2="792" y2="400" class="s" marker-end="url(#ar)"/>
+<line x1="70" y1="400" x2="70" y2="70" class="s" marker-end="url(#ar)"/>
+<g class="e"><text x="62" y="405">0</text><text x="62" y="298">500</text><text x="62" y="192">1,000</text><text x="62" y="85">1,500</text></g>
+<text x="22" y="240" class="c b" transform="rotate(-90 22 240)">Pressure (psi)</text>
+<text x="242" y="62" class="c b">1st circulation (MW mud)</text>
+<text x="612" y="62" class="c b">2nd circulation (kill mud KMW)</text>
+<text x="70" y="420" class="c">0</text><text x="415" y="420" class="e">Annulus strokes</text>
+<text x="445" y="420" class="c">0</text><text x="600" y="420" class="c">Strokes drill pipe → bit</text><text x="785" y="420" class="e">Total strokes</text>
+<text x="430" y="444" class="c b">Pump strokes</text>
+
+<!-- 1re circulation -->
+<path d="M70,122.7H415" fill="none" stroke="#061F44" stroke-width="3.5"/>
+<path d="M70,250.7C140,249 220,238 290,200S335,165 345,165L372,293.3H415" fill="none" stroke="#F28C28" stroke-width="3.5"/>
+<circle cx="345" cy="165" r="5" fill="#F28C28" stroke="#061F44" stroke-width="2"/>
+<text x="80" y="112" class="b">ICP = SIDPP + SCR = 1,300 psi</text>
+<text x="80" y="272" class="o">SICP (annulus)</text>
+<text x="335" y="152" class="e">Max SICP: gas at choke</text>
+<text x="415" y="312" class="e">= SIDPP (500 psi)</text>
+
+<!-- 2e circulation -->
+<path d="M445,122.7L600,212.3H780" fill="none" stroke="#061F44" stroke-width="3.5"/>
+<path d="M445,293.3H600L780,400" fill="none" stroke="#F28C28" stroke-width="3.5"/>
+<text x="455" y="108" class="b">Drill pipe: ICP → FCP</text>
+<text x="640" y="203" class="b">FCP = 880 psi</text>
+<text x="455" y="284" class="o">SICP = SIDPP constant</text>
+<text x="690" y="322" class="o">SICP → 0 psi</text>
+
+<!-- légende -->
+<path d="M70,466H110" fill="none" stroke="#061F44" stroke-width="3.5"/><text x="118" y="471">Drill pipe pressure</text>
+<path d="M300,466H340" fill="none" stroke="#F28C28" stroke-width="3.5"/><text x="348" y="471">Annulus pressure (SICP)</text>
+<text x="70" y="492">Illustrative values: SIDPP 500, SICP 700, SCR 800 psi; MW 10 ppg, KMW ≈ 11 ppg.</text>
+</svg>

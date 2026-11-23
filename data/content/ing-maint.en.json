@@ -1,0 +1,535 @@
+{
+ "themes": {
+  "Stratégies de maintenance": "Maintenance strategies",
+  "Fiabilité": "Reliability",
+  "Intégrité et RBI": "Integrity and RBI",
+  "Corrosion": "Corrosion",
+  "GMAO et KPI": "CMMS and KPIs"
+ },
+ "modules": {
+  "m1": {
+   "title": "Maintenance strategies, RCM and criticality",
+   "body": "Maintenance terminology is standardized (EN 13306). A distinction is made between **corrective maintenance** (after a failure: deferred or emergency) and **preventive maintenance**, itself divided into **scheduled** (at a fixed interval of time or cycles, regardless of condition) and **condition-based** (triggered by the measurement of a condition: vibration, thermography, ultrasonic thickness). **Predictive** maintenance adds to condition-based maintenance a degradation model to forecast when the failure will occur. **Improvement** maintenance modifies the equipment to eliminate a cause of failure.\n\nThe FD X60-000 standard defines five **maintenance levels**: level 1 corresponds to simple adjustments by the operator, level 5 to renovation or rebuilding work carried out in a central workshop or by the manufacturer.\n\nChoosing the right strategy for each piece of equipment is the role of **criticality**. In an **FMECA**, criticality is the product **C = F × S × D** (frequency, severity, probability of non-detection). Risks are also placed on a probability-consequence **matrix**: green (acceptable), yellow (to be reduced) and red (unacceptable, immediate action) zones. Low-criticality, low-cost, redundant equipment can be operated until failure (**run-to-failure**); this is a deliberate choice, not negligence.\n\n**RCM** (Reliability Centered Maintenance, SAE JA1011 standard) is a structured approach that asks seven questions for each function of an asset: functions and performance standards, functional failures, failure modes, effects, consequences, possible proactive tasks, and the default action if no task is worthwhile. It results in a plan combining condition-based tasks, scheduled tasks, failure-finding for hidden failures (for safety devices) or redesign.\n\n**TPM** (Total Productive Maintenance) involves the operator through **autonomous maintenance** (cleaning, inspection, first-level lubrication) and aims to eliminate the six big losses measured by **OEE**. A good engineer combines these approaches so that the maintenance effort is proportionate to the risk.\n\n**In the field**\n- Rank before you plan: safety and production criticality decide who goes first, not the age of the work order.\n- A periodic functional test of standby equipment is never dropped to \"save time\".\n- When a failure keeps recurring, do not treat the symptom: trigger a root cause analysis before replacing the part.",
+   "keyPoints": [
+    "Corrective / scheduled preventive / condition-based / predictive (EN 13306)",
+    "FMECA criticality C = F × S × D; probability-consequence risk matrix",
+    "RCM: choose the task according to the consequence of each failure mode"
+   ],
+   "imgAlt": "Probability-by-consequence risk matrix with green, yellow and red zones"
+  },
+  "m2": {
+   "title": "Reliability: MTBF, MTTR, availability, Weibull",
+   "body": "**Reliability** is the ability of an item to perform its function for a given period of time. The basic indicators:\n- **MTBF** (Mean Time Between Failures) = cumulative operating time / number of failures (repairable equipment). Example: 2,000 h and 4 failures give 500 h;\n- **MTTR** (Mean Time To Repair) = cumulative repair time / number of repairs;\n- **MTTF** for non-repairable components;\n- **Inherent availability** A = MTBF / (MTBF + MTTR). With MTBF = 900 h and MTTR = 100 h, A = 90%.\n\nIf the failure rate λ is constant, reliability follows the exponential law **R(t) = e^(−t/MTBF)**; at t = MTBF, R = 37%: only 37% of the units have survived without failure.\n\nThe **bathtub curve** describes the failure rate over time: the **infant mortality** phase (decreasing, manufacturing or assembly defects), the **useful life** phase (roughly constant, random failures), and the **wear-out** phase (increasing). The **Weibull** distribution, with shape parameter **β**, makes it possible to tell them apart: β < 1 indicates early failures, β ≈ 1 random failures, β > 1 wear-out. Only β > 1 justifies scheduled maintenance at a fixed interval; for β ≤ 1, replacing a component \"as a precaution\" improves nothing and may degrade reliability.\n\nSystem calculations:\n- in **series**, reliabilities are multiplied (three components at 0.90 give 0.729);\n- in **parallel** (active redundancy), system failure requires the failure of all the elements: R = 1 − (1 − R1)(1 − R2). Two pumps at 0.90 in parallel give 0.99.\n\nTo improve availability, act on MTBF (root cause analysis, design improvement, condition-based maintenance) and on MTTR (spare parts in stock, procedures, fast diagnosis, modularity). Failure analysis (5 whys, fault tree, Ishikawa diagram) prevents the same failure from recurring.\n\n**In the field**\n- Calculate MTBF and MTTR by equipment family and by cause, not as an overall average.\n- Look at the share of spare-part waiting time in the MTTR: critical stock often pays off more than speed of intervention.\n- Be wary of an MTBF based on few failures: three failures do not make a statistic.",
+   "keyPoints": [
+    "A = MTBF / (MTBF + MTTR); MTBF = operating time / number of failures",
+    "Bathtub curve: infant mortality, useful life (constant rate), wear-out; Weibull β < 1 / = 1 / > 1",
+    "Series: product of reliabilities; parallel: 1 − product of the failure probabilities"
+   ]
+  },
+  "m3": {
+   "title": "Mechanical integrity, RBI and API codes",
+   "body": "**Mechanical integrity** means ensuring that pressure equipment (vessels, piping, tanks) remains fit to contain the fluid throughout its life. It relies on in-service inspection codes:\n- **API 510**: pressure vessels (vessels, exchangers);\n- **API 570**: piping;\n- **API 653**: atmospheric storage tanks;\n- **API 571**: catalogue of damage mechanisms;\n- **API 579-1 / ASME FFS-1**: **Fitness-For-Service** assessment of equipment with a flaw or wall thickness loss;\n- **API 580** (recommended practice) and **API 581** (quantitative methodology) for RBI.\n\n**RBI** (Risk-Based Inspection) defines the frequency and type of inspection according to **risk = probability of failure × consequence**. Probability depends on the damage mechanisms, the degradation rate and the effectiveness of past inspections. Consequence depends on inventory, flammability, toxicity, the exposed population, and the environmental and economic impact. High-risk equipment is inspected more often or by more effective methods; low-risk equipment may have its interval extended, within the limits of the code. **Corrosion loops** group the lines subject to the same mechanisms.\n\nFor vessels, the internal inspection interval does not exceed **half the remaining life or 10 years** (API 510). **Safety devices** are critical barriers: a **pressure safety valve (PSV)** is set at a pressure no greater than the vessel's **MAWP**; with a single valve, the accumulation allowed is **10%** of the MAWP (21% for external fire). They are tested and overhauled regularly; they are hidden failures.\n\nThe integrity engineer keeps the **life file** of each item of equipment (design, thicknesses, repairs, modifications). Any modification goes through **management of change (MOC)** with a reassessment of the risks.\n\n**In the field**\n- Compare measured thickness, minimum thickness and corrosion rate before giving a remaining life.\n- Check that the PSV set pressure matches the current MAWP after every derating.\n- For acceptance thresholds and frequencies, apply the site's standards and procedures.",
+   "keyPoints": [
+    "API 510 vessels, 570 piping, 653 tanks, 571 mechanisms, 579 fitness-for-service",
+    "Risk = probability × consequence: RBI adapts inspection to risk (API 580/581)",
+    "PSV set ≤ MAWP; 10% overpressure allowed with a single valve"
+   ],
+   "imgAlt": "Pressure vessel with a safety valve and its piping"
+  },
+  "m4": {
+   "title": "Corrosion and damage mechanisms",
+   "body": "Corrosion is the leading cause of loss of integrity in refineries. The engineer must recognize the mechanisms, the conditions in which they appear and the means of monitoring them.\n\n**General corrosion and corrosion rate**: rate = (t1 − t2) / time; the **corrosion allowance** divided by the rate gives the service life. With 0.25 mm/year and 3 mm, you reach 12 years. Short-term and long-term rates are distinguished to avoid bad extrapolations.\n\n**Corrosion under insulation (CUI)**: water penetrating under the insulation corrodes carbon steel; it develops mainly between about 0 and 150 °C, and with hot-cold cycles. Above these temperatures, the water evaporates; austenitic stainless steel is susceptible there to **chloride stress corrosion cracking (Cl-SCC)**.\n\n**Wet H2S (sour service)**: sulfide stress cracking (SSC, hard steels above 22 HRC), **blistering and hydrogen-induced cracking (HIC)**: atomic hydrogen diffuses into the steel and recombines into H2 at inclusions, creating blisters. Sour service materials follow NACE MR0175 / ISO 15156 (upstream) or MR0103 (refining).\n\n**CO2 (sweet corrosion)**: carbonic acid, localized attack upstream, controlled by inhibitors or alloy steels.\n\n**Acid corrosion at the top of a distillation column**: the HCl formed from the salts in the crudes dissolves in the first drops of water that condense, at the **dew point**, hence intense corrosion at that location; the crude is desalted and a neutralizing amine and an inhibitor are injected.\n\n**Erosion-corrosion**: high velocity, particles, two-phase flow, at elbows and downstream of let-down valves. **Dead legs**: stagnant fluid.\n\nMonitoring: corrosion **coupons** (weight loss), electrical resistance probes, UT measurements at CMLs, internal inspection and instrumented pig runs, thermography. Protection: coatings, **inhibitors** (protective film at the interface), material selection, cathodic protection for buried structures (−850 mV Cu/CuSO4).\n\n**In the field**\n- Damaged or wet insulation is a signal to act on: open an inspection window before CUI spreads.\n- Place coupons and probes where the risk is highest, not where it is most convenient.\n- After a process change (water, chlorides, H₂S), review the expected mechanisms before the next shutdown.",
+   "keyPoints": [
+    "Service life = corrosion allowance / corrosion rate",
+    "CUI: water trapped under insulation, hot-cold cycles; Cl-SCC on 300-series stainless; HIC/SSC in wet H2S",
+    "Column overhead: HCl corrodes at the dew point; monitor coupons, probes and UT"
+   ],
+   "imgAlt": "Atmospheric distillation column with its side draws"
+  },
+  "m5": {
+   "title": "CMMS, indicators (KPIs) and scheduled shutdowns",
+   "body": "The **CMMS** (computerized maintenance management system: SAP PM, Maximo...) centralizes the equipment inventory (technical hierarchy, coding), **work orders (WOs)**, preventive routines, failure history, spare parts and costs. Without clean data (cause, defect and action codes), no reliability calculation can be used: the quality of CMMS data underpins the whole approach.\n\nCommon indicators (KPIs):\n- **Preventive maintenance compliance** = preventive WOs completed / preventive WOs planned;\n- **Backlog**: work identified but not carried out, expressed in weeks of work for the team;\n- **Planned work rate**: a mature organization performs the vast majority of its hours on planned work; a dominant share of reactive work costs more (emergencies, express parts, safety risk);\n- **MTBF, MTTR, availability**;\n- **OEE** = availability × performance × quality. Example: 0.90 × 0.95 × 0.98 ≈ 83.8%;\n- **Maintenance cost** relative to replacement value (the benchmark ratio varies by sector), and **LCC** (life cycle cost: acquisition, operation, maintenance, decommissioning).\n\nAn indicator must be defined, measurable, assigned to an owner and tracked regularly; an excess of KPIs is avoided.\n\n**Scheduled shutdowns** (turnarounds) concentrate the work that requires the unit to be shut down. Their success depends on: the **scope frozen** at a reference date (scope freeze), early preparation (parts, permits, scaffolding, contractors), a **Gantt / PERT-type schedule** and control of the **critical path**, that is, the sequence of tasks where any delay lengthens the duration of the shutdown. During the shutdown, progress is tracked daily, emergent work (discovered on opening) is managed and safety is controlled (simultaneous operations, confined spaces). A lessons-learned review closes the project.\n\n**In the field**\n- Record the cause and the downtime duration in every WO: this is the raw material for all your KPIs.\n- To shorten a shutdown, look in the critical path: the other tasks have float.\n- Track the share of emergencies: it is the best measure of the real maturity of maintenance.",
+   "keyPoints": [
+    "CMMS: WOs, history, defect codes; reliable data = reliable indicators",
+    "KPIs: preventive compliance, backlog, planned/reactive, MTBF, OEE = A × P × Q",
+    "Shutdown: frozen scope, Gantt schedule, critical path control"
+   ],
+   "imgAlt": "Gantt chart for planning a shutdown with the critical path"
+  }
+ },
+ "questions": {
+  "ing-maint-001": {
+   "q": "The quarterly oil analysis of the P-12 pump gearbox shows the iron content rising from 80 to 210 ppm. You schedule an opening at next month's shutdown. What type of maintenance is this?",
+   "choices": [
+    "Scheduled preventive: intervention planned at a fixed 6-month interval",
+    "Emergency corrective: immediate pump shutdown and gearbox replacement",
+    "Condition-based preventive: decided from the measured condition (oil analysis)",
+    "Improvement: modification of the gearbox to eliminate the cause of wear"
+   ],
+   "explain": "Condition-based maintenance relies on monitoring a parameter representative of the condition (oil, vibration, thermography) with an alert threshold."
+  },
+  "ing-maint-002": {
+   "q": "Sunday 3 a.m.: the bearing of a cooling water pump has seized; the on-call team switches to the standby pump and replaces the bearing. How is this intervention classified?",
+   "choices": [
+    "Corrective maintenance: carried out after the failure",
+    "Scheduled preventive maintenance: carried out at a fixed interval",
+    "Condition-based maintenance: triggered by a measurement threshold",
+    "Predictive maintenance: triggered by a wear prediction"
+   ],
+   "explain": "Corrective = after a failure has been detected. Switching to the standby is the production safeguard."
+  },
+  "ing-maint-003": {
+   "q": "According to the matrix in the figure, a toxic gas leak scenario on a compressor is rated probability 3 (possible) and severity 5. What is its criticality and level?",
+   "imgAlt": "5 × 5 risk matrix: criticality = probability × severity; low 1-4, medium 5-9, high 10-14, critical 15 and above",
+   "choices": [
+    "8: medium, enhanced monitoring during routine rounds",
+    "10: high, to be addressed at the next scheduled shutdown",
+    "25: maximum of the matrix, immediate shutdown of the whole unit",
+    "15: critical (15 and above), reduction measures to be started as a priority"
+   ],
+   "explain": "Criticality = probability × severity = 3 × 5 = 15, which is the threshold of the critical level."
+  },
+  "ing-maint-004": {
+   "q": "A standby pump on a fire water circuit only starts on demand: its failure is discovered only when it is needed. In an RCM approach, which task do you select?",
+   "choices": [
+    "No task: when idle, it does not wear and needs no checks",
+    "A periodic functional test, with a frequency calculated for the target availability",
+    "Scheduled replacement of the pump every 5 years, regardless of its condition",
+    "Run-to-failure, with repair once the failure is found"
+   ],
+   "explain": "A hidden failure is revealed only by a test: RCM requires a periodic test to guarantee availability when needed."
+  },
+  "ing-maint-005": {
+   "q": "Four items of equipment to rank: a single furnace feed pump, the relief valve of a gas drum, a duplicated fan in a non-critical technical room, and a toxic transfer pump. Which one can reasonably be operated to failure?",
+   "choices": [
+    "The gas drum relief valve: it is only used in an overpressure event, so rarely",
+    "The duplicated fan in the non-critical room: low cost, standby available",
+    "The single furnace feed pump: its failure costs only a few hours",
+    "The toxic transfer pump: a manual backup is enough to cover the failure"
+   ],
+   "explain": "Run-to-failure is defensible only when failure has no safety, environmental or major production impact and replacement is simple."
+  },
+  "ing-maint-006": {
+   "q": "Three failure modes of a pump: A (F = 4, S = 2, D = 3), B (F = 2, S = 5, D = 4), C (F = 3, S = 4, D = 3). Which do you address first according to the criticality F × S × D?",
+   "choices": [
+    "A: highest frequency, therefore the highest criticality of the three",
+    "C: criticality 36, the highest of the three failure modes",
+    "None: all three criticalities remain below the value of 50",
+    "B: criticality 40 (2 × 5 × 4), against 24 for A and 36 for C, the highest"
+   ],
+   "explain": "FMECA criticality is calculated as C = F × S × D: 4×2×3 = 24; 2×5×4 = 40; 3×4×3 = 36."
+  },
+  "ing-maint-007": {
+   "q": "On a round, an operator notices low oil in a pump bearing housing and calls maintenance. In a TPM approach, what should the operator do?",
+   "choices": [
+    "Top up the oil at first level according to the standard and report the cause",
+    "Wait for a maintenance technician, even if the wait lasts several hours",
+    "Shut down the pump as a precaution, without reporting the low level to maintenance",
+    "Do nothing: lubrication and top-ups are solely the maintenance trade's job"
+   ],
+   "explain": "Autonomous maintenance entrusts cleaning, inspection and first-level lubrication to the operator, with anomalies reported."
+  },
+  "ing-maint-008": {
+   "q": "A pump is sent to the manufacturer for a complete rebuild. Which maintenance level (FD X60-000) does this operation correspond to?",
+   "choices": [
+    "Level 1: simple adjustments provided for by the manufacturer, without disassembly",
+    "Level 2: troubleshooting by standard exchange of accessible elements",
+    "Level 5: renovation or rebuilding at the manufacturer",
+    "Level 3: diagnosis and repair by exchange of functional components"
+   ],
+   "explain": "Level 5 covers renovation, rebuilding or major repair work entrusted to the manufacturer or the central workshop."
+  },
+  "ing-maint-009": {
+   "q": "The data show that a pump's seals fail between 15 and 21 months, with marked wear. What scheduled preventive replacement interval do you select?",
+   "choices": [
+    "24 months, after the end of the window in which most failures occur",
+    "6 months, for a very wide margin whatever the cost of downtime",
+    "None: wait for the failure then replace the seal like for like",
+    "About 15 months, before the start of the observed wear window"
+   ],
+   "explain": "When failure is wear-related with a narrow spread, replacement is done just before the failure window to avoid the failure without wasting too much useful life."
+  },
+  "ing-maint-010": {
+   "q": "A compressor has run for 2,000 h with 4 failures. What is its MTBF?",
+   "imgAlt": "Multi-cylinder reciprocating gas compressor, coolers and colored piping",
+   "choices": [
+    "250 h (2,000 h ÷ 8 assumed failures)",
+    "500 h (2,000 h ÷ 4 failures)",
+    "400 h (2,000 h ÷ 5 failures)",
+    "8,000 h (2,000 h × 4 failures)"
+   ],
+   "explain": "MTBF = operating time / number of failures = 2,000 / 4 = 500 h."
+  },
+  "ing-maint-011": {
+   "q": "The reciprocating compressor in the photo has an MTBF of 900 h and an MTTR of 100 h. What is its inherent availability?",
+   "imgAlt": "Multi-cylinder reciprocating gas compressor, coolers and colored piping",
+   "choices": [
+    "80%: 900 / (900 + 225)",
+    "85%: 900 / (900 + 160)",
+    "90%: 900 / (900 + 100)",
+    "99%: 900 / (900 + 9)"
+   ],
+   "explain": "Availability = MTBF / (MTBF + MTTR) = 0.90."
+  },
+  "ing-maint-012": {
+   "q": "The mining truck in the photo, in the workshop, had 5 failures during the year for a total of 40 h of downtime. What is its MTTR?",
+   "imgAlt": "Mining truck in a maintenance workshop with two technicians in high-visibility clothing",
+   "choices": [
+    "8 h: 40 / 5",
+    "200 h: 40 × 5",
+    "0.125 h: 5 / 40",
+    "45 h: 40 + 5"
+   ],
+   "explain": "MTTR = total repair time / number of failures = 40 / 5 = 8 h."
+  },
+  "ing-maint-013": {
+   "q": "A new pump has 3 seal failures in two months, then runs without problems for 18 months. In which phase of the bathtub curve did the failures occur, and what are you looking for?",
+   "choices": [
+    "Infant mortality (decreasing rate): assembly or commissioning defects; review installation and alignment",
+    "Useful life (constant rate): purely random failures; no corrective action possible on the pump",
+    "Wear-out (increasing rate): seal ageing; systematically replace the entire pump",
+    "No identifiable phase: three failures in two months are too few to conclude; change nothing"
+   ],
+   "explain": "Early failures followed by nothing point to infant mortality, often caused by installation or commissioning."
+  },
+  "ing-maint-014": {
+   "q": "A Weibull analysis of 12 pump failures gives β = 3.2 and η = 14,000 h. What do you conclude for the maintenance strategy?",
+   "choices": [
+    "A high β means random failures: operate the pump to failure",
+    "β > 1 indicates infant mortality: review the installation and alignment procedure",
+    "β > 1 indicates marked wear-out: scheduled preventive replacement before η is relevant depending on risk",
+    "β > 1 means the pump is very reliable: space out inspections beyond η"
+   ],
+   "explain": "β < 1: early failures; β ≈ 1: random; β > 1: wear-out. With β = 3.2, failures are concentrated around η."
+  },
+  "ing-maint-015": {
+   "q": "Two identical feed pumps, each with a reliability of 0.90 over the mission, are in active redundancy (parallel). What is the reliability of the assembly?",
+   "choices": [
+    "0.81: 0.90 × 0.90",
+    "0.99: 1 − (1 − 0.90)²",
+    "0.90: max(0.90; 0.90)",
+    "0.95: 0.90 + 0.10 / 2"
+   ],
+   "explain": "For a parallel system, R = 1 − (1 − R1)(1 − R2) = 1 − 0.01 = 0.99."
+  },
+  "ing-maint-016": {
+   "q": "A pumping train comprises a motor, a coupling and a pump in series, each with a reliability of 0.90. What is the reliability of the train?",
+   "choices": [
+    "0.90: average of the three reliabilities",
+    "0.81: 0.90 × 0.90 (two elements)",
+    "0.999: 1 − (1 − 0.90)³ (parallel)",
+    "About 0.73: 0.90 × 0.90 × 0.90"
+   ],
+   "explain": "In series, reliabilities are multiplied: 0.9 × 0.9 × 0.9 = 0.729."
+  },
+  "ing-maint-017": {
+   "q": "A supplier guarantees an MTBF of 4,000 h (constant failure rate). What is the probability that the equipment runs 4,000 h without failure?",
+   "choices": [
+    "50%: the MTBF corresponds to the median",
+    "About 63%: 1 − e⁻¹ (R = 1 − e^(−t/MTBF))",
+    "About 37%: e⁻¹ (R = e^(−t/MTBF))",
+    "90%: R = 1 − (4,000 / 40,000), by linearization"
+   ],
+   "explain": "With a constant failure rate, R(t) = e^(−t / MTBF); for t = MTBF, R = e⁻¹ ≈ 0.37."
+  },
+  "ing-maint-018": {
+   "q": "An item of equipment has an MTBF of 900 h and an MTTR of 100 h. Which action improves availability the most: halving the MTTR (100 → 50 h) or increasing the MTBF by 10% (900 → 990 h)?",
+   "choices": [
+    "Halve the MTTR: ≈ 94.7%, against ≈ 90.8% for the MTBF at 990 h",
+    "Increase the MTBF by 10%: ≈ 94.7%, against ≈ 90.8% if the MTTR drops to 50 h",
+    "Both actions are equivalent: ≈ 92% availability in both cases",
+    "Neither changes availability: it depends on reliability alone"
+   ],
+   "explain": "900 / (900 + 50) ≈ 0.947; 990 / (990 + 100) ≈ 0.908. Reducing repair time (parts, procedures) is often the quickest lever."
+  },
+  "ing-maint-019": {
+   "q": "The MTTR of a single compressor is 100 h, of which 72 h is waiting for the spare part. What is the most effective lever to improve availability?",
+   "imgAlt": "Multi-cylinder reciprocating gas compressor, coolers and colored piping",
+   "choices": [
+    "First renew all neighboring equipment to reduce the number of shutdowns",
+    "Increase the operator's rounds to detect compressor anomalies earlier",
+    "Increase the number of weekly maintenance coordination meetings",
+    "Stock the critical part on site to eliminate most of the 72 h of delivery waiting"
+   ],
+   "explain": "The MTTR includes logistics delays: removing the wait for the part reduces unavailability."
+  },
+  "ing-maint-020": {
+   "q": "You are planning the in-service inspection of vessel V-201 in the figure. Which API code governs the inspection, repair and alteration of in-service pressure vessels?",
+   "imgAlt": "Vessel V-201, MAWP 10 barg, PSV 201 set at 10 barg, PAH alarm at 9 barg, normal service 0 to 8 barg, 11 barg = 110% of MAWP, discharge to the flare",
+   "choices": [
+    "API 570 (in-service piping inspection)",
+    "API 510 (in-service pressure vessels)",
+    "API 653 (storage tank inspection)",
+    "API 650 (construction of welded storage tanks)"
+   ],
+   "explain": "API 510 for pressure vessels; API 570 for piping; API 653 for tanks; API 650 for their construction."
+  },
+  "ing-maint-021": {
+   "q": "You are preparing the inspection of an atmospheric crude oil storage tank (photo). Which API code applies to in-service inspection?",
+   "imgAlt": "Tank farm for petroleum products at the water's edge, with stairways and walkways",
+   "choices": [
+    "API 510 (pressure vessel inspection)",
+    "API 653 (storage tank inspection)",
+    "API 570 (in-service piping inspection)",
+    "API 571 (damage mechanisms)"
+   ],
+   "explain": "API 653 covers the inspection, repair and reconstruction of atmospheric storage tanks."
+  },
+  "ing-maint-022": {
+   "q": "The RBI study ranks exchanger E-104 (H₂S service, old) as high risk and the fire water tank as low risk. What is the consequence for the inspection plan?",
+   "choices": [
+    "Both items are inspected at the same frequency, for consistency of the plan",
+    "Inspection of E-104 is dropped because it is old: its replacement is awaited",
+    "Only new equipment is inspected; the plan concentrates on recent equipment",
+    "E-104 is inspected more, with more effective methods; the water tank can be spaced out"
+   ],
+   "explain": "RBI concentrates the inspection effort where the risk, the product of probability and consequence, is highest."
+  },
+  "ing-maint-023": {
+   "q": "In the RBI study, exchanger E-104 is rated probability 4 and consequence 4. On the 5 × 5 matrix in the figure, what is its criticality and level?",
+   "imgAlt": "5 × 5 risk matrix: criticality = probability × severity; low 1-4, medium 5-9, high 10-14, critical 15 and above",
+   "choices": [
+    "16: critical level (4 × 4, threshold of 15)",
+    "8: medium level (4 + 4), simple monitoring",
+    "12: high level (4 × 3), planned treatment",
+    "20: critical level (4 × 5), maximum severity"
+   ],
+   "explain": "Criticality = 4 × 4 = 16, in the critical zone; this equipment is inspected as a priority."
+  },
+  "ing-maint-024": {
+   "q": "On the figure of vessel V-201 (MAWP 10 barg, single valve, non-fire case), what maximum overpressure during discharge is allowed under ASME VIII?",
+   "imgAlt": "Vessel V-201, MAWP 10 barg, PSV 201 set at 10 barg, PAH alarm at 9 barg, normal service 0 to 8 barg, 11 barg = 110% of MAWP, discharge to the flare",
+   "choices": [
+    "10.5 barg: 105% of the MAWP, i.e. 5% overpressure",
+    "12 barg: 120% of the MAWP, i.e. 20% overpressure",
+    "11 barg: 110% of the MAWP, i.e. 10% overpressure",
+    "10 barg: 100% of the MAWP, no overpressure allowed"
+   ],
+   "explain": "With a single valve, the pressure during discharge must not exceed 110% of the MAWP (excluding external fire)."
+  },
+  "ing-maint-025": {
+   "q": "After a thickness measurement campaign, the MAWP of vessel V-201 is derated from 10 to 8.5 barg. PSV 201 is still set at 10 barg. What do you do?",
+   "imgAlt": "Vessel V-201, MAWP 10 barg, PSV 201 set at 10 barg, PAH alarm at 9 barg, normal service 0 to 8 barg, 11 barg = 110% of MAWP, discharge to the flare",
+   "choices": [
+    "Leave the valve at 10 barg: the 15% difference stays within the tolerance allowed for a valve",
+    "Raise the PAH alarm towards 10 barg to avoid nuisance trips",
+    "Remove the valve and monitor pressure by hand with a gauge on each round",
+    "Have the valve reset to 8.5 barg maximum and review alarms and operating pressure"
+   ],
+   "explain": "The set pressure of a single valve must remain less than or equal to the current MAWP; a derating requires resetting or revising the protection."
+  },
+  "ing-maint-026": {
+   "q": "A thickness measurement on an 8-inch line gives 6.1 mm, whereas the calculated minimum required thickness is 6.5 mm. What do you do?",
+   "choices": [
+    "Continue operating normally: the 0.4 mm gap is within measurement uncertainty",
+    "Assess fitness-for-service (API 579-1), then reduce pressure or repair the line if necessary",
+    "Replace only the insulation, then measure again at the same point at the next shutdown",
+    "Repaint the line to stop corrosion and continue operating"
+   ],
+   "explain": "Below the minimum thickness, the strength calculation is no longer guaranteed; an FFS assessment or a repair is required."
+  },
+  "ing-maint-027": {
+   "q": "For an RBI study of a refining unit, you are looking for the list of possible damage mechanisms by service. Which document do you consult?",
+   "choices": [
+    "API 570 (in-service piping inspection)",
+    "API 650 (construction of storage tanks)",
+    "API 571 (damage mechanisms)",
+    "API 579 (fitness-for-service assessment)"
+   ],
+   "explain": "API 571 describes the damage mechanisms of refining and process equipment; it feeds RBI studies (API 581)."
+  },
+  "ing-maint-028": {
+   "q": "A line measures 9.2 mm; the minimum required thickness is 7.0 mm; the corrosion rate is 0.4 mm/year. What is the remaining life?",
+   "choices": [
+    "5.5 years: (9.2 − 7.0) / 0.4",
+    "2.2 years: (9.2 − 7.0) / 1",
+    "23 years: 9.2 mm / 0.4 mm/year",
+    "8.8 years: (9.2 − 0.4) / 1"
+   ],
+   "explain": "Remaining life = (measured thickness − minimum thickness) / corrosion rate = 2.2 / 0.4 = 5.5 years."
+  },
+  "ing-maint-029": {
+   "q": "A line measured 10.0 mm in 2018 and 9.4 mm in 2023. The minimum required thickness is 8.0 mm. What is the remaining life from 2023?",
+   "choices": [
+    "About 11.7 years: rate 0.12 mm/year; (9.4 − 8.0) / 0.12",
+    "About 16.7 years: rate 0.12 mm/year; (10.0 − 8.0) / 0.12",
+    "About 5 years: (10.0 − 9.4) / 0.12, loss already incurred",
+    "About 3.3 years: rate 0.12 mm/year; (9.4 − 9.0) / 0.12"
+   ],
+   "explain": "The rate is (10.0 − 9.4) / 5 = 0.12 mm/year; the remaining life is the current margin divided by this rate."
+  },
+  "ing-maint-030": {
+   "q": "In a coastal tank farm (photo), you find cracked, wet insulation on a hot product line (80 °C). Which mechanism do you fear first?",
+   "imgAlt": "Tank farm for petroleum products at the water's edge, with stairways and walkways",
+   "choices": [
+    "Hydrogen-induced cracking (HIC): hydrogen diffused into the steel",
+    "Thermal fatigue: repeated expansion cycles on the line",
+    "Corrosion under insulation (CUI): water trapped under the insulation",
+    "Dry CO₂ corrosion: carbonic acid in the gas phase"
+   ],
+   "explain": "CUI develops on insulated steel when water penetrates under the insulation, especially between about 50 and 150 °C."
+  },
+  "ing-maint-031": {
+   "q": "A 316 stainless steel line at 90 °C, insulated and exposed to the coastal environment, shows branched cracks at the welds. Which mechanism do you suspect?",
+   "choices": [
+    "Hydrogen-induced cracking (HIC) in a wet acid environment",
+    "Chloride stress corrosion cracking",
+    "Erosion-corrosion due to high fluid velocity in the line",
+    "Cold thermal fatigue due to expansion cycles"
+   ],
+   "explain": "Chlorides, tensile stress and temperature are the typical conditions for SCC of austenitic stainless steels."
+  },
+  "ing-maint-032": {
+   "q": "A line corrodes at 0.25 mm/year. How many years will a 3 mm corrosion allowance last?",
+   "choices": [
+    "3 years: 3 mm / 1 mm/year",
+    "6 years: 3 mm / 0.5 mm/year",
+    "9 years: 3 mm / 0.33 mm/year",
+    "12 years: 3 mm / 0.25 mm/year"
+   ],
+   "explain": "Duration = 3 / 0.25 = 12 years (provided the corrosion rate remains constant)."
+  },
+  "ing-maint-033": {
+   "q": "Downstream of a let-down valve, an elbow loses 1 mm/year of thickness in two-phase flow at 18 m/s. What mechanism, and what actions?",
+   "choices": [
+    "Corrosion under insulation: remove the insulation, repaint and monitor the elbow's condition",
+    "Chloride SCC: switch to a more highly alloyed stainless steel and lower the fluid temperature",
+    "Erosion-corrosion: reduce velocity, use a larger-radius elbow or a more resistant material, monitor thickness",
+    "Thermal fatigue: eliminate temperature cycles and reinforce the supports"
+   ],
+   "explain": "High velocity, two-phase flow, elbows and downstream of valves are the conditions for erosion-corrosion."
+  },
+  "ing-maint-034": {
+   "q": "An ultrasonic inspection of a vessel in wet H₂S service reveals flat indications parallel to the wall (blisters), while the surface looks intact. What is the mechanism?",
+   "choices": [
+    "Hydrogen blistering (HIC): gaseous H₂ recombined at inclusions",
+    "High-temperature oxidation: oxide layers detached parallel to the wall",
+    "Erosion by solid particles: local thinning of the inner wall",
+    "Mechanical fatigue: microcracks parallel to the wall under cyclic loading"
+   ],
+   "explain": "In wet H₂S environments, hydrogen produced by corrosion penetrates the steel and creates blisters or cracks at inclusions."
+  },
+  "ing-maint-035": {
+   "q": "After an inhibitor is started, the corrosion coupon goes from 0.8 to 0.1 mm/year. But the coupon is in the main line, while the neighboring dead leg is still corroding. What do you do?",
+   "choices": [
+    "Conclude that the inhibitor also protects the dead leg, since the main coupon is good",
+    "Double the inhibitor dose with no further checks, as a precaution across the whole circuit",
+    "Remove the coupon from the main line and rely on overall thickness monitoring",
+    "Also measure in the dead leg: the inhibitor protects only where the film reaches"
+   ],
+   "explain": "A coupon represents only its own location; the inhibitor forms a film only on the areas it sweeps."
+  },
+  "ing-maint-036": {
+   "q": "On the column in the figure, a hole appears in the overhead line, just upstream of the condenser. Where is HCl corrosion most intense?",
+   "imgAlt": "Distillation column: feed, overhead condenser, reflux drum, reflux, distillate, reboiler, bottoms, rectifying and stripping sections with trays",
+   "choices": [
+    "At the bottom of the column, in the hot residue where HCl is most concentrated",
+    "At the water dew point: where the first drops of water appear at the top of the column",
+    "In the charge furnace, where the wall temperature is the highest in the circuit",
+    "In the crude charge drum, where free water settles before desalting"
+   ],
+   "explain": "HCl dissolves in the first condensed water, which is highly acidic: the dew point at the top is the most aggressive location."
+  },
+  "ing-maint-037": {
+   "q": "A steel coupon of 25 cm² exposed for 90 days (2,160 h) loses 0.45 g (ρ = 7.86 g/cm³). With CR (mm/year) = 87,600 × W / (A × T × ρ), what is the corrosion rate?",
+   "choices": [
+    "About 0.9 mm/year (39,420 / 42,444)",
+    "About 0.09 mm/year (39,420 / 424,440)",
+    "About 0.009 mm/year (39,420 / 4,244,400)",
+    "About 0.5 mm/year (0.45 g scaled to a year)"
+   ],
+   "explain": "CR = 87,600 × 0.45 / (25 × 2,160 × 7.86) ≈ 0.093 mm/year."
+  },
+  "ing-maint-038": {
+   "q": "A buried pipeline is protected by cathodic protection. A measurement gives −0.70 V relative to the Cu/CuSO₄ electrode; the criterion adopted at the site is −0.85 V. What do you conclude?",
+   "choices": [
+    "Protection is good: −0.70 V is more negative than −0.85 V, so the criterion is comfortably met",
+    "The criterion does not apply to buried steel: it only applies to submerged steel",
+    "The rectifier polarity must be reversed, then the measurement repeated within the day",
+    "Insufficient protection: check the rectifier and connections, apply the procedure"
+   ],
+   "explain": "For buried steel, a potential more negative than the criterion indicates effective protection; −0.70 V is less negative and therefore insufficient, according to the site's standards."
+  },
+  "ing-maint-039": {
+   "q": "You find that no failure history for pump P-12 has been entered in the CMMS for 2 years. What is the main consequence?",
+   "choices": [
+    "Neither MTBF nor costs can be calculated, nor recurring causes identified: decisions rest on impressions",
+    "Nothing serious: history is optional as long as rounds are properly carried out and logged on paper",
+    "Preventive WOs continue to be generated and carried out automatically without the failure history",
+    "The pump's reliability improves by itself thanks to the rounds; history is useless"
+   ],
+   "explain": "The CMMS is only as valuable as the quality of data entry: without history, there is no reliable indicator."
+  },
+  "ing-maint-040": {
+   "q": "On the Gantt chart in the figure, management asks to save one week. Where do you act?",
+   "imgAlt": "13-week Gantt chart: critical path (study, civil works, erection, testing, acceptance); ordering and training with 1 week of float",
+   "choices": [
+    "On the equipment order: shorten its manufacturing lead time by 3 weeks",
+    "On team training: shortening it frees one week on the overall schedule",
+    "On the critical path tasks (civil works, erection, testing), which have no float",
+    "On the task that is cheapest to shorten, wherever it sits on the Gantt chart"
+   ],
+   "explain": "Only tasks with no float determine the total duration: shortening a task that has float does not change the end date."
+  },
+  "ing-maint-041": {
+   "q": "In March, 120 preventive WOs were planned and 96 were completed. What is the preventive maintenance compliance rate?",
+   "choices": [
+    "96%: WOs completed on a base of 100",
+    "125%: 120 WOs planned / 96 WOs completed",
+    "20%: 24 WOs not completed / 120 WOs planned",
+    "80%: 96 WOs completed / 120 WOs planned"
+   ],
+   "explain": "Compliance rate = preventive WOs completed / preventive WOs planned = 96 / 120 = 0.80."
+  },
+  "ing-maint-042": {
+   "q": "Two pumps over ten years, undiscounted. A: purchase $40k, energy $18k/year, maintenance $6k/year. B: purchase $65k, energy $12k/year, maintenance $4k/year. Which has the lowest life cycle cost?",
+   "choices": [
+    "A: the cheapest purchase gives the lowest total cost",
+    "B: $225k over ten years (65 + 10 × 16), against $280k for A",
+    "Tie: both pumps cost about $250k over ten years",
+    "A: $225k over ten years, against $280k for B (energy included)"
+   ],
+   "explain": "LCC A = 40 + 10×(18+6) = $280k; LCC B = 65 + 10×(12+4) = $225k. The purchase price is only one part of the LCC."
+  },
+  "ing-maint-043": {
+   "q": "The backlog is 2,400 h and the team completes 400 h of planned work per week. How many weeks of work does it represent?",
+   "choices": [
+    "0.17 week: 400 h / 2,400 h of work",
+    "24 weeks: 2,400 h / 100 h per week",
+    "6 weeks: 2,400 h / 400 h per week",
+    "240 weeks: 2,400 h / 10 h per week"
+   ],
+   "explain": "Backlog in weeks = 2,400 / 400 = 6."
+  },
+  "ing-maint-044": {
+   "q": "Of the 100 WOs in the month, 55 are emergencies. What do you conclude about the organization, and what do you decide?",
+   "choices": [
+    "It is reactive: strengthen planning, condition-based preventive maintenance and analysis of recurring failures",
+    "It is mature: 55% emergencies prove the strong reaction capacity of the on-call teams",
+    "Nothing to change: 55% emergencies is a common level, the CMMS is enough to track it",
+    "Scrap the CMMS: it generates too much paperwork and slows down urgent interventions"
+   ],
+   "explain": "A dominant share of emergencies indicates a lack of planning and prevention; maturity is measured by the share of planned work."
+  },
+  "ing-maint-045": {
+   "q": "An item of equipment has an availability of 90%, a performance of 95% and a quality of 98%. What is its OEE?",
+   "choices": [
+    "About 83.8%: 0.90 × 0.95 × 0.98",
+    "94.3%: arithmetic mean of the three rates",
+    "90.0%: the lowest of the three rates",
+    "88.0%: 0.90 × 0.98 (without performance)"
+   ],
+   "explain": "OEE = availability × performance × quality = 0.90 × 0.95 × 0.98 ≈ 0.838."
+  },
+  "ing-maint-046": {
+   "q": "A breakdown lasts 18 h on a unit producing 4,000 bbl/d of oil valued at USD 70/bbl. What is the lost margin?",
+   "choices": [
+    "USD 5,040,000: 4,000 × 18 × 70",
+    "USD 70,000: 4,000 / 24 × 6 × 70",
+    "USD 210,000: 4,000 / 24 × 18 × 70",
+    "USD 280,000: 4,000 × 70 (full day)"
+   ],
+   "explain": "Lost production = 4,000 × 18 / 24 = 3,000 bbl; × USD 70 = USD 210,000. This is the basis for calculating the cost of unavailability."
+  }
+ }
+}

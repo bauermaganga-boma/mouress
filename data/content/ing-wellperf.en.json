@@ -1,0 +1,519 @@
+{
+ "themes": {
+  "IPR, VLP et analyse nodale": "IPR, VLP and nodal analysis",
+  "ESP": "ESP",
+  "Gas lift": "Gas lift",
+  "Pompes à tiges et diagnostic": "Rod pumps and diagnostics"
+ },
+ "modules": {
+  "m1": {
+   "title": "IPR, VLP and nodal analysis",
+   "body": "Nodal analysis breaks the well system down into two intersecting curves: the **inflow** (what the reservoir delivers for a given bottomhole pressure Pwf) and the **outflow** (the bottomhole pressure required to lift a given rate to the separator). Their intersection is the operating point.\n\nThe **IPR** (Inflow Performance Relationship) relates the rate q to the flowing bottomhole pressure. In single-phase flow, radial Darcy's law shows that the rate is proportional to permeability k, thickness h and pressure drop, and inversely proportional to viscosity μ, formation volume factor B and ln(re/rw) + s. Doubling k roughly doubles the rate; doubling μ halves it.\n\nThe **skin** s represents damage (positive s) or stimulation (negative s) around the wellbore. It adds an extra pressure drop. In the linear case, PI = q / (Pr − Pwf) and the AOF equals PI × Pr.\n\nBelow the bubble point, free gas hinders oil flow and the IPR curves. The **Vogel** relationship is written: q/qmax = 1 − 0.2 (Pwf/Pr) − 0.8 (Pwf/Pr)². With Pr = 3,000 psi (206.8 bar), qmax = 1,000 BOPD (159 m³/d) and Pwf = 1,500 psi (103.4 bar), we get 1 − 0.1 − 0.2 = 0.7, i.e. 700 BOPD (111.3 m³/d).\n\nThe **VLP** (or TPR) accounts for the weight of the column (P = 0.052 × ρ × TVD), friction and acceleration. The usual multiphase flow correlations are Hagedorn and Brown (vertical), Beggs and Brill (any inclination) and mechanistic models. A larger tubing reduces friction at high rates but can cause liquid loading at low rates.\n\nIn a gas well, below the **Turner critical rate**, liquid droplets are no longer carried out: liquid accumulates at the bottom and adds back-pressure (liquid loading). Remedies are a smaller tubing, a compressor, gas lift or surfactants.\n\n**Worked example.** Same well, ESP run to bring Pwf down to 500 psi (34.5 bar): Vogel gives 1,000 × (1 − 0.033 − 0.022) = 944 BOPD (150.2 m³/d), not the 1,167 BOPD of a linear extrapolation, which exceeds the AOF. A gas well at 1.2 MMscfd (33,980 Sm³/d) below a Turner critical rate of 1.8 MMscfd (50,971 Sm³/d) loads up with liquid.\n\n**In the field**\n- Before promising a gain to management, plot the Vogel IPR with a recent test: a linear extrapolation in BOPD quickly exceeds the AOF.\n- A well whose VLP does not intersect the IPR will not produce without artificial lift: quantify the gain in BOPD before launching the workover.\n- A gas well below Turner \"dies off\": monitor the FTHP and the rate in MMscfd, not just the instantaneous rate.\n\n**Key vocabulary**\n- Inflow curve = IPR (inflow performance relationship)\n- Outflow curve = VLP / TPR (vertical lift performance)\n- Nodal analysis = nodal analysis\n- Maximum rate = AOF (absolute open flow)\n- Damage = skin (formation damage)\n- Liquid accumulation = liquid loading\n- Static reservoir pressure = Pws / Pr\n- Productivity index = PI",
+   "keyPoints": [
+    "Operating point = intersection of the IPR (inflow) and the VLP (outflow).",
+    "Linear PI = q/(Pr − Pwf); below the bubble point, use Vogel (1,000 BOPD AOF, 944 BOPD at Pwf = 500 psi).",
+    "Positive skin = damage; negative skin = stimulation; going from s = 8 to 0 roughly doubles the rate.",
+    "Below the Turner critical rate, a gas well loads up with liquid."
+   ],
+   "imgAlt": "IPR curve: flowing bottomhole pressure versus rate"
+  },
+  "m2": {
+   "title": "Electrical submersible pumping (ESP)",
+   "body": "An **ESP** (Electrical Submersible Pump) is a multistage centrifugal pump driven by a three-phase motor run on the end of the tubing. The downhole assembly comprises, from bottom to top: the motor, the protector, the intake or gas separator, the pump and the cable. At surface: transformer, variable speed drive (VSD) and wellhead with a sealed cable feed-through.\n\nThe **protector** isolates the motor from well fluids, equalizes pressures, accommodates the thermal expansion of the motor oil and absorbs the axial thrust. The pump is characterized by a head versus rate curve, per stage; the total head is the head per stage multiplied by the number of stages. The best efficiency point (BEP) defines a recommended operating range: too far left, the pump is exposed to downthrust (thrust bearing wear, overheating); too far right, to upthrust.\n\nThe **affinity laws** guide adjustment by the drive: rate is proportional to the frequency N, head to N², and power to N³. Going from 50 to 60 Hz multiplies the rate by 1.2, the head by 1.44 and the power by about 1.73.\n\n**Free gas** at the intake is the enemy: it degrades head and causes cavitation, current instability and underload trips. Remedies are a gas separator, greater submergence, a cooling shroud or a frequency adjustment.\n\n**Diagnosis from current**: a falling current with a falling rate points to gas or pump-off; a very low current with zero rate points to a broken shaft; a rising current points to sand, scale, high viscosity or an electrical problem. A dropping surface temperature signals a reduced flow of hot effluent.\n\nAlso monitor motor temperature, intake pressure, cable insulation and vibration.\n\n**Worked example.** An ESP at 1,500 BLPD (238.5 m³/d) at 50 Hz is raised to 60 Hz: rate 1,800 BLPD (286.2 m³/d), head × 1.44, power × 1.73; a motor loaded at 62 kW (83.1 hp) climbs to 107 kW (143.7 hp) and exceeds its 100 kW (134.1 hp) rating. A current that goes from 42 to 28 A with a rate from 2,000 to 1,100 BLPD (318 to 174.9 m³/d) points to gas or pump-off.\n\n**In the field**\n- Before raising the frequency in Hz to gain BLPD, check the motor power: it varies as the cube of the frequency.\n- Never restart an ESP that has tripped three times \"just to see\": run a diagnosis, a megohmmeter insulation check, and respect the manufacturer's limits.\n- Closing the wellhead choke to \"stabilize\" pushes the pump toward the downthrust zone: monitor current, rate and intake pressure together.\n\n**Key vocabulary**\n- Electrical submersible pump = ESP\n- Variable frequency drive = VSD (variable speed drive)\n- Protector = seal section / protector\n- Gas separator = gas separator\n- Downthrust = downthrust\n- Underload / overload = underload / overload\n- Intake pressure = intake pressure\n- Pull job = job to retrieve the pump",
+   "keyPoints": [
+    "ESP: motor, protector, intake/gas separator, multistage pump, cable, VSD.",
+    "Affinity laws: Q ∝ N, H ∝ N², P ∝ N³ (50 to 60 Hz: 1,500 → 1,800 BLPD).",
+    "Free gas: cavitation, gas lock, underload trips.",
+    "Falling current + falling BLPD + cooler surface: gas or pump-off is the leading hypothesis."
+   ],
+   "imgAlt": "Complete ESP system, downhole and surface"
+  },
+  "m3": {
+   "title": "Continuous and intermittent gas lift",
+   "body": "**Gas lift** consists of injecting high-pressure gas into the annulus and then into the tubing, through a valve mounted on a mandrel, to lighten the fluid column. The average density of the column decreases, so the gradient and the bottomhole pressure Pwf decrease: the well can produce more.\n\nA distinction is made between **continuous** gas lift (permanent injection, suited to wells with a good productivity index and sufficient pressure) and **intermittent** gas lift (injection cycles, suited to low rates and low pressures).\n\nThe **unloading valves**, placed from top to bottom, make it possible to displace the liquid from the annulus until the deepest **operating valve** is reached. Nitrogen-charged bellows valves are either injection-pressure operated (IPO) or production-pressure operated (PPO).\n\nThe **gas lift performance curve** shows that the oil rate increases with injected gas up to an optimum, then decreases when friction dominates. When gas is limited, the allocation between wells is optimized: the marginal production per unit of injected gas is equalized.\n\nThe injection gas must be dry (dehydrated) to avoid hydrates and corrosion. The operating orifice must be properly sized for a stable rate.\n\n**Diagnosis**: oscillations in wellhead pressure and rate (heading) indicate unstable injection or an unsuitable orifice. An annulus pressure that falls with a constant surface rate points to a leaking unloading valve or an eroded orifice. A rising annulus pressure points to a plugged orifice. An injection point that is too shallow lightens too short a column and limits the gain.\n\nCompared with other methods, gas lift tolerates gas and sand, has few moving parts downhole and suits deviated wells, but it requires a gas source and compressors.\n\n**Worked example.** An 8,000 ft (2,438 m) well whose average gradient goes from 0.35 to 0.25 psi/ft gains 800 psi (55.2 bar) of drawdown. At 1.5 MMscfd (42,476 Sm³/d), an annulus pressure that falls from 95 to 80 bar (1,378 to 1,160 psi) with production going from 700 to 520 BOPD (111.3 to 82.7 m³/d) betrays a leaking unloading valve. Going from 2.0 to 2.5 MMscfd for +8 BOPD costs USD 1,000/d of gas for USD 560/d of oil: a net loss.\n\n**In the field**\n- The injection gas is shared between wells: equalize the marginal production in BOPD per MMscfd injected rather than maximizing a single well.\n- An annulus pressure that drifts at constant gas rate signals a leak (falling) or a closing passage (rising): act before production is lost.\n- Wet gas and a cold night: hydrates in the injection line; check dehydration before blaming the valve.\n\n**Key vocabulary**\n- Unloading valve = unloading valve\n- Operating valve = operating valve\n- Side-pocket mandrel = side-pocket mandrel\n- Injection instability = heading\n- Gas injection rate = gas injection rate (MMscfd)\n- Gas/liquid ratio = GLR\n- Orifice = orifice / choke\n- Gas lift performance curve = gas lift performance curve",
+   "keyPoints": [
+    "Injected gas lowers the column density and therefore Pwf (−0.10 psi/ft over 8,000 ft = −800 psi).",
+    "Performance curve: there is an optimal injection rate, often before the maximum oil rate.",
+    "Heading: unstable injection or poorly sized orifice.",
+    "Dry injection gas is mandatory (hydrates, corrosion)."
+   ],
+   "imgAlt": "Gas lift valve on a mandrel with injection from the annulus"
+  },
+  "m4": {
+   "title": "Rod pumps and well diagnostics",
+   "body": "The **rod pump** (beam pump) converts the reciprocating motion at surface into downhole pumping. The polished rod passes through the stuffing box and is connected to the beam; the rod string transmits the motion to the pump plunger, which slides in the barrel. Two valves do the work: the standing valve at the bottom of the barrel and the traveling valve on the plunger.\n\nThe **theoretical displacement** in bbl/d is: q = 0.1166 × d² × S × N, where d is the plunger diameter in inches, S the stroke length in inches and N the number of strokes per minute. Example: d = 1.5 in, S = 100 in, N = 6 spm give about 157 BLPD (25.0 m³/d). With a volumetric efficiency of 70%, the actual rate is about 110 BLPD (17.5 m³/d). A test at 95 BLPD (15.1 m³/d) gives 60%: 62 BLPD are missing and need to be explained.\n\nThe **dynamometer card** plots the polished rod load against its position. It makes it possible to diagnose: fluid pound (a sharp drop in load during the downstroke, pump not completely filled), gas interference (rounded card), traveling or standing valve leaks (loss of efficiency), and sticking or friction. A pump-off controller can stop or slow the well when the pump is partially empty.\n\nThe **fluid level shot** (echometer) measures the liquid level in the annulus; combined with the fluid density, it gives the bottomhole pressure Pwf.\n\nFor a well with a rising water cut, the **Chan** diagnostic is used: a log-log plot of the WOR and its derivative. A rapid rise in WOR with a positive derivative suggests channeling; a WOR that rises and then levels off with a negative derivative suggests water coning.\n\n**Choice of lift method**: rod pump for moderate rates and medium depths, ESP for high rates, gas lift for gassy, sandy or deviated wells, PCP for heavy oils with sand.\n\n**Worked example.** A rod-pumped well with the pump at 6,000 ft (1,829 m) and a liquid level at 600 ft (183 m) has 5,400 ft (1,646 m) of submergence: more can be pumped. A well at 2,000 BLPD (318 m³/d) whose WOR goes from 0.5 to 5 sees oil fall from 1,333 to 333 BOPD (212 to 53 m³/d): plot Chan before deciding on a conformance treatment.\n\n**In the field**\n- Check the belt guards, crank and counterweights, the brake and the stuffing box seal before touching the unit.\n- Always compare the theoretical displacement (BLPD) with the production test: the volumetric efficiency guides the diagnosis.\n- Repeated pump-off wears rods and pump: adjust the cycle rather than letting it run.\n\n**Key vocabulary**\n- Beam pumping unit = pumping unit / beam pump\n- Polished rod = polished rod\n- Dynamometer card = dynamometer card\n- Fluid pound = fluid pound\n- Traveling / standing valve = traveling / standing valve\n- Fluid level shot = fluid level shot (echometer)\n- Pump submergence = pump submergence\n- Pump-off controller = pump-off controller",
+   "keyPoints": [
+    "Theoretical displacement: q = 0.1166 × d² × S × N (BLPD, d and S in inches); 1.5 in, 100 in, 6 spm give 157 BLPD.",
+    "Dynamometer card: polished rod load versus position.",
+    "Fluid pound: the barrel does not fill; adjust the cycle or the speed.",
+    "Chan: WOR and derivative; channeling or water coning depending on the shape."
+   ],
+   "imgAlt": "Rod pump with walking beam, polished rod and downhole pump"
+  }
+ },
+ "questions": {
+  "ing-wellperf-001": {
+   "q": "The well in the figure gives 700 BOPD (111.3 m³/d) at Pwf = 1,500 psi (103.4 bar); AOF 1,000 BOPD, Pws 3,000 psi (206.8 bar). You plan to bring the Pwf down to 500 psi (34.5 bar) with an ESP. A colleague extrapolates with the measured PI and announces 1,167 BOPD (185.5 m³/d). What rate does Vogel give, and what do you tell him?",
+   "choices": [
+    "About 1,167 BOPD (185.5 m³/d): the IPR stays a straight line below the bubble point, he is right",
+    "About 833 BOPD (132.5 m³/d): rate simply proportional to the bottomhole pressure drop, with no IPR curvature below the bubble point",
+    "About 944 BOPD (150.2 m³/d): his linear extrapolation exceeds the AOF, so it is unrealistic",
+    "About 1,000 BOPD (159 m³/d): the AOF is reached as soon as the Pwf drops below 1,000 psi"
+   ],
+   "explain": "Vogel: q/qmax = 1 − 0.2 × (500/3,000) − 0.8 × (500/3,000)² = 0.944, i.e. 944 BOPD (150.2 m³/d). The linear PI gives 700 / 1,500 × 2,500 = 1,167 BOPD, beyond the AOF of 1,000 BOPD: physically impossible.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, maximum rate (AOF) 1,000 stb/d"
+  },
+  "ing-wellperf-002": {
+   "q": "Same well (Pr = 3,000 psi, AOF 1,000 BOPD, Vogel). A highly pressurized separator forces the well to Pwf = 2,400 psi (165.5 bar). What rate do you expect in BOPD and m³/d?",
+   "choices": [
+    "About 200 BOPD (31.8 m³/d): linear IPR, 1,000 × 0.2",
+    "About 800 BOPD (127.2 m³/d): Pwf/Pr applied directly to the rate",
+    "About 328 BOPD (52.2 m³/d): Vogel with Pwf/Pr = 0.8",
+    "About 592 BOPD (94.1 m³/d): Vogel with Pwf/Pr = 0.6"
+   ],
+   "explain": "Pwf/Pr = 2,400 / 3,000 = 0.8: q/qmax = 1 − 0.2 × 0.8 − 0.8 × 0.64 = 0.328, i.e. 328 BOPD (52.2 m³/d). A high separator back-pressure crushes production.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, maximum rate (AOF) 1,000 stb/d"
+  },
+  "ing-wellperf-003": {
+   "q": "The pressure build-up test of a well producing 400 BOPD (63.6 m³/d) gives a skin of +8. After acidizing, a new test gives a skin close to 0. With ln(re/rw) = 7 and at the same Pwf, what rate do you expect?",
+   "choices": [
+    "About 600 BOPD (95.4 m³/d): a gain of only 50%, since skin acts only near the wellbore",
+    "About 200 BOPD (31.8 m³/d): the positive skin was reducing the pressure losses in the rock",
+    "About 857 BOPD (136.3 m³/d): the denominator goes from 7 + 8 = 15 to 7, i.e. a rate multiplied by 2.1",
+    "About 400 BOPD (63.6 m³/d): skin only changes the static pressure, not the rate"
+   ],
+   "explain": "Radial Darcy: q is proportional to 1 / (ln(re/rw) + s). Before: 1 / (7 + 8); after: 1 / 7. Ratio = 15 / 7 = 2.14, i.e. 400 × 2.14 ≈ 857 BOPD (136.3 m³/d). A positive skin is damage: removing it gives back useful drawdown and increases the PI."
+  },
+  "ing-wellperf-004": {
+   "q": "Solution-gas-drive oil well: Pr = 3,000 psi (206.8 bar), bubble point pressure 2,600 psi (179.3 bar). The test at Pwf = 1,500 psi (103.4 bar) gives 700 BOPD (111.3 m³/d). Which IPR model do you use to predict other Pwf values?",
+   "choices": [
+    "Vogel: the Pwf is below the bubble point pressure, the flow is two-phase",
+    "A constant PI: the IPR stays a straight line whatever the Pwf measured in the test",
+    "The Turner critical rate: it describes two-phase flow in the reservoir",
+    "Single-phase Darcy: a straight line, because permeability stays constant during production"
+   ],
+   "explain": "Below the bubble point, free gas reduces the relative permeability to oil: the IPR curves and Vogel represents it. Turner concerns liquid loading in gas wells, not the IPR.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, maximum rate (AOF) 1,000 stb/d"
+  },
+  "ing-wellperf-005": {
+   "q": "Vertical oil well of 10,000 ft (3,048 m): FTHP 200 psi (13.8 bar), average oil gradient 0.35 psi/ft (figure), friction losses 150 psi (10.3 bar). What is the flowing bottomhole pressure?",
+   "choices": [
+    "About 3,550 psi (244.8 bar): 200 + 3,500 − 150, friction subtracted",
+    "About 3,500 psi (241.3 bar): the hydrostatic column alone",
+    "About 4,330 psi (298.5 bar): fresh water gradient, without the wellhead pressure",
+    "About 3,850 psi (265.4 bar): 200 + 3,500 + 150 of friction"
+   ],
+   "explain": "The VLP is the sum of the FTHP, the hydrostatic column and friction: 200 + 0.35 × 10,000 + 150 = 3,850 psi, i.e. 265.4 bar. The column dominates in a vertical well.",
+   "imgAlt": "Pressure gradients: fresh water 0.433 psi/ft, oil 0.35 psi/ft (3,500 psi at 10,000 ft), gas 0.10 psi/ft"
+  },
+  "ing-wellperf-006": {
+   "q": "A well delivers 3,500 BLPD (556.5 m³/d) in 2 7/8 in tubing: friction is high. You are considering 3 1/2 in tubing. What effect do you expect on the VLP and the operating point, and with what caveat?",
+   "choices": [
+    "The VLP rises at high rate because the larger cross-section adds friction: the rate falls",
+    "The VLP stays unchanged at all rates: only the FTHP varies, with no effect on the rate",
+    "The VLP falls at high rate: the rate increases; little gain at low rate, with a risk of liquid loading",
+    "The rate drops at all regimes, because a larger cross-section reduces the velocity and the bottomhole pressure"
+   ],
+   "explain": "A larger diameter reduces friction, which helps at high rate (here 3,500 BLPD); at low rate, the velocity decreases and liquid removal becomes harder."
+  },
+  "ing-wellperf-007": {
+   "q": "Gas well G-04 produces 1.2 MMscfd (33,980 Sm³/d), while the calculated Turner critical rate is 1.8 MMscfd (50,971 Sm³/d). The FTHP fluctuates and production declines in a stair-step pattern. Hypothesis and first action?",
+   "choices": [
+    "Rising AOF: the well is becoming more productive, so reduce the choke and the gas velocity",
+    "Liquid loading: liquid accumulates at the bottom; reduce the wellhead pressure, foam it (surfactant) or install a plunger lift",
+    "Hydrates in the reservoir: inject methanol through a capillary line down to the bottom of the well",
+    "Falling skin: no action needed, production will recover on its own over time"
+   ],
+   "explain": "1.2 MMscfd is 67% of the critical rate: below Turner, droplets fall back and back-pressure increases, a typical sign of liquid loading. Remedies: lower the wellhead pressure, surfactant, plunger, smaller tubing."
+  },
+  "ing-wellperf-008": {
+   "q": "A linear IPR has a PI of 2 bpd/psi and Pr = 2,500 psi (172.4 bar). What rate is obtained at Pwf = 1,000 psi (68.9 bar)?",
+   "choices": [
+    "2,000 BOPD (318.0 m³/d): 2 × a Pwf of 1,000 psi",
+    "3,000 BOPD (477.0 m³/d): 2 × 1,500",
+    "5,000 BOPD (795.0 m³/d): 2 × 2,500 psi",
+    "1,500 BOPD (238.5 m³/d): 2 × 750 psi"
+   ],
+   "explain": "q = PI × (Pr − Pwf) = 2 × (2,500 − 1,000) = 3,000 BOPD, i.e. 477.0 m³/d. The drawdown is 1,500 psi (103.4 bar)."
+  },
+  "ing-wellperf-009": {
+   "q": "Two neighboring wells A (k = 50 mD) and B (k = 100 mD) have the same thickness, the same drawdown and the same fluid. A produces 800 BOPD (127.2 m³/d). Under radial Darcy's law, what rate do you expect for B?",
+   "choices": [
+    "About 800 BOPD (127.2 m³/d): the rate depends only on the drawdown",
+    "About 1,600 BOPD (254.4 m³/d): the rate is proportional to k",
+    "About 3,200 BOPD (508.8 m³/d): the rate is proportional to the square of k",
+    "About 400 BOPD (63.6 m³/d): the rate is inversely proportional to k"
+   ],
+   "explain": "In single-phase flow, q is proportional to k: doubling k approximately doubles the rate, i.e. 2 × 800 = 1,600 BOPD (254.4 m³/d)."
+  },
+  "ing-wellperf-010": {
+   "q": "Nodal analysis on a shut-in well (Pr = 2,200 psi, i.e. 151.7 bar): the VLP stays above the IPR over the whole range, and the two curves do not intersect. What do you conclude?",
+   "choices": [
+    "The well produces at its maximum rate, because the VLP bounds the operating point and the production test confirms it",
+    "No natural flow is possible: artificial lift (ESP, gas lift) or a lower VLP is required",
+    "The operating point is at the AOF, with zero Pwf at the bottom of the well",
+    "The reservoir pressure is infinite, so the IPR lies above any VLP"
+   ],
+   "explain": "The operating point is the IPR / VLP intersection. Without an intersection, the reservoir does not provide the energy to lift fluids to the separator: the well does not flow (0 BOPD) without artificial lift.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, maximum rate (AOF) 1,000 stb/d"
+  },
+  "ing-wellperf-011": {
+   "q": "You are preparing the run-in program for an ESP for a well producing 3,000 BLPD (477 m³/d). In the ESP system figure, what is the order of the downhole components, from top to bottom?",
+   "choices": [
+    "Motor, protector, intake or gas separator, pump, then downhole sensor",
+    "Protector, pump, motor, intake or gas separator, then downhole sensor",
+    "Pump, intake or gas separator, protector, motor, then downhole sensor",
+    "Intake or gas separator, motor, pump, protector, then downhole sensor"
+   ],
+   "explain": "Fluid enters through the intake, below the pump; the protector sits between the intake and the motor, and the downhole sensor is mounted below the motor.",
+   "imgAlt": "ESP system: transformer, drive, cable, multistage pump at top, then intake/gas separator, protector, motor and downhole sensor"
+  },
+  "ing-wellperf-012": {
+   "q": "An ESP delivers 1,500 BLPD (238.5 m³/d) at 50 Hz. The variable speed drive (VSD) is raised to 60 Hz. Using the affinity laws (idealized system), what rate do you expect?",
+   "choices": [
+    "About 1,800 BLPD (286.2 m³/d): × 1.2",
+    "About 1,500 BLPD (238.5 m³/d): unchanged",
+    "About 2,160 BLPD (343.4 m³/d): × 1.44",
+    "About 2,600 BLPD (412.6 m³/d): × 1.73"
+   ],
+   "explain": "The rate Q varies with frequency: 60 / 50 = 1.2, i.e. 1,800 BLPD (286.2 m³/d). The discharge head varies as N² (× 1.44) and the power as N³ (× 1.73)."
+  },
+  "ing-wellperf-013": {
+   "q": "A 100 kW (134.1 hp) ESP motor is loaded at 62 kW (83.1 hp) at 50 Hz. The program calls for 60 Hz to gain rate. What do you expect?",
+   "choices": [
+    "About 74 kW (× 1.2): the motor stays comfortable and going to 60 Hz is possible without changing the cable",
+    "About 89 kW (× 1.44): below the 100 kW rating, the frequency can even be raised further",
+    "About 107 kW (143.7 hp), i.e. 62 × 1.73: overload; limit the frequency or change the motor",
+    "62 kW (× 1): the absorbed power does not depend on frequency, only on rate"
+   ],
+   "explain": "The absorbed power varies as N³: (60 / 50)³ = 1.728, so 62 × 1.728 ≈ 107 kW (143.7 hp), above the motor's 100 kW rating."
+  },
+  "ing-wellperf-014": {
+   "q": "ESP intake pressure is 180 psi (12.4 bar), bubble point pressure 1,500 psi (103.4 bar): the motor current fluctuates by ±15% and the rate is erratic. What is your hypothesis and what action do you take?",
+   "choices": [
+    "Free gas at the intake (gas interference): gas separator, more submergence or reduced frequency",
+    "Plugged surface choke: remove it, clean it and restart at full frequency, then monitor the current",
+    "Excess liquid at the intake: raise the frequency to evacuate more liquid from the bottom",
+    "Broken pump shaft: replace the variable speed drive and then restart the motor"
+   ],
+   "explain": "With an intake pressure far below the bubble point (180 versus 1,500 psi), free gas degrades the pump: unstable current and pump-off. Solutions: gas separation, greater submergence, reduced frequency.",
+   "imgAlt": "ESP system: transformer, drive, cable, multistage pump at top, then intake/gas separator, protector, motor and downhole sensor"
+  },
+  "ing-wellperf-015": {
+   "q": "After partially closing the wellhead choke to \"stabilize\" the well, the ESP current drops from 45 to 33 A and the rate from 1,800 to 900 BLPD (286.2 to 143.1 m³/d). What is the risk?",
+   "choices": [
+    "Upthrust: the lower rate lifts the impellers, with wear on the upper thrust bearings",
+    "An efficiency gain: the pump runs better at reduced rate, with no mechanical consequence for the bearings or the motor",
+    "Operation too far left of the range: downthrust and thrust bearing wear; reopen the choke",
+    "Thermal overload of the motor from excess current and tripping of the drive"
+   ],
+   "explain": "The rate is halved (900 / 1,800): at low rate the pump suffers downthrust, which wears the thrust bearings. The choke or the frequency is adjusted to return to the recommended range around the BEP."
+  },
+  "ing-wellperf-016": {
+   "q": "ESP: the current drops from 42 to 28 A, the rate from 2,000 to 1,100 BLPD (318 to 174.9 m³/d), the surface temperature from 78 to 64 °C (172 to 147 °F), and the intake pressure and FTHP fall. Hypothesis no. 1 and first action?",
+   "choices": [
+    "Sand overload: the motor strains and the temperature rises; restart at reduced frequency while monitoring the current",
+    "Gas interference or pump-off: lightly loaded motor; reduce the frequency and check the submergence",
+    "Phase short circuit, which would trip the drive; replace the power cable",
+    "Plugged surface choke, which would raise the FTHP; remove the choke"
+   ],
+   "explain": "Current, rate, temperature and FTHP all falling: the pump is delivering little liquid (−45% rate). A plugged choke would raise the FTHP, and a sand overload would raise the current.",
+   "imgAlt": "ESP system: transformer, drive, cable, multistage pump at top, then intake/gas separator, protector, motor and downhole sensor"
+  },
+  "ing-wellperf-017": {
+   "q": "ESP current drops to 8 A (normal: 40 A) and flow is zero while the annulus fluid level is high; the VSD shows 50 Hz. What is your next hypothesis?",
+   "choices": [
+    "Surface transformer overheating: current drops for lack of voltage",
+    "Surface choke closed: the pump is running against a blocked column",
+    "Excess corrosion inhibitor: the fluid becomes too viscous for the pump",
+    "Broken pump shaft or failed coupling: the motor is spinning unloaded"
+   ],
+   "explain": "A very low current (8 A, i.e. 20% of normal) at normal frequency with a high level means an unloaded motor: transmission failure. A closed choke would raise the FTHP, not drop the current."
+  },
+  "ing-wellperf-018": {
+   "q": "An ESP's current rises from 40 to 55 A over three weeks, the rate drops by 20% (2,500 to 2,000 BLPD, 397.5 to 318.0 m³/d) and the motor temperature rises. Hypothesis and action?",
+   "choices": [
+    "Pump close to pump-off: raise the frequency to evacuate the remaining liquid at the bottom and restart immediately",
+    "Increased load (sand, scale, viscous emulsion): monitor the trends and plan an intervention before overload",
+    "Abundant free gas: lower the annulus level to degas the pump faster and restart immediately",
+    "Outright phase short circuit: restart several times to clear the insulation fault"
+   ],
+   "explain": "A slowly rising current (+37.5%) with rate loss indicates higher torque: deposits, sand, emulsion or wear. Act before the overload trip."
+  },
+  "ing-wellperf-019": {
+   "q": "The well's ESP (2,200 BLPD, 349.8 m³/d) tripped on overload at noon. The on-call technician proposes restarting it three times \"just to see\". What is the correct practice?",
+   "choices": [
+    "Do not restart without a diagnosis: current trends, megohmmeter insulation check, manufacturer's restart limits",
+    "Restart until it starts: an ESP motor withstands several closely spaced starts without damage",
+    "Raise the overload threshold by 30% to avoid trips, then restart at 50 Hz",
+    "Restart at 60 Hz to free the pump by forcing the motor rotation, then return to 50 Hz"
+   ],
+   "explain": "Repeated restarts on an unidentified fault destroy the motor and the cable, and each day of downtime costs 2,200 BLPD (349.8 m³/d): diagnose first and respect the manufacturer's limits."
+  },
+  "ing-wellperf-020": {
+   "q": "The phase-to-ground insulation resistance of an ESP was 2,000 MΩ at installation. It is 150 MΩ after 6 months, then 5 MΩ three months later, with no other symptom (the well holds 1,800 BLPD, 286.2 m³/d). What is your conclusion?",
+   "choices": [
+    "Normal: ESP insulation declines this way, no action as long as the pump is running",
+    "Faulty megohmmeter: inconsistent result, to be recalibrated and the measurement repeated",
+    "Nothing to do: as long as the pump runs and the rate stays stable, insulation matters little for motor life",
+    "Insulation degradation (water, temperature, aging): prepare an intervention before failure"
+   ],
+   "explain": "A rapid drop in insulation (2,000, 150, then 5 MΩ) heralds a cable or motor fault; the trend is used to plan the workover before failure and to secure the 286.2 m³/d."
+  },
+  "ing-wellperf-021": {
+   "q": "On return from the workshop after a pull job, the motor of an ESP (2,800 BLPD, 445.2 m³/d) contains formation water in its dielectric oil. Which component did not do its job?",
+   "choices": [
+    "The variable speed drive: it filters the voltage and protects the motor oil from fluids",
+    "The surface transformer: it isolates the cable from the motor and from the well fluid",
+    "The surface junction box: it prevents well gas and water from entering the motor",
+    "The protector: it isolates the motor from well fluids and equalizes pressures"
+   ],
+   "explain": "The protector is the barrier between the well fluid and the motor oil; a water leak signals the failure of its seals.",
+   "imgAlt": "ESP system: transformer, drive, cable, multistage pump at top, then intake/gas separator, protector, motor and downhole sensor"
+  },
+  "ing-wellperf-022": {
+   "q": "In the ESP system figure, you are explaining the energy path to a trainee: which component converts the electrical energy from the cable into rotation?",
+   "choices": [
+    "The multistage pump, which converts current into pressure",
+    "The variable speed drive, installed at surface near the well",
+    "The gas separator, placed at the pump intake",
+    "The three-phase electric motor, located below the protector"
+   ],
+   "explain": "The downhole motor receives current through the power cable and rotates the pump shaft, which converts it into head and BLPD.",
+   "imgAlt": "ESP system: transformer, drive, cable, multistage pump at top, then intake/gas separator, protector, motor and downhole sensor"
+  },
+  "ing-wellperf-023": {
+   "q": "In the gas lift well figure (injection 1.2 MMscfd, 33,980 Sm³/d), by what path does the gas reach the tubing?",
+   "choices": [
+    "It is injected directly into the formation through the packer, to lighten the reservoir column",
+    "It is injected into the annulus, then passes through a valve on a side-pocket mandrel into the tubing",
+    "It is injected into the tubing from the surface separator, via the production line",
+    "It is sent to the production packer to pressurize the reservoir and increase its rate"
+   ],
+   "explain": "The gas travels down the annulus and enters the production string through the operating valve to lighten it.",
+   "imgAlt": "Gas lift: gas injected into the annulus, unloading valve and operating valve on side-pocket mandrels, packer; detail of a nitrogen-dome valve opened by gas pressure"
+  },
+  "ing-wellperf-024": {
+   "q": "On an 8,000 ft (2,438 m) well, gas injection brings the average column gradient from 0.35 to 0.25 psi/ft. By how much does the bottomhole pressure drop at a comparable rate?",
+   "choices": [
+    "About 80 psi (5.5 bar): (0.35 − 0.25) × 800 ft of column",
+    "About 2,000 psi (137.9 bar): 0.25 × 8,000 ft",
+    "About 800 psi (55.2 bar): (0.35 − 0.25) × 8,000",
+    "About 2,800 psi (193.1 bar): 0.35 × 8,000 ft"
+   ],
+   "explain": "Gas lift lowers the average column density: ΔPwf = Δgradient × depth = 0.10 × 8,000 = 800 psi (55.2 bar), hence a larger drawdown and more BOPD."
+  },
+  "ing-wellperf-025": {
+   "q": "Restarting a dead gas lift well filled with liquid, with 100 bar (1,450 psi) of injection pressure available: injection proceeds in steps that go progressively deeper. What is the role of the unloading valves?",
+   "choices": [
+    "Measure the well's GOR at each injection step using a calibrated orifice downhole",
+    "Inject corrosion and paraffin inhibitors at each stage",
+    "Increase the reservoir pressure at the bottom of the well by successive gas injection through each valve",
+    "Unload the liquid from the annulus into the tubing, step by step, down to the operating valve"
+   ],
+   "explain": "Without unloading valves, the injection pressure required to reach the deep valve would be unachievable with 100 bar of injection gas.",
+   "imgAlt": "Gas lift: gas injected into the annulus, unloading valve and operating valve on side-pocket mandrels, packer; detail of a nitrogen-dome valve opened by gas pressure"
+  },
+  "ing-wellperf-026": {
+   "q": "The detail in the figure shows a bellows valve with a nitrogen-charged dome (70 bar, i.e. 1,015 psi) that opens when the injection gas pressure exceeds the dome pressure. What type of valve is it?",
+   "choices": [
+    "A production-pressure operated valve (PPO)",
+    "A hydraulically controlled subsurface safety valve (SSSV)",
+    "An unloading valve driven by a variable speed drive (VSD)",
+    "An injection-pressure operated valve (IPO)"
+   ],
+   "explain": "A valve opened by the injection gas pressure acting on the bellows is of the IPO type; a PPO responds to production pressure.",
+   "imgAlt": "Gas lift: gas injected into the annulus, unloading valve and operating valve on side-pocket mandrels, packer; detail of a nitrogen-dome valve opened by gas pressure"
+  },
+  "ing-wellperf-027": {
+   "q": "Continuous gas lift: the surface gas rate is stable at 1.5 MMscfd (42,476 Sm³/d), but the annulus pressure falls from 95 to 80 bar (1,378 to 1,160 psi) in three days and production goes from 700 to 520 BOPD (111.3 to 82.7 m³/d). Most likely hypothesis?",
+   "choices": [
+    "Plugged operating orifice, which would raise the annulus pressure and drop the rate; clean it by wireline",
+    "Rising reservoir pressure, which draws in the annulus gas and reduces the wellhead pressure",
+    "Leaking unloading valve or eroded orifice: the gas enters too high and deep injection decreases",
+    "Complete closure of the wellhead choke, which would raise the annulus and tubing pressure"
+   ],
+   "explain": "An annulus pressure that falls at constant gas rate signals a leak higher up the string; a plugging would raise the pressure. Loss: 700 − 520 = 180 BOPD (28.6 m³/d), i.e. 26%.",
+   "imgAlt": "Gas lift: gas injected into the annulus, unloading valve and operating valve on side-pocket mandrels, packer; detail of a nitrogen-dome valve opened by gas pressure"
+  },
+  "ing-wellperf-028": {
+   "q": "Annulus pressure from 90 to 110 bar (1,305 to 1,595 psi), injected gas rate from 1.5 to 0.8 MMscfd (42,476 to 22,654 Sm³/d), oil production falling. What hypothesis and what first check?",
+   "choices": [
+    "Leaking unloading valve, which would lower the annulus pressure; check the valves by wireline",
+    "Too much injection gas injected: reduce the well choke and monitor the wellhead back-pressure",
+    "Rising oil/water interface level at the separator: adjust the liquid level control",
+    "Plugging of the orifice, valve or injection line (hydrates, deposits); check the injection choke and the temperature"
+   ],
+   "explain": "An annulus pressure that rises while the gas rate falls (−47%) signals a passage that is closing."
+  },
+  "ing-wellperf-029": {
+   "q": "A gas lift well shows FTHP cycles from 12 to 20 bar (174 to 290 psi) every 25 min despite an apparently constant surface gas rate of 1.5 MMscfd (42,476 Sm³/d). Which action aims to stabilize it?",
+   "choices": [
+    "Regulate the injection rate, check the operating orifice and inject deeper if possible",
+    "Enlarge the injection orifice without prior analysis, to increase the injected gas rate",
+    "Shut off the gas injection and open the wellhead choke fully to push the tubing liquid into the annulus",
+    "Inject liquid into the annulus to balance the pressures and dampen the cycles"
+   ],
+   "explain": "Heading comes from an imbalance between injected gas and liquid production: stabilize the injection before touching the orifice.",
+   "imgAlt": "Gas lift: gas injected into the annulus, unloading valve and operating valve on side-pocket mandrels, packer; detail of a nitrogen-dome valve opened by gas pressure"
+  },
+  "ing-wellperf-030": {
+   "q": "From 2.0 to 2.5 MMscfd of injected gas (56,634 to 70,793 Sm³/d), oil production gains 8 BOPD (1.3 m³/d). Injection gas costs USD 2,000 per MMscf and oil is worth USD 70/bbl. What is the balance and what do you do?",
+   "choices": [
+    "Net gain of about USD 440/d (560 of oil versus 120 of gas): move to 2.5 MMscfd",
+    "Net loss of about USD 440/d (560 of oil versus 1,000 of gas): stay at 2.0 MMscfd",
+    "Net gain of about USD 560/d (8 bbl × USD 70, gas not counted): move to 3.0 MMscfd with no further calculation",
+    "Roughly break-even (USD 560 of oil for USD 500 of gas): indifferent, go up to 2.5"
+   ],
+   "explain": "Oil: 8 bbl × USD 70 = USD 560/d. Gas: 0.5 MMscfd × USD 2,000/MMscf = USD 1,000/d. Balance = −USD 440/d: the economic optimum lies before the maximum production."
+  },
+  "ing-wellperf-031": {
+   "q": "Every cool morning (18 °C, i.e. 64 °F), the injection line of well GL-07 plugs and gas flow drops to zero until noon. The injection gas is not dehydrated. Likely cause and action?",
+   "choices": [
+    "Wax deposit in the injection line: heat the gas and send a solvent slug at the wellhead",
+    "Hydrates in the line (free water, low temperature); dehydrate the gas or inject methanol",
+    "Downhole valve cavitation: reduce the injection pressure and the lift gas rate",
+    "Too much sand in the gas: install a filter at the head of the line and purge every morning"
+   ],
+   "explain": "Wet gas at low temperature forms hydrates that plug the line; dehydrating the injection gas is the lasting fix, methanol a stopgap."
+  },
+  "ing-wellperf-032": {
+   "q": "Offshore well: natural GOR of 1,500 scf/STB (267 Sm³/Sm³), 3,000 BLPD (477 m³/d), 2% sand, platform equipped with an injection gas network. Which lift method do you choose?",
+   "choices": [
+    "A deep rod pump: robust, but sensitive to gas and well deviation",
+    "An ESP without a gas separator: simple, compact and well suited to high offshore rates",
+    "A PCP despite the free gas: it tolerates sand well and offers high efficiency",
+    "Gas lift: it tolerates gas and sand (few moving parts downhole), with the gas available"
+   ],
+   "explain": "Free gas and sand degrade ESPs, rod pumps and PCPs; gas lift is not very sensitive to them, and the gas network is already on the platform."
+  },
+  "ing-wellperf-033": {
+   "q": "The operating valve of a 9,000 ft (2,743 m) well is at 4,500 ft (1,372 m) and production stays at 600 BOPD (95.4 m³/d), below the potential predicted by nodal analysis. What do you suspect?",
+   "choices": [
+    "An injection point that is too shallow: the column is lightened over only a short portion; aim for a deeper valve",
+    "A reservoir pressure higher than the model: reduce the injected gas rate and the choke",
+    "Injected gas that is too wet: it condenses in the column and lightens less; dehydrate it at surface",
+    "Excess demulsifier in the column: reduce the dosage at the chemical injection pump"
+   ],
+   "explain": "The deeper the gas is injected, the longer the lightened column and the lower the Pwf, within the limit of the available injection pressure. Here, injection is at mid-depth only.",
+   "imgAlt": "Gas lift: gas injected into the annulus, unloading valve and operating valve on side-pocket mandrels, packer; detail of a nitrogen-dome valve opened by gas pressure"
+  },
+  "ing-wellperf-034": {
+   "q": "Walk-round of the beam pumping unit of a well producing 150 BLPD (23.9 m³/d) (figure): which part connects the horsehead to the polished rod?",
+   "choices": [
+    "The pitman on the crank side",
+    "The steel Samson post",
+    "The suspension cable (bridle)",
+    "The speed reducer of the motor"
+   ],
+   "explain": "The bridle connects the horsehead to the polished rod, which follows the motion of the walking beam.",
+   "imgAlt": "Beam pumping unit: horsehead, bridle, polished rod, walking beam, Samson post, pitman, crank and counterweight, gear reducer, motor, rods and downhole pump"
+  },
+  "ing-wellperf-035": {
+   "q": "On the same beam pumping unit (figure), which part transmits the motion from the crank to the walking beam?",
+   "choices": [
+    "The pitman, on the crank side",
+    "The polished rod of the well",
+    "The belts of the prime mover",
+    "The central Samson post"
+   ],
+   "explain": "The crank rotates; the pitman converts this rotation into reciprocating motion of the walking beam.",
+   "imgAlt": "Beam pumping unit: horsehead, bridle, polished rod, walking beam, Samson post, pitman, crank and counterweight, gear reducer, motor, rods and downhole pump"
+  },
+  "ing-wellperf-036": {
+   "q": "Theoretical rod pump displacement: q (bbl/d) = 0.1166 × d² × S × N. 1.5 in plunger, 100 in stroke, 6 strokes/min. What is q, in BLPD and m³/d?",
+   "choices": [
+    "About 157 BLPD (25.0 m³/d): 0.1166 × 1.5² × 100 × 6",
+    "About 105 BLPD (16.7 m³/d): 0.1166 × 1.5 × 100 × 6",
+    "About 79 BLPD (12.5 m³/d): 0.1166 × 1.5² × 100 × 3",
+    "About 315 BLPD (50.1 m³/d): 0.1166 × 1.5² × 100 × 12"
+   ],
+   "explain": "q = 0.1166 × 2.25 × 100 × 6 = 157.4 BLPD, i.e. 25.0 m³/d. The diameter is squared: forgetting the square gives 105 BLPD.",
+   "imgAlt": "Beam pumping unit: horsehead, bridle, polished rod, walking beam, Samson post, pitman, crank and counterweight, gear reducer, motor, rods and downhole pump"
+  },
+  "ing-wellperf-037": {
+   "q": "The theoretical displacement is 157 BLPD (25.0 m³/d), the surface test gives 95 BLPD (15.1 m³/d). What is the volumetric efficiency and what are you looking for?",
+   "choices": [
+    "About 165%; the pump produces more than the theoretical, so check the test meter",
+    "About 40%; the pump is too worn, replace it without further downhole investigation",
+    "About 100%; the pump is perfect, no losses need to be sought at surface",
+    "About 61%; look for the losses (gas in the pump, valve or plunger leak)"
+   ],
+   "explain": "Efficiency = actual rate / theoretical rate = 95 / 157 ≈ 0.61, i.e. 61%. A low efficiency steers the diagnosis toward gas, valves or wear; the missing 62 BLPD (9.9 m³/d) need to be explained."
+  },
+  "ing-wellperf-038": {
+   "q": "The dynamometer card of a well producing 120 BLPD (19.1 m³/d) shows a sharp drop in load during the downstroke, with a shock on the rod. What do you conclude?",
+   "choices": [
+    "The barrel does not fill (fluid pound): adjust the speed, stroke length or pumping cycle",
+    "A tubing plugged by deposits: clean it out and then restart pumping at increased speed",
+    "Excess oil in the column: dilute the effluent and increase the pumping speed",
+    "A broken bridle on the horsehead: stop the unit immediately and lock it out"
+   ],
+   "explain": "Partial filling of the barrel causes a shock when the plunger meets the fluid; the cycle is adjusted to fill the pump.",
+   "imgAlt": "Beam pumping unit: horsehead, bridle, polished rod, walking beam, Samson post, pitman, crank and counterweight, gear reducer, motor, rods and downhole pump"
+  },
+  "ing-wellperf-039": {
+   "q": "During a test, the upstroke load is lower than the expected fluid load and the surface rate has dropped by 40% (150 to 90 BLPD, 23.9 to 14.3 m³/d). What is the hypothesis and the associated test?",
+   "choices": [
+    "Excess viscous oil in the tubing: reduce the pumping speed, inject a diluent at the wellhead",
+    "Broken polished rod, which would give a near-zero load; replace the rod and restart the unit",
+    "Plugged surface choke, which would raise the load; remove it, clean it and restart",
+    "Traveling valve leak or plunger wear: the fluid falls back; valve test, then replace the pump"
+   ],
+   "explain": "If the traveling valve leaks, the fluid load is poorly picked up by the rods: lower upstroke load and loss of rate (−60 BLPD, i.e. 9.5 m³/d).",
+   "imgAlt": "Beam pumping unit: horsehead, bridle, polished rod, walking beam, Samson post, pitman, crank and counterweight, gear reducer, motor, rods and downhole pump"
+  },
+  "ing-wellperf-040": {
+   "q": "The fluid level shot gives a liquid level at 600 ft (183 m) from surface, with the pump at 6,000 ft (1,829 m). What do you conclude about submergence and what decision do you take?",
+   "choices": [
+    "Submergence of 600 ft: the pump is almost empty, speed and stroke must be reduced significantly",
+    "Submergence of 5,400 ft (1,646 m): the pump is well supplied; speed or stroke can be increased if the rods allow it",
+    "Zero submergence: the pump has no liquid left, the unit must be stopped and an immediate workover intervention triggered",
+    "The fluid level shot gives no useful information on submergence: only the dynamometer card gives information on the level"
+   ],
+   "explain": "Submergence = pump depth − liquid level = 6,000 − 600 = 5,400 ft (1,646 m). High submergence indicates an inflow greater than the displacement: more can be pumped."
+  },
+  "ing-wellperf-041": {
+   "q": "A rod-pumped well (100 BLPD, 15.9 m³/d) goes into pump-off eight times a day. Which action is most relevant?",
+   "choices": [
+    "Raise the pumping speed to the maximum to pull the level down faster and gain rate",
+    "Adjust the cycle (pump-off controller or VSD) and reduce speed or stroke to match the inflow",
+    "Lower the separator level to reduce back-pressure on the flowline",
+    "Close the annulus to raise the pump discharge pressure and keep the level"
+   ],
+   "explain": "Repeated pump-off wears rods and pump; adjust the displacement or run time to the real inflow."
+  },
+  "ing-wellperf-042": {
+   "q": "On a well producing 2,000 BLPD (318 m³/d), the WOR goes from 0.5 to 5 in four months (oil from 1,333 to 333 BOPD). On the Chan diagnostic (log-log), the WOR derivative is positive and increasing. What do you suspect?",
+   "choices": [
+    "Water coning, whose derivative is negative: treat by reducing the rate",
+    "A tubing leak: check integrity with an annulus pressure test",
+    "Water channeling: consider a water control (conformance) treatment",
+    "A drop in bubble point pressure: review the PVT model and the fluid GOR"
+   ],
+   "explain": "BSW = WOR / (1 + WOR): 0.5 gives 33.3%, 5 gives 83.3%. Channeling shows a WOR that rises fast with a positive derivative; water coning shows a decreasing derivative."
+  },
+  "ing-wellperf-043": {
+   "q": "The polished rod load suddenly drops to a very low value and stays constant, the surface rate is zero (before: 130 BLPD, 20.7 m³/d), and the unit runs normally. What is your hypothesis?",
+   "choices": [
+    "Parted rod string: the load is reduced to the weight of the suspended portion",
+    "Fluid pound: the load is irregular on the downstroke, with a sharp shock on the rod",
+    "A plugged tubing: the upstroke load rises sharply and stays high, zero rate",
+    "Excess oil in the column: the load decreases slowly over several days"
+   ],
+   "explain": "A suddenly low, flat load with zero rate is typical of a parted rod; a plugged tubing would raise the load.",
+   "imgAlt": "Beam pumping unit: horsehead, bridle, polished rod, walking beam, Samson post, pitman, crank and counterweight, gear reducer, motor, rods and downhole pump"
+  },
+  "ing-wellperf-044": {
+   "q": "Walk-round of the beam pumping unit of a fenced well producing 90 BLPD (14.3 m³/d) (photo). Which mechanical safety items do you check first?",
+   "choices": [
+    "Belt guards, crank and counterweights, unit brake, stuffing box leak",
+    "The condition of the paint on the horsehead and of the guardrails, before any other check",
+    "The cleanliness of the ground around the wellhead, before any mechanical check of the unit",
+    "The pumping speed shown on the drive, before any mechanical check of the unit"
+   ],
+   "explain": "Rotating and moving parts are accessible: guards, brake and stuffing box sealing are the first walk-round checks.",
+   "imgAlt": "Beam pumping unit in a fenced site in a grassy environment"
+  }
+ }
+}

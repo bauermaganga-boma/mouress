@@ -1,0 +1,495 @@
+{
+ "themes": {
+  "Concassage & broyage": "Crushing & Grinding",
+  "Flottation": "Flotation",
+  "Lixiviation & hydrométallurgie": "Leaching & Hydrometallurgy",
+  "Bilans & contexte": "Mass Balances & Context"
+ },
+ "modules": {
+  "m1": {
+   "title": "Crushing, Screening and Liberation",
+   "body": "Ore processing aims to separate valuable minerals from gangue. Almost all circuits begin with **size reduction**: the goal is not to break rock for its own sake, but to reach the **liberation size**, that is, the fineness at which grains of valuable mineral are separated from grains of gangue. Grinding too fine wastes energy and produces fines (slimes) that are harmful to flotation and filtration.\n\n**Crushing** reduces large blocks from the mine face down to a few centimetres. The **primary** crusher is most often a jaw or gyratory crusher; the secondary and tertiary stages are generally cone crushers. Each stage is characterized by its **reduction ratio** R = F80/P80, where F80 and P80 are the screen sizes through which 80% of the feed and of the product pass. For a 150 mm feed and a 15 mm product, R = 10. A single crusher rarely handles a ratio of more than 6 to 8, so several stages are chained together.\n\n**Screening** separates particles by size using perforated or calibrated-mesh surfaces. The oversize (too coarse) returns to the crusher: this is a **closed circuit**, which guarantees a maximum product size. Screen efficiency reflects the quality of the separation, and blinding or ore moisture degrades it.\n\nThe energy required for size reduction depends on the ore. The **Bond work index (Wi)** measures resistance to grinding: the higher it is, the harder the rock and the greater the specific energy. Bond's equation is W = 10 × Wi × (1/√P80 − 1/√F80), with P80 and F80 in micrometres and W in kWh/t. For Wi = 12, F80 = 10,000 µm and P80 = 100 µm: W = 12 × 10 × (0.1 − 0.01) = 10.8 kWh/t.\n\nThe capacity of a plant is calculated from the hourly throughput and availability: a 100 t/h installation available 90% of the time processes 100 × 8,760 × 0.9, or 788,400 t per year. Representative **sampling**, with size reduction before splitting, determines the reliability of all the balances that follow.\n\n**In the field**\n- Before regrinding finer, ask for the liberation analysis: breaking beyond the liberation size costs energy and creates slimes.\n- A screen that lets oversize through should be checked first: worn or torn cloth, blinding from moisture, plugged apertures.\n- Always take a representative sample (size reduction before splitting) before comparing two balances: a bucket taken from the top of the pile is worthless.",
+   "keyPoints": [
+    "Objective: reach the liberation size without over-grinding.",
+    "Reduction ratio = F80/P80; closed circuit with a screen.",
+    "Bond: W = 10·Wi·(1/√P80 − 1/√F80); high Wi = harder rock."
+   ],
+   "imgAlt": "Diagram of an ore processing circuit with crushing, screening, grinding and flotation"
+  },
+  "m2": {
+   "title": "Grinding and Classification",
+   "body": "**Grinding** reduces ore from a few centimetres to a few tens or hundreds of micrometres. It is carried out in rotating drums: **ball mills** (steel grinding media), **rod mills**, and **semi-autogenous (SAG) mills**, which use the ore itself as grinding media, supplemented by a small ball charge. The large-diameter SAG mill receives coarse ore and often replaces several crushing stages.\n\nThe **critical speed** is the speed at which the charge, pinned to the shell by centrifugal force, no longer falls back: Nc ≈ 42.3/√D, with D the effective diameter in metres and Nc in rpm. For D = 4 m, Nc ≈ 21 rpm. Mills typically operate at 65 to 80% of critical speed: too low, and grinding is inefficient; too high, and the charge centrifuges and all grinding action is lost.\n\nThe mill generally works in **closed circuit** with a classifier, most often a **hydrocyclone**. The slurry is fed tangentially: fine particles exit through the overflow towards the next stage, and coarse ones through the underflow, which returns to the mill. The **circulating load** is the ratio of the returned flow to the fresh feed: if 100 t/h of fresh ore is fed and 250 t/h returns, the circulating load is 250%. A high circulating load limits over-grinding and improves the size distribution.\n\nThe **pulp density** (percent solids) influences the whole circuit: too dense, and the viscosity prevents classification; too dilute, and water and energy are wasted. **Over-grinding** creates fines that are hard to float or thicken and wastes energy: the aim of the circuit is a constant product size (P80) suited to liberation.\n\nMill liners and grinding balls are critical consumables: their wear is tracked in g/kWh or in kg per tonne processed. Preventive maintenance, in particular liner changes, determines plant availability.\n\n**In the field**\n- Measure the % solids of the slurry at the hydrocyclone feed: a slurry that is too dense degrades the cut, and the circulating load drifts out of control.\n- Compare the mill speed with the critical speed and the motor current before touching the ball charge.\n- Plan liner changes based on measured wear, not at the last minute: an unscheduled shutdown costs several hours of production.",
+   "keyPoints": [
+    "SAG: ore as grinding media; ball mills: fine grinding.",
+    "Nc ≈ 42.3/√D; operation at 65-80% of critical speed.",
+    "Hydrocyclone: fines in overflow, coarse in underflow returned to the mill."
+   ],
+   "imgAlt": "Closed-circuit grinding circuit with hydrocyclone"
+  },
+  "m3": {
+   "title": "Froth Flotation",
+   "body": "**Flotation** separates fine minerals according to their surface properties. In an aerated and agitated slurry, particles made **hydrophobic** attach to air bubbles, rise to the surface and form a froth that is collected: this is the **concentrate**. Hydrophilic particles remain in the slurry and leave as **tailings** (waste or tailings). The target particle size is typically a few tens of micrometres: too coarse, and the particle detaches from the bubble; too fine, and it is carried away by the water and consumes reagents.\n\nReagents are decisive. The **collector** adsorbs selectively onto the mineral to be floated and makes it hydrophobic: **xanthates** are the classic collectors for sulphides. The **frother** (for example MIBC) stabilizes the bubbles and gives a manageable froth. **Depressants** prevent an unwanted mineral from floating (lime for pyrite, starch for certain gangues). **Activators** (copper sulphate for sphalerite) make a mineral floatable, and **pH regulators** (lime, soda, acid) adjust selectivity. In **reverse flotation**, the gangue is floated: this is the case for itabirite-type iron ores, where silica is floated with amines and the iron remains in the slurry.\n\nA flotation cell comprises an agitator-aerator, the pulp zone, the froth zone with its overflow lip, and the pulp outlet to the next cell. **Roughing** (rougher), **scavenging** (scavenger) and **cleaning** (cleaner) stages are chained together to balance grade and recovery.\n\nBalances rest on three quantities. With a feed of 100 t at 2% copper (2 t of Cu) and a concentrate of 6 t at 30% (1.8 t of Cu): **recovery** R = 1.8/2 = 90%; **enrichment ratio** = 30/2 = 15; tailings of 94 t containing 0.2 t, or a grade of 0.21%. The grade-based formula R = c(f − t)/(f(c − t)) gives, for f = 2, c = 25 and t = 0.2, approximately 90.7%.\n\nThere is a trade-off between **grade** and **recovery**: aiming for a purer concentrate generally means losing part of the metal. Fines (slimes) cause surface coating, increased reagent consumption and a loss of selectivity.\n\n**In the field**\n- Abundant but barren froth: think collector; collapsing froth: think frother; concentrate diluted by pyrite: think depressant and pH.\n- In the rainy season, the more clayey ore brings in slimes: monitor reagent dosage and concentrate grade shift after shift.\n- Never judge a cell on recovery alone: record the concentrate grade, pH, dosage and pulp level at the same time.",
+   "keyPoints": [
+    "Hydrophobic: bubbles and concentrate; hydrophilic: tailings.",
+    "Collector (xanthate), frother (MIBC), depressant, activator, pH.",
+    "R = mass of metal in concentrate / mass of metal in feed; grade-recovery trade-off."
+   ],
+   "imgAlt": "Flotation cell with agitator, bubbles, froth and tailings outlet"
+  },
+  "m4": {
+   "title": "Leaching, Gravity Separation and Magnetic Separation",
+   "body": "**Leaching** selectively dissolves the metal of interest in a solution. For gold, **cyanidation** uses an alkaline cyanide solution: 4 Au + 8 NaCN + O₂ + 2 H₂O → 4 Na[Au(CN)₂] + 4 NaOH. Oxygen is an **essential oxidant**, and the pH is maintained at around 10 to 11 to avoid the release of HCN, an extremely toxic gas. The finer the grind and the longer the residence time, the further dissolution progresses.\n\nThe dissolved gold is captured by **activated carbon**: in **CIP** (carbon in pulp), the carbon is contacted with the slurry after leaching; in **CIL** (carbon in leach), the carbon is added directly in the leach tanks themselves. The loaded carbon is eluted, and the gold is deposited by electrowinning and then smelted into bars. **Refractory ores**, where the gold is locked in pyrite or arsenopyrite, require pretreatment (roasting, pressure oxidation, bio-oxidation) before cyanidation. Before discharge, residual cyanide is destroyed (SO₂/air process or hydrogen peroxide); a cyanide solution must never be acidified, as this risks releasing HCN.\n\n**Heap leaching** suits low-grade ores: the crushed ore is stacked and irrigated; costs are low but kinetics are slow. For oxidized copper, leaching is done with sulphuric acid, followed by purification by **solvent extraction** and metal deposition by **electrowinning** (SX-EW).\n\n**Gravity separation** exploits the difference in density (jigs, tables, spirals, centrifugal concentrators). The concentration criterion CC = (ρ heavy − ρ fluid)/(ρ light − ρ fluid) indicates how easy the separation is: for gold (19.3) and quartz (2.65) in water, CC = 18.3/1.65 ≈ 11, so separation is very easy; above 2.5, it is considered easy. A gravity concentrator is often placed on the mill discharge to recover coarse free gold early. Mercury amalgamation, practised in artisanal gold mining, is dangerous to health and the environment.\n\n**Magnetic separation** is used for iron: magnetite, strongly magnetic, is concentrated with low-intensity drums, whereas hematite requires high intensity, gravity separation or flotation.\n\n**In the field**\n- Before any intervention on a cyanidation tank, check the pH (10 to 11) and never acidify: HCN is deadly, so apply the site procedures.\n- If gold dissolution slows down while free cyanide is fine, measure the dissolved oxygen before adding cyanide.\n- A refractory ore is recognized by cyanidation that plateaus despite fine grinding: ask for the mineralogical analysis before forcing reagent dosages.",
+   "keyPoints": [
+    "Cyanidation: pH 10-11, oxygen essential; CIP/CIL to capture the gold.",
+    "Refractory ore: pretreatment; oxidized copper: H₂SO₄ then SX-EW.",
+    "Gravity separation: CC above 2.5 = easy; magnetite: low intensity."
+   ],
+   "imgAlt": "Ore processing circuit including gravity separation and leaching"
+  },
+  "m5": {
+   "title": "Metallurgical Balances, Tailings and the Gabonese Context",
+   "body": "A **processing circuit** generally chains together: crushing, screening, grinding and classification, concentration (flotation, gravity, magnetic), possibly leaching, then thickening, filtration and tailings management. The process engineer builds **metallurgical balances**: from the mass flows and grades of the feed, the concentrate and the tailings, they calculate recovery, enrichment ratio and contained metal produced. Example: a plant processing 1,000 t/h at 2 g/t of gold contains 2,000 g/h of gold; with a recovery of 90%, it produces 1.8 kg of gold per hour.\n\nThe **thickener** densifies the slurry by sedimentation, often with a flocculant: the dense underflow goes to filtration or tailings, and the clear-water overflow is **recycled** to the process. **Filtration** produces a transportable cake. **Tailings** are stored in a facility whose dam requires rigorous design, monitoring (piezometers, deformation) and water management to control the internal water table: this is the main lever against the risk of failure.\n\nGold **analysis** relies on **fire assay**, the reference method: fusion with a lead flux followed by cupellation. The grades of other metals are measured by atomic absorption or ICP. The quality of sampling (representativeness, size reduction before splitting) determines all balances.\n\n**Gabon** is a major producer of **manganese** (Moanda region, Bangombé plateau), whose beneficiation relies mainly on physical operations of crushing, washing and screening, before shipment or processing. The country also has **gold**, mined mostly by artisanal and alluvial methods, and in the north-east it holds the Belinga **iron** deposit, of itabirite type, whose concentration would involve magnetic separation, gravity separation or reverse flotation. Local constraints (abundant water, rainfall, transport infrastructure, health and environment) weigh on the choice of processes.\n\n**In the field**\n- Close the metallurgical balance every shift: feed, concentrate and tailings flows and grades must reconcile before a recovery is reported.\n- On a tailings dam, a rise in piezometer readings after heavy rain must be reported immediately: the water level is the first safety lever.\n- For gold, the reference is fire assay: if results conflict, rerun the analysis on a properly prepared sample rather than picking the convenient value.",
+   "keyPoints": [
+    "Balance: contained metal = flow × grade; recovery = metal produced / contained metal.",
+    "Thickener: recycled water; tailings facility: stability and water management.",
+    "Gabon: manganese (Moanda), artisanal gold, Belinga iron (itabirite)."
+   ]
+  }
+ },
+ "questions": {
+  "ing-minerals-001": {
+   "q": "A truck dumps run-of-mine material with blocks up to 800 mm into the plant hopper. According to the circuit diagram, which equipment receives this ore first?",
+   "choices": [
+    "The classification hydrocyclone",
+    "The closed-circuit ball mill",
+    "The primary jaw crusher",
+    "The head flotation cell"
+   ],
+   "explain": "The circuit starts with primary crushing (jaw or gyratory), which reduces the large blocks; grinding and flotation come afterwards.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-002": {
+   "q": "The secondary cone crusher receives a feed of F80 = 150 mm and produces P80 = 15 mm. What is its reduction ratio, and what do you think of this setting?",
+   "choices": [
+    "R = 10: above the usual 6 to 8, to be checked",
+    "R = 1.5: very gentle setting, can safely be tightened",
+    "R = 135: exceptional reduction for a single stage",
+    "R = 0.1: the crusher is hardly breaking anything"
+   ],
+   "explain": "R = F80/P80 = 150/15 = 10. A single crusher rarely exceeds 6 to 8: the reduction is spread over several stages.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-003": {
+   "q": "The engineering office wants to estimate the grinding power for 100 t/h. The ore has Wi = 12 kWh/t, F80 = 10,000 µm and P80 = 100 µm. What power do you adopt?",
+   "choices": [
+    "About 108 kW",
+    "About 540 kW",
+    "About 10,800 kW",
+    "About 1,080 kW"
+   ],
+   "explain": "W = 10 × 12 × (1/√100 − 1/√10,000) = 120 × (0.1 − 0.01) = 10.8 kWh/t, so 10.8 × 100 = 1,080 kW."
+  },
+  "ing-minerals-004": {
+   "q": "Two ores arrive at the grinding circuit: A with Wi = 8 kWh/t and B with Wi = 18 kWh/t. Which will require more energy and wear out the liners faster?",
+   "choices": [
+    "A: a low index means a harder rock",
+    "B: a higher Wi means a harder rock",
+    "No difference: Wi does not depend on the nature of the ore",
+    "A, because it is richer in metal and more abrasive"
+   ],
+   "explain": "A high Wi reflects a rock that is more resistant to grinding: more specific energy and more wear."
+  },
+  "ing-minerals-005": {
+   "q": "A mill with a 4 m effective diameter turns at 17 rpm. Given that Nc = 42.3/√D, what percentage of critical speed is this, and what do you think?",
+   "choices": [
+    "About 40%, too slow to grind properly",
+    "About 80%, at the top of the usual 65 to 80% range",
+    "About 125%, the charge is centrifuged",
+    "About 100%, no cascading of the charge"
+   ],
+   "explain": "Nc = 42.3/√4 ≈ 21.2 rpm; 17/21.2 ≈ 80%. This is at the top of the usual range (65 to 80%) and must not be exceeded."
+  },
+  "ing-minerals-006": {
+   "q": "On the circuit in the diagram, the hydrocyclone underflow is mistakenly sent to flotation. What do you observe, and where should it go?",
+   "choices": [
+    "A richer concentrate; it should stay in flotation for the grade",
+    "Filtration blinding; it should go to the tailings storage facility",
+    "A more stable froth; it should be sent back to the screen",
+    "Unliberated coarse particles and losses; it should return to the mill"
+   ],
+   "explain": "The coarse underflow must return to the mill to be reground. In flotation, unliberated coarse particles are lost and recovery drops.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-007": {
+   "q": "The mill's fresh feed is 100 t/h, and 250 t/h returns from the hydrocyclone underflow, as in the diagram. What is the circulating load, and what does it indicate?",
+   "choices": [
+    "250%: good classification, over-grinding well limited",
+    "25%: almost open circuit, probable under-grinding",
+    "150%: circulating load too low to classify",
+    "40%: mill under-fed, throughput to be raised"
+   ],
+   "explain": "Circulating load = returned flow / fresh feed = 250/100 = 250%. A high circulating load limits over-grinding.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-008": {
+   "q": "The liberation study shows that the liberation size is reached at P80 = 150 µm. The shift supervisor wants to set the circuit to 50 µm \"to be safe\". What is your opinion?",
+   "choices": [
+    "Yes: finer improves flotation recovery",
+    "Yes: a finer product saves mill energy",
+    "No: wasted energy and fines harmful to flotation",
+    "No: finer grinding hardens the ore and wears the balls"
+   ],
+   "explain": "Grinding beyond the liberation size wastes energy and produces slimes that degrade flotation and filtration.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-009": {
+   "q": "The screen product contains too many oversize pieces. On what principle does the screen work, and what do you check first?",
+   "choices": [
+    "By density: I check the water level and the slope",
+    "By shape: I check the inclination and the water flow",
+    "By surface properties: I check the reagents",
+    "By size: I check the cloths, blinding and moisture"
+   ],
+   "explain": "The screen sorts by size using calibrated openings. A torn or worn cloth and blinding from moisture are the classic causes of oversize passing through.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-010": {
+   "q": "A project proposes a large-diameter mill that receives coarse crushed ore, grinds it with itself and a small ball charge, and replaces several crushing stages. What equipment is this?",
+   "choices": [
+    "A rod mill",
+    "A SAG mill",
+    "A hydrocyclone",
+    "A gyratory crusher"
+   ],
+   "explain": "The SAG mill uses the ore itself as grinding media, with a reduced ball charge, and often eliminates crushing stages."
+  },
+  "ing-minerals-011": {
+   "q": "For the budget, a 100 t/h plant is available 90% of the time over 8,760 hours per year. What annual tonnage do you report?",
+   "choices": [
+    "8,760,000 t",
+    "720,000 t",
+    "788,400 t",
+    "90,000 t"
+   ],
+   "explain": "100 × 8,760 × 0.9 = 788,400 t. Without the availability factor, the result would be 876,000 t, which is too optimistic."
+  },
+  "ing-minerals-012": {
+   "q": "You collect the concentrate in the launder of the cell in the diagram. Which particles are mainly found there?",
+   "choices": [
+    "Hydrophobic particles, attached to the rising air bubbles",
+    "Heavy, hydrophilic particles that have settled at the bottom",
+    "The finest particles, whatever their nature",
+    "Magnetic particles captured by a magnet"
+   ],
+   "explain": "In flotation, hydrophobic particles attach to air bubbles and rise into the froth. Hydrophilic ones remain in the slurry.",
+   "imgAlt": "Mechanical flotation cell: pulp feed, reagent inlet, compressed air through the hollow shaft, rotor and stator, mineralized froth overflowing into the launder (concentrate), hydrophilic gangue and tailings discharged at the bottom."
+  },
+  "ing-minerals-013": {
+   "q": "Night shift: the froth is abundant but almost barren, and copper ore recovery is falling. Which reagent do you suspect is underdosed or depleted?",
+   "choices": [
+    "The collector (for example xanthate)",
+    "The frother alone, because the froth is stable",
+    "The depressant, because it promotes froth",
+    "The thickener flocculant"
+   ],
+   "explain": "Abundant but barren froth indicates insufficient hydrophobicity of the sulphides: the collector is underdosed or consumed.",
+   "imgAlt": "Mechanical flotation cell: pulp feed, reagent inlet, compressed air through the hollow shaft, rotor and stator, mineralized froth overflowing into the launder (concentrate), hydrophilic gangue and tailings discharged at the bottom."
+  },
+  "ing-minerals-014": {
+   "q": "The concentrate grade is good but the froth is collapsing, with large unstable bubbles on the cell. Which reagent do you adjust?",
+   "choices": [
+    "The collector, to double the dose",
+    "The depressant (lime)",
+    "The frother (for example MIBC)",
+    "The pH regulator only"
+   ],
+   "explain": "The frother stabilizes the bubbles and gives a manageable froth. A collapsing froth signals insufficient frother.",
+   "imgAlt": "Mechanical flotation cell: pulp feed, reagent inlet, compressed air through the hollow shaft, rotor and stator, mineralized froth overflowing into the launder (concentrate), hydrophilic gangue and tailings discharged at the bottom."
+  },
+  "ing-minerals-015": {
+   "q": "You need to take the concentrate sample from the cell in the diagram for the shift analysis. Where do you take it?",
+   "choices": [
+    "From the pulp outlet at the bottom of the cell",
+    "From the froth overflowing into the launder",
+    "From the compressed air line of the blower",
+    "From the pulp feed to the cell"
+   ],
+   "explain": "The concentrate leaves by froth overflow into the launder. The tailings leave through the pulp at the bottom of the cell.",
+   "imgAlt": "Mechanical flotation cell: pulp feed, reagent inlet, compressed air through the hollow shaft, rotor and stator, mineralized froth overflowing into the launder (concentrate), hydrophilic gangue and tailings discharged at the bottom."
+  },
+  "ing-minerals-016": {
+   "q": "Shift balance: 100 t of feed at 2% copper gives 6 t of concentrate at 30%. What is the copper recovery?",
+   "choices": [
+    "66.7%",
+    "75%",
+    "30%",
+    "90%"
+   ],
+   "explain": "Cu in feed: 2 t; Cu in concentrate: 6 × 0.30 = 1.8 t; recovery = 1.8/2 = 90%."
+  },
+  "ing-minerals-017": {
+   "q": "On the same balance, the 94 t of tailings contain 0.2 t of copper. The site target is a tailings grade below 0.3%. Is it met?",
+   "choices": [
+    "No: the grade is 2.0%, above the target",
+    "No: the grade is 0.94%, above the target",
+    "Yes: the grade is about 0.21%, below the 0.3% target",
+    "Yes: the grade is 0.02%, below the target"
+   ],
+   "explain": "Tailings grade = 0.2/94 ≈ 0.21%, below 0.3%. The target is met."
+  },
+  "ing-minerals-018": {
+   "q": "Feed at 2% Cu, concentrate at 30%: the plant manager asks you for the shift's enrichment ratio.",
+   "choices": [
+    "15",
+    "6",
+    "94",
+    "1.8"
+   ],
+   "explain": "Enrichment ratio = concentrate grade / feed grade = 30/2 = 15."
+  },
+  "ing-minerals-019": {
+   "q": "You only have assay grades: feed 2%, concentrate 25%, tailings 0.2%. What approximate recovery do you calculate with R = c(f − t)/(f(c − t))?",
+   "choices": [
+    "About 80%",
+    "About 99.5%",
+    "About 62%",
+    "About 91%"
+   ],
+   "explain": "R = 25 × (2 − 0.2)/(2 × (25 − 0.2)) = 45/49.6 ≈ 0.907, or about 91%."
+  },
+  "ing-minerals-020": {
+   "q": "Pyrite floats along with chalcopyrite and dilutes the concentrate. What action do you take first?",
+   "choices": [
+    "Double the xanthate collector dose",
+    "Raise the pH with lime",
+    "Add copper sulphate",
+    "Double the frother dose"
+   ],
+   "explain": "Lime (high pH) depresses pyrite. More collector or an activator would make it float even more."
+  },
+  "ing-minerals-021": {
+   "q": "In the rainy season, the more clayey ore produces a lot of slimes: xanthate consumption rises by 30% while grade and recovery fall. What is the most likely explanation?",
+   "choices": [
+    "Fines improve selectivity by coating the gangue",
+    "Slimes coat surfaces and consume the reagent",
+    "Clay hardens the ore and increases the circulating load",
+    "Fines float better and reduce xanthate consumption"
+   ],
+   "explain": "Slimes coat the particles, consume reagents and degrade selectivity: this is typical of clayey ore in the rainy season.",
+   "imgAlt": "Mechanical flotation cell: pulp feed, reagent inlet, compressed air through the hollow shaft, rotor and stator, mineralized froth overflowing into the launder (concentrate), hydrophilic gangue and tailings discharged at the bottom."
+  },
+  "ing-minerals-022": {
+   "q": "On an itabirite-type iron ore (Belinga), which constituent is floated in reverse flotation with amines?",
+   "choices": [
+    "Hematite, with silica remaining in the slurry",
+    "Both together",
+    "Neither of the two",
+    "Silica, with iron remaining in the slurry"
+   ],
+   "explain": "In reverse flotation, the gangue (silica) is floated with amines and the iron remains in the slurry."
+  },
+  "ing-minerals-023": {
+   "q": "The pH of the cyanidation tank reads 8.5 while the setpoint is 10 to 11. What do you do first?",
+   "choices": [
+    "I add lime to raise the pH (HCN risk)",
+    "I add acid to bring it down to pH 7 and stabilize",
+    "I leave it at 8.5: cyanide is stable at this pH",
+    "I shut off the tank aeration and wait for the drift"
+   ],
+   "explain": "Below pH 10, cyanide converts to HCN, an extremely toxic gas: the pH must be raised immediately, following the site procedures."
+  },
+  "ing-minerals-024": {
+   "q": "On the leach tank, gold dissolution is slowing down while free cyanide is correct. Measured dissolved oxygen is 2 mg/L against a target of 8. What do you do?",
+   "choices": [
+    "I add excess cyanide to compensate for the shortfall",
+    "I acidify the slurry to speed up dissolution",
+    "I increase the air or oxygen injected into the tank",
+    "I reduce the residence time to restart the flow"
+   ],
+   "explain": "Without sufficient oxygen, gold does not dissolve, regardless of the free cyanide. Dissolved oxygen must be restored."
+  },
+  "ing-minerals-025": {
+   "q": "In the lab, the loaded carbon shows 3,000 g/t of gold after passing through the tanks. What is the role of activated carbon in the CIP and CIL processes?",
+   "choices": [
+    "To serve as fuel for the furnace",
+    "To neutralize the soda in the tank",
+    "To filter free cyanide in order to destroy it",
+    "To adsorb the dissolved gold-cyanide complex"
+   ],
+   "explain": "Activated carbon adsorbs the dissolved gold-cyanide complex; it is then eluted, and the gold is deposited by electrowinning and smelted."
+  },
+  "ing-minerals-026": {
+   "q": "The ore contains carbonaceous matter that captures dissolved gold. The project wants to limit these losses. Which variant do you choose?",
+   "choices": [
+    "CIP alone, with adsorption after leaching",
+    "CIL, with activated carbon in the leach tanks",
+    "Heap leaching, with no added activated carbon",
+    "Reverse flotation followed by cyanidation"
+   ],
+   "explain": "In CIL, the activated carbon is already in the leach tanks and captures the dissolved gold as it forms, ahead of the carbonaceous matter. In CIP, adsorption takes place after leaching."
+  },
+  "ing-minerals-027": {
+   "q": "A large tonnage of gold ore at 0.6 g/t, with a tight budget. Which route is the most suitable?",
+   "choices": [
+    "Very fine grinding then CIL, with heavy investment in tanks",
+    "Reverse amine flotation before cyanidation",
+    "Heap leaching: low costs, slow kinetics",
+    "Cyanidation in agitated tanks, without fine grinding"
+   ],
+   "explain": "Heap leaching suits low-grade ores: low costs, slow kinetics, no fine grinding."
+  },
+  "ing-minerals-028": {
+   "q": "An oxidized copper deposit (malachite) is planned. Which classic route do you select?",
+   "choices": [
+    "Sulphuric acid leaching then SX-EW",
+    "Cyanidation then adsorption on activated carbon",
+    "Gravity separation on a shaking table then smelting",
+    "Reverse amine flotation then filtration"
+   ],
+   "explain": "Oxidized copper is leached with sulphuric acid, purified by solvent extraction, then the metal is deposited by electrowinning (SX-EW)."
+  },
+  "ing-minerals-029": {
+   "q": "A bottle-roll cyanidation test plateaus at 35% recovery despite fine grinding and 48 h of contact. Analysis shows the gold locked in arsenopyrite. What do you propose?",
+   "choices": [
+    "An oxidative pretreatment: roasting or bio-oxidation",
+    "Double the free cyanide dose and extend aeration",
+    "Acidify the slurry to pH 3 to dissolve the sulphides",
+    "Grind coarser to reduce the residence time"
+   ],
+   "explain": "The ore is refractory: gold locked in sulphides is not accessible to cyanide. An oxidative pretreatment is required."
+  },
+  "ing-minerals-030": {
+   "q": "On the gold circuit, you are told a gravity concentrator is placed on the mill discharge. What is the benefit?",
+   "choices": [
+    "To dissolve coarse free gold with cyanide at the head",
+    "To increase the mill's circulating load",
+    "To recover coarse free gold early before it circulates in the loop",
+    "To remove water from the slurry before flotation"
+   ],
+   "explain": "Coarse free gold is dense: a gravity concentrator recovers it immediately and prevents it from circulating in the grinding loop."
+  },
+  "ing-minerals-031": {
+   "q": "You must assess the feasibility of gravity separation of free gold (19.3) from quartz (2.65) in water. What is the concentration criterion, and what do you conclude?",
+   "choices": [
+    "About 2.5: limit of separability",
+    "About 11: very easy separation",
+    "About 1.0: separation impossible",
+    "About 0.1: separation impossible"
+   ],
+   "explain": "CC = (19.3 − 1)/(2.65 − 1) = 18.3/1.65 ≈ 11, well above 2.5: gravity separation is very easy."
+  },
+  "ing-minerals-032": {
+   "q": "Before discharge, the leach effluent still contains cyanide. Which method do you use to destroy it, with discharge limits per the site procedures?",
+   "choices": [
+    "A strong acid to bring it down to pH 2 before discharge",
+    "Dilution in the nearby watercourse before discharge",
+    "Simple settling for 24 h in the pond",
+    "Destruction by SO₂/air or by hydrogen peroxide"
+   ],
+   "explain": "Cyanide is destroyed by SO₂/air (INCO type) or hydrogen peroxide. Acidifying would produce toxic HCN; discharge limits are governed by the site procedures."
+  },
+  "ing-minerals-033": {
+   "q": "You are writing the data sheet for a washing-and-screening plant at Moanda. Which ore is processed there?",
+   "choices": [
+    "Bauxite",
+    "Tin",
+    "Manganese",
+    "Lateritic nickel"
+   ],
+   "explain": "Moanda, in Haut-Ogooué, is Gabon's major manganese site, upgraded by crushing, washing and screening."
+  },
+  "ing-minerals-034": {
+   "q": "On a night round, you follow the circuit in the diagram from the arrival of the ROM. In what order does the ore pass?",
+   "choices": [
+    "Crushing, screening, grinding, classification, flotation",
+    "Flotation, crushing, grinding, classification, screening",
+    "Grinding, crushing, flotation, screening, classification",
+    "Leaching, crushing, grinding, flotation, screening"
+   ],
+   "explain": "The basic circuit: crushing, screening, grinding, classification (hydrocyclone), then concentration (flotation) and thickening-filtration.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-035": {
+   "q": "The customer demands a concentrate at 32% copper instead of 30%. What do you tell the team about recovery?",
+   "choices": [
+    "It will increase, because the purer concentrate is better captured",
+    "It does not depend on the target grade, only on the flow rate",
+    "It will stay the same: only the airflow changes",
+    "It will probably drop: grade-recovery trade-off"
+   ],
+   "explain": "Aiming for a purer concentrate requires cutting the froth more severely: metal is lost, so recovery generally drops.",
+   "imgAlt": "Mechanical flotation cell: pulp feed, reagent inlet, compressed air through the hollow shaft, rotor and stator, mineralized froth overflowing into the launder (concentrate), hydrophilic gangue and tailings discharged at the bottom."
+  },
+  "ing-minerals-036": {
+   "q": "The plant processes 1,000 t/h at 2 g/t of gold with 90% recovery. What mass of gold does it produce per hour?",
+   "choices": [
+    "0.18 kg/h",
+    "1.8 kg/h",
+    "2.0 kg/h",
+    "18 kg/h"
+   ],
+   "explain": "Contained gold: 1,000 × 2 = 2,000 g/h; at 90%, 1,800 g/h, or 1.8 kg/h."
+  },
+  "ing-minerals-037": {
+   "q": "In the diagram, the thickener is out of service. What is directly compromised?",
+   "choices": [
+    "Ball milling and upstream classification",
+    "Slurry densification and clear-water recycling",
+    "Froth stability in the flotation cells",
+    "Gold dissolution in the CIL tanks"
+   ],
+   "explain": "The thickener densifies the slurry by sedimentation and supplies clear water recycled to the process.",
+   "imgAlt": "Mineral processing circuit: run-of-mine (ROM) ore, primary jaw crushing, screening, secondary cone crushing with recycled oversize, ball milling, hydrocyclone classification with recycled underflow, flotation, thickening and filtration, final concentrate and tailings storage facility."
+  },
+  "ing-minerals-038": {
+   "q": "A sampler fills a bucket with large blocks from the top of the pile for the shift analysis. Why is this unacceptable, and what should be done?",
+   "choices": [
+    "Acceptable: the top of the pile is the richest and the most accessible",
+    "Acceptable if the bucket is full and the pile homogenized",
+    "Unacceptable: a sample of less than 1 g is needed",
+    "Not representative: reduce the size, then split according to a fixed rule"
+   ],
+   "explain": "A representative sample requires collection according to a defined rule and size reduction before splitting; otherwise all balances are wrong."
+  },
+  "ing-minerals-039": {
+   "q": "Two laboratories give conflicting gold grades on the same sample. Which method do you take as the reference?",
+   "choices": [
+    "Fire assay: lead fusion and cupellation",
+    "Bottle-roll leaching of the sample (48 h)",
+    "Slurry density measurement with a pycnometer",
+    "Analysis of the pH and redox potential of the slurry"
+   ],
+   "explain": "Fire assay is the reference method for determining gold: fusion with a lead flux followed by cupellation."
+  },
+  "ing-minerals-040": {
+   "q": "After heavy rain, the piezometers on the tailings dam show a rise in pore water pressure. What do you do?",
+   "choices": [
+    "I raise the pond water level to compensate",
+    "I remove the piezometers to avoid false alarms",
+    "I raise the alarm, lower the water level and start the slope inspection",
+    "I continue depositing wet tailings with no drainage or monitoring"
+   ],
+   "explain": "Water management is the main lever against dam failure. A rise in pore pressure requires an alert, a lower water level and an inspection."
+  },
+  "ing-minerals-041": {
+   "q": "An artisanal gold miner heats his amalgam in the open air near the village. What is the main danger?",
+   "choices": [
+    "An explosion of the ore under the heat",
+    "A loss of gold by sublimation, with no other risk",
+    "Corrosion of the stove by acid fumes",
+    "Inhalation of toxic mercury vapours"
+   ],
+   "explain": "Heating the amalgam releases highly toxic mercury vapours, and mercury contaminates watercourses and fish."
+  },
+  "ing-minerals-042": {
+   "q": "A strongly magnetic magnetite iron deposit arrives at the plant. Which equipment do you choose to concentrate it?",
+   "choices": [
+    "A high-intensity separator only",
+    "A low-intensity magnetic drum",
+    "An amine shaking table",
+    "An amalgamation concentrator"
+   ],
+   "explain": "Magnetite, strongly magnetic, is concentrated with low-intensity drums; hematite requires high intensity, gravity separation or flotation."
+  }
+ }
+}

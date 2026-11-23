@@ -1,0 +1,497 @@
+{
+ "themes": {
+  "Hydrostatique, boues et fenêtre de forage": "Hydrostatics, mud and the drilling window",
+  "Tubage et cimentation": "Casing and cementing",
+  "Contrôle de puits et BOP": "Well control and BOP",
+  "Opérations de forage et programme": "Drilling operations and programme"
+ },
+ "modules": {
+  "m1": {
+   "title": "Hydrostatics, mud and the drilling window",
+   "body": "Drilling means keeping the pressure in the well within a narrow window: high enough to prevent formation fluids from entering, low enough not to fracture the rock.\n\nThe **hydrostatic pressure** of a mud column is written in field units as: P (psi) = 0.052 × ρ (ppg) × TVD (ft). A 10 ppg mud at 10,000 ft TVD therefore exerts 5,200 psi. In metric units: P (bar) = 0.0981 × ρ (sg) × TVD (m). Only the true vertical depth (TVD) matters, not the length of the hole (MD).\n\nThe **drilling window** is the range of mud densities between the pore pressure (lower limit) and the fracture gradient (upper limit). A safety overbalance over the pore pressure is built in, without exceeding the fracture pressure. A mud that is too light exposes the well to a kick, and a mud that is too heavy exposes it to losses and fracturing.\n\n**Drilling mud** performs several functions: controlling formation pressure, carrying cuttings to surface, cooling and lubricating the bit, stabilizing the hole, building a mud cake and transmitting hydraulic power. A distinction is made between water-based muds (WBM), oil-based muds (OBM) and synthetic-based muds (SBM). **Barite** is the usual weighting agent. Rheology (plastic viscosity, yield point) governs hole cleaning.\n\nThe **equivalent circulating density** (ECD) is the static density increased by the effect of annular pressure losses: ECD = MW + ΔPann / (0.052 × TVD). It is therefore higher than the static density and can approach the fracture pressure.\n\nDuring trips, pulling the string creates a piston effect (**swab**) that reduces bottomhole pressure and can trigger a kick; running in creates a pressure surge effect (**surge**). Volume is monitored with the trip tank.\n\nIn Gabon, offshore wells sometimes cross salt sequences (Aptian salt) before reaching the subsalt targets; salt creep requires an appropriate mud and casing design.\n\n**In the field**\n- Always use TVD for hydrostatic pressure: confusing MD and TVD distorts every well control calculation.\n- When losses appear, keep the well full and recalculate the ECD before raising the density.\n- Weigh the mud in and out every shift and record it: a drifting density is a warning sign before the kick.",
+   "keyPoints": [
+    "P (psi) = 0.052 × ρ (ppg) × TVD (ft); P (bar) = 0.0981 × ρ (sg) × TVD (m).",
+    "Drilling window: between pore pressure and fracture gradient.",
+    "ECD = static density + annular pressure losses; swab reduces bottomhole pressure.",
+    "Barite weights up the mud; creeping salt requires an appropriate mud and casing design."
+   ],
+   "imgAlt": "Chart of pressure gradients and the drilling window as a function of depth"
+  },
+  "m2": {
+   "title": "Casing and cementing",
+   "body": "The well is built in nested phases: **conductor**, **surface** casing, **intermediate** casing string(s), then **production** casing or liner. Each string is cemented to isolate the formations, protect aquifers, support well control and prepare the next phase. Casing shoe depths are chosen from the pore and fracture pressures: the aim is to be able to drill the next phase with a kick margin.\n\nCasing follows the **API 5CT** standard. Its grade reflects the minimum yield strength: N80 corresponds to 80 ksi (80,000 psi), P110 to 110 ksi. Design checks three loads: burst, collapse and tension, with safety factors.\n\n**Primary cementing** provides zonal isolation and secures the casing. Class G cement slurry, mixed with about 44% water, has a density of 15.8 ppg. The usual sequence: wash fluid and spacer, bottom plug, slurry, top plug, displacement fluid until the plug lands on the float collar (bump). The plugs separate the fluids; centralizers keep the casing in the centre of the hole for a uniform cement sheath.\n\nThe hydrostatic pressure of the slurry is calculated as for mud: 15.8 ppg over 2,000 ft gives about 1,643 psi. The cement must remain light enough not to fracture the formation, while still controlling high-pressure zones.\n\nThe **leak-off test** (LOT) or formation integrity test (FIT) is carried out after drilling out the shoe and a few metres of new formation, to determine the pressure the formation can withstand. From it are derived the equivalent fracture density and the **MAASP** (maximum allowable annular surface pressure): MAASP = (test EMW − MW) × 0.052 × shoe TVD.\n\nCement quality is evaluated by a bond log (CBL/VDL); a defect sometimes requires a remedial cement job (squeeze).\n\n**In the field**\n- Check the slurry with the pressurized mud balance and compare it to the programme value before pumping.\n- Monitor the plug bump and the displaced volume: a deviation signals a sealing or volume problem.\n- Do not perforate opposite doubtful cement: a poor CBL at the oil/water contact is paid for in water influxes.",
+   "keyPoints": [
+    "Conductor, surface, intermediate, production: each phase is cased and cemented.",
+    "API 5CT grade: the number indicates the minimum yield strength in ksi (N80 = 80 ksi).",
+    "Class G cement at 44% water: 15.8 ppg.",
+    "MAASP = (test EMW − MW) × 0.052 × shoe TVD."
+   ],
+   "imgAlt": "Schematic of a drilling rig and a cased well with casing shoe"
+  },
+  "m3": {
+   "title": "Well control and BOP",
+   "body": "A **kick** is an influx of formation fluids into the well caused by insufficient hydrostatic pressure. If not controlled, it becomes a blowout. The first barrier is the mud (primary control); the BOP is the secondary barrier.\n\n**Indicators** of a kick while drilling: a pit volume gain, an increase in return flow at constant pump rate, a drilling break, and sometimes a drop in pump pressure. **First actions**: stop drilling, pick the bit up off bottom and adjust the tool joint position (space out), stop the pumps, check for flow (flow check), shut in the well, alert, then record SIDPP, SICP and the pit gain.\n\n**SIDPP** (shut-in drill pipe pressure) measures the excess of formation pressure over the hydrostatic pressure of the mud in the drill string. **SICP** (shut-in casing pressure) is often higher in the case of a gas kick, because the light influx occupies the annulus. The kill mud weight is: KMW = MW + SIDPP / (0.052 × TVD). Example: 10.0 ppg, SIDPP 520 psi, TVD 10,000 ft give 11.0 ppg. The initial circulating pressure is ICP = SIDPP + slow circulating rate pressure (SCRP).\n\nThe type of kick is estimated: height = gain / annular capacity; kick gradient = mud gradient − (SICP − SIDPP) / height. A gradient of about 0.1 to 0.25 psi/ft suggests gas, and more than 0.4 suggests salt water.\n\nTwo constant bottomhole pressure methods: **Driller's** (two circulations: the kick is circulated out with the original mud, then the heavy mud is circulated) and **Wait & Weight** (a single circulation with the kill mud, faster but requiring the mud to be weighted up beforehand).\n\nThe **BOP** comprises the annular preventer, pipe rams, blind rams and shear rams that cut the string and seal the well, the choke and kill lines and the choke manifold. An accumulator (3,000 psi system) provides the closing energy. Regular tests and closing drills are essential.\n\n**In the field**\n- At the first pit gain: stop, space out, stop the pumps, flow check, shut in: never \"one last metre\".\n- Record SIDPP and SICP at shut-in and let them stabilize: a rising pressure signals migration.\n- Run the shut-in drill with every crew and test the BOP according to the site's schedule.",
+   "keyPoints": [
+    "Kick indicators: pit gain, increasing return flow at constant pump rate.",
+    "KMW = MW + SIDPP / (0.052 × TVD); ICP = SIDPP + SCRP.",
+    "Driller's: two circulations; Wait & Weight: a single one.",
+    "Shear rams cut the drill string and seal the well."
+   ],
+   "imgAlt": "BOP stack with annular preventer, pipe rams, blind rams and shear rams"
+  },
+  "m4": {
+   "title": "Drilling operations and incidents",
+   "body": "A drilling rig consists of a hoisting system (mast, drawworks, travelling block), a rotating system (top drive or rotary table), a circulating system (mud pumps, shale shakers, degasser, desilter) and the BOP. The **mud pumps** send the mud into the drill string; it returns up the annulus with the cuttings, which are first separated by the **shale shakers**.\n\nThe **drilling programme** sets out the phases, the bit and casing sizes, the mud densities, the casing shoe depths, the cementing plans and the safety barriers. It is based on offset wells, seismic data and the predicted pressures.\n\nIn deviated wells, a distinction is made between measured depth (MD) and true vertical depth (TVD), with TVD less than or equal to MD. The change in angle is measured by the **dogleg severity** in degrees per 100 ft. Hole cleaning is most difficult at inclinations of about 30 to 60°, where cuttings form beds that can slide downward.\n\nA **drilling break** is a sudden increase in rate of penetration (ROP), which can signal a more porous or abnormally pressured formation; drilling is therefore stopped to check for flow.\n\n**Stuck pipe** has two main causes. Differential sticking occurs with high overbalance, a permeable formation, a thick filter cake and a stationary string; the overbalance is reduced if possible, a pill is spotted and the jars are fired. Mechanical sticking comes from poor hole cleaning, wellbore collapse or a tight hole.\n\nDuring trips, filling is monitored on the **trip tank**: the volume of steel removed must be replaced, and a discrepancy signals a kick or losses.\n\nIn Gabon, logistics, offshore weather, drilling waste management and safety (H2S, lifting) are part of the operations plan.\n\n**In the field**\n- Keep a trip sheet for every trip: compare the expected volume with the actual trip tank volume.\n- Faced with a drilling break, flow check first, ROP second.\n- In a deviated section, monitor torque, pressure and cuttings together to detect poor hole cleaning.",
+   "keyPoints": [
+    "Mud pumps: circulation; shale shakers: cuttings separation.",
+    "TVD less than or equal to MD; dogleg in °/100 ft.",
+    "Hole cleaning is most difficult between 30 and 60° of inclination.",
+    "Differential sticking: overbalance, permeability, filter cake, stationary string."
+   ],
+   "imgAlt": "Schematic of a drilling rig with mast, drawworks, mud pumps and BOP"
+  }
+ },
+ "questions": {
+  "ing-forage-001": {
+   "q": "The programme calls for a 10 ppg mud; you are at 10,000 ft TVD with the pumps off. What is the hydrostatic pressure at the bottom?",
+   "choices": [
+    "4,330 psi: 0.433 × 10,000 ft at the bottom",
+    "1,920 psi: 0.192 × 10,000 ft",
+    "52,000 psi: 0.52 × 10 × 10,000 ft",
+    "5,200 psi: 0.052 × 10 × 10,000"
+   ],
+   "explain": "P (psi) = 0.052 × density (ppg) × TVD (ft) = 0.052 × 10 × 10,000 = 5,200 psi."
+  },
+  "ing-forage-002": {
+   "q": "A 3,000 m TVD well is drilled with a 1.20 sg mud. Using P (bar) = 0.0981 × ρ (sg) × TVD (m), what is the hydrostatic pressure at the bottom?",
+   "choices": [
+    "About 294 bar (0.0981 × 1.00 × 3,000)",
+    "About 353 bar (0.0981 × 1.20 × 3,000)",
+    "About 3,530 bar (0.981 × 1.20 × 3,000)",
+    "About 35 bar (0.0981 × 1.20 × 300)"
+   ],
+   "explain": "P = 0.0981 × 1.20 × 3,000 ≈ 353 bar."
+  },
+  "ing-forage-003": {
+   "q": "Return flow drops from 30 to 18 m³/h at constant pump rate and the pit level falls by 12 bbl in 15 minutes. What is happening and what do you do?",
+   "choices": [
+    "Lost circulation: stop, pull up out of the loss zone, keep the hole full, prepare a pill",
+    "A kick is under way: shut in the well immediately, record the stabilized pressures and prepare the kill circulation",
+    "Flow sensor failure: continue drilling and check the pits every hour",
+    "Mud density increase: pull out at maximum speed to unplug the hole"
+   ],
+   "explain": "Return flow lower than inflow and falling pit levels signal losses. The hole level must be maintained so as not to lose hydrostatic height and allow another fluid in."
+  },
+  "ing-forage-004": {
+   "q": "At 9,000 ft: pore pressure 9.0 ppg equivalent, fracture gradient 12.5 ppg equivalent, mud weight 10.5 ppg. With the pumps running, the ECD reaches 12.3 ppg. What is the risk if the flow rate is increased further?",
+   "choices": [
+    "Formation fluids entering the well, because the ECD exceeds the 9.0 ppg pore pressure",
+    "No risk as long as the static mud stays at 10.5 ppg, below the fracture gradient",
+    "Exceeding the fracture pressure (0.2 ppg margin): losses; reduce the flow rate or improve the rheology",
+    "Immediate differential sticking, the mud exceeding the pore pressure by 3 ppg"
+   ],
+   "explain": "The ECD adds the annular pressure losses to the mud density; too close to the fracture gradient, it causes losses."
+  },
+  "ing-forage-005": {
+   "q": "You are drilling with a 9.2 ppg mud; a drilling break occurs at 9,500 ft and the pore pressure below is estimated at 9.6 ppg. What do you do?",
+   "choices": [
+    "Stop drilling, pick up the string, flow check; shut in if the well flows, otherwise weight up",
+    "Keep drilling to cross the zone quickly, then control the well at the next connection",
+    "Reduce the mud density to improve ROP in the pressure transition zone",
+    "Increase the pump rate by 20% to clean the hole better and remove the cuttings"
+   ],
+   "explain": "A mud lighter than the pore pressure lets formation fluids in; a drilling break requires an immediate flow check."
+  },
+  "ing-forage-006": {
+   "q": "A downhole sensor reads 5,148 psi while circulating at 9,000 ft TVD with a 10.0 ppg mud. What is the ECD and what does the difference represent?",
+   "choices": [
+    "9.0 ppg: the mud is lighter while circulating than when static",
+    "11.0 ppg: the 1.0 ppg difference comes from annular pressure losses",
+    "12.5 ppg: the difference comes from the temperature at the bottom of the well",
+    "10.0 ppg: there is no difference between static and dynamic"
+   ],
+   "explain": "ECD = P / (0.052 × TVD) = 5,148 / 468 = 11.0 ppg. The difference from the static density is due to friction in the annulus."
+  },
+  "ing-forage-007": {
+   "q": "During a high-speed trip out of the hole in a viscous mud, the trip tank takes less mud than the volume of steel removed. What is happening and what do you do?",
+   "choices": [
+    "Formation fracturing by the pulling pressure: slow the trip down and keep pulling out",
+    "Mud density gain in the hole: keep pulling out at the same speed without checking",
+    "Piston effect (swab): bottomhole pressure drops, fluid may enter; stop and flow check",
+    "No consequence: the trip tank is inaccurate and the missing volume is negligible"
+   ],
+   "explain": "Pulling out too fast creates a drop in bottomhole pressure. Fill-up lower than the steel removed indicates an influx of formation fluid."
+  },
+  "ing-forage-008": {
+   "q": "You must raise a 400 bbl mud from 10.0 to 11.0 ppg with barite (density 35 ppg). Approximately how much barite is needed?",
+   "choices": [
+    "About 2,450 lb, i.e. 24 sacks of 100 lb",
+    "About 245,000 lb, i.e. 2,450 sacks of 100 lb",
+    "About 12,000 lb, i.e. 120 sacks of 100 lb",
+    "About 24,500 lb, i.e. 245 sacks of 100 lb"
+   ],
+   "explain": "Barite (lb/bbl) = 1,470 × (ρ2 − ρ1) / (35 − ρ2) = 1,470 × 1 / 24 ≈ 61 lb/bbl; × 400 bbl ≈ 24,500 lb."
+  },
+  "ing-forage-009": {
+   "q": "In the figure of the drilling rig, a trainee asks you for the path of the mud. What do you answer?",
+   "imgAlt": "Land drilling rig: travelling block, top drive, hose, standpipe, drawworks, mud pump, mud pit, shale shaker, flowline, BOP, drill pipe, drill collars, bit; mud going down inside the pipe, returning up the annulus",
+   "choices": [
+    "From the bit to the pipe, then to the top drive and the mud pump in a closed loop",
+    "From the shakers to the BOP, then to the pipe, the bit and finally the drilling annulus",
+    "From the mud pit directly into the annulus, then to the pipe and the top drive",
+    "Pump, standpipe, top drive, drill pipe, bit, then annulus and shakers"
+   ],
+   "explain": "The mud goes down the drill string, exits through the bit nozzles and then returns up the annulus carrying the cuttings."
+  },
+  "ing-forage-010": {
+   "q": "You are preparing a 12 ppg mud. What is its gradient in psi/ft?",
+   "choices": [
+    "0.433 psi/ft, i.e. 0.052 × 8.33 ppg",
+    "0.624 psi/ft, i.e. 0.052 × 12 ppg",
+    "0.120 psi/ft, i.e. 12 ÷ 100 ppg",
+    "6.240 psi/ft, i.e. 0.52 × 12 ppg"
+   ],
+   "explain": "Gradient (psi/ft) = 0.052 × density (ppg) = 0.052 × 12 = 0.624."
+  },
+  "ing-forage-011": {
+   "q": "Deviated well: measured depth (MD) 12,000 ft, true vertical depth (TVD) 9,000 ft, 10 ppg mud. Which hydrostatic pressure do you use for the well control calculation?",
+   "choices": [
+    "6,240 psi: calculated with the MD (0.052 × 10 × 12,000) of the well",
+    "5,460 psi: calculated with the average of the two depths",
+    "4,680 psi: calculated with the TVD (0.052 × 10 × 9,000)",
+    "9,000 psi: TVD taken directly as the hydrostatic pressure"
+   ],
+   "explain": "Hydrostatic pressure depends on the vertical height of the column: use the TVD, never the MD."
+  },
+  "ing-forage-012": {
+   "q": "The well programme comprises 30 in. (conductor), 20 in., 13 3/8 in., 9 5/8 in., then a liner. Which string do you install first and why?",
+   "imgAlt": "Land drilling rig: travelling block, top drive, hose, standpipe, drawworks, mud pump, mud pit, shale shaker, flowline, BOP, drill pipe, drill collars, bit; mud going down inside the pipe, returning up the annulus",
+   "choices": [
+    "The conductor: it stabilizes the top of the hole and allows the diverter to be installed",
+    "The production liner, to protect the reservoir and isolate the producing zones",
+    "The production casing, to measure bottomhole pressures from the very start of the well",
+    "The intermediate casing, to isolate the loss zones before going deeper"
+   ],
+   "explain": "The conductor is the first string, short and of large diameter; the following ones go progressively deeper with decreasing diameters."
+  },
+  "ing-forage-013": {
+   "q": "The programme concerns a well with H₂S: the warehouse delivers N80 casing for the production string. What do you do?",
+   "choices": [
+    "Accept the casing: its 80 ksi yield strength is sufficient for the production string",
+    "Check: N80 is not qualified for sour service; L80, C90 or T95 is required (ISO 15156)",
+    "Accept the casing and double the amount of corrosion inhibitor injected into the well",
+    "Accept the casing if the well has a low flow rate and a reduced wellhead pressure in production"
+   ],
+   "explain": "The N80 grade denotes a minimum yield strength of 80 ksi; resistance to H₂S cracking requires a qualified grade and heat treatment."
+  },
+  "ing-forage-014": {
+   "q": "The Class G cement slurry measured with the pressurized mud balance gives 14.4 ppg instead of the 15.8 ppg in the programme. Probable cause and consequence?",
+   "choices": [
+    "Too much water: weaker cement, free water, doubtful isolation; correct before pumping",
+    "Not enough water: cement too dense, it must be diluted after pumping to make it fluid",
+    "Excess barite: no consequence on strength or annular isolation",
+    "Temperature too low: the density difference has no effect on cement setting"
+   ],
+   "explain": "At a water ratio of about 44%, a Class G slurry weighs about 15.8 ppg; excess water lowers the density and degrades cement quality."
+  },
+  "ing-forage-015": {
+   "q": "A 2,000 ft column of 15.8 ppg slurry is in place in the annulus. What hydrostatic pressure does it exert at its base?",
+   "choices": [
+    "About 822 psi (0.026 × 15.8 × 2,000)",
+    "About 3,290 psi (0.104 × 15.8 × 2,000 ft)",
+    "About 1,643 psi (0.052 × 15.8 × 2,000)",
+    "About 16,430 psi (0.52 × 15.8 × 2,000 ft)"
+   ],
+   "explain": "P = 0.052 × 15.8 × 2,000 ≈ 1,643 psi. The cement pressure must remain between the pore pressure and the fracture pressure."
+  },
+  "ing-forage-016": {
+   "q": "During cement displacement, the pump pressure suddenly rises at 598 bbl while the theoretical volume is 600 bbl. What does this signal mean?",
+   "choices": [
+    "A loss of circulation downhole: keep pumping up to the theoretical volume",
+    "Plugging of the shoe nozzles by cuttings: stop pumping and pull the string out",
+    "A gas kick in the cement: shut in the well and circulate the kick out through the chokes",
+    "The top plug has landed on the float collar (bump): displacement complete, check the float valve"
+   ],
+   "explain": "The pressure rise at the theoretical volume indicates that the plug has arrived: pumping is stopped so as not to break the shoe."
+  },
+  "ing-forage-017": {
+   "q": "From the figure, the oil sandstone is between 2,420 and 2,450 m and the water-bearing sandstone is just below. The CBL/VDL shows poor cement between 2,440 and 2,470 m. What decision do you take before perforating?",
+   "imgAlt": "GR and resistivity log between 2,400 and 2,500 m: shale down to 2,420 m, oil sandstone from 2,420 to 2,450 m, oil/water contact at 2,450 m, water-bearing sandstone down to 2,480 m, then shale",
+   "choices": [
+    "Perforate as planned, the oil being above the oil-water contact and the poor cement",
+    "Perforate lower, in the aquifer, to increase the oil flow rate and drain more reservoir",
+    "Do not perforate as is: risk of water influx; squeeze then re-check, or shift the interval",
+    "Ignore the CBL, which has no contractual value, and perforate according to the original programme"
+   ],
+   "explain": "Poor-quality cement opposite the oil/water contact leaves a water path to the perforations. Zonal isolation takes priority."
+  },
+  "ing-forage-018": {
+   "q": "In the deviated section of a 9 5/8 in. casing, the study gives a standoff of 40%: the casing is pressed against the wall. What is the risk and what action do you take?",
+   "choices": [
+    "Excess cement in the annulus: reduce the volume of slurry to pump on the next well",
+    "A channel of undisplaced mud, hence poor isolation; add centralizers (required standoff)",
+    "Casing stuck due to its weight: pull the casing out and run it again without centralizers",
+    "No risk if the slurry is of good quality and the displacement rate is high"
+   ],
+   "explain": "An off-centre casing leaves a narrow side where the slurry does not displace the mud: zonal isolation is compromised."
+  },
+  "ing-forage-019": {
+   "q": "Shoe at 8,000 ft TVD, 10.0 ppg mud, leak-off test equivalent to 14.0 ppg. A kick is in progress. What is the MAASP at the shoe?",
+   "choices": [
+    "About 1,664 psi: (14.0 − 10.0) × 0.052 × 8,000",
+    "About 832 psi: (14.0 − 10.0) × 0.026 × 8,000 ft",
+    "About 3,328 psi: (14.0 − 10.0) × 0.104 × 8,000 ft",
+    "About 5,824 psi: 14.0 × 0.052 × 8,000 ft"
+   ],
+   "explain": "MAASP = (EMW − MW) × 0.052 × TVD = 4 × 0.052 × 8,000 = 1,664 psi: the maximum surface pressure before fracturing at the shoe."
+  },
+  "ing-forage-020": {
+   "q": "Before cementing a casing, the tool pusher wants to go straight to pumping the cement. Why do you ask for a conditioning circulation (bottoms-up)?",
+   "choices": [
+    "To reduce the cement temperature before mixing at surface to slow down setting",
+    "To increase the formation pressure around the shoe to better isolate the cemented zone",
+    "To save mud by reusing it directly in the cement slurry",
+    "To remove cuttings and gas, condition the mud and check that there are no losses"
+   ],
+   "explain": "A mud loaded with cuttings or gas and with poor mobility displaces poorly and reduces the quality of the cement."
+  },
+  "ing-forage-021": {
+   "q": "After cementing the 13 3/8 in. casing, the crew wants to drill out the shoe without waiting. Which sequence do you follow?",
+   "choices": [
+    "Drill out the shoe immediately: the cement finishes setting while the plug is drilled",
+    "Test only the BOP, then resume drilling as soon as the pressure test is satisfactory",
+    "Wait on cement (WOC), test the casing, drill out the shoe, then run the leak-off test",
+    "Run the leak-off test before testing the casing, then drill out the plugs afterwards"
+   ],
+   "explain": "The cement must reach its strength; the casing is tested before drilling out, then the leak-off test sets the pressure limit at the shoe."
+  },
+  "ing-forage-022": {
+   "q": "9 5/8 in. casing test with fresh water: surface pressure 2,000 psi, shoe at 6,000 ft TVD. What is the pressure at the shoe, from the figure?",
+   "imgAlt": "Pressure gradients: fresh water 0.433 psi/ft, oil 0.35 psi/ft, gas 0.10 psi/ft",
+   "choices": [
+    "About 2,598 psi: 0.433 × 6,000 only",
+    "About 4,598 psi: 2,000 + 0.433 × 6,000",
+    "About 7,196 psi: 2,000 + 0.866 × 6,000",
+    "About 2,000 psi: the surface pressure alone"
+   ],
+   "explain": "The pressure at the shoe is the surface pressure plus the hydrostatic column: 2,000 + 2,598 = 4,598 psi."
+  },
+  "ing-forage-023": {
+   "q": "A drill string is in the BOP shown in the figure and the kick becomes uncontrollable. Which element can cut the pipe and seal the well as a last resort?",
+   "imgAlt": "BOP stack: annular preventer, blind shear rams (BSR), upper and lower pipe rams, choke line with HCR valves to the manifold, kill line with HCR valve, casing head",
+   "choices": [
+    "The annular preventer, which closes on any shape of string present",
+    "The upper pipe rams, fitted to the pipe diameter",
+    "The choke line, with its hydraulic HCR valves in the closed position",
+    "The blind shear rams (BSR), which cut the string"
+   ],
+   "explain": "Only the shear rams cut the drill string and close the well; pipe rams close on a pipe diameter."
+  },
+  "ing-forage-024": {
+   "q": "You are drilling at constant flow rate: the return flow goes from 600 to 640 gpm and the pits gain 8 bbl in 5 minutes. What is the response?",
+   "imgAlt": "BOP stack: annular preventer, blind shear rams (BSR), upper and lower pipe rams, choke line with HCR valves to the manifold, kill line with HCR valve, casing head",
+   "choices": [
+    "Stop drilling, pick the bit up off bottom, stop the pumps, check, then shut in",
+    "Increase the pump rate to flush out the gas and rebalance the pit level",
+    "Keep drilling 10 ft to finish the connection before checking for flow",
+    "Pull out at maximum speed to get out of the hole before the kick reaches surface"
+   ],
+   "explain": "A pit gain and increasing return flow at constant rate are direct kick indicators: stop, check, shut in."
+  },
+  "ing-forage-025": {
+   "q": "While tripping out, 5 stands have removed 5.0 bbl of steel but the trip tank gave only 3.8 bbl. What do you do?",
+   "choices": [
+    "Continue the trip: the difference is below 2 bbl, the usual tolerance in the programme",
+    "Stop the trip and flow check; run back to bottom if in doubt; shut in if the well flows",
+    "Open the annular BOP to let the well equalize on the pits and the trip tank",
+    "Increase the tripping speed to reduce the formation's exposure time"
+   ],
+   "explain": "A fill-up lower than the volume of steel removed indicates that formation fluid has entered (swab): immediate flow check."
+  },
+  "ing-forage-026": {
+   "q": "After shutting in the well: SIDPP 520 psi, SICP 650 psi, current mud 10.0 ppg, TVD 10,000 ft. What kill mud weight do you aim for?",
+   "choices": [
+    "11.0 ppg: 10.0 + 520 / (0.052 × 10,000)",
+    "10.5 ppg: 10.0 + 260 / (0.052 × 10,000)",
+    "11.25 ppg: 10.0 + 650 / (0.052 × 10,000)",
+    "10.0 ppg: original mud, with no extra weight"
+   ],
+   "explain": "KMW = MW + SIDPP / (0.052 × TVD) = 10 + 520 / 520 = 11.0 ppg. The SIDPP measures the excess of formation pressure over the hydrostatic pressure of the mud in the drill string."
+  },
+  "ing-forage-027": {
+   "q": "Kick: 20 bbl gain, annular capacity 0.05 bbl/ft, SIDPP 500 psi, SICP 650 psi, mud 10 ppg. What is the kick gradient (the kick height is 400 ft)?",
+   "choices": [
+    "About 0.45 psi/ft: formation salt water",
+    "About 0.30 psi/ft: formation oil",
+    "About 0.145 psi/ft: gas (0.52 − 150/400)",
+    "About 0.52 psi/ft: the mud itself"
+   ],
+   "explain": "Gradient = mud gradient − (SICP − SIDPP) / height = 0.52 − 150 / 400 = 0.145 psi/ft: a gas value, with a risk of migration."
+  },
+  "ing-forage-028": {
+   "q": "Gas kick shut in; the barite will arrive in 4 hours. Which method makes it possible to start removing the kick immediately?",
+   "choices": [
+    "Wait & Weight: wait for the barite, then circulate once with the weighted mud",
+    "Shut in the well and wait four hours without circulating, monitoring the pressures",
+    "Pump the heavy mud into the annulus without circulating, forcing the kick into the formation",
+    "Driller's method: circulate the kick out with the original mud, then circulate the kill mud"
+   ],
+   "explain": "The Driller's method makes it possible to remove the kick without waiting for the heavy mud."
+  },
+  "ing-forage-029": {
+   "q": "After shut-in, the SICP is 650 psi for a SIDPP of 520 psi. How do you explain it?",
+   "imgAlt": "BOP stack: annular preventer, blind shear rams (BSR), upper and lower pipe rams, choke line with HCR valves to the manifold, kill line with HCR valve, casing head",
+   "choices": [
+    "The pump pressure increased during shut-in and is transferred to the annulus",
+    "The mud is heavier in the drill string than in the annulus after shut-in",
+    "The annular BOP is leaking: pressure rises through the annular space up to the rig floor",
+    "The kick, lighter than the mud, reduces the hydrostatic pressure of the annulus"
+   ],
+   "explain": "The annulus contains the kick, which is lighter than the mud: an SICP higher than the SIDPP reflects the effect of the kick in the annulus."
+  },
+  "ing-forage-030": {
+   "q": "You start circulating with the Driller's method: SIDPP 520 psi, kill slow circulating rate pressure 600 psi at 30 strokes/min. What is the target initial circulating pressure on the drill pipe gauge?",
+   "choices": [
+    "1,120 psi: SIDPP + slow circulating pressure (520 + 600)",
+    "80 psi: slow circulating pressure minus SIDPP (600 − 520)",
+    "520 psi: the SIDPP alone, without the slow circulating pressure",
+    "600 psi: the slow circulating pressure alone, without the SIDPP"
+   ],
+   "explain": "ICP = SIDPP + SCRP: the bottomhole pressure is kept constant at the kill rate."
+  },
+  "ing-forage-031": {
+   "q": "Well shut in and waiting for 30 minutes, the SIDPP and SICP pressures rise by 100 psi every 15 minutes. What is the cause and the course of action?",
+   "imgAlt": "BOP stack: annular preventer, blind shear rams (BSR), upper and lower pipe rams, choke line with HCR valves to the manifold, kill line with HCR valve, casing head",
+   "choices": [
+    "The well is stable: continue waiting and record the pressures every hour",
+    "The gas is dissolving in the water of the mud: pressure monitoring can be reduced",
+    "Gas migration: apply the volumetric method from the programme or circulate, without fracturing",
+    "A leak at the BOP: reduce the closing pressure of the preventers to limit it"
+   ],
+   "explain": "Gas migrating in a shut-in well makes the pressures rise everywhere, with a risk of fracturing at the shoe."
+  },
+  "ing-forage-032": {
+   "q": "In the BOP figure, you are preparing a kill circulation. Through which line does the circulated kick go to the choke manifold, and through which line is the kill mud pumped as a backup?",
+   "imgAlt": "BOP stack: annular preventer, blind shear rams (BSR), upper and lower pipe rams, choke line with HCR valves to the manifold, kill line with HCR valve, casing head",
+   "choices": [
+    "Out through the kill line; pumping through the choke line (HCR valves)",
+    "Out through the choke line (HCR valves) to the manifold; backup pumping through the kill line",
+    "Out through the annular preventer to the manifold; backup pumping through the casing head",
+    "Out through the casing head to the shakers; backup pumping through the choke line"
+   ],
+   "explain": "The choke line takes the returns from the well to the manifold; the kill line is used to pump into the annulus."
+  },
+  "ing-forage-033": {
+   "q": "The weekly BOP test is 2 days overdue. The tool pusher wants to run in the hole \"because the equipment is in good condition\". What do you do?",
+   "choices": [
+    "Require the test before drilling or running below the BOP, according to the required frequency",
+    "Accept the two-day delay, the equipment being in good condition according to the tool pusher",
+    "Accept it by testing only the annular, before resuming normal drilling",
+    "Postpone the test to the next section change, planned in a few days"
+   ],
+   "explain": "An untested BOP is an unproven barrier: the test is one of the conditions for drilling."
+  },
+  "ing-forage-034": {
+   "q": "A shale shaker screen is torn and the crew does not replace it. What effects are observed over the following hours?",
+   "imgAlt": "Land drilling rig: travelling block, top drive, hose, standpipe, drawworks, mud pump, mud pit, shale shaker, flowline, BOP, drill pipe, drill collars, bit; mud going down inside the pipe, returning up the annulus",
+   "choices": [
+    "Fewer cuttings removed in the pits, hence a cleaner and more stable mud",
+    "A drop in pump pressure thanks to a mud less loaded with solids",
+    "More solids in the mud, pump wear, density increase; replace the screen",
+    "An immediate influx of formation fluids into the annulus while drilling"
+   ],
+   "explain": "A torn screen lets fine cuttings through, which load the mud and wear the equipment."
+  },
+  "ing-forage-035": {
+   "q": "At 10,000 ft, the string stayed stationary for 25 minutes during a connection; the mud weighs 11.5 ppg against a pore pressure of 9.0 ppg; the hole crosses a permeable sandstone. It is impossible to move up or down, circulation is normal. Hypothesis and action?",
+   "choices": [
+    "Casing collapse under external pressure: increase the drilling mud density",
+    "Gas kick: close the BOP and record the stabilized shut-in pressures at surface",
+    "Drill pipe parting: pull harder to free the stuck string",
+    "Differential sticking: reduce the overbalance, spot a pill, fire the jars"
+   ],
+   "explain": "A high overbalance, a permeable sandstone and a stationary string are all present; normal circulation points to differential sticking."
+  },
+  "ing-forage-036": {
+   "q": "In the deviated section at 50°, the pump pressure and torque increase while the volume of cuttings at the shakers decreases. What do you suspect and what do you do?",
+   "choices": [
+    "A change to a harder formation: continue drilling with the same parameters",
+    "Poor hole cleaning: increase flow rate and rotation, sweep before pulling out",
+    "A gas kick: shut in the well and record the shut-in pressures at surface",
+    "A new bit breaking in: nothing to do, the values will stabilize on their own"
+   ],
+   "explain": "In a deviated well, cuttings accumulate on the low side of the wall: flow rate and rotation are the levers."
+  },
+  "ing-forage-037": {
+   "q": "At 3,120 m, the ROP goes from 8 to 25 m/h without any change in weight or rotation. What course of action do you adopt?",
+   "choices": [
+    "Continue without pausing to take advantage of the high ROP and save drilling time",
+    "Increase the weight on bit to take advantage of the soft formation encountered",
+    "Perform a flow check; if there is no flow, resume carefully while monitoring pits and gas",
+    "Reduce the pumps to limit the return flow during the fast-ROP period"
+   ],
+   "explain": "A drilling break can signal a porous or abnormally pressured formation; flow is checked before continuing."
+  },
+  "ing-forage-038": {
+   "q": "A dogleg of 6°/100 ft is measured while the programme caps it at 3°/100 ft. What are the risks and the action?",
+   "choices": [
+    "Drill pipe fatigue, casing wear, casing difficult to run; correct or ream",
+    "No risk to the casing as long as the mud flow rate remains in line with the programme",
+    "A gain in ROP and better contact with the reservoir: continue drilling normally",
+    "A gas kick in the dogleg: shut in the well and record the shut-in pressures"
+   ],
+   "explain": "A severe dogleg concentrates stresses and hinders running the casing."
+  },
+  "ing-forage-039": {
+   "q": "You pull out 10 stands of 5 in. drill pipe (93 ft per stand, steel displacement 0.0075 bbl/ft). What volume of mud must the trip tank take?",
+   "choices": [
+    "About 70 bbl: 10 × 93 × 0.075",
+    "About 7 bbl: 10 × 93 × 0.0075",
+    "About 0.7 bbl: 10 × 93 × 0.00075",
+    "About 14 bbl: 20 × 93 × 0.0075"
+   ],
+   "explain": "Volume = length × displacement = 930 ft × 0.0075 ≈ 7 bbl; a difference from the observed volume signals a kick or losses."
+  },
+  "ing-forage-040": {
+   "q": "While crossing a plastic salt offshore, trips become tight and the hole closes in despite a 10 ppg mud. What is the response?",
+   "choices": [
+    "Reduce the mud density to avoid fracturing the salt formation",
+    "Ignore the phenomenon: salt is inert and does not deform under the load of the overburden",
+    "Increase the proportion of fresh water in the mud to better dissolve the salt encountered",
+    "Support the salt with density using a salt-saturated mud and monitor the hole gauge"
+   ],
+   "explain": "Salt creeps under stress and dissolves in an unsaturated mud: density and formulation are adapted to limit sticking and casing deformation."
+  },
+  "ing-forage-041": {
+   "q": "On the night shift, the discharge pressure goes from 3,200 to 2,900 psi at constant flow rate, ROP is stable. What is the priority hypothesis?",
+   "choices": [
+    "Gas kick: close the BOP and record the stabilized shut-in pressures",
+    "Leak in the string (washout, holed pipe): stop and check before it fails",
+    "Plugging of the bit nozzles: the discharge pressure would rise sharply",
+    "Drop in mud density: the effect on the discharge pressure would be nil"
+   ],
+   "explain": "A drop in pump pressure at constant flow rate signals a leak path in the string; plugging would make it rise."
+  },
+  "ing-forage-042": {
+   "q": "Bit at 40,000 USD; rig at 2,500 USD/h; 10 h trip; 100 h of rotating for 1,200 m drilled. What is the cost per metre?",
+   "choices": [
+    "About 242 USD/m: (40,000 + 2,500 × 100 h) / 1,200 m",
+    "About 33 USD/m: 40,000 / 1,200 m, bit only",
+    "About 263 USD/m: (40,000 + 2,500 × 110) / 1,200",
+    "About 2,625 USD/m: 2,500 × 105 h / 100 m"
+   ],
+   "explain": "Cost/m = (bit cost + rig cost × (trip time + rotating time)) / metres drilled = 315,000 / 1,200."
+  },
+  "ing-forage-043": {
+   "q": "During a pipe handling operation, a crew member walks under the suspended load. What do you do?",
+   "imgAlt": "Land drilling rig with mast and drill floor",
+   "choices": [
+    "Stop the operation immediately: no one stays under a suspended load (red zone)",
+    "Continue the operation: the pipe is close to the ground and the area is clear in case of a fall",
+    "Ask the crew member to hurry and clear the area before the end of the current movement",
+    "Wait until the end of the operation to intervene and remind the crew of the rule afterwards"
+   ],
+   "explain": "An immediate stop takes priority: a suspended load can fall, and the area under the load is off limits."
+  }
+ }
+}

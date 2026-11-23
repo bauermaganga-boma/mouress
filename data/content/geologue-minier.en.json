@@ -1,0 +1,544 @@
+{
+ "themes": {
+  "Cartographie et modèle géologique": "Geological mapping and modelling",
+  "Sondages carottés et description": "Core drilling and logging",
+  "Teneurs et teneur de coupure": "Grades and cut-off grade",
+  "Ressources et réserves (JORC, NI 43-101)": "Resources and reserves (JORC, NI 43-101)",
+  "Contrôle des teneurs et géostatistique": "Grade control and geostatistics"
+ },
+ "modules": {
+  "m1": {
+   "title": "Mapping and the geological model: from outcrop to block",
+   "body": "The mining geologist turns scattered observations (outcrops, bench faces, drives, drill holes) into a **geological model** that can be used to plan mining.\n\n**Structural measurements.** The **strike** of a bed is the orientation of a horizontal line in its plane; the **dip** is the angle the plane makes with the horizontal, measured perpendicular to the strike, in the direction of steepest descent. Both are measured with a compass-clinometer. On a section that does not cut the bed perpendicular to its strike, one observes an **apparent dip**, which is always less than or equal to the true dip.\n\n**Geological features.** Lithologies, contacts, folds, **faults** (fractures with relative displacement of the two blocks, as opposed to **joints**, which show no significant displacement), veins and alteration zones. In tropical areas the weathering profile is decisive: **saprolite** is weathered rock that retains its original texture and structure, overlain by **laterite**, where those structures have disappeared. Grades, densities and metallurgical properties vary strongly through this profile.\n\n**Mapping.** It follows precise conventions: map, sections and logs at the same scales, a single legend, GPS or survey positioning, and photographs. In operating mines, **bench faces** and **drives** are mapped systematically: this makes it possible to confirm or correct the model, to spot faults before they disrupt production and to anticipate ore boundaries.\n\n**From survey to model.** Contacts are interpreted on successive sections, then linked into **surfaces and solids** (wireframes) representing the units and the mineralised envelopes. The **block model** then divides the volume into blocks to which grade, density, domain and confidence category are assigned. A wireframe describes geometry; the block model describes properties.\n\n**True thickness.** The length intersected by a drill hole is not the real thickness of a bed: if α is the angle between the drill hole axis and the plane of the bed, true thickness = drilled length × sin α. A vertical hole that intersects 20 m of a bed dipping at 60° therefore gives 20 × cos 60° = 10 m of true thickness.\n\n**Apparent dip between two drill holes.** If the top of a bed is at 40 m depth at A and 60 m at B, two vertical holes 100 m apart, the apparent slope is arctan (20 / 100) ≈ 11.3°.",
+   "keyPoints": [
+    "Strike and dip describe the orientation of a bed; the apparent dip is less than or equal to the true dip.",
+    "Fault = fracture with displacement; joint = no displacement; saprolite retains the structure of the parent rock.",
+    "Wireframes for geometry, block model for properties.",
+    "True thickness = drilled length × sin (angle between the drill hole and the plane)."
+   ],
+   "imgAlt": "Layout of an underground mine with development drives and stopes"
+  },
+  "m2": {
+   "title": "Core drilling: drilling, logging and sampling",
+   "body": "Drilling is the main tool for investigating the subsurface. **Diamond core drilling** brings up a continuous cylinder of rock: it allows lithological and structural description, density measurement, geotechnical testing and good-quality sampling. Common sizes are **BQ** (about 36 mm core), **NQ** (about 48 mm) and **HQ** (about 63.5 mm): the larger the diameter, the larger the sample and the better the recovery, but the more expensive the drilling. **Reverse circulation (RC)** brings up cuttings: faster and cheaper, it provides neither structure nor continuous core.\n\n**Recovery and RQD.** The **core recovery** of a run is (length of core recovered / length drilled) × 100: 2.7 m recovered from 3.0 m drilled gives 90%. Low recovery in a friable zone can distort grades, because fines or soft phases are lost selectively. This is remedied by **triple-tube** drilling, an adapted drilling rate or another drilling method. **RQD** (Rock Quality Designation) provides information on fracturing.\n\n**Downhole survey.** A drill hole deviates from its planned path: azimuth and inclination are measured at regular intervals to establish the true position of the intersections.\n\n**Geological log.** For each interval, the geologist records lithology, alteration, mineralisation, structures (with angles to the core axis), colour, texture, RQD and recovery. The core is photographed wet and dry, marked with depth tags, then stored in core boxes.\n\n**Sampling.** The core is split lengthwise: one half goes for analysis, the other is kept as a **reference half (witness sample)**. Sampling intervals (often 1 m) respect **geological contacts**: two units are never mixed in the same sample. The sample number, depth, mass and receiving laboratory are recorded.\n\n**True thickness in an inclined hole.** If the angle between the drill hole axis and the plane of a vein is 30° and the drilled length within the vein is 8 m, the true thickness is 8 × sin 30° = 4 m.",
+   "keyPoints": [
+    "Core = continuous information; RC = fast but without structure or core.",
+    "Recovery = length recovered / length drilled; low recovery often biases grades.",
+    "Downhole survey to establish the true trajectory.",
+    "Sample while respecting geological contacts, and keep half of the core as a reference."
+   ],
+   "imgAlt": "Context photo: drilling rig on a drill pad."
+  },
+  "m3": {
+   "title": "Grades, composites and cut-off grade",
+   "body": "A **grade** expresses the quantity of useful element per unit mass of ore: g/t for gold, % for manganese or iron. Every estimate starts with the calculation of representative average grades.\n\n**Length-weighted average.** An intersection is made up of intervals of different lengths: each grade is weighted by its length. For 2 m at 5 g/t, 1 m at 2 g/t and 3 m at 0.5 g/t, we get (2 × 5 + 1 × 2 + 3 × 0.5) / 6 = 13.5 / 6 = 2.25 g/t. When densities differ, we weight by **length × density**: 2 m at 4 g/t (density 2.0) and 2 m at 1 g/t (density 3.0) give (2 × 2 × 4 + 2 × 3 × 1) / (2 × 2 + 2 × 3) = 22 / 10 = 2.2 g/t. For blocks, we weight by **tonnage**: 1,000 t at 2 g/t and 3,000 t at 1 g/t give 1.25 g/t.\n\n**Regularisation (composites).** Samples of varying lengths are brought to a common length (for example 2 m) so that each data point carries the same weight in the estimate.\n\n**Extreme values.** A very high isolated value (250 g/t among neighbours at 2 to 5 g/t) can dominate an average. It is **capped** (top-cut) at a statistically justified and documented value, or its radius of influence is limited.\n\n**Cut-off grade.** This is the minimum grade above which a block earns more than it costs to mine and process. For a product sold by the gram: cut-off grade = total cost per tonne / (recovery × price per gram). Example: $24/t, 80% recovery, $60/g gives 24 / (0.8 × 60) = 0.5 g/t. If the processing cost rises, the cut-off grade rises; if the price rises, it falls.\n\n**Grade-tonnage curve.** When the cut-off grade is raised, the tonnage of ore decreases but its average grade increases. Choosing the cut-off grade amounts to trading off tonnage, grade and mine life.\n\n**Cut-off grade and category.** The cut-off grade of a resource reflects reasonable prospects for eventual economic extraction; that of a reserve additionally incorporates the modifying factors. The precise economic parameters are checked in the project study.",
+   "keyPoints": [
+    "Weight by length (and by density, or by tonnage for blocks).",
+    "Composites: bring samples to a common length.",
+    "Justified capping of extreme values.",
+    "Cut-off grade = cost / (recovery × price); raising it reduces tonnage and increases the average grade."
+   ],
+   "imgAlt": "Photo of an open pit with benches and haul roads."
+  },
+  "m4": {
+   "title": "Resources and reserves: JORC, NI 43-101 and modifying factors",
+   "body": "Public reporting codes (JORC for Australasia, **NI 43-101** for Canada, both aligned with the CRIRSCO template) govern how a company communicates its resources and reserves. **NI 43-101** is a Canadian national instrument for the disclosure of information on mining projects: among other things, it requires a technical report signed by a **qualified person**. In the JORC Code, this role falls to the **competent person**. In both cases this is an experienced professional, a member of a recognised professional body, who takes on personal responsibility.\n\n**Mineral resources.** A resource is a natural concentration of material with **reasonable prospects for eventual economic extraction**. It is classified according to increasing **geological confidence**:\n- **Inferred**: continuity assumed, limited data.\n- **Indicated**: sufficient data to estimate tonnage and grade with reasonable confidence.\n- **Measured**: high confidence, dense and reliable data.\nEstimating the contained tonnage is straightforward: volume × density × grade. For example, 2,000,000 m³ at 2.5 t/m³ makes 5 Mt; at 1.6 g/t, this represents 8 t of contained gold.\n\n**Mineral reserves.** A reserve is the economically mineable part of a **Measured or Indicated** resource, after application of the **modifying factors**: mining (method, dilution, losses), metallurgical (recovery), economic, marketing, legal, environmental, social and governmental, demonstrated by a study at least at pre-feasibility level. It is classified as **Probable** (derived from an Indicated resource, or sometimes a Measured one) and **Proved** (derived from a Measured resource). An **Inferred** resource can never be converted into a reserve.\n\n**Why the reserve is smaller than the resource.** Mining losses, dilution, excluded areas, processing yields and economic thresholds reduce the volume retained. Announcing \"reserves\" that include inferred resource is non-compliant.\n\n**Good practice.** Assumptions, data quality, estimation method, validation and risks are documented. The same terms must not be used for estimates that do not comply with the code. For any regulatory application, refer to the current text of the code and to the opinion of the competent or qualified person.",
+   "keyPoints": [
+    "NI 43-101 = Canadian standard; JORC = Australasian code; a qualified or competent person signs.",
+    "Resources: Inferred < Indicated < Measured; they require reasonable prospects for eventual economic extraction.",
+    "Reserves: Probable or Proved, derived from Indicated or Measured resources after modifying factors.",
+    "An Inferred resource never becomes a reserve directly."
+   ],
+   "imgAlt": "Underground mine plan showing orebody, drives and stopes"
+  },
+  "m5": {
+   "title": "Grade control and geostatistics",
+   "body": "**Grade control.** In operation, the resource model does not have the scale of a bench. Information is tightened up, through grade control drilling or **blast hole** samples, to delineate ore, low-grade ore and waste at the scale of mining selectivity. The result is a bench plan with destination polygons (plant, stockpile, waste dump).\n\n**Reconciliation.** Tonnages and grades predicted by the model, those from grade control and those received at the plant are compared. If the model predicts 100,000 t at 2.0 g/t and the plant receives 100,000 t at 1.7 g/t, the ratio is 0.85: a variance of −15%. Persistent variances require a review of sampling, dilution, densities or domains.\n\n**Drilling quality control.** Standards, blanks and duplicates are inserted into the batches sent to the laboratory. If a blank run after a very rich sample comes back at 0.8 g/t, an investigation and re-assay of the batch are requested before it is used.\n\n**Domains.** The deposit is divided into homogeneous geological domains (lithology, alteration, mineralisation) so as not to mix different statistical populations.\n\n**Variogram.** It describes how the similarity between two samples decreases with distance. Its parameters: **nugget effect** (variability at very short distance, including sampling and analytical errors), **range** (distance beyond which samples are no longer correlated) and **sill** (the level at which the curve levels off, close to the variance). If the range is 80 m and the drill holes are spaced 200 m apart, two neighbouring holes provide no correlated information: the estimate will be unreliable and classification will be limited to a low-confidence category.\n\n**Kriging.** A best linear unbiased estimator with minimum estimation variance, it uses the variogram to weight neighbouring samples; it also provides an estimation variance. Other methods (inverse distance) exist.\n\n**Support.** The larger the support volume (10 m blocks compared with 1 m samples), the lower the variability: the grade-tonnage curve depends on the chosen support. A block that is very small relative to the drill spacing gives an unreliable local estimate; a common rule of thumb is a block size of about one quarter to one half of the spacing.",
+   "keyPoints": [
+    "Grade control: tight information to delineate ore and waste at bench scale.",
+    "Reconciliation of model / grade control / plant; a variance of −15% calls for an investigation.",
+    "Variogram: nugget, range, sill; kriging = best linear unbiased estimator with minimum variance.",
+    "Larger support = lower variability; blocks suited to the drill spacing."
+   ],
+   "imgAlt": "Bench cross-section showing blast holes, crest and toe"
+  }
+ },
+ "questions": {
+  "geologue-minier-001": {
+   "q": "The dip of a geological bed is:",
+   "choices": [
+    "The orientation of the horizontal line contained in the plane of the bed",
+    "The angle of the bed with the horizontal, measured along the line of steepest descent",
+    "The thickness of the bed measured perpendicular to its walls",
+    "The horizontal distance between two successive outcrops of the bed"
+   ],
+   "explain": "Dip is an inclination (an angle); strike is the orientation of a horizontal line in the plane, perpendicular to the dip direction."
+  },
+  "geologue-minier-002": {
+   "q": "How is the strike of a bed defined?",
+   "choices": [
+    "The angle of the bed with the horizontal, measured along the line of steepest descent",
+    "The azimuth of the drill hole that intersects the bed, measured at the collar",
+    "The horizontal distance between two faults that bound the bed",
+    "The orientation of a horizontal line in the plane, referenced to north"
+   ],
+   "explain": "Strike is measured relative to north; it is perpendicular to the dip direction."
+  },
+  "geologue-minier-003": {
+   "q": "On an underground mine plan, a development drive meets a fracture that offsets the mineralised bed by 3 m, the two blocks having moved relative to each other. What is it?",
+   "choices": [
+    "A fault",
+    "A joint",
+    "Bedding",
+    "Schistosity"
+   ],
+   "explain": "A fault is a fracture with relative displacement of the two blocks; a joint is a fissure with no significant displacement.",
+   "imgAlt": "Underground mine plan: drives, stopes and a bed offset by a 3 m fracture."
+  },
+  "geologue-minier-004": {
+   "q": "In a tropical weathering profile, saprolite is:",
+   "choices": [
+    "A clayey soil that has lost all trace of the original rock",
+    "Fresh, unweathered rock located below the water table",
+    "Weathered rock that retains the texture of the parent rock",
+    "A hardened ferruginous crust at the top of the profile"
+   ],
+   "explain": "Saprolite preserves the original structure; laterite, above it, has lost it. This distinction matters for grades, densities and recoveries."
+  },
+  "geologue-minier-005": {
+   "q": "On a section that is not perpendicular to the strike of the bed, what is the relationship between apparent dip and true dip?",
+   "choices": [
+    "The apparent dip is always greater than the true dip",
+    "The two are always equal",
+    "The apparent dip is less than or equal to the true dip",
+    "The apparent dip is independent of the true dip"
+   ],
+   "explain": "The true dip is the maximum inclination of the plane; in any other section direction, the observed inclination is smaller, or equal in the dip direction."
+  },
+  "geologue-minier-006": {
+   "q": "Why are bench faces systematically mapped in an operating mine?",
+   "choices": [
+    "To validate the model, identify faults and contacts and anticipate ore boundaries",
+    "To permanently replace exploration drilling with surface surveys",
+    "To measure bench height and check compliance with the blast plan",
+    "To locate haul roads and access ramps to the working face"
+   ],
+   "explain": "The face exposes the real geology: mapping validates the model, detects structures before they disrupt production and guides grade control.",
+   "imgAlt": "Photo of an open pit with benches and haul roads."
+  },
+  "geologue-minier-007": {
+   "q": "What is the essential difference between a wireframe and a block model?",
+   "choices": [
+    "The wireframe contains the grades of each block; the block model, the topography",
+    "The wireframe describes the geometry of the units; the block model carries grade and density",
+    "They are identical; only the modelling software used distinguishes them",
+    "The block model is used to draw the surface map; the wireframe, the sections"
+   ],
+   "explain": "Interpreted surfaces and solids delineate units and envelopes; a block model is then populated with estimated values (grade, density, category)."
+  },
+  "geologue-minier-008": {
+   "q": "A vertical drill hole intersects 20 m of a bed dipping at 60°. What is the true thickness of the bed?",
+   "choices": [
+    "20 m",
+    "17.3 m",
+    "40 m",
+    "10 m"
+   ],
+   "explain": "True thickness = length × cos(dip) for a vertical hole: 20 × cos 60° = 10 m. (Equivalent: angle between the axis and the plane = 30°, i.e. 20 × sin 30°.)"
+  },
+  "geologue-minier-009": {
+   "q": "Two vertical holes A and B, 100 m apart horizontally, intersect the top of a bed at 40 m (A) and 60 m (B) depth, with the same collar elevation. What is the apparent dip of the bed in the direction A to B?",
+   "choices": [
+    "About 21.8° (tan δ = 0.40)",
+    "About 20° (20 m difference in level)",
+    "About 45° (tan δ = 1.0)",
+    "About 11.3° (tan δ = 0.2)"
+   ],
+   "explain": "Difference in level 60 − 40 = 20 m over 100 m: tan δ = 0.2, so δ ≈ 11.3°."
+  },
+  "geologue-minier-010": {
+   "q": "What does the core recovery of a drilling run measure?",
+   "choices": [
+    "The average core diameter relative to that of the hole",
+    "The length of core recovered relative to the length drilled",
+    "The length of pieces longer than 10 cm relative to the length drilled",
+    "The mass of core relative to the mass of drilling water used"
+   ],
+   "explain": "Recovery (%) = length recovered / length drilled × 100; a low value indicates loss of material.",
+   "imgAlt": "Context photo: drilling rig on a drill pad."
+  },
+  "geologue-minier-011": {
+   "q": "A 3.0 m run brings up 2.7 m of core. What is the core recovery?",
+   "choices": [
+    "10%",
+    "81%",
+    "90%",
+    "111%"
+   ],
+   "explain": "2.7 / 3.0 = 0.90, i.e. 90%."
+  },
+  "geologue-minier-012": {
+   "q": "Why is the core split in two before sampling?",
+   "choices": [
+    "One half goes for analysis, the other is kept as a reference",
+    "So that both halves can be analysed in two laboratories with no reference kept",
+    "To make transporting the core boxes easier",
+    "To reduce the grade of the sample"
+   ],
+   "explain": "The retained half allows verification, re-sampling or later testing; it remains the physical evidence of the drill hole.",
+   "imgAlt": "Context photo: drilling rig on a drill pad."
+  },
+  "geologue-minier-013": {
+   "q": "Among the core sizes BQ, NQ and HQ, which gives the largest-diameter core?",
+   "choices": [
+    "HQ",
+    "BQ",
+    "NQ",
+    "All three give the same diameter"
+   ],
+   "explain": "Core diameters are about 36 mm (BQ), 48 mm (NQ) and 63.5 mm (HQ)."
+  },
+  "geologue-minier-014": {
+   "q": "What is the main advantage of diamond core drilling over reverse circulation (RC)?",
+   "choices": [
+    "It is faster and cheaper per metre drilled, especially at great depth",
+    "It needs no drilling water, which makes it suitable for remote arid areas",
+    "It delivers a continuous core to describe structures and measure density",
+    "It avoids any downhole survey, because the hole stays straight at depth"
+   ],
+   "explain": "Core is an intact sample: structure, density and geotechnical data come from it. RC is faster and cheaper but yields only cuttings.",
+   "imgAlt": "Context photo: drilling rig on a drill pad."
+  },
+  "geologue-minier-015": {
+   "q": "Why must the sampling intervals of a core respect geological contacts?",
+   "choices": [
+    "To produce samples of identical mass regardless of lithology",
+    "To reduce the number of analyses invoiced",
+    "To avoid having to describe the core",
+    "To avoid mixing two different units in the same sample"
+   ],
+   "explain": "A sample straddling a contact gives an average grade with no geological meaning and degrades the modelling."
+  },
+  "geologue-minier-016": {
+   "q": "What is the downhole survey (azimuth and inclination) of a drill hole used for?",
+   "choices": [
+    "To improve core recovery in fractured ground",
+    "To establish the true position of the intersections along the hole",
+    "To continuously measure the grade of the rock along the hole",
+    "To replace the geological log with an automatic measurement"
+   ],
+   "explain": "A drill hole deviates; without a survey, the three-dimensional position of the intersections would be wrong and the model flawed.",
+   "imgAlt": "Context photo: drilling rig on a drill pad."
+  },
+  "geologue-minier-017": {
+   "q": "An inclined drill hole intersects a vein whose plane makes an angle of 30° with the hole axis. The drilled length within the vein is 8 m. What is the true thickness?",
+   "choices": [
+    "8 m",
+    "4 m",
+    "6.9 m",
+    "16 m"
+   ],
+   "explain": "True thickness = drilled length × sin(angle between the axis and the plane) = 8 × sin 30° = 4 m."
+  },
+  "geologue-minier-018": {
+   "q": "Core recovery is only 55% in a friable mineralised zone, while it exceeds 95% in the neighbouring hard rock. What is the main risk?",
+   "choices": [
+    "A schedule delay, the grade remaining accurate whatever the recovery",
+    "A systematic overestimate of tonnage, with no effect on the estimated grade",
+    "An error in the hole azimuth, recovery affecting only the position",
+    "A grade bias: the loss is selective, so the core is not representative"
+   ],
+   "explain": "The lost material (often fine or soft) may have a different grade. This is remedied by triple-tube drilling, another drilling method or, if needed, twinned holes.",
+   "imgAlt": "Context photo: drilling rig on a drill pad."
+  },
+  "geologue-minier-019": {
+   "q": "Why is a length-weighted average grade calculated over a drill hole intersection?",
+   "choices": [
+    "Because the intervals have different lengths and carry different weights",
+    "Because the grade varies with the colour of the core and its degree of alteration",
+    "To discard low-grade intervals and raise the final average",
+    "So that the average always exceeds the cut-off grade of the intersection"
+   ],
+   "explain": "A simple average gives the same weight to a one-metre interval and a three-metre interval; weighting restores the true grade over the total length."
+  },
+  "geologue-minier-020": {
+   "q": "An intersection comprises 2 m at 5 g/t, 1 m at 2 g/t and 3 m at 0.5 g/t. What is its weighted average grade?",
+   "choices": [
+    "2.5 g/t (simple average)",
+    "3.5 g/t",
+    "2.25 g/t",
+    "1.5 g/t"
+   ],
+   "explain": "(2 × 5 + 1 × 2 + 3 × 0.5) / 6 = 13.5 / 6 = 2.25 g/t. The simple average (2.5 g/t) is wrong."
+  },
+  "geologue-minier-021": {
+   "q": "Block A contains 1,000 t at 2 g/t and block B 3,000 t at 1 g/t. What is the average grade of the two together?",
+   "choices": [
+    "1.5 g/t (simple average)",
+    "1.0 g/t",
+    "1.25 g/t",
+    "2.0 g/t"
+   ],
+   "explain": "(1,000 × 2 + 3,000 × 1) / 4,000 = 5,000 / 4,000 = 1.25 g/t, tonnage weighting.",
+   "imgAlt": "Bench divided into ore blocks of different tonnages."
+  },
+  "geologue-minier-022": {
+   "q": "What does the economic cut-off grade represent?",
+   "choices": [
+    "The minimum grade at which a tonne covers its mining and processing costs",
+    "The maximum grade the plant can process without degrading its recovery",
+    "The weighted average grade of all the samples in the deposit",
+    "The grade of the metal contained in the laboratory's certified standards"
+   ],
+   "explain": "Below the cut-off grade, a block costs more than it earns: it is treated as waste or stockpiled."
+  },
+  "geologue-minier-023": {
+   "q": "Total cost $24/t of ore; recovery 80%; metal price $60/g. What is the cut-off grade?",
+   "choices": [
+    "0.4 g/t",
+    "0.5 g/t",
+    "2.0 g/t",
+    "0.32 g/t"
+   ],
+   "explain": "Cut-off grade = cost / (recovery × price) = 24 / (0.8 × 60) = 24 / 48 = 0.5 g/t."
+  },
+  "geologue-minier-024": {
+   "q": "At a constant metal price, what happens to the cut-off grade if the processing cost increases?",
+   "choices": [
+    "It decreases",
+    "It stays the same",
+    "It becomes zero",
+    "It increases"
+   ],
+   "explain": "A higher cost requires a higher grade to remain profitable: the numerator of the formula increases."
+  },
+  "geologue-minier-025": {
+   "q": "When the cut-off grade is raised, what happens to the tonnage and average grade of the ore?",
+   "choices": [
+    "Tonnage increases and average grade decreases",
+    "Tonnage and average grade increase together",
+    "Tonnage and average grade decrease together",
+    "Tonnage decreases, average grade increases"
+   ],
+   "explain": "Fewer blocks pass the threshold (tonnage falls), but those that do are richer: this is the logic of the grade-tonnage curve.",
+   "imgAlt": "Photo of an open pit with benches and haul roads."
+  },
+  "geologue-minier-026": {
+   "q": "An isolated sample assays 250 g/t gold while neighbouring samples are between 2 and 5 g/t. What is the usual practice before estimation?",
+   "choices": [
+    "Delete it from the database after notifying the laboratory, with no further justification",
+    "Cap (top-cut) the value at a justified threshold, or limit its radius of influence",
+    "Keep it as it is because kriging will smooth it out by itself",
+    "Replace it with the average of its neighbours without keeping a record"
+   ],
+   "explain": "An untreated extreme value can dominate the local estimate and overestimate the grade; capping must be justified and documented."
+  },
+  "geologue-minier-027": {
+   "q": "2 m at 4 g/t (density 2.0 t/m³) then 2 m at 1 g/t (density 3.0 t/m³). What is the average grade weighted by length and density?",
+   "choices": [
+    "2.5 g/t (simple average)",
+    "2.0 g/t",
+    "2.2 g/t",
+    "3.0 g/t"
+   ],
+   "explain": "(2 × 2.0 × 4 + 2 × 3.0 × 1) / (2 × 2.0 + 2 × 3.0) = 22 / 10 = 2.2 g/t. The simple average (2.5 g/t) ignores the difference in density."
+  },
+  "geologue-minier-028": {
+   "q": "In order of increasing geological confidence, the categories of mineral resources are:",
+   "choices": [
+    "Inferred, Indicated, Measured",
+    "Measured, Indicated, Inferred",
+    "Indicated, Inferred, Measured, Proved",
+    "Inferred, Measured, Indicated"
+   ],
+   "explain": "Confidence in continuity and in the estimate increases from Inferred to Measured resources, with the density and quality of the data."
+  },
+  "geologue-minier-029": {
+   "q": "NI 43-101 is:",
+   "choices": [
+    "A Canadian standard governing the public disclosure of mining projects",
+    "An Australian code governing the reporting of oil and gas reserves",
+    "An ISO standard setting competence requirements for analytical laboratories",
+    "An OHADA accounting rule setting depreciation of mining fixed assets"
+   ],
+   "explain": "It is a Canadian standard, aligned with the CRIRSCO template like the Australasian JORC Code, which requires, among other things, the involvement of a qualified person."
+  },
+  "geologue-minier-030": {
+   "q": "Can an Inferred mineral resource be converted directly into a reserve?",
+   "choices": [
+    "Yes, if the metal price rises enough for its grade to exceed the cut-off",
+    "Yes, as soon as its average grade exceeds the economic cut-off grade",
+    "No, it must first be upgraded to Indicated or Measured with more data",
+    "Yes, after validation by the chief financial officer and the statutory auditor"
+   ],
+   "explain": "The codes prohibit including Inferred resource in reserves: geological confidence is judged insufficient."
+  },
+  "geologue-minier-031": {
+   "q": "What converts an Indicated or Measured resource into a reserve?",
+   "choices": [
+    "Simply tightening the drilling grid, to less than 25 m spacing everywhere",
+    "The board of directors' decision, backed by an internal production plan",
+    "Simply raising the metal price used in the project's economic model",
+    "The modifying factors (mining, metallurgical, economic and social) demonstrated by a study"
+   ],
+   "explain": "A reserve requires demonstration, at least at pre-feasibility study level, that extraction is technically, economically and legally feasible."
+  },
+  "geologue-minier-032": {
+   "q": "Who takes responsibility for the resource statement in an NI 43-101 (or JORC) report?",
+   "choices": [
+    "The company's chief financial officer, who certifies the tonnages in the annual accounts",
+    "A qualified person (NI 43-101) or competent person (JORC), member of a recognised professional body",
+    "The buyer of the production, who validates the grades when signing the contract",
+    "Any geologist on the exploration team, as soon as they sign the technical report"
+   ],
+   "explain": "The codes require a professional who answers for the method and the classifications, in order to protect investors.",
+   "imgAlt": "Underground mine plan: orebody and drives."
+  },
+  "geologue-minier-033": {
+   "q": "A mineralisation grading 0.1 g/t gold lies at 800 m depth, with no prospect of economic extraction. Can it be reported as a mineral resource?",
+   "choices": [
+    "Yes, because any mineralisation intersected by a drill hole constitutes a resource",
+    "No, a resource requires reasonable prospects for eventual economic extraction",
+    "Yes, provided it is classified as Inferred to flag its uncertainty",
+    "Yes, as long as it is close to a village or an existing road"
+   ],
+   "explain": "The criterion of reasonable prospects for eventual economic extraction distinguishes a resource from a mere mineral occurrence."
+  },
+  "geologue-minier-034": {
+   "q": "A mineralised body of 2,000,000 m³ has a density of 2.5 t/m³ and a grade of 1.6 g/t. How much gold does it contain?",
+   "choices": [
+    "3.2 t",
+    "0.8 t",
+    "80 t",
+    "8 t"
+   ],
+   "explain": "Tonnage = 2,000,000 × 2.5 = 5 Mt; contained gold = 5,000,000 t × 1.6 g/t = 8,000,000 g = 8 t.",
+   "imgAlt": "Photo of an open pit with benches and haul roads."
+  },
+  "geologue-minier-035": {
+   "q": "Why is a reserve generally smaller than the resource from which it is derived?",
+   "choices": [
+    "Mining losses, dilution and economic thresholds reduce the mineable portion",
+    "Because reserves are expressed in contained metal and resources in gross tonnes",
+    "Because reserves only take into account drilling done in the last five years",
+    "Because the resource is systematically overestimated by kriging during estimation"
+   ],
+   "explain": "The modifying factors filter the resource: whatever cannot be mined profitably does not enter the reserve.",
+   "imgAlt": "Photo of an open pit with benches and haul roads."
+  },
+  "geologue-minier-036": {
+   "q": "A report announces 3 Mt of \"reserves\", 40% of which come from Inferred resources. What can be said about this statement?",
+   "choices": [
+    "It is compliant if the metal price used exceeds the average market price",
+    "It is compliant if the qualified person signed the report and justified the figure",
+    "It is non-compliant: Inferred resource cannot be included in reserves",
+    "It is compliant provided the percentage of Inferred resource is disclosed"
+   ],
+   "explain": "The JORC and NI 43-101 codes prohibit converting Inferred resource into reserves; announcing otherwise is misleading to investors.",
+   "imgAlt": "Photo of an open pit with benches and haul roads."
+  },
+  "geologue-minier-037": {
+   "q": "What is grade control used for in an operating mine?",
+   "choices": [
+    "To set the selling price of the concentrate from the month's production grades",
+    "To check bench height and the conformity of their geometry to the plan",
+    "To delineate ore and waste at bench scale using tightened information",
+    "To replace the resource model with a short-term model unrelated to it"
+   ],
+   "explain": "Grade control drilling or blast hole samples provide denser information than exploration, to decide the destination of each polygon.",
+   "imgAlt": "Bench cross-section with blast holes sampled for grade control."
+  },
+  "geologue-minier-038": {
+   "q": "What does the nugget effect represent on a variogram?",
+   "choices": [
+    "Variability at very short distance, including measurement errors",
+    "The distance beyond which samples are no longer correlated with each other",
+    "The total variance of the dataset, reached at large separation distances",
+    "The average grade of the deposit, estimated at the centre of the kriging domain"
+   ],
+   "explain": "The nugget effect is the discontinuity at the origin of the variogram; it reflects micro-variability and measurement errors."
+  },
+  "geologue-minier-039": {
+   "q": "What does the range of a variogram represent?",
+   "choices": [
+    "Variability at very short distance, including measurement errors",
+    "The distance beyond which two samples are no longer correlated",
+    "The plateau value of the variance, reached at large distance",
+    "The average distance between a drill hole collar and the top of the bed"
+   ],
+   "explain": "Beyond the range, the variogram reaches the sill: knowing one sample no longer provides information about the other."
+  },
+  "geologue-minier-040": {
+   "q": "Kriging is:",
+   "choices": [
+    "A simple average of the grades of the samples closest to the estimated block",
+    "A drill hole counting method used to define the drilling grid",
+    "A method for calculating the cut-off grade from operating costs",
+    "A best linear unbiased estimator with minimum variance, based on the variogram"
+   ],
+   "explain": "Kriging weights neighbouring samples according to their position and the variogram, and provides an estimation variance."
+  },
+  "geologue-minier-041": {
+   "q": "The grade control model predicts 100,000 t at 2.0 g/t. The plant receives 100,000 t at 1.7 g/t. What is the relative grade variance?",
+   "choices": [
+    "− 0.3%",
+    "− 30%",
+    "+ 15%",
+    "− 15%"
+   ],
+   "explain": "(1.7 − 2.0) / 2.0 = − 0.15: a variance of − 15% that should lead to an investigation (sampling, dilution, density, domains)."
+  },
+  "geologue-minier-042": {
+   "q": "Why is the deposit divided into geological domains before estimation?",
+   "choices": [
+    "To raise the average grade of the deposit shown in the technical report",
+    "To avoid mixing statistically different grade populations",
+    "To reduce the number of drill holes needed to estimate each block",
+    "To allow a single variogram to be used across the whole deposit"
+   ],
+   "explain": "Alteration, lithology and mineralisation change the grade distribution: each domain is estimated with its own data and parameters.",
+   "imgAlt": "Photo of an open pit with benches and haul roads."
+  },
+  "geologue-minier-043": {
+   "q": "A blank inserted right after a very rich sample comes back at 0.8 g/t while the detection limit is 0.01 g/t. What do you do?",
+   "choices": [
+    "I subtract 0.8 g/t from all the results in the batch to correct for contamination",
+    "I keep the batch because 0.8 g/t is still below the cut-off grade",
+    "I request an investigation and re-assay of the batch before using it in the model",
+    "I remove the blank from the database and validate the batch on the standards alone"
+   ],
+   "explain": "The blank signals possible contamination; it is investigated with the laboratory and the batch is re-assayed if necessary before the data are included.",
+   "imgAlt": "Photo of an analytical laboratory: samples and balances."
+  },
+  "geologue-minier-044": {
+   "q": "A domain's variogram has a nugget effect of 0.2, a sill of 1.0 and a range of 80 m. The drill holes are spaced 200 m apart. What conclusion can be drawn?",
+   "choices": [
+    "At 200 m, the holes are no longer correlated: unreliable estimate, low confidence",
+    "The estimate is excellent, because the sill of 1.0 is high compared with the nugget effect",
+    "It is enough to refine the variogram to double the range and classify as Indicated",
+    "The Measured category is justified as soon as the spacing exceeds twice the range"
+   ],
+   "explain": "With a 200 m spacing, greater than the 80 m range, the information from one hole tells nothing about its neighbour: tighter drilling is needed to raise confidence."
+  },
+  "geologue-minier-045": {
+   "q": "Why is the grade variability of 10 m blocks lower than that of 1 m samples?",
+   "choices": [
+    "Because a larger support averages out extreme values and smooths variability",
+    "Because the blocks are analysed with more care than the 1 m samples",
+    "Because the grade of a block is measured directly at the plant after blasting",
+    "Because variance does not depend on the volume of the sampling support"
+   ],
+   "explain": "This is the support effect: the larger the volume, the more high and low values offset each other. It affects the grade-tonnage curve at a given cut-off grade."
+  },
+  "geologue-minier-046": {
+   "q": "A company estimates 2 m blocks while its drill holes are spaced 100 m apart. What is the main flaw?",
+   "choices": [
+    "No flaw: a smaller block gives a more accurate local estimate",
+    "The blocks are too large for the bucket of the chosen hydraulic excavator",
+    "The local estimate is unreliable: blocks too small relative to the spacing",
+    "The number of drill holes is excessive given the chosen block size"
+   ],
+   "explain": "A block that is very small relative to the data spacing is estimated with great uncertainty and excessive smoothing; a size of about one quarter to one half of the spacing is chosen, to be validated."
+  }
+ }
+}

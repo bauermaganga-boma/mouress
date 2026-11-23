@@ -1,0 +1,988 @@
+{
+ "themes": {
+  "Propriétés du réservoir": "Reservoir properties",
+  "Mécanismes de drainage": "Drive mechanisms",
+  "Ressources et réserves": "Resources and reserves",
+  "Classification des réserves": "Reserves classification",
+  "Méthodes d'estimation": "Estimation methods",
+  "Déclaration annuelle à l'État": "Annual reporting to the State",
+  "Audit et vérification": "Audit and verification"
+ },
+ "modules": {
+  "m1": {
+   "title": "Reservoir properties: porosity, permeability, saturation",
+   "body": "A **reservoir** is a porous, permeable rock (sandstone or carbonate) that holds hydrocarbons beneath an impermeable **seal**, in a **trap**. For a Ministry officer reading a field report, four quantities come up everywhere.\n\n**Porosity (φ)** is the ratio of void volume to total rock volume: φ = Vp / Vt. It measures storage capacity. A porosity of 20% means that 20% of the rock volume is void space. Typical values range from 5% (poor reservoir) to 30% (very good, loosely compacted sandstone). Worked example (illustrative values): a block of 50 million m³ of rock with 18% porosity holds 9 million m³ of pore space.\n\n**Saturation (S)** is the fraction of the pore volume occupied by a fluid: Sw for water, So for oil, Sg for gas, with Sw + So + Sg = 1. Water never disappears completely: the **irreducible water saturation (Swi)** is the water held on the grains, which does not move. The share of rock volume occupied by hydrocarbons is φ × (1 − Sw). With φ = 0.20 and Sw = 0.35, it equals 0.20 × 0.65 = 13%.\n\n**Permeability (k)** measures the ability of the rock to let a fluid flow. It is expressed in **darcy**; in practice the **millidarcy (mD)** is used. A 1 mD reservoir is tight; from 100 to 1,000 mD it is excellent. **Darcy's law** links flow rate to permeability: q = k × A × ΔP / (μ × L), where A is the cross-sectional area, ΔP the pressure drop, μ the viscosity and L the length. For the same pressure drop, an oil that is twice as viscous flows half as fast. Porosity and permeability are not related in a simple way: a rock can be very porous (a lot of volume) but poorly permeable (poorly connected pores), and therefore hard to produce.\n\n**The formation volume factor (Bo, Bg)** converts downhole volume into surface volume. If Bo = 1.25, it takes 1.25 m³ of oil in the reservoir to obtain 1 m³ of stock tank oil, because gas comes out of solution on the way up. Thus 1,000,000 m³ of reservoir oil yields 800,000 m³ in the stock tank.\n\n**Pressure and temperature** determine the state of the fluids. As a first approximation, pressure increases by about 0.1 bar per metre of depth in a water column; the **bubble point pressure** is the pressure below which gas begins to be released from the oil.\n\nThese measurements come from **cores** (laboratory analyses), **well logs** (measurements in the well), **well tests** and PVT (pressure, volume, temperature) analyses of the fluids. None is perfect: a core is accurate but local, a log is continuous but indirect.\n\n**In the field.** When an operator announces a “very good reservoir”, ask for the three figures (φ, Sw, k), their source (core or log) and the number of wells that support them. Compare the volume in place (linked to φ and Sw) with the expected productivity (linked to k): a reservoir with 28% porosity and 3 mD stores a lot but produces poorly, whereas a reservoir with 14% and 250 mD stores less but flows well.",
+   "keyPoints": [
+    "Porosity φ = void volume / total volume: it measures storage capacity.",
+    "Saturations: Sw + So + Sg = 1; irreducible water Swi does not flow.",
+    "Permeability (mD): it governs flow rate (Darcy's law); porosity and permeability are not equivalent.",
+    "Bo converts downhole volume into surface volume: stock tank volume = downhole volume / Bo.",
+    "Cores, well logs, well tests and PVT analyses provide the values."
+   ],
+   "imgAlt": "Cross-section of a petroleum system: source rock at the bottom, two migration arrows toward a dome-shaped reservoir (anticline) capped by an impermeable seal; in the reservoir, gas at the top, oil in the middle and water at the bottom, separated by dotted contacts. Well P1 is drilled at the top of the structure, well P2 on the flank, in the water zone."
+  },
+  "m2": {
+   "title": "Drive mechanisms and recovery factor",
+   "body": "A field does not empty by itself: it needs an **energy** that pushes the fluids toward the well. This energy is the **drive mechanism**. Knowing it makes it possible to anticipate the pressure, the gas and water produced, and therefore the quantity ultimately recoverable.\n\n**1. Rock and fluid expansion.** Above the bubble point pressure, oil, water and rock expand slightly as pressure falls. The energy is weak: pressure drops quickly and recovery stays at a few percent.\n\n**2. Solution gas drive.** Below the bubble point pressure, gas comes out of the oil in small bubbles and pushes it. Pressure falls quickly, the gas-oil ratio (GOR) rises, and the production rate drops. Usual recovery, for guidance: 5 to 30%.\n\n**3. Gas cap drive.** A gas cap above the oil expands and pushes it downward. Pressure declines slowly. Indicative recovery: 20 to 40%. Producing the gas cap too early deprives it of its driving role: this is a classic management error. If a well near the top produces excess gas (gas coning), its rate is reduced or it is re-drilled lower down.\n\n**4. Active aquifer.** Water from the aquifer rises and replaces the oil produced. Pressure stays almost stable, but wells produce water earlier and earlier (water breakthrough). This is often the best natural mechanism: indicative recovery of 35 to 75%.\n\n**5. Gravity drainage**, in very steeply dipping and thick fields, and **combination drives**, which are frequent in reality.\n\nThese ranges are indicative and vary greatly with rocks and fluids; they never replace the field study.\n\n**Secondary and enhanced recovery.** When natural energy is no longer sufficient, the operator **injects** water or gas to maintain pressure and displace the oil: this is secondary recovery. Enhanced recovery adds processes that change the properties of the oil or the rock (steam, polymers, surfactants, carbon dioxide). The **voidage replacement ratio** compares the injected volume with the produced volume, both at reservoir conditions: producing 8,000 m³/d and injecting 6,000 m³/d gives 75%.\n\n**The recovery factor**: RF = recovered / in place. It breaks down into **displacement efficiency** (the fraction of oil dislodged in the swept zone) multiplied by **volumetric sweep efficiency** (the share of the reservoir contacted). With 0.70 and 0.50, RF = 35%.\n\n**In the field.** Read three curves before any decision: pressure versus cumulative production, GOR and water cut. Stable pressure and rising water: aquifer. Collapsing pressure and rising GOR: solution gas. A request for injection in a field whose pressure has dropped little must be justified by a study (material balance or simulation), and the additional reserves it promises are counted only once the project is approved (see module 4).",
+   "keyPoints": [
+    "Five mechanisms: expansion, solution gas, gas cap, aquifer, gravity (often combined).",
+    "Active aquifer: stable pressure and rising water; solution gas: falling pressure and rising GOR.",
+    "Secondary recovery: water or gas injection; enhanced recovery: steam, polymers, CO₂, etc.",
+    "RF = displacement efficiency × sweep efficiency.",
+    "Recovery ranges are indicative; the field study takes precedence."
+   ],
+   "imgAlt": "Graph of reservoir pressure (as % of initial pressure) versus recovery (as % of volume in place) for three mechanisms: A solution gas, pressure falling quickly, recovery of 5 to 30%; B gas cap, slow decline, 20 to 40%; C active aquifer, almost stable pressure, 35 to 75%; ranges are indicative."
+  },
+  "m3": {
+   "title": "Hydrocarbons in place, resources and reserves",
+   "body": "The vocabulary is strict, because the declaration, taxation and the value of a title depend on it.\n\n**The volume of hydrocarbons in place** is the total quantity contained in the rock, before any production, whether recoverable or not. It is **not** a reserve.\n\n**Resources** are all the quantities of hydrocarbons estimated to be recoverable. Under the **Petroleum Resources Management System** (PRMS, published by the Society of Petroleum Engineers, 2018 update), three families are distinguished:\n\n- **prospective resources**: accumulations not yet discovered, estimated from indirect data (seismic, analogues);\n- **contingent resources**: discovered accumulations whose development is not yet commercially established (no market, project, authorization or financing);\n- **reserves**: quantities that can be **commercially recovered** from known accumulations, as of a given date, under defined conditions.\n\nTo be a reserve, a quantity must meet four criteria: be **discovered**, **recoverable**, **commercial** (a defined, economically viable development project) and **remaining** (not yet produced at the reference date). Example (illustrative figures): initial recoverable of 50 million barrels, cumulative production of 32 million: remaining reserves of 18 million barrels.\n\n**Units.** Oil is measured in m³, barrels (bbl) or million barrels (Mbbl); gas in m³ or cubic feet. Rule of thumb: 1 m³ equals about 6.29 barrels; so 2 million m³ equals about 12.6 million barrels. The **barrel of oil equivalent** (boe) adds gas and oil according to their energy content; about 6,000 cubic feet of gas per boe is generally used (to be checked against the convention of the report).\n\n**Gross and net.** **Gross** reserves are those of 100% of the field; **net** reserves correspond to the share of one holder. A field of 20 Mbbl gross held at 25% gives 5 Mbbl net (before the effects of sharing clauses). In a production sharing contract, the contractor's share also depends on the cost recovery and sharing rules, hence the importance of specifying the calculation basis.\n\n**The economic factor.** A quantity is “commercial” only at the prices, costs and conditions set. If the price falls durably, the end of economic life arrives sooner, and some volumes cease to be reserves and become contingent resources again.\n\n**Gabonese framework.** Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) defines a field as an accumulation of hydrocarbons contained in one or more reservoirs (Article 9). In the event of a discovery, the contractor informs the administration without delay (Article 63) and undertakes appraisal work to establish commerciality within 18 months (conventional zone) or 24 months (deep and ultra-deep offshore), from notification (Article 64).\n\n**In the field.** Faced with a table, always ask: as of what date? gross or net? what prices and what project? volume in place or recoverable?",
+   "keyPoints": [
+    "Volume in place is not a reserve: a recovery factor, a project and commerciality are needed.",
+    "Four criteria: discovered, recoverable, commercial, remaining.",
+    "Prospective (undiscovered), contingent (discovered, not commercial), reserves (commercial).",
+    "Gross = 100% of the field; net = holder's share; 1 m³ ≈ 6.29 bbl.",
+    "Price and costs can shift volumes between reserves and contingent resources."
+   ],
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "m4": {
+   "title": "Classification: proved, probable, possible",
+   "body": "Within reserves, the **Petroleum Resources Management System** (PRMS) distinguishes three categories according to the degree of uncertainty.\n\n- **Proved reserves (1P)**: high degree of reasonable certainty of recovery. In a probabilistic approach, there is at least a **90%** probability (P90) that the quantities actually recovered will equal or exceed the estimate.\n- **Probable reserves**: more uncertain. Proved + probable form the **2P** category, whose central estimate (best estimate) corresponds to **P50**: equal chances of exceeding it or falling short.\n- **Possible reserves**: even more uncertain. Proved + probable + possible form the **3P** category, with at least a **10%** probability (P10) of being reached or exceeded.\n\nContingent resources have their own bounds (1C, 2C, 3C), which must never be added to reserves.\n\n**Deterministic and probabilistic methods.** In the deterministic method, the engineer selects one scenario for each category (conservative, best, optimistic). In the probabilistic method, parameters are treated as distributions and P90, P50 and P10 are read off.\n\n**Development status.** Reserves are also classified by maturity: **developed producing** (wells in service), **developed non-producing** (well ready, awaiting connection or temporarily shut in) and **undeveloped** (wells or facilities still to be built). Contingent resources are ranked by project maturity (for example development pending, unclarified, not viable). To count reserves, the project must be approved or its approval reasonably expected, with a commitment from the operator.\n\n**Depth limit.** Where no established water–oil contact exists, proved reserves stop at the **lowest known hydrocarbons** (for example 2,450 m); beyond that, the extension falls under probable or possible.\n\n**Aggregation.** Arithmetically adding the proved reserves of several fields gives a rather **conservative** total (lower than the true P90 of the portfolio); adding the possible gives a rather optimistic total.\n\n**Example.** A field has 30 Mbbl proved, 12 Mbbl probable, 8 Mbbl possible (illustrative figures). 1P = 30; 2P = 42; 3P = 50.\n\n**Typical cases.** An enhanced recovery pilot without an investment decision generates no reserves: the volumes are contingent resources. An extension poorly imaged by seismic, beyond the areas tested by wells, is generally classified as possible.\n\n**In the field.** Check that 1P ≤ 2P ≤ 3P, that each category is tied to a date and a project, and that contingent resources do not slip into reserves. If an operator's report uses another classification (for example that of a stock exchange), ask for the correspondence table.\n\nThe reference text is the PRMS (2018 update) of the Society of Petroleum Engineers.",
+   "keyPoints": [
+    "Proved (P90, 1P), probable (2P = P50), possible (3P = P10): increasing uncertainty.",
+    "Deterministic: three scenarios; probabilistic: distributions and reading of P90, P50, P10.",
+    "Status: developed producing, developed non-producing, undeveloped.",
+    "Without a known fluid contact, proved reserves stop at the lowest known hydrocarbons.",
+    "Without an approved project, volumes are contingent resources, not reserves."
+   ],
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "m5": {
+   "title": "Estimation methods and simple calculations",
+   "body": "Three main methods, often combined, are used to estimate volumes and reserves.\n\n**1. Volumetric method.** It is suitable before production or early in field life. The oil in place at stock tank conditions is:\n\nSTOIIP = A × h × (N/G) × φ × (1 − Sw) / Bo\n\nwhere A is the area, h the net thickness, N/G the net-to-gross ratio, i.e. the fraction of reservoir rock (it can be omitted in a simple example), φ the porosity, Sw the water saturation, and Bo the formation volume factor. **Example** (illustrative values): A = 200 ha = 2,000,000 m², h = 15 m, φ = 0.20, Sw = 0.30, Bo = 1.25. Rock volume: 30 million m³; pore volume: 6 million; downhole oil volume: 4.2 million; stock tank oil: 4.2 / 1.25 = 3.36 million m³. With a recovery factor of 30%, the recoverable volume is about 1.0 million m³.\n\n**2. Material balance.** It applies the conservation of matter to the reservoir: produced volume = expansion of the fluids, the rock and the aquifer. It requires a production and pressure history and PVT analyses. For a **gas** field with no aquifer, the P/Z line versus cumulative production Gp gives the reserves: P/Z = (Pi/Zi) × (1 − Gp/G). **Example**: Pi/Zi = 300 bar; after 2 billion m³ produced, P/Z = 240; 240/300 = 0.8 = 1 − 2/G, so G = 10 billion m³ in place.\n\n**3. Decline curves.** The rate q(t) is extrapolated to an economic abandonment rate. **Exponential** decline is written q = q₀ × e^(−D·t); hyperbolic decline is better suited to declines that slow down. **Example**: q₀ = 1,000 m³/d and D = 0.2 per year (continuous nominal rate). After 5 years: 1,000 × e⁻¹ ≈ 368 m³/d. Remaining reserves down to an abandonment rate of 100 m³/d: (1,000 − 100) × 365 / 0.2 ≈ 1.64 million m³. The remaining life is ln(10)/0.2 ≈ 11.5 years.\n\n**4. Simulation and analogues.** Numerical reservoir simulation (3D model) extends the previous methods; analogue fields are used to judge whether a recovery factor is plausible.\n\n**Choice of method.** Before or at the start of production: volumetrics and analogues; after several years of history: material balance and decline, which are more constraining because they are based on actual behaviour. Uncertainties (area, thickness, Sw, RF) translate into P90 – P50 – P10 ranges, never a single figure.\n\n**In the field.** If volumetrics announces 40 million m³ and 15 years of well-fitted decline give only 22, do not take the higher one: demand an explanation (compartmentalization, aquifer, RF).",
+   "keyPoints": [
+    "Volumetrics: STOIIP = A × h × φ × (1 − Sw) / Bo (with net-to-gross ratio if needed).",
+    "Gas: P/Z line = (Pi/Zi)(1 − Gp/G) to estimate the volume in place.",
+    "Exponential decline: q = q₀ e^(−Dt); remaining reserves = (q − q abandonment) / D.",
+    "After a long history, material balance and decline take precedence over volumetrics.",
+    "Every estimate is expressed as a range (P90 – P50 – P10)."
+   ],
+   "imgAlt": "Field production curve: ramp-up from year 0 to 2, plateau at 20,000 barrels per day until year 6, then exponential decline (about 11,000 b/d at year 9, 6,000 b/d at year 12) down to the economic limit of 2,000 b/d, reached around year 17.5 when abandonment takes place."
+  },
+  "m6": {
+   "title": "Annual declaration of reserves to the State",
+   "body": "The Ministry needs to know the state of the country's reserves every year in order to steer petroleum policy, verify production and monitor taxation. The operator therefore submits a statement of its reserves to the administration.\n\n**Legal basis.** Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) requires the holder of an authorization to provide the hydrocarbons administration departments with a report on the status of its activities and any technical, economic and financial information under the conditions and within the deadlines required (Article 182). It provides that the contractor transmits all information relating to the gas balance (Article 119), informs the administration without delay of a discovery (Article 63) and communicates this information to third parties only with its prior authorization. A contractor who fails to transmit the required data, studies and reports within the deadlines set by the contract is liable, after a formal notice of fifteen days, to a penalty of 500,000 to 5,000,000 CFA francs (Article 267). The **exact format, schedule and templates** of the reserves declaration are set by the regulatory texts and contracts in force; **they must be confirmed with the Direction Générale des Hydrocarbures (DGH, the Directorate General of Hydrocarbons)** before being cited.\n\n**Typical content of a declaration.**\n- Reference date (in practice 31 December) and units.\n- Reserves by **field** and by **category** (1P, 2P, 3P), with development status, kept separate from contingent resources.\n- Production for the year and cumulative production.\n- Methods and assumptions: prices, costs, exchange rates, economic limit, recovery factor.\n- **Reconciliation table**: beginning reserves + discoveries and extensions + revisions + acquisitions − disposals − production = ending reserves. Example (illustrative figures): 120 + 10 − 5 − 15 = 110 million barrels.\n- The gas balance (production, use, flaring, sale) for the fields concerned.\n\n**Officer's checks.**\n1. **Completeness**: all fields, all categories, the date.\n2. **Arithmetic consistency**: exact reconciliation, 1P ≤ 2P ≤ 3P.\n3. **Consistency with measurements**: the declared production must be compatible with the dynamic metering required to determine fiscal production (Article 252).\n4. **Explanation of revisions**: an increase without a new well or a new study must be justified in writing.\n5. **Deadlines**: compare the date of receipt with the contract deadline.\n\n**Confidentiality.** The volumes of a recent discovery are sensitive: do not communicate them to a third party without hierarchical validation and authorization (Article 63).\n\n**In the field.** If a report arrives late, record the delay against the contract, have the formal notice issued, then the penalty provided for if transmission still has not taken place, rather than sanctioning straight away.",
+   "keyPoints": [
+    "Article 182: report on the status of activities; Article 119: gas balance; Article 63: discovery and confidentiality.",
+    "Article 267: formal notice of fifteen days, then a penalty of 500,000 to 5,000,000 CFA francs.",
+    "Declaration by field and by category, as of a reference date, with assumptions.",
+    "Reconciliation: beginning + discoveries and extensions + revisions − production = ending.",
+    "Exact format and schedule: to be confirmed with the Directorate General of Hydrocarbons."
+   ],
+   "imgAlt": "Exceedance probability curve for a volume (fictitious values): P90 = 20 million barrels, P50 = 60, P10 = 150. The 1P, 2P and 3P categories of a declaration correspond to these levels of increasing uncertainty."
+  },
+  "m7": {
+   "title": "Audit and verification of declared reserves",
+   "body": "Verifying a reserves declaration amounts to checking three things: the **data**, the **method** and **compliance with the definitions**.\n\n**Who verifies?** The **independent evaluator** is a qualified third party, free of conflicts of interest, appointed by the operator, a lender or the State to audit the volumes. The administration carries out its own oversight: Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) specifies that the oversight of hydrocarbons activities includes in particular technical, accounting, legal and tax control (Article 243) and provides for technical audits of the operation of measuring and metering devices (Article 251).\n\n**Checklist.**\n1. **Basic data**: structural maps, well logs, cores, PVT analyses, well tests, production and pressure histories. No documents, no validation.\n2. **Volume in place**: consistency of the area, thickness, φ, Sw and Bo with the wells.\n3. **Recovery factor**: compare it with the drive mechanism and with analogue fields. Announcing 65% for a solution gas drive field is suspect.\n4. **Cross-checked methods**: volumetrics, material balance and decline should reach compatible orders of magnitude; otherwise, retain the method that is most constrained by the data.\n5. **Economic assumptions**: prices and costs lead to the economic limit, and hence to the field life and the volumes classified as reserves.\n6. **Classification**: compliance with the definitions (status, 1P ≤ 2P ≤ 3P, approved project).\n7. **Scope**: double counting between neighbouring licences sharing the same reservoir. Unitization of fields is the framework provided by the law (Articles 88 and 98).\n\n**Warning signs.**\n- Proved greater than probable, or reserves that increase every year without a new well or study.\n- Recovery factor far higher than that of analogues.\n- Volumes in place presented as reserves.\n- Prices or costs inconsistent with the period.\n\n**A simple indicator.** The R/P ratio compares reserves with annual production: 24 Mbbl of 2P reserves for 6 Mbbl per year gives R/P = 4 years (illustrative figures).\n\n**Gaps with the audit.** If the operator announces 50 million m³ and the audit 38 (a gap of 24%), neither an average nor an immediate sanction is applied: a line-by-line **reconciliation** is requested (volume in place, RF, economic limit, scope), each gap is documented and a decision follows. Acceptable gap tolerances are not set by law; they depend on the practice of the body and on the contract, to be confirmed.\n\n**In the field.** Record in writing the documents received, questions, answers and decisions: this traceability protects the officer and the State.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "The independent evaluator audits; the administration oversees (technical, accounting, legal, tax: Article 243).",
+    "Check the data, the volume in place, the recovery factor and the consistency between methods.",
+    "Warning signs: 1P greater than 2P, increases without new data, unrealistic RF, double counting.",
+    "R/P = reserves / annual production.",
+    "Faced with an audit gap: reconciliation and traceability, neither an average nor an immediate sanction."
+   ],
+   "imgAlt": "Sequence of an inspection or audit in five steps: preparation, site visit with opening and closing meetings, findings, report with minutes, follow-up."
+  }
+ },
+ "questions": {
+  "min-reserves-001": {
+   "q": "In a field report, how is the porosity of a reservoir rock defined?",
+   "choices": [
+    "The ability of the rock to let a fluid flow under a pressure gradient",
+    "The ratio of void volume to total rock volume",
+    "The fraction of the pore volume occupied by formation water",
+    "The ratio of the mass of dry rock to its bulk volume"
+   ],
+   "explain": "Porosity φ = Vp / Vt measures storage capacity. The ability to let a fluid flow is permeability; the fraction of pores occupied by water is water saturation; the mass-to-volume ratio is the rock density."
+  },
+  "min-reserves-002": {
+   "q": "In what unit is reservoir permeability usually expressed?",
+   "choices": [
+    "Percentage of rock volume",
+    "Bar per metre of depth",
+    "Cubic metre per day",
+    "The millidarcy (mD)"
+   ],
+   "explain": "Permeability is measured in darcy, and in practice in millidarcy. Percentage is the unit of porosity and saturations; bar per metre is a pressure gradient; cubic metre per day is a flow rate."
+  },
+  "min-reserves-003": {
+   "q": "In a reservoir containing oil, water and gas, what is the sum of the saturations Sw + So + Sg?",
+   "choices": [
+    "One, i.e. 100% of the pore volume",
+    "The value of the porosity",
+    "The value of the permeability expressed in millidarcy",
+    "Zero when gas is absent from the reservoir"
+   ],
+   "explain": "The three fluids share the entire pore volume: the sum equals 1. It depends neither on porosity nor on permeability, and it does not drop to zero in the absence of gas (then Sw + So = 1)."
+  },
+  "min-reserves-004": {
+   "q": "On the petroleum system cross-section, locate the grey layer overlying the dome of the reservoir: the seal. What is its role?",
+   "choices": [
+    "To generate hydrocarbons from organic matter",
+    "To store hydrocarbons in its connected, permeable pores",
+    "To hold hydrocarbons beneath a very low-permeability rock that prevents their upward escape",
+    "To carry hydrocarbons from the source rock to the trap"
+   ],
+   "explain": "On the cross-section, the seal is the impermeable rock lying on top of the reservoir: it prevents the fluids from escaping upward. Generation is the role of the source rock, storage that of the reservoir rock, and transport toward the trap that of migration.",
+   "imgAlt": "Cross-section of a petroleum system: source rock at the bottom, two migration arrows toward a dome-shaped reservoir (anticline) capped by an impermeable seal; in the reservoir, gas at the top, oil in the middle and water at the bottom, separated by dotted contacts. Well P1 is drilled at the top of the structure, well P2 on the flank, in the water zone."
+  },
+  "min-reserves-005": {
+   "q": "A reservoir block of 50 million m³ of rock has a porosity of 18%. What is the pore volume?",
+   "choices": [
+    "41.0 million m³",
+    "2.8 million m³",
+    "90.0 million m³",
+    "9.0 million m³"
+   ],
+   "explain": "Vp = φ × Vt = 0.18 × 50 = 9.0 million m³. 41 corresponds to 50 × 0.82 (grain volume); 2.8 comes from an erroneous 50/18 division; 90 from a multiplication by 1.8."
+  },
+  "min-reserves-006": {
+   "q": "A reservoir has a porosity of 20% and a water saturation of 35%. What fraction of the rock volume is occupied by hydrocarbons?",
+   "choices": [
+    "13% of the rock volume",
+    "20%, i.e. the porosity",
+    "7%, taking Sw instead of 1 − Sw",
+    "65%"
+   ],
+   "explain": "φ × (1 − Sw) = 0.20 × 0.65 = 13%. 20% ignores the saturation; 7% uses Sw instead of (1 − Sw); 65% is the hydrocarbon saturation without multiplying by the porosity."
+  },
+  "min-reserves-007": {
+   "q": "For the same reservoir and the same pressure drop, the operator learns that the oil is twice as viscous as estimated. What happens to the flow rate according to Darcy's law?",
+   "choices": [
+    "It is doubled",
+    "It remains unchanged",
+    "It is halved, since the flow rate is inversely proportional to μ",
+    "It is divided by four"
+   ],
+   "explain": "In q = k × A × ΔP / (μ × L), the flow rate is inversely proportional to viscosity: μ doubles, q is halved. It is not doubled (wrong direction) or unchanged, and the relationship is not quadratic."
+  },
+  "min-reserves-008": {
+   "q": "The oil formation volume factor is Bo = 1.25. How many m³ of stock tank oil are obtained from 1,000,000 m³ of oil in the reservoir?",
+   "choices": [
+    "1,250,000 m³",
+    "800,000 m³",
+    "1,000,000 m³",
+    "750,000 m³"
+   ],
+   "explain": "Stock tank volume = downhole volume / Bo = 1,000,000 / 1.25 = 800,000 m³: gas comes out of solution on the way up. 1,250,000 multiplies instead of dividing; 1,000,000 ignores Bo; 750,000 is a baseless calculation (1 − 0.25)."
+  },
+  "min-reserves-009": {
+   "q": "Two candidate reservoirs: A (porosity 28%, permeability 3 mD) and B (porosity 14%, permeability 250 mD). You must estimate which gives the better flow rate per well. What is the correct analysis?",
+   "choices": [
+    "A will flow better, because higher porosity always means a better flow rate, whatever the permeability of the rock",
+    "The two are equivalent, because porosity and permeability are always equivalent",
+    "B will probably flow better, because permeability governs the flow rate, even if A stores more",
+    "A comparison is impossible without knowing the gas saturation of each reservoir"
+   ],
+   "explain": "Porosity indicates the stored volume, permeability the ability to flow (Darcy's law). A is good storage but a tight rock; B stores less but flows well. The two quantities are not equivalent, and the comparison is possible in principle without the gas saturation."
+  },
+  "min-reserves-010": {
+   "q": "An oil interval has a water saturation of 25%, equal to its irreducible water saturation. What will it produce early in its life?",
+   "choices": [
+    "A mixture with 25% water from the start of production, by entrainment",
+    "Hydrocarbons without water, because the water is immobile",
+    "Water only, because it is more wetting",
+    "Nothing, because the oil saturation is too low"
+   ],
+   "explain": "At Sw = Swi, the water is held on the grains and does not flow: the interval produces hydrocarbons without water as long as mobile water does not arrive from elsewhere. With 75% oil, the saturation is not too low; water produced at 25% or alone would require mobile water."
+  },
+  "min-reserves-011": {
+   "q": "In an oil field whose pressure falls below the bubble point pressure, which drive mechanism appears?",
+   "choices": [
+    "Drive by an active aquifer rising beneath the field",
+    "Gravity drainage with no pressure variation",
+    "Natural water injection from the surface",
+    "Drive by the solution gas that comes out of the oil and pushes it toward the wells"
+   ],
+   "explain": "Below the bubble point pressure, gas comes out of the oil and pushes it: this is solution gas drive. The aquifer does not depend on the bubble point pressure; gravity drainage is a different mechanism; natural water injection from the surface does not exist."
+  },
+  "min-reserves-012": {
+   "q": "On the graph of the three drive mechanisms, compare the recovery ranges shown at the bottom. Among the natural mechanisms, which generally leads to the best recovery factor?",
+   "choices": [
+    "An active aquifer that maintains pressure",
+    "Solution gas alone below the bubble point pressure",
+    "Expansion of the rock and fluids above the bubble point pressure",
+    "A small gas cap with no water influx"
+   ],
+   "explain": "For guidance, an active aquifer reaches 35 to 75%, compared with 5 to 30% for solution gas, a few percent for simple expansion and 20 to 40% for a gas cap. Ranges vary from field to field.",
+   "imgAlt": "Graph of pressure versus recovery: three curves A (solution gas, 5 to 30%), B (gas cap, 20 to 40%) and C (active aquifer, 35 to 75%); the recovery ranges are drawn below the horizontal axis."
+  },
+  "min-reserves-013": {
+   "q": "What is meant by secondary recovery?",
+   "choices": [
+    "The final abandonment of a well after its natural depletion and plugging",
+    "The surface reprocessing of drilling waste and muds before discharge",
+    "The sale of associated gas to another producer",
+    "The injection of water or gas to maintain pressure and displace the oil toward the wells"
+   ],
+   "explain": "Secondary recovery consists of adding energy by injecting water or gas. Abandonment, waste reprocessing and gas sales are not recovery methods."
+  },
+  "min-reserves-014": {
+   "q": "What does enhanced recovery refer to?",
+   "choices": [
+    "Processes (steam, polymers, CO₂) that modify the oil or the rock",
+    "The mere temporary shut-in of wells to build pressure back up and restore the balance of the field",
+    "State control over the production of each well",
+    "The replacement of a failed pump at the bottom of the well"
+   ],
+   "explain": "Enhanced recovery acts on the viscosity, interfacial tension or mobility of the oil. Temporary shut-in, administrative control and pump replacement are not part of it."
+  },
+  "min-reserves-015": {
+   "q": "On the graph of drive mechanisms, one of the pressure curves collapses from the start of production. A field thus sees its pressure fall quickly, its gas-oil ratio rise and its flow rate drop. Which mechanism probably dominates?",
+   "choices": [
+    "An active aquifer",
+    "A large gas cap",
+    "Solution gas",
+    "Gravity drainage"
+   ],
+   "explain": "Collapsing pressure, increasing free gas and a falling flow rate are the signs of solution gas drive. An aquifer maintains pressure; a large gas cap lets it decline slowly; gravity does not explain the rise in gas-oil ratio.",
+   "imgAlt": "Graph of pressure versus recovery: curve A (solution gas) falls very quickly, curve B (gas cap) declines slowly, curve C (active aquifer) remains almost stable."
+  },
+  "min-reserves-016": {
+   "q": "On the graph of drive mechanisms, one of the pressure curves stays almost horizontal. In a field, the pressure thus stays almost stable while the water cut of the wells increases from year to year. Which hypothesis is the most plausible?",
+   "choices": [
+    "A gas cap that expands as production proceeds",
+    "Depletion by solution gas",
+    "A systematic error in the gas meters",
+    "An active aquifer that replaces the oil produced as it goes"
+   ],
+   "explain": "Stable pressure and increasing water influx characterize an active aquifer. A gas cap would raise gas, not water; solution gas would make pressure fall; a gas meter error does not explain the water.",
+   "imgAlt": "Graph of pressure versus recovery: curve C (active aquifer) stays almost horizontal at around 90% of the initial pressure, while curves A and B go down."
+  },
+  "min-reserves-017": {
+   "q": "An operator produces 8,000 m³/d of fluids at reservoir conditions and injects 6,000 m³/d of water. What is the voidage replacement ratio?",
+   "choices": [
+    "75%",
+    "133%",
+    "25%",
+    "48%"
+   ],
+   "explain": "Ratio = injected volume / produced volume = 6,000 / 8,000 = 75%. 133% inverts the ratio; 25% is the shortfall; 48% has no basis."
+  },
+  "min-reserves-018": {
+   "q": "The displacement efficiency of a waterflood project is 0.70 and the volumetric sweep efficiency is 0.50. What recovery factor results?",
+   "choices": [
+    "60%",
+    "20%",
+    "35%",
+    "120%"
+   ],
+   "explain": "RF = displacement efficiency × sweep efficiency = 0.70 × 0.50 = 35%. 60% is an arithmetic mean, 20% a difference, and 120% an addition, which is impossible for a recovery."
+  },
+  "min-reserves-019": {
+   "q": "In an oil field with a gas cap, wells near the top produce excess gas (gas coning). Which measure is most appropriate to preserve the ultimate recovery?",
+   "choices": [
+    "Increase their rate to produce the gas as early as possible and reduce costs",
+    "Reduce their rate or re-drill them lower down to preserve the energy of the cap",
+    "Leave them as they are, since the gas produced has no effect on reservoir pressure or ultimate recovery",
+    "Convert them into water injection wells at the top of the reservoir"
+   ],
+   "explain": "The gas cap is the main drive energy: producing it too early makes pressure fall and reduces oil recovery. The rate of the wells concerned is therefore reduced or they are re-drilled lower down. Leaving them as they are or speeding up production aggravates the loss of energy."
+  },
+  "min-reserves-020": {
+   "q": "An operator files a waterflood project in a field whose pressure has dropped by only 2% while 30% of the oil has been produced. What do you ask for first?",
+   "choices": [
+    "Approval, because injection always increases oil recovery and improves field pressure",
+    "Refusal, because injection is prohibited when pressure is stable under the regulations in force",
+    "A study (material balance or simulation) justifying the benefit, before any reserves linked to the project are recognized",
+    "Immediate booking of the additional volumes as proved reserves"
+   ],
+   "explain": "Almost stable pressure suggests an active aquifer: injection may be of little use. The gain must be demonstrated by a study, and reserves are counted only once the project is approved. Injection is not prohibited and does not always increase recovery.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-021": {
+   "q": "According to the Petroleum Resources Management System, what are reserves?",
+   "choices": [
+    "All the hydrocarbons contained in the rock before any production, whether recoverable or not",
+    "Quantities that are commercially recoverable from known accumulations, as of a given date",
+    "Quantities estimated in structures not yet drilled, from seismic data",
+    "Volumes that have been discovered but have no established commercial outlet"
+   ],
+   "explain": "Reserves are the commercially recoverable quantities from known accumulations, as of a given date. The volume contained in the rock is the volume in place; undrilled structures fall under prospective resources; non-commercial discoveries are contingent resources.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-022": {
+   "q": "Which of the following is NOT a criterion for a quantity to be classified as a reserve?",
+   "choices": [
+    "Being discovered",
+    "Being commercial, with a defined development project",
+    "Being remaining at the reference date",
+    "Being held by the national operator"
+   ],
+   "explain": "The four criteria are: discovered, recoverable, commercial and remaining. Being held by the national operator is not one of them: the identity of the holder does not change the nature of a quantity.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-023": {
+   "q": "In the classification matrix, the “prospective resources” row lies on the “undiscovered” side. What are prospective resources?",
+   "choices": [
+    "Quantities estimated to be recoverable from accumulations not yet discovered, inferred from indirect data",
+    "Reserves already produced and recorded in cumulative production since start-up",
+    "Discoveries whose development is approved and committed",
+    "Volumes in place in a producing field"
+   ],
+   "explain": "On the matrix, prospective resources are classified among the undiscovered quantities, estimated from indirect data. Quantities already produced are cumulative production; an approved development falls under reserves; the volume in place is not a recoverable resource.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ],
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "min-reserves-024": {
+   "q": "What are contingent resources?",
+   "choices": [
+    "Quantities to be discovered in a newly awarded block",
+    "Discovered quantities whose commerciality is not yet established (market, project, financing)",
+    "The net reserves of a holder after production sharing, before any royalty calculation",
+    "Volumes flared or discharged during well tests"
+   ],
+   "explain": "Contingent resources are discovered but depend on a condition not yet lifted (market, project, authorization, financing). Quantities to be discovered are prospective; net reserves are a different notion; flared volumes are not a resource category.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-025": {
+   "q": "About how many barrels are 2 million m³ of oil, given that 1 m³ is about 6.29 barrels?",
+   "choices": [
+    "12.6 million barrels",
+    "0.32 million barrels",
+    "3.2 million barrels",
+    "126 million barrels, off by a factor of ten"
+   ],
+   "explain": "2 × 6.29 = 12.58, i.e. about 12.6 million barrels. 0.32 divides instead of multiplying; 3.2 reverses the order of magnitude; 126 is off by a factor of 10."
+  },
+  "min-reserves-026": {
+   "q": "The initial recoverable of a field is 50 million barrels and the cumulative production at 31 December is 32 million. What are the remaining reserves (before any revision)?",
+   "choices": [
+    "82 million barrels, adding instead of subtracting",
+    "32 million barrels",
+    "18 million barrels",
+    "1.6 million barrels"
+   ],
+   "explain": "Remaining reserves = initial recoverable − cumulative production = 50 − 32 = 18 million barrels. 82 adds instead of subtracting; 32 is the cumulative production; 1.6 comes from a 50/32 ratio."
+  },
+  "min-reserves-027": {
+   "q": "An operator declares a discovered gas field that has neither a sales contract nor a development project. In which row of the classification matrix do you place it?",
+   "choices": [
+    "Proved reserves (1P)",
+    "Prospective resources of the area",
+    "Probable reserves (2P)",
+    "Contingent resources"
+   ],
+   "explain": "On the matrix, a discovered accumulation with no market or project is not commercial: it falls under contingent resources (1C, 2C, 3C). Reserves, whether proved or probable, require commerciality; prospective resources concern undiscovered accumulations.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ],
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "min-reserves-028": {
+   "q": "A field with 20 million barrels of gross reserves is held 25% by one holder. What are its net reserves, before contractual sharing effects?",
+   "choices": [
+    "5 million barrels",
+    "80 million barrels",
+    "20 million barrels",
+    "45 million barrels"
+   ],
+   "explain": "Net reserves = 25% × 20 = 5 million barrels. 80 divides by 0.25; 20 ignores the interest held; 45 adds 20 and 25. Sharing clauses may then change the contractor's share."
+  },
+  "min-reserves-029": {
+   "q": "On the classification matrix, the volume of hydrocarbons in place corresponds to no reserves box. Yet an annual report presents 120 million m³ of oil in place as “reserves”, with no recovery factor or project. What objection do you raise?",
+   "choices": [
+    "Nothing to object to: the volume in place is always the official measure of reserves declared to the State",
+    "It is only necessary to convert the m³ into barrels for it to be valid",
+    "The volume in place is not a reserve: a recovery factor and a project are needed",
+    "Associated gas must be added, without changing the method"
+   ],
+   "explain": "The volume in place is the total quantity in the rock; only a recoverable, commercial and remaining fraction falls into the “reserves” boxes of the matrix. Unit conversion or adding gas does not correct the definitional error.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ],
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "min-reserves-030": {
+   "q": "The oil price falls durably and the operating costs of a marginal field soon exceed revenues. What effect does this change have on declared reserves?",
+   "choices": [
+    "They remain the same, because price plays no part in the economic definition of reserves or in their calculation",
+    "They decrease: the economic limit arrives sooner and some volumes become contingent",
+    "They increase, because the field will produce for longer to compensate",
+    "They automatically become proved reserves"
+   ],
+   "explain": "Reserves are commercial at the prices and costs used: a durable fall brings the economic limit forward, reduces reserves and reclassifies some volumes as contingent resources (recoverable if prices rise again). Price therefore does play a part in the definition.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-031": {
+   "q": "What does the acronym PRMS, used to classify reserves, stand for?",
+   "choices": [
+    "Regional Programme for Measuring Soundings",
+    "Protocol for Regulating Petroleum Markets",
+    "Petroleum Resources Management System",
+    "Plan for Carrying Out Commissioning"
+   ],
+   "explain": "PRMS stands for the Petroleum Resources Management System, published by the Society of Petroleum Engineers, 2018 update. The other titles do not exist.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-032": {
+   "q": "According to the classification matrix, what are the three reserves categories of the Petroleum Resources Management System?",
+   "choices": [
+    "Gross, net and marginal",
+    "Proved, probable and possible",
+    "Conventional, offshore and ultra-deep",
+    "Discovered, contingent and prospective"
+   ],
+   "explain": "The “reserves” row of the matrix has three boxes (1P, 2P, 3P): proved, probable and possible, according to uncertainty. Gross/net is a different distinction; conventional/offshore is geographic; discovered, contingent and prospective are families of resources.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ],
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "min-reserves-033": {
+   "q": "On the probability curve of the diagram (fictitious values), the P90 marker is read at the top of the curve, for the lowest of the three volumes. In a probabilistic approach, what does P90 mean for proved reserves?",
+   "choices": [
+    "That 90% of the volume in place will be produced over the life of the field",
+    "That the estimate may be exceeded by fewer than 10% of the fields in the operator's portfolio",
+    "That 90% of the wells in the field are productive",
+    "At least a 90% probability that the quantity recovered will equal or exceed the estimate, hence the conservative nature of P90"
+   ],
+   "explain": "P90 is a conservative estimate: at least a 90% probability that the quantity actually recovered will equal or exceed it. It is neither a 90% recovery factor, nor a percentage of fields, nor of productive wells.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ],
+   "imgAlt": "Exceedance probability curve for a volume in million barrels: P90 = 20 at top left, P50 = 60 in the middle, P10 = 150 at bottom right."
+  },
+  "min-reserves-034": {
+   "q": "On the classification matrix, the 2P box lies in the “best estimate” column. What does the 2P category represent?",
+   "choices": [
+    "Proved plus probable, with a best estimate at P50",
+    "Possible reserves only",
+    "Intermediate-level contingent resources, denoted 2C by the system",
+    "The reserves of two fields added together in a single consolidated report"
+   ],
+   "explain": "On the matrix, 2P = proved + probable, and the best estimate corresponds to P50. Possible alone do not form 2P; contingent resources use the notation 1C, 2C, 3C; 2P does not refer to two fields.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ],
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "min-reserves-035": {
+   "q": "According to the classification matrix, the 1P, 2P and 3P categories are cumulative. A field has 30 Mbbl of proved reserves, 12 Mbbl of probable and 8 Mbbl of possible. What is the value of 2P?",
+   "choices": [
+    "12 Mbbl",
+    "42 Mbbl (30 + 12)",
+    "50 Mbbl, the value of 3P",
+    "38 Mbbl"
+   ],
+   "explain": "On the matrix, 2P = proved + probable = 30 + 12 = 42 Mbbl. 12 omits the proved; 50 is the value of 3P; 38 is a proved + possible addition, which makes no sense in classification.",
+   "imgAlt": "Resource classification matrix: columns low estimate (P90), best estimate (P50) and high estimate (P10); rows production, reserves (1P, 2P, 3P), contingent resources (1C, 2C, 3C), prospective resources and unrecoverable quantities. Arrows: uncertainty increasing to the right, maturity increasing upward."
+  },
+  "min-reserves-036": {
+   "q": "A well is drilled, equipped and tested, but is awaiting connection to the processing facility. How are its reserves classified by status?",
+   "choices": [
+    "Developed producing",
+    "Undeveloped",
+    "Not viable contingent resources",
+    "Developed non-producing"
+   ],
+   "explain": "The reserves of a well that is ready but not connected are developed non-producing. They are not producing for lack of an outlet; they are not undeveloped because the investment has been made; and a committed project is not non-viable.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-037": {
+   "q": "In a compartment, the lowest known hydrocarbons in a well are at 2,450 m and no water–oil contact is established. How far down can proved reserves extend?",
+   "choices": [
+    "To a contact estimated by seismic at 2,500 m",
+    "To the base of the structure, whatever it is",
+    "To 2,450 m",
+    "To 2,450 m plus a safety margin of 50 m"
+   ],
+   "explain": "Where no contact is established, proved reserves stop at the lowest known hydrocarbons. A seismic contact, the base of the structure or an arbitrary margin are matters of estimation and allow only probable or possible to be classified.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-038": {
+   "q": "The proved reserves of several fields are added arithmetically. How does the total compare with the true P90 of the portfolio?",
+   "choices": [
+    "It is always exactly equal to it, whatever the fields",
+    "It is generally more optimistic",
+    "It has no link with it",
+    "It is generally more conservative than that P90"
+   ],
+   "explain": "The sum of the P90s of separate fields is lower than the P90 of the sum: arithmetic addition is therefore conservative for proved (and optimistic for possible). Equality holds only if the fields are perfectly correlated.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-039": {
+   "q": "An operator adds 8 Mbbl to its proved reserves thanks to a polymer injection project tested in a pilot, with no investment decision or budget. What do you do?",
+   "choices": [
+    "You ask for them to be reclassified as contingent resources until the project is approved, without removing them from the declaration",
+    "You accept them, because a successful pilot is enough to prove reserves and in itself justifies the investment",
+    "You classify them as possible reserves unconditionally",
+    "You remove them permanently from the declaration"
+   ],
+   "explain": "To count reserves, the project must be approved or its approval reasonably expected, with a commitment. Without an investment decision, these volumes are contingent resources: they are not removed, they are correctly classified.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-040": {
+   "q": "Two wells have tested oil in a compartment. An uncertain seismic interpretation suggests an extension to the west. The development project is approved. How should the volume of this extension be classified?",
+   "choices": [
+    "As proved reserves, because the project is approved and the two wells have tested oil",
+    "As prospective resources, because no data exists",
+    "As possible reserves, because uncertainty is high beyond the tested areas, proved being limited to those areas",
+    "It must not appear at all, because seismic is not data"
+   ],
+   "explain": "Proved is limited to the areas validated by wells; an extension relying only on uncertain seismic generally falls under possible (or even probable if the data support it). Seismic is indeed data, and project approval does not change the level of uncertainty of the volume.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-041": {
+   "q": "Which expression gives the oil in place at stock tank conditions by the volumetric method?",
+   "choices": [
+    "A × h × k × (1 − Sw) × Bo",
+    "A × h × φ × (1 − Sw) / Bo",
+    "A × h × φ × Sw × Bo",
+    "A × φ × (1 − Sw) / (h × Bo)"
+   ],
+   "explain": "STOIIP = A × h × φ × (1 − Sw) / Bo: rock volume × porosity × hydrocarbon saturation, brought to surface by Bo. Permeability plays no part; Sw must be replaced by (1 − Sw); thickness is a multiplier."
+  },
+  "min-reserves-042": {
+   "q": "What is needed to apply a material balance to a reservoir?",
+   "choices": [
+    "Only the area of the field and its average thickness, measured at a single well",
+    "A contract for the sale of the production",
+    "Cumulative production, pressure over time and PVT",
+    "Only a three-dimensional seismic image"
+   ],
+   "explain": "Material balance links produced volumes to the pressure decline: it therefore requires the production history, the pressure history and the PVT properties. Area and thickness are used for volumetrics; a sales contract and seismic are not enough."
+  },
+  "min-reserves-043": {
+   "q": "On the production curve, the part following the plateau is extended to the “economic limit” line. What is done in a decline curve analysis?",
+   "choices": [
+    "The average porosity is calculated from cores taken in the appraisal wells",
+    "The production rate is extrapolated to an economic abandonment rate",
+    "The viscosity of the oil is measured in the laboratory",
+    "Oil sale prices are compared from one year to the next"
+   ],
+   "explain": "As on the graph, decline analysis extends the observed production trend to the abandonment rate and derives the remaining reserves from it. Cores, viscosity and prices are not the object of this method.",
+   "imgAlt": "Field production curve: ramp-up from year 0 to 2, plateau at 20,000 barrels per day until year 6, then exponential decline (about 11,000 b/d at year 9, 6,000 b/d at year 12) down to the economic limit of 2,000 b/d, reached around year 17.5 when abandonment takes place."
+  },
+  "min-reserves-044": {
+   "q": "In which situation is the volumetric method most used?",
+   "choices": [
+    "After forty years of production with no change to the wells, when the history is very long",
+    "Only for gas fields with no aquifer",
+    "Only when the State requires it by ministerial order",
+    "Before production or early in field life, when the history is limited"
+   ],
+   "explain": "Lacking history, estimates are made from geology and well measurements: this is volumetrics. With a long history, material balance and decline are preferred. It also applies to oil, and no ministerial order requirement is necessary."
+  },
+  "min-reserves-045": {
+   "q": "A reservoir has an area of 2,000,000 m², a net thickness of 15 m, porosity 0.20, water saturation 0.30 and Bo = 1.25. What volume of stock tank oil is obtained?",
+   "choices": [
+    "3.36 million m³",
+    "4.20 million m³",
+    "6.00 million m³",
+    "5.25 million m³, by multiplying by Bo"
+   ],
+   "explain": "Rock: 30 M m³; pores: 6 M; downhole oil: 6 × 0.70 = 4.2 M; stock tank: 4.2 / 1.25 = 3.36 M m³. 4.20 forgets Bo; 6.00 forgets both Sw and Bo; 5.25 multiplies by Bo instead of dividing."
+  },
+  "min-reserves-046": {
+   "q": "With a recovery factor of 30% and a volume in place of 3.36 million m³, what is the recoverable volume?",
+   "choices": [
+    "About 1.3 million m³",
+    "About 1.0 million m³",
+    "About 2.4 million m³",
+    "About 3.4 million m³"
+   ],
+   "explain": "3.36 × 0.30 ≈ 1.0 million m³. 1.3 uses 4.2 instead of 3.36; 2.4 corresponds to 70% recovery; 3.4 ignores the recovery factor."
+  },
+  "min-reserves-047": {
+   "q": "A gas field with no aquifer has Pi/Zi = 300 bar. After 2 billion m³ produced, P/Z = 240 bar. What is the volume of gas in place G?",
+   "choices": [
+    "2.5 billion m³",
+    "12.5 billion m³",
+    "8 billion m³",
+    "10 billion m³"
+   ],
+   "explain": "P/Z = (Pi/Zi)(1 − Gp/G) gives 0.8 = 1 − 2/G, so G = 10 billion m³. 2.5 comes from 2/0.8; 12.5 from 10/0.8; 8 is a volume unrelated to the P/Z line."
+  },
+  "min-reserves-048": {
+   "q": "On the production curve, the rate is read at year 6; the decline that follows obeys the exponential law indicated below the graph. What is the rate 5 years after year 6?",
+   "choices": [
+    "About 7,400 b/d",
+    "About 0 b/d",
+    "About 10,000 b/d, i.e. half",
+    "About 16,000 b/d"
+   ],
+   "explain": "At year 6, q₀ = 20,000 b/d and D = 0.2 per year: q = 20,000 × e⁻¹ ≈ 7,400 b/d, a value consistent with the curve between year 9 (11,000) and year 12 (6,000). 0 corresponds to a linear decline (20,000 − 4,000 × 5); 10,000 and 16,000 do not follow from the exponential law.",
+   "imgAlt": "Field production curve: ramp-up from year 0 to 2, plateau at 20,000 barrels per day until year 6, then exponential decline (about 11,000 b/d at year 9, 6,000 b/d at year 12) down to the economic limit of 2,000 b/d, reached around year 17.5 when abandonment takes place."
+  },
+  "min-reserves-049": {
+   "q": "On the curve, the field is abandoned when its rate reaches the economic limit. From year 6 (start of decline), what are the remaining reserves, counting 365 days per year and with the rate D indicated below the graph?",
+   "choices": [
+    "About 6.6 million barrels",
+    "About 65.7 million barrels",
+    "About 36.5 million barrels",
+    "About 32.9 million barrels"
+   ],
+   "explain": "Remaining reserves = (q − q abandonment) × 365 / D = (20,000 − 2,000) × 365 / 0.2 ≈ 32.9 million barrels. 6.6 forgets to divide by D; 65.7 uses D = 0.1; 36.5 forgets to subtract the abandonment rate.",
+   "imgAlt": "Field production curve: ramp-up from year 0 to 2, plateau at 20,000 barrels per day until year 6, then exponential decline (about 11,000 b/d at year 9, 6,000 b/d at year 12) down to the economic limit of 2,000 b/d, reached around year 17.5 when abandonment takes place."
+  },
+  "min-reserves-050": {
+   "q": "After 15 years of production, an operator's volumetrics gives 40 million m³ recoverable, whereas a decline curve well fitted to the history gives 22. Which approach is the most rigorous?",
+   "choices": [
+    "Demand an explanation of the gap before retaining the value (compartmentalization, aquifer)",
+    "Retain the higher value, more favourable to the State, without discussing the assumptions or the data",
+    "Retain the average of the two, i.e. 31 million m³, to reconcile the two methods",
+    "Ignore the decline curve, because it only concerns the past"
+   ],
+   "explain": "A decline fitted to a long history is constrained by actual behaviour: such a large gap must be explained (overestimated volume in place, undrained compartments, etc.). Choosing the highest or the average without analysis is arbitrary."
+  },
+  "min-reserves-051": {
+   "q": "Which article of Law No. 002/2019 requires the holder of an authorization to provide the administration with a report on the status of its activities and with technical, economic and financial information?",
+   "choices": [
+    "Article 227",
+    "Article 125, on flaring",
+    "Article 182",
+    "Article 252 (metering)"
+   ],
+   "explain": "Title VIII of the Law deals with the information obligation: Article 182 imposes the report. Article 227 concerns the customs regime, Article 125 the ban on flaring and Article 252 dynamic metering.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 182"
+    }
+   ]
+  },
+  "min-reserves-052": {
+   "q": "As of what date are the reserves in an annual declaration usually struck?",
+   "choices": [
+    "The date of signature of the production sharing contract",
+    "A fixed reference date, in practice 31 December, specified in the report",
+    "The date of issue of the petroleum title",
+    "The date of the last production of the field"
+   ],
+   "explain": "A declaration is dated: reserves are struck as of a reference date, in practice the end of the financial year. Signature dates, title issue dates or last production dates do not serve as a common annual reference."
+  },
+  "min-reserves-053": {
+   "q": "Which equation constitutes the reconciliation table of a year's reserves?",
+   "choices": [
+    "Ending reserves + production = volume in place, whatever the field concerned",
+    "Beginning reserves × recovery factor = ending reserves, applied field by field",
+    "Beginning reserves + discoveries and extensions + revisions − production = ending reserves",
+    "Ending reserves − beginning reserves = cumulative production, expressed as stock tank volume"
+   ],
+   "explain": "Reconciliation explains each change in reserves between two dates: discoveries, extensions, revisions, acquisitions, disposals and production. The other relationships mix up volume in place, recovery factor or cumulative production."
+  },
+  "min-reserves-054": {
+   "q": "A contractor fails to transmit, within the deadlines set by its contract, the data and reports required for upstream activities. What does Article 267 of Law No. 002/2019 provide?",
+   "choices": [
+    "Immediate withdrawal of the title, with no formal notice and no possibility of regularization",
+    "Formal notice of fifteen days, then a penalty of 500,000 to 5,000,000 CFA francs",
+    "A penalty of 50 to 500 million CFA francs from the first day of delay",
+    "No sanction, the contract alone governing the question of report transmission"
+   ],
+   "explain": "Article 267 provides, without prejudice to other contractual sanctions, for a formal notice of fifteen days and then a penalty of 500,000 to 5,000,000 CFA francs. There is neither immediate withdrawal nor a penalty without formal notice.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 267"
+    }
+   ]
+  },
+  "min-reserves-055": {
+   "q": "In a report, the beginning-of-year reserves are 120 Mbbl, extensions 10 Mbbl, revisions −5 Mbbl and production 15 Mbbl, with no discovery or disposal. What are the end-of-year reserves?",
+   "choices": [
+    "130 Mbbl, forgetting the production",
+    "100 Mbbl",
+    "120 Mbbl, assuming the movements are nil",
+    "110 Mbbl"
+   ],
+   "explain": "120 + 10 − 5 − 15 = 110 Mbbl. 130 forgets the production and the revision; 100 subtracts the production twice; 120 assumes the movements cancel out, which is not the case."
+  },
+  "min-reserves-056": {
+   "q": "To check the annual production declared in a reserves statement, what measurement basis do you rely on?",
+   "choices": [
+    "The dynamic metering provided for in Article 252 for fiscal production",
+    "An estimate by the operator's engineering department, with no supporting document or control",
+    "The volume in place declared in the previous year's report",
+    "The average selling price on the international market"
+   ],
+   "explain": "Article 252 requires the contractor to use dynamic metering to determine the fiscal production corresponding to the total available production, any other method being prohibited. Unsupported estimates, the volume in place or the price do not measure production.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 252"
+    }
+   ]
+  },
+  "min-reserves-057": {
+   "q": "What level of presentation is expected for reserves in the annual declaration to be used by the Ministry?",
+   "choices": [
+    "A single national total with no distinction by field or category, to preserve confidentiality",
+    "By field and by category (1P, 2P, 3P), kept separate from contingent resources",
+    "Only the total of possible reserves for each contract",
+    "The volume in place alone, with no recovery factor"
+   ],
+   "explain": "To verify a declaration, the detail by field and by category is needed, with development status, and with no mixing with contingent resources. A national total or the volume in place alone allow no control.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-058": {
+   "q": "A foreign investor asks an officer for the volumes of a recent discovery. Which rule of Law No. 002/2019 applies?",
+   "choices": [
+    "No restriction: discovery volumes are public as soon as the administration is notified",
+    "The officer may provide them if he asks the investor concerned for a written consideration",
+    "Only the contractor is free to discuss them, the administration having no authorization right",
+    "Any communication to third parties is subject to the prior authorization of the administration (Article 63)"
+   ],
+   "explain": "Article 63 requires the administration to be informed without delay and makes any communication to third parties subject to its prior authorization. There is no automatic publicity; the officer must refer to his hierarchy, and the administration does retain an authorization power.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 63"
+    }
+   ]
+  },
+  "min-reserves-059": {
+   "q": "On 15 March, the contractor has not submitted the report that was due on 28 February under its contract. Which course of action is correct?",
+   "choices": [
+    "Record the delay, have the fifteen-day formal notice issued, then the penalty if needed",
+    "Immediately apply the maximum penalty with no formality or prior formal notice",
+    "Wait for the following year's report, the declaration being annual and the delay without consequence",
+    "Withdraw the title the same day, the law requiring it in case of late transmission, whatever its length"
+   ],
+   "explain": "Article 267 provides for a formal notice of fifteen days before the penalty of 500,000 to 5,000,000 CFA francs; the rule provides neither a sanction without formalities nor automatic withdrawal, and the administration cannot ignore the delay.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 267"
+    }
+   ]
+  },
+  "min-reserves-060": {
+   "q": "The reserves report for an associated gas field includes neither the flared gas nor the reinjected gas. Which obligations do you remind the contractor of?",
+   "choices": [
+    "They do not apply, associated gas being outside the scope of the law",
+    "The obligation to sell all the gas to the national operator before declaration",
+    "The gas balance (Article 119) and the metering of flared volumes (Article 127) and their declaration",
+    "The sole obligation to declare the gas to the neighbouring State, through diplomatic channels"
+   ],
+   "explain": "Article 119 requires the contractor to transmit to the administration all information relating to the gas balance; Article 127 provides for the metering and declaration of flared volumes. Associated gas is indeed within the scope of the law, and these articles impose neither a mandatory sale nor a declaration to a neighbouring State.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 119"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 127"
+    }
+   ]
+  },
+  "min-reserves-061": {
+   "q": "What is an independent reserves evaluator?",
+   "choices": [
+    "A qualified third party, free of conflicts of interest, responsible for auditing the volumes",
+    "An operator employee responsible for defending its figures before the administration and partners",
+    "A notary responsible for registering petroleum titles and share transfer deeds",
+    "A chartered accountant responsible solely for calculating taxes"
+   ],
+   "explain": "The independent evaluator provides an impartial technical review. An operator employee is not independent; the notary and the accountant have other missions."
+  },
+  "min-reserves-062": {
+   "q": "On the diagram of the inspection sequence, the five steps run from preparation to follow-up. What does the oversight of hydrocarbons activities include according to Article 243 of Law No. 002/2019?",
+   "choices": [
+    "Only the control of fuel quality at the pump and the condition of service stations",
+    "Only the verification of payment of customs duties",
+    "In particular technical, accounting, legal and tax control",
+    "Exclusively the inspection of offshore installations"
+   ],
+   "explain": "Article 243 states that oversight includes in particular the technical, accounting, legal and tax aspects. It is limited neither to fuels, nor to customs duties, nor to offshore installations.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 243"
+    }
+   ],
+   "imgAlt": "Sequence of an inspection in five steps: preparation, site visit with opening and closing meetings, findings, report with minutes, follow-up."
+  },
+  "min-reserves-063": {
+   "q": "Among these findings in a declaration, which one is manifestly inconsistent?",
+   "choices": [
+    "Probable reserves lower than possible reserves, taken in isolation",
+    "Proved reserves greater than proved plus probable reserves for the same field at the same date",
+    "A field whose reserves decrease with production",
+    "A volume in place greater than the reserves"
+   ],
+   "explain": "1P is included in 2P: the value of 1P cannot exceed 2P. Probable lower than possible, reserves that decrease with production and a volume in place greater than the recoverable are all possible.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-064": {
+   "q": "The photo shows rock cores stored in boxes, one of the basic data sources of a field. Which documents do you ask for first to verify the declared volume in place of a field?",
+   "choices": [
+    "Only the selling price of cargoes exported over the last three years",
+    "The training plan for field personnel and the schedule of local recruitment",
+    "Maps, well logs, cores, PVT analyses and well tests",
+    "The organization chart of the operating company"
+   ],
+   "explain": "The volume in place is verified with basic subsurface data: maps, well logs, cores, PVT, tests. Prices, training and the organization chart do not inform the volume.",
+   "imgAlt": "Photo of two wooden boxes containing ten long cylinders of grey rock (cores), arranged in rows with depth markers (example from outside Gabon)."
+  },
+  "min-reserves-065": {
+   "q": "An operator announces a recovery factor of 65% for a field driven by solution gas. What do you do?",
+   "choices": [
+    "You accept it, because a high factor is always favourable for the State and for the field life",
+    "You compare it with analogues and the mechanism, and ask for justification",
+    "You automatically reduce it to 10%",
+    "You do not check it, the recovery factor being confidential"
+   ],
+   "explain": "Solution gas generally gives low recoveries (of the order of 5 to 30%): 65% is suspect and must be justified by analogues and data. It is neither corrected arbitrarily nor accepted on principle."
+  },
+  "min-reserves-066": {
+   "q": "Why check the price and cost assumptions of a reserves declaration?",
+   "choices": [
+    "Because price changes the porosity of the reservoir",
+    "Because reserves are calculated in dollars and not in volume, under international accounting practice",
+    "Because they have no influence, but must appear in the report",
+    "Because they set the economic limit, and therefore the field life and the volume in reserves"
+   ],
+   "explain": "A reserve is commercial at the prices and costs used: they set the economic limit and therefore the field life. Price does not act on porosity; reserves remain volumes; and these assumptions do have an influence.",
+   "refs": [
+    {
+     "doc": "Petroleum Resources Management System (PRMS), 2018 update, Society of Petroleum Engineers",
+     "art": "Definitions and classification"
+    }
+   ]
+  },
+  "min-reserves-067": {
+   "q": "Two neighbouring licences each declare 10 Mbbl for the same reservoir that crosses their boundary. What risk do you identify, and what legal framework is provided?",
+   "choices": [
+    "Double counting, to be addressed through unitization of the fields (Articles 88 and 98), before validation",
+    "No risk, because each licence is independent and declares its own volumes to the administration",
+    "A tax risk only, unrelated to reserves",
+    "A flaring risk, dealt with in Article 125"
+   ],
+   "explain": "The same volume counted twice inflates national reserves. The law provides for unitization of fields between contractors (Articles 88 and 98). A shared reservoir does link the two licences; flaring (Article 125) is a different subject.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 88"
+    }
+   ]
+  },
+  "min-reserves-068": {
+   "q": "A field has 24 Mbbl of 2P reserves and produces 6 Mbbl per year. What is its R/P ratio?",
+   "choices": [
+    "0.25 years",
+    "4 years",
+    "30 years",
+    "144 years"
+   ],
+   "explain": "R/P = reserves / annual production = 24 / 6 = 4 years. 0.25 inverts the ratio; 30 adds; 144 multiplies."
+  },
+  "min-reserves-069": {
+   "q": "On the diagram of the inspection sequence, the findings precede the report. A declaration announces 50 million m³ of 2P reserves, the external audit 38 (a gap of 24%). Which course of action is the most appropriate?",
+   "choices": [
+    "Retain the average of 44 million m³ with no further examination, to quickly reconcile the operator and the auditor",
+    "Immediately impose a sanction on the operator",
+    "Accept the 50 million m³, the operator knowing its field better, with no further supporting evidence from it",
+    "Request a line-by-line reconciliation (volume in place, recovery factor, economic limit) and document the gaps"
+   ],
+   "explain": "A significant gap is analysed line by line, with traceability, before any decision. The average is arbitrary, an immediate sanction is premature, and acceptance without examination is contrary to the oversight role.",
+   "imgAlt": "Sequence of an inspection in five steps: preparation, site visit, findings, report with minutes, follow-up; the findings document the gaps before any decision."
+  },
+  "min-reserves-070": {
+   "q": "For five years, the remaining reserves of a field have stayed constant while 3 Mbbl are produced each year, with no new well or study. How do you interpret this finding?",
+   "choices": [
+    "As a warning sign: positive revisions offset production without justification, to be documented",
+    "As proof of good reservoir management and of the quality of the declaration",
+    "As normal, reserves being a fixed figure for a field, established once and for all at discovery",
+    "As unimportant if the oil price has remained stable"
+   ],
+   "explain": "Reserves that do not fall despite production imply positive revisions every year: without new data, this is a warning sign. Reserves are not a fixed figure, and price stability does not justify the revisions."
+  }
+ }
+}

@@ -1,0 +1,581 @@
+{
+ "themes": {
+  "Permis de travail et consignation": "Work permits and lockout/tagout",
+  "Planification et ordonnancement": "Planning and scheduling",
+  "Arrêts et coordination des corps de métier": "Turnarounds and trade coordination",
+  "Sécurité chantier et analyse de risques": "Site safety and risk analysis",
+  "Maintenance et fiabilité": "Maintenance and reliability"
+ },
+ "modules": {
+  "m1": {
+   "title": "Work permits, lockout/tagout and isolation",
+   "body": "The **work permit** is the written authorization that governs an intervention in an operating area. It defines the task, the location, the duration (often one shift), the hazards, the preventive measures and the signatures of the issuer and the performer. It is valid only for **the task, the location and the period** for which it was issued: any change requires it to be suspended and revalidated. The supervisor makes sure it is displayed at the work location and that every worker understands the measures.\n\nThe most common specialized permits are the **hot work permit** (hot-spot work: welding, grinding), **confined space entry**, work at height, heavy lifting and electrical interventions. For hot work, a gas test (explosimeter check), firefighting means, a fire watch and monitoring that continues after the work ends for the period set by the procedure are required. For a confined space, the atmosphere is tested before entry and continuously afterwards: normal air contains about **20.9% oxygen**, and below **19.5%** the atmosphere is considered deficient. An attendant stays outside.\n\n**Lockout/tagout** (LOTO) protects against any hazardous energy: electrical, hydraulic, pneumatic, mechanical, thermal, chemical. The sequence is: **separate** the equipment from its energy sources, **lock out** the isolation points (padlock, tag), **dissipate** residual energy (bleeding, discharge, mechanical blocking), then **verify the absence of energy** (start-up test, pressure gauge at zero). Each worker applies **their own padlock** and removes it themselves.\n\nOn pressurized circuits, the standard isolation is the **double block and bleed** (DBB): two isolation valves with a bleed between them to check tightness. A safety relief valve is never isolated without a procedure: the equipment would no longer be protected against overpressure.\n\nAreas at risk of explosion are classified under **ATEX**: zone 0 for an explosive atmosphere present continuously or for long periods, zone 1 for occasional presence, zone 2 for rare and brief presence. Equipment must be certified for the zone.\n\nWhen two activities take place at the same time in the same area (**SIMOPS**), a simultaneous operations matrix indicates what is allowed; welding near a hydrocarbon bleed is typically incompatible. At the end of a shift with unfinished work, the area is made safe, the permit is suspended, a written handover is provided, and the new performer revalidates before resuming.\n\n**In the field**\n- Never give in to \"the indicator light is off\": only a check for absence of voltage with a suitable instrument proves the absence of energy.\n- Do a joint site visit before signing: read the equipment nameplates, compare them with the diagrams, and check the padlocks one by one.\n- Each padlock stays with its owner; if the owner is absent, apply the site's exceptional removal procedure.",
+   "keyPoints": [
+    "A permit is valid for a given task, location and duration.",
+    "Lockout/tagout: separate, lock out, dissipate, verify absence of energy.",
+    "Confined space: normal oxygen 20.9%, deficient below 19.5%.",
+    "SIMOPS: coordinate simultaneous activities with a matrix."
+   ],
+   "imgAlt": "Lockout padlock and tag"
+  },
+  "m2": {
+   "title": "Planning and scheduling: critical path and Gantt",
+   "body": "Planning means deciding **what, when, with whom and with what**; scheduling means placing the interventions in the calendar according to resources and constraints. A good supervisor prepares jobs **before** launching them: a prepared intervention is safer, shorter and less costly.\n\nThe **work pack** brings together the work procedure, the task details, the parts and tools, the drawings, the required permits, the risk analysis and the acceptance checks. The **work order** (WO) is the reference document: every intervention goes through a WO, even an urgent one.\n\n**Prioritization** combines equipment criticality and urgency. Work affecting safety (relief valves, emergency shutdown systems, gas detection) comes before comfort. The **backlog** is the stock of pending WOs; a backlog that grows without control signals a lack of resources or poor prioritization.\n\nThe **WBS** (work breakdown structure) breaks the work down into packages, then into tasks. Durations and resources are then estimated, and the tasks are linked by dependencies. The **Gantt chart** displays them as bars on a time scale, with **milestones** (diamonds) for key dates.\n\nThe **critical path** is the sequence of dependent tasks that determines the minimum project duration: their **total float is zero**. A one-day delay on one of these tasks delays the end of the project by one day; a non-critical task can slip by its float without consequence. Example: A (3 d) precedes B (4 d) and C (6 d), then D (2 d) follows B and C: path A-C-D totals 11 days and is critical, and B has 2 days of float.\n\nTo shorten a project, you act on the critical tasks: **crashing** (adding resources) or **fast-tracking** (overlapping tasks), accepting extra cost or additional risk. Shortening a non-critical task changes nothing about the end date.\n\nMonitoring is done by comparison with the baseline: actual versus planned progress, hours consumed, milestones met. A schedule is only useful if it is updated and shared: short, regular progress meetings, explained variances, traced decisions.\n\n**In the field**\n- Take 10 minutes in the morning to identify the zero-float tasks on the Gantt chart and monitor them first.\n- Check parts, scaffolding and permits the day before: a WO that is \"ready on paper\" blocks the crew in the field.\n- Announce a critical delay early, with its quantified impact: bad news that comes late costs more.",
+   "keyPoints": [
+    "Planning = what/when/with whom; scheduling = placing in the calendar.",
+    "Critical path: zero float, any delay pushes back the end.",
+    "Work pack: procedure, parts, permits, risk analysis.",
+    "To shorten: act on the critical path (crashing, fast-tracking)."
+   ],
+   "imgAlt": "Gantt chart with critical path"
+  },
+  "m3": {
+   "title": "Turnarounds and coordination of trades",
+   "body": "A **turnaround** (shutdown) is a period when the unit is taken offline to carry out work and inspections that are impossible while it is running. It often mobilizes hundreds of workers from many companies, with a high cost of lost production: every day counts.\n\nThe success of a turnaround is decided **before** the shutdown, during preparation, which starts months ahead. The steps are: scope definition, **scope freeze** on a set date, preparation of work packs, ordering of long-lead parts, detailed planning, resource scheduling, overall risk analysis, and safety training and induction of the workers.\n\nAfter the freeze, any added work goes through **change management**: assessment of the impact on duration, cost and safety, then approval by a manager. Discovering additional work when equipment is opened is common; without control, this **scope creep** derails the schedule.\n\nDuring the turnaround, the supervisor coordinates the trades: scaffolders, insulators, boilermakers, pipefitters, welders, mechanics, electricians, instrument technicians, inspectors. The sequence is dictated by the critical path and by task logic: scaffolding goes up before work at height, insulation is removed before inspection or repair and reinstated after testing. A daily coordination meeting, progress boards and status reviews by area prevent access conflicts and dangerous simultaneous activities.\n\nProgress is tracked with the **S-curve**, which plots actual cumulative progress against planned, together with hours consumed and safety indicators.\n\n**Recommissioning** is a risky phase. Before restart: all tasks are closed, permits are closed out, lockouts are removed, padlocks are taken off, flanges and valves are returned to their service position, leak tests are carried out, scaffolding and waste are cleared, and the safety systems are tested. A **pre-start-up safety review** gives the formal authorization.\n\nAfter the turnaround, a lessons-learned review documents what worked and the variances in duration and cost, and is used to prepare the next one.\n\n**In the field**\n- Hold the coordination meeting standing up, for 20 minutes, with the crew leaders of each trade: access conflicts and lifts first.\n- Any discovery made when opening equipment goes through change management, never through an isolated verbal decision.\n- Before restart, do the full walkdown: permits closed, lockouts removed, tools taken out, scaffolding dismantled.",
+   "keyPoints": [
+    "A turnaround's success is decided in preparation; scope freeze on a fixed date.",
+    "Out-of-scope work: change management, no informal additions.",
+    "S-curve: actual cumulative progress versus planned.",
+    "Restart: pre-start-up review, permits closed, lockouts removed, tests done."
+   ]
+  },
+  "m4": {
+   "title": "Site safety and risk analysis",
+   "body": "Site safety rests on three pillars: the **risk is analyzed**, the **measures are applied**, and anyone can **stop the work** if they judge the situation dangerous (the right and duty to stop work, \"stop work authority\").\n\nThe **task risk analysis** (JSA, JHA, or ARTT depending on the company) breaks the work down into steps, identifies the hazards for each, assesses the risk and defines the measures. It is done with the crew that performs the work, just before the work, and reviewed whenever conditions change. The **risk matrix** combines severity and likelihood: a risk of high severity and high likelihood is unacceptable and must be addressed before starting.\n\nThe **hierarchy of controls**, from most to least effective: **eliminate** the hazard, **substitute** it with a lesser hazard, **engineering controls** (guardrails, ventilation), **administrative** measures (procedures, signage, training), then **PPE** as a last resort. Wearing PPE never relieves you of the duty to look for better solutions upstream.\n\nThe **Bird pyramid** illustrates the link between events: for about 600 near misses, there are 30 accidents with property damage, 10 minor injuries and 1 serious accident. Dealing with near misses and hazardous situations reduces serious accidents.\n\nFor **work at height**, collective protection takes precedence; failing that, the harness is connected by a lanyard with a shock absorber to a strong anchor point located above the work position, and the equipment is checked before use. For **lifting operations**, you check the load, the slings and their condition, and the angle between legs: **the larger the angle, the greater the tension in each leg**. Nobody walks under a suspended load and the person in charge of the lift (the banksman) is identified.\n\n**Signs** follow the ISO 7010 standard: red circle with a slash for prohibition, yellow triangle for warning, blue circle for mandatory action, green square for safe condition and first aid.\n\nA classic indicator is the **LTIFR**: number of lost-time injuries multiplied by 1,000,000, divided by hours worked. With 2 accidents over 500,000 hours, it equals 4.\n\nAfter an incident or near miss, the supervisor makes the area safe, treats the injured, reports, then conducts a root cause analysis (for example the 5 whys method) and shares the lessons learned. The goal is not to find someone to blame, but to correct the system.\n\n**In the field**\n- Do the ARTT on site, with the crew, for the specific task: an analysis copied from another site does not see today's hazards.\n- A reported near miss is an accident avoided: thank the person who reports it instead of looking for someone to blame.\n- Check the lifting accessories before the lift: SWL, angle between legs, condition and periodic inspection.",
+   "keyPoints": [
+    "Hierarchy: eliminate, substitute, engineering, administrative, PPE.",
+    "Bird pyramid: 1 serious / 10 minor / 30 property damage / 600 near misses.",
+    "Lifting: the larger the angle between legs, the greater the tension.",
+    "LTIFR = lost-time injuries x 1,000,000 / hours worked."
+   ],
+   "imgAlt": "Bird pyramid"
+  },
+  "m5": {
+   "title": "Maintenance, reliability and indicators",
+   "body": "The European standard **EN 13306** defines the types of maintenance. **Corrective** maintenance takes place after the failure. **Preventive** maintenance takes place before it: **time-based** (according to a calendar or a number of running hours) or **condition-based** (according to the actual measured condition: vibration, thermography, oil analysis, thickness). **Predictive** maintenance relies on trend analysis to forecast the due date. **Improvement** maintenance modifies the equipment to eliminate a cause of failure.\n\nThe main reliability indicators are: **MTBF** (mean time between failures) = uptime divided by the number of failures; **MTTR** (mean time to repair) = total repair time divided by the number of failures; and **availability** = MTBF / (MTBF + MTTR). With an MTBF of 900 hours and an MTTR of 100 hours, it equals 900 / 1,000 = 90%.\n\n**Schedule compliance** measures the share of planned work actually completed in the period. The **preventive/corrective ratio** and the backlog complete the picture. An indicator is only useful if it triggers an action: you track trends, not an isolated value.\n\nTo understand a failure, you look for the **root cause**: **5 whys** method, fault tree, Ishikawa diagram. The **Pareto chart** shows that often about 20% of causes explain 80% of effects: you first deal with the most costly recurring failures. **FMECA** (failure modes, effects and criticality analysis) ranks potential failures by their severity, frequency and detectability, in order to build a suitable maintenance plan. The **RCM** (reliability-centered maintenance) approach starts from the function of each piece of equipment.\n\n**Spare parts management** applies **ABC** analysis: class A items, few in number (about 20%), represent most of the stock value (about 80%) and require close monitoring; class C items are numerous and inexpensive. Critical spares (whose absence stops production) are stocked even if they are rarely used.\n\nThe supervisor is the interface between planning and the field: they report defects, check that the repair addresses the cause, record the history in the CMMS and make sure the site is restored at the end of the work.\n\n**In the field**\n- Note the time and value of vibration or temperature readings at each round: it is the trend that warns of the failure.\n- Do not count emergencies in schedule compliance: a program that is dropped at every emergency is a sign of drift.\n- Focus your energy on the 20% of equipment that causes 80% of losses rather than on the visible \"minor failures\".",
+   "keyPoints": [
+    "Corrective, time-based preventive, condition-based, predictive, improvement.",
+    "MTBF, MTTR; availability = MTBF / (MTBF + MTTR).",
+    "Root cause: 5 whys, Pareto; FMECA to prioritize.",
+    "ABC: a few items represent most of the stock value."
+   ],
+   "imgAlt": "ABC curve for inventory management"
+  }
+ },
+ "questions": {
+  "sup-travaux-001": {
+   "q": "You are locking out the 400 V motor feeder of a pump before replacing its bearing. The electrician tells you: \"The Run indicator on the panel is off, the circuit breaker is open, we can dismantle.\" What do you answer, given the sequence in the figure?",
+   "choices": [
+    "Yes: an open circuit breaker and an unlit indicator prove there is no voltage on the feeder",
+    "Yes, provided the \"Do not operate\" tag is placed on the panel before dismantling",
+    "Not yet: only earthing is missing, since voltage verification is only useful for high voltage",
+    "Not yet: lock out, identify the correct circuit, then verify absence of voltage upstream and downstream"
+   ],
+   "explain": "An indicator light or an open circuit breaker proves nothing (burnt-out lamp, back-feed, wrong feeder). The sequence requires separating, locking out, identifying, then verifying the absence of voltage with a suitable instrument; voltage verification also applies to low voltage.",
+   "imgAlt": "Lockout/tagout diagram in 5 steps: separate, lock out (padlock and tag), identify, verify absence of voltage (VAT), earth if necessary"
+  },
+  "sup-travaux-002": {
+   "q": "In the morning, a crew leader asks you to use yesterday's signed permit for valve V-12 so that they can also work on pump P-07 \"since it's the same area.\" What do you do?",
+   "choices": [
+    "Accept, since the pump is in the same area as the valve and the crew is already aware of the hazard",
+    "Refuse: a permit is valid for one task, one location and one duration; P-07 requires a new permit",
+    "Add P-07 by hand to the existing permit, without redoing the risk analysis of the area",
+    "Accept if the crew is the same and the work on the pump takes less than an hour"
+   ],
+   "explain": "A permit is tied to a specific task, location and duration. A different machine has other energies, other hazards and other isolations to verify."
+  },
+  "sup-travaux-003": {
+   "q": "Replacing a mechanical seal on pump P-07. The site procedure requires DBB isolation on the suction. During your joint visit, what must you observe on site?",
+   "choices": [
+    "Two closed valves with, between them, an open bleed that shows no flow",
+    "A single closed valve, locked and tagged, with an open bleed downstream",
+    "Two open valves and a closed bleed between them to maintain pressure",
+    "Two closed valves with no bleed between them, to avoid any product release"
+   ],
+   "explain": "DBB = double block and bleed: two isolation devices and an intermediate bleed whose lack of flow proves that the valves are holding. Without a bleed, a valve leak remains invisible."
+  },
+  "sup-travaux-004": {
+   "q": "Grinding a line support 8 m from a crude oil tank that was degassed this morning. Light wind. Before issuing the hot work permit, what conditions do you expect?",
+   "choices": [
+    "A compressed-air purge and the measurement taken this morning in the tank, valid for the whole day",
+    "A verbal warning to the shift supervisor and a fire blanket placed over the line and the support",
+    "Gas testing at the work location, extinguishers within reach, fire watch, sewers and vents protected",
+    "The gas test done in the tank is enough: at 8 m, a fire watch is not necessary"
+   ],
+   "explain": "Hot work requires eliminating or controlling one side of the fire triangle: atmosphere measured at the work location, firefighting means, monitoring and sealing of vapor sources (sewers). An old measurement in a different volume is not valid.",
+   "imgAlt": "Fire triangle: fuel, oxidizer (oxygen) and activation energy, with the means of eliminating each side"
+  },
+  "sup-travaux-005": {
+   "q": "Entry into vessel V-201 for inspection. The 4-gas detector reads: O₂ 17.8%, LEL 0%, H₂S 0 ppm, CO 0 ppm. What do you decide?",
+   "choices": [
+    "No entry: oxygen is below the site minimum (about 19.5%); ventilate and re-measure",
+    "Enter: no toxic or explosive gas is detected, and oxygen remains close to normal",
+    "Enter with a personal detector: 17.8% oxygen is enough for a short job",
+    "Enter with a cartridge filter mask, which compensates for the lack of oxygen in the vessel"
+   ],
+   "explain": "Normal air contains about 20.9% oxygen; a level of 17.8% indicates an oxygen-deficient atmosphere. A cartridge mask does not supply oxygen: only an isolating apparatus (SCBA or supplied-air breathing apparatus) is acceptable, according to site procedures."
+  },
+  "sup-travaux-006": {
+   "q": "Collective lockout of compressor C-101: four crews have each applied their padlock. The electrician has finished and offers to remove the padlock of the mechanical crew, who have gone to lunch, to save time. Your answer?",
+   "choices": [
+    "Yes, if the electrician signs a waiver releasing the mechanical crew from responsibility",
+    "No: each padlock is removed only by its owner, otherwise the site's exceptional removal procedure applies",
+    "Yes, the supervisor can remove all the padlocks at the end of their shift in case of delay",
+    "No, but the mechanical padlock can be replaced by the electrician's in the meantime"
+   ],
+   "explain": "The personal padlock guarantees that the equipment restarts only when all workers have left the area. Removing someone else's exposes the absent crew to a restart.",
+   "imgAlt": "Lockout/tagout diagram in 5 steps: separate, lock out (padlock and tag), identify, verify absence of voltage (VAT), earth if necessary"
+  },
+  "sup-travaux-007": {
+   "q": "5:30 pm, end of shift. The repair of the 6-inch line under permit is half done: the line is open, the lockout is in place, and the night crew is not assigned to this task. What do you do?",
+   "choices": [
+    "Leave the permit open: the night crew will resume it with the same risk analysis",
+    "Remove the isolations to simplify the next day's work and save an hour at start-up",
+    "Make safe (blank off, tidy up), suspend the permit, written handover, revalidation before resuming",
+    "Give an oral handover to the night crew leader, who already knows the open line well"
+   ],
+   "explain": "A permit is not passed on tacitly: it is suspended, the area is made safe, the state of the isolations and of the work is recorded in writing, and resumption is revalidated with the conditions of the day."
+  },
+  "sup-travaux-008": {
+   "q": "A welder with a valid hot work permit must work 15 m from a hydrocarbon bleed that also has a valid permit; both start at 8 am. What does the supervisor conclude?",
+   "choices": [
+    "Authorize: 15 m is a sufficient distance between hot work and a hydrocarbon bleed",
+    "Authorize if the welder warns the bleed supervisor by radio and stays alert to odors",
+    "Cancel the bleed without informing the bleed supervisor, to free up the welder's area",
+    "SIMOPS conflict: separate the two activities in time or space before the hot work"
+   ],
+   "explain": "Two permits that are valid individually can be incompatible together: a bleed can release vapors toward the welding area. The supervisor coordinates the permits (SIMOPS) before any start-up."
+  },
+  "sup-travaux-009": {
+   "q": "You must specify the equipment for an inspection lamp for the inside of a crude oil storage tank in service, whose vapor space is permanently flammable. Which ATEX gas zone do you select?",
+   "choices": [
+    "Zone 1, category 2 equipment: explosive atmosphere present occasionally in normal operation",
+    "Zone 2, category 3 equipment: explosive atmosphere unlikely and of short duration",
+    "Zone 20, equipment designed for combustible dusts present continuously",
+    "Zone 0: permanent explosive gas atmosphere, so equipment certified for this zone"
+   ],
+   "explain": "Zone 0 corresponds to an explosive gas atmosphere that is present continuously or for long periods. Zones 20 to 22 concern dusts."
+  },
+  "sup-travaux-010": {
+   "q": "A subcontracted electrician arrives to verify absence of voltage. His electrical authorization card expired two weeks ago and the site foreman insists: \"he has 15 years of experience.\" Decision?",
+   "choices": [
+    "Accept: his 15 years of experience make up for a certificate that expired only two weeks ago",
+    "Refuse: only an electrician with a currently valid authorization performs the check; renew it or replace him",
+    "Accept if he works with an unauthorized laborer who watches the whole area",
+    "Accept for the voltage verification only, but not for lockout or lock removal"
+   ],
+   "explain": "Authorization is a regulatory requirement: experience does not replace a valid certificate. Voltage verification is among the operations reserved for authorized personnel."
+  },
+  "sup-travaux-011": {
+   "q": "Welding under a hot work permit, initial gas test at 0% LEL. Two hours later, the fire watch's portable detector reads 8% LEL near the welder. What is the correct course of action?",
+   "choices": [
+    "Continue: 8% LEL is still below the explosive limit, so there is no immediate danger",
+    "Continue, doubling the frequency of measurements and keeping the fire watch near the welder",
+    "Stop the hot work, make safe, find the source, suspend the permit; resume after revalidation",
+    "Stop the welder but leave the permit open for resumption after natural ventilation"
+   ],
+   "explain": "A drift in the reading signals that a vapor source has appeared. The permit was issued on conditions that are no longer true: stop, deal with the source, revalidate. The exact stop thresholds are those of the site procedures."
+  },
+  "sup-travaux-012": {
+   "q": "On the Gantt chart in the figure, the equipment order (3 wks) shows 1 week of float. The supplier announces a 1-week delivery delay. What is the impact on the end of the project?",
+   "choices": [
+    "None: the 1-week float absorbs the delay, and assembly starts in W7",
+    "A 1-week delay on acceptance, which moves to 14 weeks in total",
+    "A 3-week delay, equal to the duration of the equipment order",
+    "A 1-week delay on training only, with no effect on acceptance"
+   ],
+   "explain": "The order is not on the critical path (1 week of float). As long as the delay is less than or equal to the float, the end date does not move; beyond that, the task becomes critical.",
+   "imgAlt": "Gantt chart over 13 weeks: study 2 wks, civil works 4, equipment order 3 (float 1), assembly 4, testing 2, training 4 (float 1), acceptance 1; critical path in orange"
+  },
+  "sup-travaux-013": {
+   "q": "Same Gantt chart. Civil works is delayed by 1 week (5 weeks instead of 4). What is the new project duration?",
+   "choices": [
+    "13 weeks: the floats on the order and on training absorb the civil works delay",
+    "14 weeks: civil works is critical, the delay propagates to assembly and acceptance",
+    "15 weeks: the civil works delay adds to that of the order",
+    "18 weeks: all task delays add up on the project duration"
+   ],
+   "explain": "Civil works is on the critical path (zero float): every day lost shows up at the end, 13 + 1 = 14 weeks.",
+   "imgAlt": "Gantt chart over 13 weeks: study 2 wks, civil works 4, equipment order 3 (float 1), assembly 4, testing 2, training 4 (float 1), acceptance 1; critical path in orange"
+  },
+  "sup-travaux-014": {
+   "q": "On the Gantt chart in the figure, which sequence of tasks makes up the critical path and what is its duration?",
+   "choices": [
+    "Study, civil works, assembly, testing, acceptance: 2 + 4 + 4 + 2 + 1 = 13 weeks",
+    "Study, order, assembly, testing, acceptance: 2 + 3 + 4 + 2 + 1 = 12 weeks",
+    "Study, civil works, assembly, training, acceptance: 15 weeks in total with training",
+    "The sum of the durations of all the tasks in the Gantt chart: 20 weeks"
+   ],
+   "explain": "The critical path is the sequence of tasks with no float: tasks with float (order, training) are excluded. The durations in the figure give 13 weeks.",
+   "imgAlt": "Gantt chart over 13 weeks: study 2 wks, civil works 4, equipment order 3 (float 1), assembly 4, testing 2, training 4 (float 1), acceptance 1; critical path in orange"
+  },
+  "sup-travaux-015": {
+   "q": "Valve replacement: insulation removal and lockout (A, 3 d), then in parallel line inspection (B, 4 d) and seat preparation (C, 6 d), finally testing (D, 2 d), which requires B and C to be finished. What is the minimum duration of the job?",
+   "choices": [
+    "9 days: A (3) + B (4) + D (2), the line inspection branch",
+    "13 days: A (3) + B (4) + C (6), the two parallel tasks added together",
+    "11 days: A (3) + C (6) + D (2), C being the longest branch",
+    "15 days: A + B + C + D (3 + 4 + 6 + 2), all tasks added together"
+   ],
+   "explain": "Tasks B and C are done in parallel; D waits for the longer one. Critical path: A, C, D = 3 + 6 + 2 = 11 days; B has 2 days of float."
+  },
+  "sup-travaux-016": {
+   "q": "The restart milestone is threatened by a 3-day delay. You have reinforcements for only one action: doubling the crew on painting a shelter (5 days of float), reinforcing the assembly crew, which is on the critical path, or bringing forward the delivery of consumables. What do you choose?",
+   "choices": [
+    "Double the crew painting the shelter: it frees up float for the rest of the project",
+    "Bring forward the delivery of consumables, which has no link to the main critical path",
+    "Do nothing: 3 days of delay are always absorbed by the floats across the whole project",
+    "Reinforce the critical assembly, after checking access, permits and simultaneous activities"
+   ],
+   "explain": "Only crashing a critical task shortens the project. Adding resources to a task with float does not change the end date; crashing must remain compatible with safety."
+  },
+  "sup-travaux-017": {
+   "q": "You have only one mechanical crew on Friday. WO-1: replacement of safety valve PSV-201 on vessel V-201, inspection 3 months overdue. WO-2: painting of the pump shelter. Which comes first?",
+   "choices": [
+    "WO-2, quicker to complete, because it frees up the crew for other work by noon",
+    "The oldest one in the CMMS, without considering any other criterion",
+    "WO-1: the relief valve protects the vessel against overpressure; painting is cosmetic",
+    "Both are postponed to the annual turnaround, for lack of a crew on Friday"
+   ],
+   "explain": "Priority is set by safety and production criticality. A relief valve with an overdue inspection is safety-critical equipment; the delay cannot be justified by the duration of the job.",
+   "imgAlt": "Vessel V-201 protected by relief valve PSV 201 set at 10 barg, equal to the MAWP, with PAH alarm at 9 barg"
+  },
+  "sup-travaux-018": {
+   "q": "A WO is ready on the paperwork side, but the parts arrive Thursday and the scaffolder is only free on Wednesday. Which action is part of scheduling?",
+   "choices": [
+    "Writing the work procedure, listing the parts and tools needed for the intervention",
+    "Placing the WO in the week's program starting Thursday, according to parts and access",
+    "Doing the task risk analysis with the performer before the job starts",
+    "Reviewing the annual maintenance budget and the spare parts allocations"
+   ],
+   "explain": "Planning prepares the what, with what and how (procedure, parts, permits); scheduling places the WO in the calendar according to constraints and resources."
+  },
+  "sup-travaux-019": {
+   "q": "You are preparing the replacement of a heat exchanger: scaffolding, lockout, insulation removal, bundle lifting, testing. What is the benefit of breaking this work down into packages and then tasks in a WBS?",
+   "choices": [
+    "Estimate the durations, costs and resources of each task, assign an owner, and schedule",
+    "Rank the workers by seniority and skill to distribute site bonuses",
+    "Calculate subcontractors' pay from the hours recorded on each package of the job",
+    "Measure the physical progress of the job from the hours recorded each week"
+   ],
+   "explain": "The WBS breaks the scope down into manageable elements, the basis for estimating, scheduling and monitoring."
+  },
+  "sup-travaux-020": {
+   "q": "Your crew arrives at pump P-07: the file contains only the WO number and the name of the performer. Which elements of a ready work pack are missing?",
+   "choices": [
+    "The estimated cost of the intervention, the allocated budget and the crew's cost center",
+    "The list of crew bonuses, shift hours and the leave calendar",
+    "The schedule of the plant-wide annual turnaround and the list of approved subcontractors",
+    "Work procedure, parts and tools, drawings, permits, lockouts, risk analysis"
+   ],
+   "explain": "A ready work pack avoids waiting in the field: without parts, permits or a work procedure, the task stops and the crew's time is lost."
+  },
+  "sup-travaux-021": {
+   "q": "Removal of 240 m² of insulation on a line. An insulator removes on average 6 m² per hour. You assign 4 insulators in parallel. What duration do you plan, excluding contingencies?",
+   "choices": [
+    "40 hours: 240 / 6, the rate of a single insulator",
+    "60 hours: 240 / 4, ignoring the work rate",
+    "10 hours: 240 / (6 × 4), i.e. 24 m² per hour",
+    "5 hours: 240 / (6 × 8), i.e. 48 m² per hour"
+   ],
+   "explain": "Crew capacity = 6 × 4 = 24 m²/h; 240 / 24 = 10 h. Preparation, break and access times are then added."
+  },
+  "sup-travaux-022": {
+   "q": "The scope of the 28-day turnaround was frozen at D-60. At D-20, the operator asks to add the replacement of a control valve. What does the supervisor do?",
+   "choices": [
+    "Accept, the valve being small, and add it to the schedule, informing the crew the next day",
+    "Go through change management: assess duration, cost and risks, then have it approved by the manager",
+    "Refuse outright: a scope frozen at D-60 can no longer change until the end of the turnaround",
+    "Add the work to the schedule without telling the turnaround manager, to save time"
+   ],
+   "explain": "The scope freeze does not forbid changes: it subjects them to an impact assessment and a formal decision."
+  },
+  "sup-travaux-023": {
+   "q": "Day 6 of a 28-day turnaround. On opening heat exchanger E-104, the bundle is corroded and must be replaced: unplanned work, part not available. What does the supervisor do?",
+   "choices": [
+    "Close the exchanger again without reporting anything, to keep to the turnaround schedule and avoid extra costs",
+    "Launch the order and the work without telling the manager, to save time",
+    "Wait until the end of the turnaround to decide on replacing the bundle and quantify the variance",
+    "Assess the impact, look for the part or a solution (repair, rental), then have it approved"
+   ],
+   "explain": "Work discovered on opening is major information for the critical path and the budget. It is handled through change management, with transparency."
+  },
+  "sup-travaux-024": {
+   "q": "Inspection of an insulated 6-inch line, at a height of 7 m, suspected of corrosion under insulation. Which sequence of tasks is consistent?",
+   "choices": [
+    "Erect the scaffolding, remove the insulation, inspect, test, reinstate the insulation",
+    "Inspect from the ground with binoculars, then erect the scaffolding and remove the insulation",
+    "Remove the insulation from a ladder, then erect the scaffolding to inspect the line",
+    "Reinstate the insulation before testing to save time, then erect the scaffolding"
+   ],
+   "explain": "Safe access comes before removal; the insulation is reinstated after the leak test, otherwise a leak would stay hidden and the insulation would have to be removed again."
+  },
+  "sup-travaux-025": {
+   "q": "Day 10 of a turnaround: the S-curve shows actual cumulative progress of 32% against 40% planned. What do you read and what do you do?",
+   "choices": [
+    "An 8-point lead over plan: crews can be reduced and hours saved",
+    "An 8-point delay: identify the late and critical activities, then a recovery plan",
+    "A normal gap at the start of a turnaround: no action is needed before about day 15",
+    "A process safety indicator unrelated to scheduling or progress"
+   ],
+   "explain": "The S-curve compares actual progress with planned. A negative gap of 8 points on day 10 must be explained and addressed while there is still time to recover."
+  },
+  "sup-travaux-026": {
+   "q": "On the critical path of a turnaround, the column removal is 2 days late; each day of delay costs about USD 150,000 in deferred production. What does an experienced supervisor do?",
+   "choices": [
+    "Catch up on the following critical tasks (shifts, reinforcements), quantify and inform the manager",
+    "Do nothing: the floats of the following tasks will absorb the column's two days of delay",
+    "Speed up the non-critical tasks of the turnaround to compensate for the delay on the column",
+    "Wait for the delay to resolve itself over the following shifts of the turnaround"
+   ],
+   "explain": "Only the critical path determines the end: a delay with no action carries through to the restart date and costs lost revenue."
+  },
+  "sup-travaux-027": {
+   "q": "Thursday 6 pm: the schedule announces restart on Friday at 6 am. Two permits are still open, one lockout has not been removed and scaffolding remains on the column. The operator is pushing. What do you do?",
+   "choices": [
+    "Restart on the verbal agreement of the shift supervisor, the operator pressing for production to resume",
+    "Restart by removing the remaining lockouts without checking them, to meet the 6 am schedule",
+    "Do not restart before the pre-start-up review: permits closed, lockouts removed, scaffolding dismantled",
+    "Restart ignoring the scaffolding, which does not affect the operation of the column"
+   ],
+   "explain": "The pre-start-up review is the last barrier: a forgotten lockout or a tool left in a vessel is paid for with an accident."
+  },
+  "sup-travaux-028": {
+   "q": "At the 6:30 am meeting: the insulators want to work under the area where the crane is due to lift a bundle at 9 am. What does the coordinator do?",
+   "choices": [
+    "Let it go ahead: the crane operator will monitor the area under the load throughout the bundle lift",
+    "Do the lift first but without clearing the area, the insulators staying in place",
+    "Cancel the bundle lift and postpone it to the following week of the schedule",
+    "Separate the activities in time or space (lift first, area cordoned off) and record it"
+   ],
+   "explain": "Lifting over people is out of the question. The coordination meeting is there to resolve such conflicts before work starts.",
+   "imgAlt": "Mobile crane on a site with scaffolding and tower cranes: lifting zone above other crews"
+  },
+  "sup-travaux-029": {
+   "q": "During the turnaround: 120 workers and about twenty permits to issue each day; the permit office is saturated at 7 am. How do you ease the flow?",
+   "choices": [
+    "Eliminate the joint visits to save an hour every morning at the turnaround permit office",
+    "Have the crew leaders sign the permits without a visit, based on the paperwork",
+    "Delay the start of all work to 10 am to process the permits in waves",
+    "Prepare the permits the day before, stagger the signatures, group the joint visits by area"
+   ],
+   "explain": "A permit prepared the day before and a visit time slot avoid the morning bottleneck without cutting corners on safety."
+  },
+  "sup-travaux-030": {
+   "q": "A replacement valve for the critical path, expected on D+4, is held up in customs. What do you do?",
+   "choices": [
+    "Quantify the impact, activate the options (equivalent part, express transport) and inform the manager",
+    "Wait for the valve to be delivered without quantifying anything, customs eventually releasing it",
+    "Reinstall the old valve without inspection to meet the critical path milestone of the turnaround",
+    "Remove the task from the turnaround schedule so as not to delay the unit's restart"
+   ],
+   "explain": "The impact of a missing part on the critical path is handled early, with alternatives, without compromising quality."
+  },
+  "sup-travaux-031": {
+   "q": "This quarter your site recorded 600 near misses, 30 property damage events, 10 minor injuries and 1 serious accident, in line with the Bird pyramid. Where should prevention efforts be concentrated to reduce serious accidents?",
+   "choices": [
+    "On the serious accident at the top, which is the only one that justifies prevention resources",
+    "On minor injuries, which are the most costly for the company over the year",
+    "On the base: deal with near misses and hazardous situations upstream",
+    "On property damage, which is the most frequent after near misses"
+   ],
+   "explain": "The pyramid shows that the same causes produce near misses in large numbers and, more rarely, serious accidents. Acting at the base reduces the top.",
+   "imgAlt": "Bird pyramid: 600 near misses, 30 property damage events, 10 minor injuries, 1 serious accident"
+  },
+  "sup-travaux-032": {
+   "q": "In your ARTT, the risk \"falling object from scaffolding\" is rated likelihood 4 and severity 4 on the 5 × 5 matrix. What is the criticality and what do you do?",
+   "choices": [
+    "16: high but acceptable level, start by requiring only the hard hat",
+    "16: critical level; no start without nets, toe boards and a cordoned-off area below",
+    "8: medium level (4 + 4), note the risk in the ARTT and continue the work",
+    "12: high level, defer the additional measures to the next site audit"
+   ],
+   "explain": "Criticality = likelihood × severity = 4 × 4 = 16, in the critical zone (15+). The risk is treated before the work.",
+   "imgAlt": "5 × 5 risk matrix: criticality = likelihood × severity, levels low 1-4, medium 5-9, high 10-14, critical 15 and above"
+  },
+  "sup-travaux-033": {
+   "q": "A very noisy pump exposes the night crew. Which option is the most effective according to the hierarchy of controls?",
+   "choices": [
+    "Replace the pump with a quieter model (substitution)",
+    "Issue ear defenders to all operators on the night crew",
+    "Rotate the crews every 2 hours to reduce exposure",
+    "Install an acoustic enclosure around the existing pump to attenuate the noise"
+   ],
+   "explain": "Hierarchy: eliminate, substitute, engineering controls, administrative measures, PPE. Here, replacing at the source is preferable to the enclosure, to rotation and to PPE."
+  },
+  "sup-travaux-034": {
+   "q": "You are asked to replace the damaged \"hard hat required\" sign at the entrance to a lifting zone. According to the ISO 7010 figure, which shape and color do you choose?",
+   "choices": [
+    "A red circle with a diagonal slash (prohibition)",
+    "A yellow triangle with a black border (warning)",
+    "A blue circle with a white symbol (mandatory action)",
+    "A green square with a white pictogram (safe condition)"
+   ],
+   "explain": "Mandatory action signs are round, blue, with a white symbol; red = prohibition, yellow = danger, green = first aid and rescue.",
+   "imgAlt": "ISO 7010 signs: prohibition (red circle with slash), warning (yellow triangle), mandatory action (blue circle), safe condition (green square)"
+  },
+  "sup-travaux-035": {
+   "q": "During an operation under permit, a scaffolder notices that a guardrail is not secured. The crew leader replies: \"The permit is signed, let's finish first.\" What does the stop work principle say?",
+   "choices": [
+    "He continues the work to meet the schedule, since the permit is signed and valid",
+    "He waits until the end of the shift to tell the crew leader and have it corrected the next day",
+    "He asks the crew leader for hazard pay before resuming work at height",
+    "The scaffolder can stop the work, make the area safe and inform; resume after correction"
+   ],
+   "explain": "A signed permit does not make a situation safe once it has changed. Everyone has the right and the duty to stop."
+  },
+  "sup-travaux-036": {
+   "q": "A 4 t load is lifted with a two-leg sling, each leg with an SWL of 3 t, with 120° between the legs. Can it be lifted, and what should be done otherwise?",
+   "choices": [
+    "Yes: two 3 t legs support 6 t in total, so the 4 t load is amply covered",
+    "No: about 4 t per leg, above 3 t; reduce the angle to 90° maximum or use a spreader beam",
+    "Yes: the tension is 2 t per leg, i.e. half the lifted load, whatever the angle",
+    "No, but it is enough to open the angle between the legs further, up to 150°, to spread the load better"
+   ],
+   "explain": "For an angle θ between legs, T = W / (2 × cos θ/2): at 120°, T = 4 / (2 × 0.5) = 4 t; at 90°, ≈ 2.83 t. The larger the angle, the greater the tension.",
+   "imgAlt": "Mobile crane lifting a load on a site: the calculation concerns the angle between sling legs"
+  },
+  "sup-travaux-037": {
+   "q": "A contractor had 2 lost-time accidents in 400,000 hours worked. What is its LTIFR (base of 1,000,000 hours)?",
+   "choices": [
+    "0.5 accidents per million hours (2 / 4,000,000 × 1,000,000)",
+    "50 accidents per million hours (2 / 40,000 × 1,000,000)",
+    "5 lost-time accidents per million hours (2 / 400,000 × 1,000,000)",
+    "8 accidents per million hours (2 / 250,000 × 1,000,000)"
+   ],
+   "explain": "LTIFR = number of lost-time accidents × 1,000,000 / hours worked = 2 × 1,000,000 / 400,000 = 5."
+  },
+  "sup-travaux-038": {
+   "q": "The crew wants to start removing insulation at 6 m using the ARTT signed last year for another line: \"it's the same.\" What do you do?",
+   "choices": [
+    "Redo or adapt the ARTT on site with the crew: task, access, conditions of the day",
+    "Reuse the ARTT as it is, since it is signed and the work is identical",
+    "Have each crew member sign the old ARTT before starting the work",
+    "Start the removal and complete the ARTT after the intervention, once the shift is over"
+   ],
+   "explain": "The risk analysis is done before the task, in the field and with the crew: hazards change with the location and conditions."
+  },
+  "sup-travaux-039": {
+   "q": "A wrench falls from scaffolding 1 m from an operator, with no injury. The crew leader: \"Nobody hurt, let's drop it.\" What do you do?",
+   "choices": [
+    "Drop it: with no injury, there is nothing to report or analyze on site",
+    "Make the area safe, report the near miss, analyze the causes, share the lessons learned",
+    "Discipline the worker without analyzing the causes, to make an example on site",
+    "Wait for an accident with an injury before starting an analysis and corrective actions"
+   ],
+   "explain": "A near miss is an accident avoided by luck: it is free information for eliminating the cause."
+  },
+  "sup-travaux-040": {
+   "q": "A new subcontractor must work at night on a route where machinery operates. According to the PPE figure, which equipment protects against falling objects and makes one visible to operators?",
+   "choices": [
+    "Safety glasses and handling gloves",
+    "Ear defenders and safety boots",
+    "The high-visibility vest alone, the hard hat being unnecessary at night",
+    "The safety helmet and the high-visibility vest"
+   ],
+   "explain": "The helmet protects the head; the high-visibility vest makes the person visible to machine operators.",
+   "imgAlt": "PPE pictograms: hard hat, safety glasses, gloves, boots, ear defenders, high-visibility vest"
+  },
+  "sup-travaux-041": {
+   "q": "The portable H₂S detector of one of your operators sounds during work near a flange. What do you do first?",
+   "choices": [
+    "Look for the leak by hand with the crew to pinpoint the flange concerned",
+    "Stop, raise the alarm, go to the muster point upwind, without going back for equipment",
+    "Position yourself at a low point to breathe fresher air and wait for rescue to arrive",
+    "Switch off the detector's alarm, probably a false positive due to the site's ambient humidity"
+   ],
+   "explain": "H₂S is toxic and denser than air; the sense of smell can be paralyzed. You evacuate to the muster point, without additional exposure. The action thresholds are those of the site procedures."
+  },
+  "sup-travaux-042": {
+   "q": "The vibration of pump P-07, measured every month, rises from 2.8 to 4.5 mm/s RMS over four months. You schedule an intervention before failure. What type of maintenance is this?",
+   "choices": [
+    "Corrective: repair after the failure, once the pump is out of service",
+    "Time-based preventive: intervention at a fixed interval, regardless of condition",
+    "Condition-based preventive: the intervention is triggered by the measured condition",
+    "Palliative: a temporary fix while waiting for the permanent repair"
+   ],
+   "explain": "Condition-based maintenance relies on a measurement of the actual condition (vibration, thermography, oil) to decide the timing."
+  },
+  "sup-travaux-043": {
+   "q": "A compressor has an MTBF of 900 h and an MTTR of 100 h. What is its inherent availability?",
+   "choices": [
+    "90%: 900 / (900 + 100), i.e. 0.90",
+    "10%: 100 / (900 + 100), i.e. the unavailability",
+    "80%: (1,000 − 200) / 1,000, with 200 h of downtime",
+    "99%: 990 / (990 + 10), without counting the MTTR"
+   ],
+   "explain": "Availability = MTBF / (MTBF + MTTR) = 900 / 1,000 = 0.90."
+  },
+  "sup-travaux-044": {
+   "q": "A pump ran 8,760 h during the year with 6 failures. What is its MTBF?",
+   "choices": [
+    "146 h: 8,760 h / 60 failures",
+    "8,760 h: the total duration of the year",
+    "52,560 h: 8,760 h × 6 failures",
+    "1,460 h: 8,760 h / 6 failures"
+   ],
+   "explain": "MTBF = uptime / number of failures = 8,760 / 6 = 1,460 h."
+  },
+  "sup-travaux-045": {
+   "q": "This week, 120 WOs were on the schedule; 90 were completed, including 10 unscheduled emergencies. What is the schedule compliance rate?",
+   "choices": [
+    "About 67%: 80 scheduled WOs completed out of 120",
+    "75%: 90 WOs completed including the emergencies, out of 120",
+    "83%: 100 WOs completed out of the 120 scheduled",
+    "92%: 110 WOs completed out of the week's 120"
+   ],
+   "explain": "Only planned and completed WOs count: (90 − 10) / 120 ≈ 0.67."
+  },
+  "sup-travaux-046": {
+   "q": "FMECA on a pump: seal leak O = 3, S = 4, D = 2; bearing defect O = 2, S = 5, D = 4. Which mode do you address first?",
+   "choices": [
+    "The seal: 3 × 4 × 2 = 24, the higher criticality of the two",
+    "Both equally, their criticalities being close according to the matrix",
+    "The bearing: criticality 2 × 5 × 4 = 40, versus 24 for the seal",
+    "Neither, the criticality being below the threshold of 50 for each"
+   ],
+   "explain": "Criticality is calculated as C = O × S × D. The harder the detection and the greater the severity, the higher the priority."
+  },
+  "sup-travaux-047": {
+   "q": "The annual failure analysis shows that 5 out of 25 pieces of equipment account for 78% of downtime hours. What do you do?",
+   "choices": [
+    "Spread the effort equally across the 25 pieces of equipment to treat each with the same rigor",
+    "Immediately replace all 25 pieces of equipment to start over on a reliable, new base",
+    "Do nothing: this distribution is normal for a fleet of rotating equipment",
+    "Concentrate root cause analyses and reliability actions on these five pieces of equipment"
+   ],
+   "explain": "The Pareto principle directs effort toward the few causes that weigh the most."
+  },
+  "sup-travaux-048": {
+   "q": "The store holds 1,000 items; the ABC curve shows that 200 of them (20%) represent about 80% of the stock value. Where do you apply strict cycle counting?",
+   "choices": [
+    "On class C, the most numerous, because that is where the errors are found",
+    "On class A: few items but most of the value",
+    "On all items with the same frequency, to be fair",
+    "On items with no movement for ten years, already candidates for scrapping"
+   ],
+   "explain": "Class A (20% of items, 80% of value) deserves strict monitoring; class C simple management.",
+   "imgAlt": "ABC curve: zone A = 20% of items for 80% of value, B = 30% for 15%, C = 50% for 5%"
+  },
+  "sup-travaux-049": {
+   "q": "Your backlog is 1,200 hours and your crew completes 300 hours of planned work per week. How many weeks of work does the backlog represent?",
+   "choices": [
+    "4 weeks: 1,200 h / 300 h per week",
+    "0.25 weeks: 300 h / 1,200 h, inverted ratio",
+    "6 weeks: 1,200 h / 200 h per week",
+    "12 weeks: 1,200 h / 100 h per week"
+   ],
+   "explain": "Backlog in weeks = 1,200 / 300 = 4. This is the common indicator for judging the pending workload."
+  },
+  "sup-travaux-050": {
+   "q": "A piece of equipment is overhauled every 6 months, whether it has run 200 h or 4,000 h. What is the weakness of this time-based strategy?",
+   "choices": [
+    "It requires a heavier work pack than any other maintenance strategy",
+    "It allows neither planning the shutdowns nor ordering spare parts in advance",
+    "You intervene without knowing the actual condition of the equipment: sometimes too early, sometimes too late",
+    "It costs more than a condition-based strategy for every type of equipment"
+   ],
+   "explain": "Time-based preventive maintenance ignores the actual condition and can cause unnecessary overhauls or miss a rapid degradation."
+  }
+ }
+}

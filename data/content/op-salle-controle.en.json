@@ -1,0 +1,525 @@
+{
+ "themes": {
+  "Lecture de P&ID et boucles de régulation": "Reading P&IDs and Control Loops",
+  "Alarmes et arrêts d'urgence (ESD)": "Alarms and Emergency Shutdowns (ESD)",
+  "Démarrage et arrêt de procédé": "Process Start-up and Shutdown",
+  "Supervision DCS/SCADA et situation dégradée": "DCS/SCADA Supervision and Degraded Operations",
+  "Relève de poste et communication": "Shift Handover and Communication"
+ },
+ "modules": {
+  "m1": {
+   "title": "Reading a P&ID and Understanding Control Loops",
+   "body": "In the control room, you read the **P&ID** like a road map. The **ISA 5.1** standard gives the key: first letter = measured variable (**F** flow, **L** level, **P** pressure, **T** temperature), following letters = function (**I** indicator, **C** controller, **T** transmitter, **V** valve, **S** switch, **A** alarm, **H/HH** high / high-high). So **LIC-101** is the level indicating controller of the separator, **PT-205** the pressure transmitter of a header (reading 100 bar, i.e. 1,450 psi), and **FV-310** the control valve of an export flow of 8,000 BOPD (≈ 1,272 m³/d).\n\nA control loop reads the measurement (**PV**), compares it with the setpoint (**SP**) and adjusts the output to the valve (**OP**). Modes: **Manual** (the output is frozen, the controller no longer corrects), **Auto**, **Cascade** (e.g. LIC-101 as master on the FWKO level, FIC-102 as slave on the outlet flow: the slave quickly catches up with flow disturbances). An **air-to-open** valve (fail closed) closes on loss of instrument air; an **air-to-close** valve opens.\n\nTransmitters send a **4-20 mA** signal: 4 mA = 0%, 20 mA = 100%. Examples: a 0-60 bar (0-870 psi) pressure transmitter delivering 10 mA gives (10 − 4) ÷ 16 × 60 = 22.5 bar (326 psi); a 0-5 m tank radar delivering 7.2 mA gives (7.2 − 4) ÷ 16 × 5 = 1.0 m, i.e. 100 cm × 12 bbl/cm = 1,200 bbl (≈ 191 m³). Classic trap: dividing 7.2 by 20 gives 1.8 m (2,160 bbl), which is wrong. A signal at 0 mA, or below 3.6 mA, is a loop fault, not a low measurement.\n\nA level loop that swings between 20 and 80% output with a period of 2 min often indicates too high a gain. A valve shown at 100% that does not bring the level down signals a downstream blockage (pump, line, stuck valve), to be checked with the field.\n\nThe **PSV** is the last mechanical barrier against overpressure, independent of the DCS. Example: PV-120 is air-to-open on the gas outlet of an HP separator at 18 bar (261 psi); on loss of air, the valve closes and the pressure climbs toward the PSV set at 25 barg (363 psig).\n\n**On site**\n- At the start of the shift: spot the loops in manual, the values that no longer move, the gaps between two transmitters.\n- A flow setpoint is read in m³/h AND in bbl/h; e.g. 90 m³/h = 566 bbl/h.\n- A controller in manual at a “safe” value must be noted in the log book and taken back over.\n\n**Key terms**\n- level indicating controller (LIC): controller that reads and regulates a level\n- transmitter: device that sends the field measurement to the DCS\n- setpoint / process variable / output: the target, the measurement, the signal to the valve (SP / PV / OP)\n- air-to-open (fail closed) valve: valve that closes on loss of instrument air\n- cascade control: a master controller sets the setpoint of a slave controller\n- PSV (pressure safety valve): last mechanical barrier against overpressure\n- open loop: loop with no feedback correction, e.g. a controller in manual\n- range / span: the measuring range of an instrument",
+   "keyPoints": [
+    "ISA 5.1: 1st letter = variable (F, L, P, T), following letters = function (I, C, T, V, S, A); LIC = level indicating controller.",
+    "4-20 mA: 10 mA on 0-60 bar = 22.5 bar (326 psi); 7.2 mA on 0-5 m = 1.0 m = 1,200 bbl at 12 bbl/cm.",
+    "Air-to-open = closes on loss of air; a controller in manual no longer corrects; 0 mA = loop fault.",
+    "The PSV protects independently of the DCS: with the gas outlet closed, pressure climbs toward its set pressure (25 barg)."
+   ],
+   "imgAlt": "P&ID of a flow control loop"
+  },
+  "m2": {
+   "title": "Alarm Management and Emergency Shutdowns",
+   "body": "An **alarm** exists to trigger an operator action. A clean alarm summary looks like this: LAH-101 at 70% (high level, there is time), LAHH-101 at 85% (high-high, close to shutdown), PAH-201 at 9 barg (≈ 130.5 psig, action before the PSV at 10 barg), PSLL on compressor oil pressure (shutdown). **Acknowledging** means “I have seen it”; the cause still has to be dealt with, and the alarm comes back as long as the condition persists. You do not inhibit an alarm because it keeps returning.\n\nMore than ten alarms in ten minutes is an **alarm flood**. You look for the **first alarm** (first-out), the earliest to appear, which points to the root cause. Example: at 02:10 LAH-101, at 02:12 LAHH-101 then PAH-101 (pressure from 16 to 19 bar, 232 → 276 psi), at 02:13 trip of compressor K-201 on high level in its suction drum. The cause is the high separator level (12,000 BLPD, ≈ 1,908 m³/d) with liquid carried over into the gas line, not a compressor failure.\n\nThe **ESD** (emergency shutdown) system is independent of the DCS. It has its own sensors, its own logic and its own push buttons protected by a cover. **2oo3** (two-out-of-three) voting avoids spurious trips while remaining safe if one sensor fails: three pressure sensors PT-401 A/B/C on a PAHH at 25 barg (363 psig), for example. An ESD is not reset quickly “to limit losses”: at 9,000 BOPD (≈ 1,431 m³/d), i.e. 375 bbl/h (≈ 59.6 m³/h) lost, the temptation is strong, but you reset only after analysing the cause and checking the facility with the field.\n\nA **bypass** or **inhibit** of a safety function (for example the LSHH of the test separator to finish a well test) is exceptional: written authorisation, compensating measures, entry in the register. Never on the verbal request of a technician, even an experienced one or “just for five minutes”.\n\nOn the separator, the level safety path is: LAH, LAHH, then the unit ESD. The **PSVs** and the **flare** are the last resort. A room that knows its thresholds in bbl and in m³ reacts faster: 85% of a 60 m³ vessel is 51 m³, i.e. 321 bbl.\n\n**On site**\n- On every alarm: read, understand, act, record; in an alarm flood, go back to the first alarm.\n- ESD: never reset without an identified cause, without permissives and without a field walk-down.\n- Bypass: written request, limited duration, compensating measure (dedicated operator, enhanced monitoring), line in the register.\n\n**Key terms**\n- high / high-high level alarm: LAH / LAHH\n- alarm flood: more than ten alarms in ten minutes\n- first-out alarm: the earliest alarm to appear, pointing to the root cause\n- ESD (emergency shutdown): safety system independent of the DCS\n- 2oo3 voting: two-out-of-three sensor voting\n- inhibit / bypass: defeating a safety function, under strict control\n- reset: putting a tripped system back into service\n- acknowledge: confirming that an alarm has been seen",
+   "keyPoints": [
+    "One alarm = one action; more than 10 alarms in 10 min = alarm flood; go back to the first alarm.",
+    "Cascade: LAH (70%), LAHH (85%), ESD; the high level that appeared first explains the high pressure and the compressor trip.",
+    "The ESD is independent of the DCS; 2oo3 avoids spurious trips; reset after analysis (9,000 BOPD lost = 1,431 m³/d does not justify a hasty reset).",
+    "Safety bypass: written authorisation, compensating measures, register; never on a verbal request."
+   ],
+   "imgAlt": "Diagram of a three-phase separator with its instruments"
+  },
+  "m3": {
+   "title": "Starting Up and Shutting Down a Process Facility",
+   "body": "A **start-up** is prepared: status check, line-up of the lines, verification of permits (no open permit on the machine), leak tests, **nitrogen purging** before introducing hydrocarbons. A 40 m³ (≈ 252 bbl) vessel that contained air is purged with nitrogen to get out of the explosive range. **Pressurisation** is done in steps: for example 1 bar every 5 min, i.e. 0.2 bar/min. A pressure that goes from 2 to 8 bar (29 → 116 psi) in 1 min rises 30 times too fast: you reduce the feed and resume according to the procedure.\n\n**Initial fill** of a 60 m³ (≈ 377 bbl) separator: normal level at 50%, i.e. 30 m³ (≈ 189 bbl). The liquid outlet is opened only once this level is reached, with the controller in **manual** first. The PIC (for example SP 8 bar ≈ 116 psi) goes to **automatic** when the process is stable and the output does not jump.\n\n**Permissives.** A centrifugal pump (e.g. booster 150 m³/h ≈ 943 bbl/h) starts with suction open, casing primed, lube oil under pressure and discharge almost closed. A compressor (e.g. 4 MMscfd ≈ 113,268 Sm³/d) starts with the suction drum free of liquid, anti-surge open and oil under pressure. You do not bypass a permissive without analysis and authorisation. A work permit still open on the machine: no start until the permit is closed and the lockout is lifted, both verified in the field.\n\n**Shutdown** of equipment before an intervention: reduce the load, isolate, depressurise, drain, purge with nitrogen, then lock out with verification of the absence of energy and fluid. Depressurisation to the **flare** at a controlled rate: from 25 bar (363 psi) at 1 bar/min, it takes about 25 min. A blowdown that is too fast cools the gas and the walls sharply (frost, embrittled steel) and overloads the flare system.\n\n**Production** when a field is brought back on stream: wells are ramped up in steps (25, 50, 75, 100% of a 12,000 BOPD target, i.e. 477, 954, 1,431 then 1,908 m³/d), watching the separator, compressor and flare at each step.\n\n**On site**\n- Signed start-up checklist, with the field in closed-loop communication over the radio.\n- At each pressure step: wait, check for leaks, validate, continue.\n- No start without permissives: if a permissive refuses, find out why, do not shunt it.\n\n**Key terms**\n- start-up / shutdown: bringing a unit into service / taking it out of service\n- nitrogen purging: displacing air with nitrogen before introducing hydrocarbons\n- permissive: condition that must be met before a start\n- pressurisation: raising the pressure in controlled steps\n- blowdown: controlled depressurisation, here to the flare\n- initial fill / line-up: first filling and alignment of the lines\n- isolation / hand-over to maintenance: taking equipment out of service for work\n- leak test: tightness test",
+   "keyPoints": [
+    "Start-up: status check, line-up, nitrogen purging (e.g. 40 m³ vessel = 252 bbl), leak tests.",
+    "Pressurisation in steps (1 bar/5 min); 2 → 8 bar in 1 min is 30 times too fast; controllers in automatic only from a stable state.",
+    "60 m³ separator: liquid outlet opened only at 50% (30 m³ = 189 bbl), LIC in manual first.",
+    "Shutdown: load, isolation, depressurisation (25 bar at 1 bar/min = 25 min), draining, nitrogen, lockout."
+   ],
+   "imgAlt": "Diagram of a pressure vessel with its safety valve"
+  },
+  "m4": {
+   "title": "DCS/SCADA Supervision and Operating in Degraded Conditions",
+   "body": "The control room sees the process through sensors and screens: you must know when they lie. The faceplate of a controller shows **PV** (measurement), **SP** (setpoint) and **OP** (output). Example: FIC-103, PV 85 m³/h (≈ 535 bbl/h), SP 90 m³/h (≈ 566 bbl/h), OP 62%; the 5 m³/h deviation pushes the controller to open the valve.\n\n**Suspect value.** Two transmitters on the same FWKO show 60% (LT-101) and 85% (LT-102), the local sight glass reads 58%: two sources agree, the third drifts away, so LT-102 is suspected. The 25% gap on a 40 m³ vessel represents 10 m³ (≈ 63 bbl): you do not take the average, you ask for a field check. A tank level frozen at 62.3% for 25 min while export runs at 120 m³/h (50 m³ out, i.e. 314 bbl) is a frozen signal, not a stable process.\n\n**4-20 mA signals.** A current of 2.0 mA with “bad” quality is a fault, not a measurement at 0% (the valid range is roughly 3.8 to 20.5 mA; fault below 3.6 mA). If the measurement of a controller in auto goes bad: switch to manual at the last safe value (e.g. 55%) and call the field, without setting the output to 0% or to 100%. Output at 100% for ten minutes with a measurement at 70% of the setpoint (for example 84 out of 120 m³/h): the valve is at its limit, the cause is upstream or the device is undersized.\n\nA **force** replaces a real signal with an imposed value: a limited, authorised, recorded deviation, removed as soon as the need ends; a forgotten force has already caused accidents. **DCS failure** (all screens off, field at 14,000 BOPD ≈ 2,226 m³/d): backup console, call the field, safe state, shutdown if necessary; you do not operate from memory.\n\n**Cybersecurity**: no personal USB stick on a DCS workstation, no disabling of antivirus; data exchanges follow the site’s controlled media and procedures.\n\n**On site**\n- Trends open on the key parameters: a flat line or a sudden jump is a clue, not a detail.\n- Before acting on a doubtful measurement: cross-check with another source (another transmitter, sight glass, flow).\n- Every force or bypass: duration, authorisation, name, time of removal.\n\n**Key terms**\n- measurement / setpoint / output: PV / SP / OP\n- signal quality: good / bad status of a signal\n- frozen / stuck value: a value that no longer changes\n- force / override: imposing a value in place of the real signal\n- backup console: secondary operator station\n- sight glass: local level indicator\n- deviation: gap between PV and SP\n- trend: time plot of a parameter",
+   "keyPoints": [
+    "PV = measurement, SP = setpoint, OP = output; FIC-103: 85 out of 90 m³/h, OP 62%.",
+    "Two sources agreeing against one: suspect the third; frozen value = frozen sensor or signal, field check.",
+    "2 mA = loop fault (not 0%); lost measurement: manual at the last safe value, call the field.",
+    "Force = authorised, recorded, removed deviation; DCS failure: backup console, field, safe state."
+   ],
+   "imgAlt": "Diagram of a 4-20 mA loop"
+  },
+  "m5": {
+   "title": "Shift Handover and Communication",
+   "body": "The **shift handover** is a safety barrier. It is done **face to face**, at the console, in front of the screens, with the **log book** read and signed by both. No note left on the desk, no handover by phone, no “nothing to report” at the control room door.\n\nWhat must be passed on, without exception: active **work permits**, ongoing **bypasses, forces and inhibits** (e.g. LSHH of the test separator inhibited for a 12 h well test), equipment out of service or pending, unresolved anomalies with what has been tried, and the shift figures: production in **BOPD and in m³/d** (for example 9,500 BOPD ≈ 1,511 m³/d), water, gas, tank levels, flare, deviations from the previous day. A high-high level alarm active for an hour with no identified cause (88% level, 6,500 BOPD ≈ 1,034 m³/d inlet) is reported at handover, never silently acknowledged or inhibited until the next shift.\n\nIf the log book and the screen disagree (pump P-101B “running” in the log book, stopped on the screen, 120 m³/h ≈ 755 bbl/h of export at stake), you **clarify with the outgoing operator and the field before taking over the console**. You do not correct the log book at the end of the day, and you do not start the pump without discussing it.\n\n**Radio communication**: short message, exact tag, action, read-back by the receiver, confirmation. Example: “XV-203, open to 50%, acknowledge” rather than “open the valve a little”. “A little” has no common meaning: one more turn of a choke manifold can take a well from 1,500 to 2,500 BOPD (239 → 398 m³/d). An order given to all teams at once or an order without read-back invites error.\n\n**Emergency**: the control room coordinates. It raises the alarms, informs the response team and the on-call staff, keeps the muster list and leaves the room only according to the emergency plan. It does not intervene alone in the field and does not wait for the order of an outside authority to act.\n\n**On site**\n- Last quarter of an hour: update the log book, the daily report figures, the permits and inhibits.\n- Every operating order is recorded with the time, the tag, the name of the receiver and the confirmation of execution.\n- A reported anomaly is half dealt with; a hidden anomaly is a deferred accident.\n\n**Key terms**\n- shift handover: transfer of responsibility between outgoing and incoming crews\n- log book: written record of the shift’s events\n- daily production report: summary of the production figures\n- closed-loop communication: message, read-back, confirmation\n- muster list / POB record: record of people present\n- on-call: staff available outside normal hours\n- active PTW: permit to work currently open\n- open issue: unresolved anomaly",
+   "keyPoints": [
+    "Face-to-face handover, at the console, log book read and signed by both; never by phone or by a note.",
+    "To pass on: permits, bypasses, forces, inhibits, equipment out of service, unresolved anomalies, figures in BOPD and m³/d.",
+    "Radio: tag, action, read-back, confirmation; “open a little” is ambiguous (1,500 → 2,500 BOPD = 239 → 398 m³/d for one more turn).",
+    "Emergency: alarms, response team, muster list; log book/screen discrepancy to be clarified before taking over the console."
+   ],
+   "imgAlt": "Photo of a control room"
+  }
+ },
+ "questions": {
+  "op-salle-controle-001": {
+   "q": "On the HP separator P&ID (7,000 BOPD ≈ 1,113 m³/d), an instrument carries the tag LIC-101. What is it?",
+   "imgAlt": "Simplified P&ID of a control loop with transmitter, controller and control valve",
+   "choices": [
+    "A local pressure indicator mounted on the separator tapping",
+    "A temperature control valve installed on the oil line",
+    "An orifice-plate flow transmitter mounted on the separator outlet",
+    "A level indicating controller"
+   ],
+   "explain": "L is the measured variable (level), I indicates, C controls: LIC is a level indicating controller, here the one on the separator handling 7,000 BOPD (1,113 m³/d). A valve would be LV, a transmitter LT."
+  },
+  "op-salle-controle-002": {
+   "q": "On the production header, PT-205 reads 100 bar (≈ 1,450 psi). In the tag PT-205, what do the letters P and T mean according to ISA 5.1?",
+   "choices": [
+    "Power (P) and temperature (T) measured on the same header",
+    "Pump (P) and transfer of product (T) of the production line",
+    "Pressure (P) and transmitter (T)",
+    "Pressure (P) and temperature (T) of the export line to the tank"
+   ],
+   "explain": "The first letter gives the measured variable (pressure), the next one the function (transmitter): PT-205 sends 100 bar (1,450 psi) to the DCS. A temperature would be TT or TI."
+  },
+  "op-salle-controle-003": {
+   "q": "Control valve FV-310 on the export line is air-to-open (fail closed), with 8,000 BOPD (≈ 1,272 m³/d) flowing. What happens on loss of instrument air?",
+   "imgAlt": "P&ID of a flow loop with valve FV-310 tagged air-to-open, fail-closed position",
+   "choices": [
+    "It stays in its last position until air pressure returns to the actuator",
+    "It opens fully, because the spring pushes the plug off its seat",
+    "It goes to 50% opening and holds the flow at half rate",
+    "It closes, because the spring drives it to its fail-safe position"
+   ],
+   "explain": "An air-to-open valve is held open only by air: with no air, the spring closes it (fail closed). The 8,000 BOPD (1,272 m³/d) export stops and the level rises upstream: check the separator level immediately."
+  },
+  "op-salle-controle-004": {
+   "q": "Cascade control: LIC-101 (master, FWKO level) sends its output as the setpoint of FIC-102 (slave, liquid outlet flow, 5,000 BLPD ≈ 795 m³/d). What is the benefit of this cascade?",
+   "imgAlt": "P&ID of a cascade control: master LIC, slave FIC, outlet valve",
+   "choices": [
+    "Doing without the level sensor by running the separator on flow alone, with no level measurement",
+    "Quickly correcting flow disturbances before they reach the level",
+    "Making the level independent of its own control setpoint",
+    "Replacing the high-high level safety function of the separator"
+   ],
+   "explain": "The flow slave (5,000 BLPD = 208.3 bbl/h) reacts quickly to line pressure variations, while the level master adjusts the flow setpoint more slowly. The level stays stable; the cascade replaces no safety function."
+  },
+  "op-salle-controle-005": {
+   "q": "The HP separator PIC has been left in manual mode with its output fixed at 30%. Pressure goes from 18 to 24 bar (261 → 348 psi). Why does the controller not correct?",
+   "choices": [
+    "The controller’s integral gain has been set too low since commissioning",
+    "In manual, the output is frozen and no longer follows the measurement/setpoint deviation",
+    "The PSV locks the controller output above a pressure threshold",
+    "The transmitter has been sending an inverted 4-20 mA signal from the start"
+   ],
+   "explain": "In manual, the operator fixes the output (30%): the controller no longer computes, and +6 bar (87 psi) changes nothing. Return to automatic after checking that the measurement is consistent."
+  },
+  "op-salle-controle-006": {
+   "q": "Tank T-101 with a radar set 0-5 m on 4-20 mA; tank factor 12 bbl/cm. The DCS reads 7.2 mA. What volume does the tank contain?",
+   "imgAlt": "4-20 mA loop: transmitter calibrated 0 to 5 m, current read 7.2 mA, range 4 to 20 mA",
+   "choices": [
+    "2,160 bbl (≈ 343 m³): 7.2 ÷ 20 × 5 m = 1.8 m, without subtracting the live zero",
+    "1,728 bbl (≈ 275 m³): 7.2 ÷ 5 = 1.44 m, current divided by the span in metres",
+    "3,840 bbl (≈ 611 m³): 7.2 − 4 = 3.2 m, with no scaling",
+    "1,200 bbl (≈ 191 m³): (7.2 − 4) ÷ 16 × 5 m = 1.0 m"
+   ],
+   "explain": "Level = (7.2 − 4) ÷ 16 × 5 m = 1.0 m = 100 cm. Volume = 100 cm × 12 bbl/cm = 1,200 bbl, i.e. 1,200 × 0.159 = 191 m³. Classic trap: dividing 7.2 by 20 gives 1.8 m (2,160 bbl), which is wrong because zero is at 4 mA."
+  },
+  "op-salle-controle-007": {
+   "q": "The flowline pressure (FLP) transmitter is calibrated 0-60 bar (0-870 psi) on 4-20 mA and delivers 10 mA. What pressure does it measure?",
+   "imgAlt": "4-20 mA loop: transmitter calibrated 0 to 60 bar, current read 10 mA",
+   "choices": [
+    "30.0 bar: 10 ÷ 20 × 60, with a scale starting at 0 mA",
+    "16.7 bar: 10 ÷ 60 × 100, unrelated to the measuring span",
+    "22.5 bar (≈ 326 psi): (10 − 4) ÷ 16 × 60",
+    "10.0 bar: current value read directly in bar"
+   ],
+   "explain": "Pressure = (10 − 4) ÷ 16 × 60 = 22.5 bar, i.e. 22.5 × 14.5038 = 326 psi. 30 bar (435 psi) would correspond to 12 mA; 10 bar has no link with the current."
+  },
+  "op-salle-controle-008": {
+   "q": "A separator LIC (6,000 BLPD ≈ 954 m³/d) makes the valve swing from 20 to 80% with a regular period of 2 minutes, and the amplitude slowly increases. What is the most likely cause?",
+   "imgAlt": "Three-phase separator with oil level controller and outlet valve",
+   "choices": [
+    "Too high a proportional gain on the controller",
+    "A leaking separator safety valve to the flare",
+    "Too low a gas density at the inlet of the production separator",
+    "A loss of the 4-20 mA signal from the separator level transmitter"
+   ],
+   "explain": "Regular, growing oscillations (period 2 min, valve 20-80%) reflect an over-aggressive loop: reduce the gain or lengthen the integral time, in manual first if needed. A signal loss would produce a fault, not an oscillation."
+  },
+  "op-salle-controle-009": {
+   "q": "Gas outlet valve PV-120 of the HP separator (18 bar ≈ 261 psi, gas 5 MMscfd ≈ 141,585 Sm³/d) is air-to-open (fail closed). Instrument air is lost while the inlet flow continues. What happens?",
+   "imgAlt": "Pressure vessel with gas outlet valve and PSV safety valve",
+   "choices": [
+    "The valve closes and pressure climbs to the PSV set point (25 barg, ≈ 363 psig), which may lift",
+    "The valve opens fully and pressure drops all the way down to the flare header",
+    "The valve keeps its position and pressure stabilises at the setpoint",
+    "The valve closes but pressure falls as the gas cools in the vessel"
+   ],
+   "explain": "Loss of air closes the valve: gas accumulates (5 MMscfd = 141,585 Sm³/d keeps arriving) and pressure rises from 18 bar toward the PSV set point of 25 barg (363 psig), the last mechanical barrier independent of the DCS. Act fast on the inlet."
+  },
+  "op-salle-controle-010": {
+   "q": "Separator alarm summary: LAH-101 at 70%, LAHH-101 at 85%, PAH-201 at 9 barg (≈ 130.5 psig). What is the principle of a good process alarm?",
+   "choices": [
+    "It reports every change of state of every piece of equipment in the unit",
+    "It reports an abnormal situation that requires an operator action",
+    "It replaces the field operator’s rounds and the shift’s manual readings",
+    "It informs the shift supervisor of every start scheduled in the plan"
+   ],
+   "explain": "An alarm exists to trigger an action: LAH at 70% leaves time, LAHH at 85% is close to shutdown, PAH at 9 barg (130.5 psig) calls for action before the PSV. An alarm with no associated action is noise that drowns the real emergencies."
+  },
+  "op-salle-controle-011": {
+   "q": "LAHH-101 is acknowledged but the level stays at 92% (production 6,500 BOPD ≈ 1,034 m³/d). What does acknowledging an alarm mean?",
+   "choices": [
+    "Permanently fixing the cause of the alarm on the process",
+    "Removing the alarm from the system for the rest of the work shift",
+    "Disabling the protection associated with the high-high level alarm",
+    "Signalling that it has been seen, without fixing its cause"
+   ],
+   "explain": "Acknowledging means “I have seen it”: with the level at 92% and 6,500 BOPD (1,034 m³/d) still arriving, the cause remains to be dealt with and the alarm comes back as long as the condition persists."
+  },
+  "op-salle-controle-012": {
+   "q": "Gas leak confirmed on the compressor module (6 MMscfd ≈ 169,902 Sm³/d). Which device lets the operator voluntarily initiate an emergency shutdown from the control room?",
+   "choices": [
+    "The emergency shutdown (ESD) push button protected by a cover",
+    "The general acknowledge button for all DCS alarms",
+    "The print key for the control room’s alarm log",
+    "The automatic mode selector of a unit flow controller"
+   ],
+   "explain": "The ESD has push buttons protected against accidental operation. They act through the safety system, not through the DCS, and bring the process (6 MMscfd, 169,902 Sm³/d) to a safe state."
+  },
+  "op-salle-controle-013": {
+   "q": "Trip of compressor K-201: twelve alarms appear in ten minutes while the flare rises to 6 MMscfd (≈ 169,902 Sm³/d). What is this situation called?",
+   "choices": [
+    "A chattering alarm on a single loop",
+    "A stale alarm that has remained active for several days",
+    "An input force on the DCS",
+    "An alarm flood"
+   ],
+   "explain": "Beyond about ten alarms in ten minutes, the operator can no longer handle each alarm: this is an alarm flood, to be analysed in a post-event review. During the event, you look for the first alarm (first-out) and stabilise the unit."
+  },
+  "op-salle-controle-014": {
+   "q": "V-101 receives 12,000 BLPD (≈ 1,908 m³/d). 02:10 LAH-101; 02:12 LAHH-101 then PAH-101 (from 16 to 19 bar, 232 → 276 psi); 02:13 trip of compressor K-201 on high level in its suction drum. What is the most likely root cause?",
+   "imgAlt": "Separator V-101 with gas line to the suction drum of compressor K-201",
+   "choices": [
+    "A failure of compressor K-201, which made the separator level rise",
+    "A drift of sensor PAH-101 that distorted the separator level reading",
+    "The high separator level, which appeared first, with liquid carried over into the gas",
+    "A timestamp error in the alarm sequence unrelated to the process"
+   ],
+   "explain": "The first alarm points to the cause: too high a level at V-101 (12,000 BLPD, 1,908 m³/d), then liquid in the gas line, high pressure (+3 bar) and compressor protection. The following alarms are consequences."
+  },
+  "op-salle-controle-015": {
+   "q": "LIC-101 is in auto with its output at 100% since 02:08, LV-101 is shown at 100%, yet the level is rising: FT-101 reads 2,400 BLPD (≈ 382 m³/d) while the inlet is 6,000 BLPD (≈ 954 m³/d). Which hypothesis must be checked in the field?",
+   "imgAlt": "Separator V-101 with liquid outlet valve LV-101 and downstream pump",
+   "choices": [
+    "The controller is too slow: wait for it to catch up with the level",
+    "The pressure sensor is in error and distorts the level reading",
+    "The level setpoint was set to 100% during the previous shift",
+    "Insufficient outlet flow: downstream pump, line or stuck valve"
+   ],
+   "explain": "A gap of 3,600 BLPD (≈ 572 m³/d) accumulates in the separator: a valve at 100% with no effect = a line or downstream equipment problem, or a displayed position that does not reflect reality. A field check is essential."
+  },
+  "op-salle-controle-016": {
+   "q": "Sensors PT-401 A/B/C of the HP separator trip the shutdown on PAHH (25 barg ≈ 363 psig) through 2oo3 voting. Why is 2oo3 voting used on an emergency shutdown function?",
+   "choices": [
+    "To double the closing speed of the shutdown valves on demand",
+    "To automatically switch the whole facility to manual mode on a fault",
+    "To avoid spurious trips while remaining safe if a sensor fails",
+    "To count and archive the number of safety system trips"
+   ],
+   "explain": "In 2oo3 (two-out-of-three) voting, a failed sensor does not trip the shutdown on its own, and a stuck sensor does not mask a real demand at 25 barg (363 psig)."
+  },
+  "op-salle-controle-017": {
+   "q": "After an ESD, the supervisor asks you to reset quickly to limit losses: 9,000 BOPD (≈ 1,431 m³/d) are shut down, i.e. 375 bbl/h (≈ 59.6 m³/h). What do you do?",
+   "choices": [
+    "Reset at once, since the alarms are already acknowledged at the console",
+    "Inhibit the sensors involved to avoid a new trip right after the restart",
+    "Restart in manual without the permissives to save time on the start-up",
+    "Identify the cause and check the facility with the field before resetting"
+   ],
+   "explain": "Losses are real (375 bbl/h = 59.6 m³/h), but a rushed reset can re-energise a dangerous situation. The ESD is reset after analysing the cause and checking the condition of the facility in the field."
+  },
+  "op-salle-controle-018": {
+   "q": "A technician verbally requests a bypass of the test separator LSHH to finish his test (well test under way, well at 1,900 BOPD ≈ 302 m³/d). What is the right answer?",
+   "choices": [
+    "Accept, because the technician is experienced and knows the facility well",
+    "Refuse without written authorisation and compensating measures",
+    "Accept for five minutes only, long enough to finish the test",
+    "Accept and enter it in the log book at the end of the shift"
+   ],
+   "explain": "A safety bypass requires written authorisation, compensating measures and an entry in the register. A verbal request is never enough, even on a test at 1,900 BOPD (302 m³/d)."
+  },
+  "op-salle-controle-019": {
+   "q": "Vessel V-205 (40 m³ ≈ 252 bbl) has been opened for inspection and contains air. Before introducing hydrocarbons, which operation is essential?",
+   "imgAlt": "Pressure vessel with nitrogen purge connection and safety valve",
+   "choices": [
+    "Rinsing the vessel with hot water before returning it to service",
+    "Nitrogen purging to drive the air out of the vessel",
+    "Quick pressurisation with compressed air to test tightness",
+    "Steam heating of the vessel to dry the internal walls"
+   ],
+   "explain": "A mixture of air and flammable gas can enter the explosive range: the 40 m³ (252 bbl) volume is purged with nitrogen to get out of that range before introduction."
+  },
+  "op-salle-controle-020": {
+   "q": "Separator start-up: the PIC (SP 8 bar ≈ 116 psi) is in manual. When is it switched to automatic mode?",
+   "choices": [
+    "When the process is stable and the output does not jump",
+    "Before opening the feed, to save time at start-up",
+    "As soon as the low alarm clears, even if the measurement is still oscillating",
+    "Never before the start-up phase of the unit is fully complete"
+   ],
+   "explain": "You first run in manual to stabilise the pressure around 8 bar (116 psi), then switch to automatic when measurement and setpoint are close, to avoid a jolt on the valve."
+  },
+  "op-salle-controle-021": {
+   "q": "You depressurise the HP separator from 25 bar (363 psi) to the flare at the procedure rate of 1 bar/min (≈ 14.5 psi/min). Why at a controlled rate?",
+   "choices": [
+    "To raise the flare header pressure and improve the draught at the stack",
+    "To warm the equipment up through the expansion of the gas",
+    "To empty the flare KO drum faster to the storage tanks",
+    "To limit the sudden cooling of the metal and the load on the flare system"
+   ],
+   "explain": "25 bar at 1 bar/min takes about 25 min. A fast blowdown cools the gas and the walls sharply (risk of frost, embrittled steel) and overloads the flare system. Controlled depressurisation protects both."
+  },
+  "op-salle-controle-022": {
+   "q": "Starting booster pump P-102 (150 m³/h ≈ 943 bbl/h) from the DCS. Which condition is part of the start permissives of a centrifugal pump?",
+   "choices": [
+    "Suction closed and discharge fully open as soon as the pump starts",
+    "Empty casing to reduce the motor starting current",
+    "Suction open, pump primed and lube oil under pressure",
+    "Discharge closed for ten minutes before the start"
+   ],
+   "explain": "A pump starts full of liquid, with suction open and lubrication in service, before ramping up to 150 m³/h (943 bbl/h). Running dry or against a closed discharge for long destroys the seal."
+  },
+  "op-salle-controle-023": {
+   "q": "Starting compressor K-201 (4 MMscfd ≈ 113,300 Sm³/d). Which set of conditions is consistent?",
+   "choices": [
+    "High level in the suction drum to ensure the machine is loaded",
+    "Anti-surge recycle closed to maximise flow at start-up",
+    "Low level in the suction drum and anti-surge recycle open",
+    "Zero oil pressure until nominal speed is reached"
+   ],
+   "explain": "The suction drum must be free of liquid, and the open recycle protects the machine from surge at start-up at low flow (4 MMscfd = 113,268 Sm³/d). Oil must be under pressure before rotation."
+  },
+  "op-salle-controle-024": {
+   "q": "Initial fill of the 60 m³ separator (≈ 377 bbl): the normal level is 50%, i.e. 30 m³ (≈ 189 bbl). When is the liquid outlet to downstream opened?",
+   "imgAlt": "Three-phase separator with normal level marked and liquid outlet valve",
+   "choices": [
+    "As soon as the feed is opened, to avoid liquid accumulation",
+    "Once the normal level is reached, with the controller in manual first",
+    "Before any filling, to push the purge nitrogen downstream",
+    "Never: liquid is evacuated continuously through the flare line"
+   ],
+   "explain": "You fill up to 50% (30 m³ ≈ 189 bbl) before opening the outlet, then switch the LIC to automatic from a stable state. Letting liquid out too early lets gas into the liquid line."
+  },
+  "op-salle-controle-025": {
+   "q": "Start-up: the pressure of a separator rises from 2 to 8 bar (29 → 116 psi) in 1 minute, whereas the procedure calls for steps of 1 bar every 5 minutes. What do you do?",
+   "imgAlt": "Pressure vessel with pressure gauge and safety valve",
+   "choices": [
+    "Continue the ramp-up: the PSV protects the separator in case of overshoot",
+    "Switch off the separator heaters to avoid frost at the top",
+    "Reduce the feed and resume the ramp-up in steps according to the procedure",
+    "Increase the feed to reach the next step faster"
+   ],
+   "explain": "Actual rise: 6 bar/min (≈ 87 psi/min) against the 0.2 bar/min planned (1 bar ÷ 5 min), i.e. 30 times too fast. Gaskets and flanges are stressed (leaks): return to controlled pressurisation."
+  },
+  "op-salle-controle-026": {
+   "q": "After the trip of compressor K-201 (4 MMscfd), a work permit is still open on the machine. What do you do?",
+   "choices": [
+    "Do not start before the permit is closed and the lockout is lifted, both verified in the field",
+    "Start remotely, since the machine is ready and the alarm is acknowledged",
+    "Start after simply warning the worker by radio before the order, without waiting for the permit to be closed",
+    "Cancel the work permit directly from the control room DCS"
+   ],
+   "explain": "Starting a locked-out machine or one under work can kill, even to recover 4 MMscfd (113,268 Sm³/d). The control room knows the permits in progress and requires their closure before any start."
+  },
+  "op-salle-controle-027": {
+   "q": "Taking export pump P-101 (120 m³/h ≈ 755 bbl/h) out of service before an intervention. Which order is consistent?",
+   "choices": [
+    "Close the outlets, cut the feed, then open directly to air",
+    "Reduce the load, isolate, depressurise, drain, purge with nitrogen, then lock out",
+    "Depressurise without isolating the inlets, purge, then lock out",
+    "Lock out first, then depressurise, drain and purge with nitrogen"
+   ],
+   "explain": "You reduce the load (120 → 0 m³/h), isolate, depressurise, drain, purge with nitrogen and lock out last, with verification of the absence of energy and fluid."
+  },
+  "op-salle-controle-028": {
+   "q": "On the faceplate of FIC-103: PV 85 m³/h (≈ 535 bbl/h), SP 90 m³/h (≈ 566 bbl/h), OP 62%. What do PV, SP and OP represent?",
+   "imgAlt": "Control loop with PV measurement, SP setpoint and OP output to the valve",
+   "choices": [
+    "Pressure, speed and position of the control valve",
+    "Power, speed and opening of the pump valve",
+    "Production, safety and control room operator",
+    "Measurement, setpoint and output to the valve"
+   ],
+   "explain": "PV (process variable) = measurement, 85 m³/h; SP = setpoint, 90 m³/h; OP (output) = output to the valve, 62%. The 5 m³/h deviation (≈ 31 bbl/h) pushes the controller to open the valve."
+  },
+  "op-salle-controle-029": {
+   "q": "The FWKO level transmitter (7,000 BLPD ≈ 1,113 m³/d inlet) is read at 2.0 mA by the DCS, with “bad” quality. What does this signal mean?",
+   "imgAlt": "4-20 mA loop with current read at 2.0 mA, below the valid 4 to 20 mA range",
+   "choices": [
+    "A signal fault, and not a measurement at 0%",
+    "A perfectly valid and stable measurement at 0%",
+    "A measurement at − 12.5% of the measuring span",
+    "A process overpressure upstream of the sensor"
+   ],
+   "explain": "A valid signal stays within the 4-20 mA range (fault below about 3.6 mA). 2 mA = loop failure: you draw no conclusion about the FWKO level, you cross-check with another source and call the field."
+  },
+  "op-salle-controle-030": {
+   "q": "Two transmitters on the same FWKO (40 m³ ≈ 252 bbl) read 60% (LT-101) and 85% (LT-102). The local sight glass reads 58%. Which transmitter is most likely faulty?",
+   "choices": [
+    "LT-101, because its value is the lowest of the three readings",
+    "LT-102, because the other two sources agree with each other",
+    "None: the average of 72.5% is the true value of the level",
+    "The sight glass, because it is a local instrument"
+   ],
+   "explain": "Two independent sources agree (60% and 58%); the third drifts away. The 25% gap represents 10 m³ (≈ 63 bbl) of liquid: suspect LT-102 and request a field check. An average masks the fault."
+  },
+  "op-salle-controle-031": {
+   "q": "The level of tank T-101 (12 bbl/cm) has stayed frozen at 62.3% for 25 minutes, while export runs at 120 m³/h (≈ 755 bbl/h). What is the priority hypothesis?",
+   "choices": [
+    "The process has been perfectly stable since the start of the shift",
+    "The DCS filtering naturally reduces the measurement noise",
+    "Frozen sensor or signal: have the field check it",
+    "The controller has automatically switched to cascade mode"
+   ],
+   "explain": "120 m³/h × 25 min ÷ 60 = 50 m³ (≈ 314 bbl) out, i.e. ≈ 26 cm of level at 12 bbl/cm: a level with no variation at all is suspect. Cross-check with another source and request a manual gauging in the field."
+  },
+  "op-salle-controle-032": {
+   "q": "The measurement of level controller LIC-101 (in auto, SP 50%, output 55%) goes bad. Production is 6,000 BLPD (≈ 954 m³/d). What is your immediate action?",
+   "choices": [
+    "Switch to manual at the last safe output value and call the field",
+    "Leave the controller in auto and wait for the signal to return",
+    "Set the output to 0% as a precaution and close the valve",
+    "Set the output to 100% as a precaution and open the valve"
+   ],
+   "explain": "Without a reliable measurement, you stabilise in manual at the last safe value (about 55%) and have the field check the level. Fully closing or opening the valve could empty the vessel or make it overflow, with 6,000 BLPD (954 m³/d) in transit."
+  },
+  "op-salle-controle-033": {
+   "q": "A technician wants to force the input of PSLL-210 in the DCS to test the pump for 30 minutes. What is a force (override) of a DCS input?",
+   "choices": [
+    "A scheduled update of the DCS system software by the DCS vendor",
+    "A deviation imposing a value instead of the real signal",
+    "A change of colour or priority of an alarm",
+    "An automatic calibration test of the field sensor"
+   ],
+   "explain": "A force temporarily replaces the real signal: dangerous if forgotten, so it is limited, authorised, recorded and removed as soon as the need ends (here 30 min, to be noted in the log book)."
+  },
+  "op-salle-controle-034": {
+   "q": "All control room screens go dark (DCS failure) while the field is producing 14,000 BOPD (≈ 2,226 m³/d). What is the correct course of action?",
+   "imgAlt": "Photo of a control room with operator consoles",
+   "choices": [
+    "Move to the backup console, warn the field and aim for the safe state",
+    "Wait for the screens to restart by themselves, changing nothing",
+    "Keep operating from memory with the last values read",
+    "Power-cycle the DCS urgently without telling anyone"
+   ],
+   "explain": "With no visibility on 14,000 BOPD (2,226 m³/d), the priority is the safe state: backup console, call the field, shutdown if necessary. Stabilise first, understand later."
+  },
+  "op-salle-controle-035": {
+   "q": "FIC-102 has had its output at 100% for ten minutes: SP 120 m³/h (≈ 755 bbl/h), PV 84 m³/h (≈ 528 bbl/h), i.e. 70% of the setpoint. What does this indicate?",
+   "imgAlt": "Flow control loop FIC-102 with control valve at 100%",
+   "choices": [
+    "The controller is working normally: the measurement will catch up with the setpoint",
+    "The transmitter has a communication fault with the control room DCS",
+    "Valve at its limit: flow limited upstream or valve undersized",
+    "The setpoint was deleted by a DCS configuration error"
+   ],
+   "explain": "Output saturated at 100% without reaching the setpoint (84 out of 120 m³/h, 528 out of 755 bbl/h): the device can no longer keep up. You look for the cause upstream or on the line, with the field."
+  },
+  "op-salle-controle-036": {
+   "q": "A technician wants to plug his personal USB stick into a DCS workstation to copy the trend of a well test (1,920 BOPD ≈ 305 m³/d). What do you do?",
+   "choices": [
+    "Accept if the stick is new, still sealed in its packaging and comes from the stores",
+    "Refuse and use the site’s controlled procedures and media",
+    "Accept if the workstation is not in operation",
+    "Accept after disabling the workstation’s antivirus"
+   ],
+   "explain": "Personal media can introduce malware into a critical system. Data exchanges (even a simple well test trend at 1,920 BOPD, 305 m³/d) follow the site’s cybersecurity procedures."
+  },
+  "op-salle-controle-037": {
+   "q": "An event occurred at 03:40 on the HP separator (8,000 BOPD ≈ 1,272 m³/d). Which document keeps the record of the shift’s events in the control room?",
+   "choices": [
+    "The log book, read and signed at handover",
+    "The unit P&ID, updated at every process modification",
+    "The annual production report submitted to site management",
+    "The DCS user manual supplied by the vendor"
+   ],
+   "explain": "The log book records the shift’s events, actions and instructions (time, values, decision); it is read and signed at handover. The P&ID describes the unit, it does not tell the story of the shift."
+  },
+  "op-salle-controle-038": {
+   "q": "06:00 handover: production 9,500 BOPD (≈ 1,511 m³/d). What is the good practice for a shift handover?",
+   "imgAlt": "Photo of a control room with operator consoles",
+   "choices": [
+    "A note left on the desk, the next crew will read it on arrival",
+    "A handover by phone, remotely, before the crew arrives",
+    "A face-to-face handover, at the console, with a signed log book",
+    "A quick verbal handover at the control room door, without going to the console"
+   ],
+   "explain": "The handover takes place on site, in front of the screens, with exchange and verification (production 9,500 BOPD = 1,511 m³/d, alarms, permits). Critical information is not passed on through a note left without discussion."
+  },
+  "op-salle-controle-039": {
+   "q": "At handover, a 12 h well test is under way on P-04 (1,920 BOPD expected ≈ 305 m³/d) with the test separator LSHH inhibited under written authorisation. Among these items, which absolutely must be passed on?",
+   "choices": [
+    "Active bypasses, forces, inhibits and work permits",
+    "Alarms already resolved the day before or earlier in the week",
+    "The leave plans of the colleagues on the next shift",
+    "The detailed price of spare parts"
+   ],
+   "explain": "An LSHH inhibit during a well test changes the safety status: the incoming crew must know about it so as not to start equipment under work or believe a protection is active."
+  },
+  "op-salle-controle-040": {
+   "q": "You must have valve XV-203 opened to 50% in the field to line up 100 m³/h (≈ 629 bbl/h) to the test separator. What is the right form for a radio operating order?",
+   "choices": [
+    "A long message describing the whole context of the shift in detail",
+    "An order given simultaneously to all teams present on site",
+    "A short message: tag, action, read-back by the receiver, confirmation",
+    "A quick verbal order, without read-back, to save time"
+   ],
+   "explain": "Closed-loop communication (message, read-back, confirmation) avoids misunderstandings, especially with noise: “XV-203, open to 50%, acknowledge”. The exact tag removes ambiguity before lining up 100 m³/h (629 bbl/h)."
+  },
+  "op-salle-controle-041": {
+   "q": "You ask the field to “open a little” the choke manifold bypass valve. Why is this a bad instruction?",
+   "choices": [
+    "It is too precise to be understood by the field",
+    "The valve cannot be opened by hand by the field",
+    "It is not authorised by the control room DCS",
+    "It is ambiguous: the tag and the requested opening must be specified"
+   ],
+   "explain": "“A little” has no common meaning: on a choke manifold, one more turn can take a well from 1,500 to 2,500 BOPD (239 → 398 m³/d). A precise instruction (tag, turns or percentage, expected effect) avoids operating deviations."
+  },
+  "op-salle-controle-042": {
+   "q": "Five minutes before the end of the shift, a high-high level alarm has been active for an hour with no identified cause (level 88%, 6,500 BOPD ≈ 1,034 m³/d inlet). What do you do?",
+   "choices": [
+    "Acknowledge it and say nothing to the incoming crew",
+    "Inhibit it until the end of the next shift",
+    "Leave it: it is the next shift’s business",
+    "Report it at handover with the actions attempted"
+   ],
+   "explain": "An unresolved anomaly (88% level, 6,500 BOPD = 1,034 m³/d arriving) must be clearly passed on, with what has been done. Inhibiting it or keeping quiet exposes the next crew."
+  },
+  "op-salle-controle-043": {
+   "q": "Emergency on the platform: gas confirmed on the compressor module, ESD tripped, production of 9,000 BOPD (≈ 1,431 m³/d) shut in. What is the role of the control room?",
+   "choices": [
+    "Raise the alarms, inform the response team and keep the headcount at the muster point",
+    "Leave the room immediately to reach the muster point as fast as possible",
+    "Go out alone with the room’s fire extinguishers to tackle the source",
+    "Wait for the order of an outside authority before taking any action"
+   ],
+   "explain": "The control room coordinates: alarms, calls to the emergency team, headcount of persons on board. It only leaves the room according to the emergency plan. Restarting 9,000 BOPD (1,431 m³/d) is not a priority at all."
+  },
+  "op-salle-controle-044": {
+   "q": "At handover, the log book shows export pump P-101B as “running” (120 m³/h ≈ 755 bbl/h) while it is stopped on the screen. What must the incoming operator do?",
+   "choices": [
+    "Take over the console and correct the log book at the end of the day",
+    "Clarify with the outgoing operator and the field before taking over the console",
+    "Assume the screen is wrong and ignore the discrepancy without checking",
+    "Start the pump without telling the outgoing operator or the field"
+   ],
+   "explain": "A discrepancy between the log book and the screen must be clarified before taking charge of the facility: if P-101B is really stopped, 120 m³/h (755 bbl/h) of export may be missing. Taking over with doubtful information is a risk."
+  }
+ }
+}

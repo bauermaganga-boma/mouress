@@ -1,0 +1,527 @@
+{
+ "themes": {
+  "Tuyauterie et brides": "Piping and Flanges",
+  "Soudage": "Welding",
+  "Contrôles non destructifs": "Non-Destructive Testing",
+  "Codes et épreuves": "Codes and Pressure Tests",
+  "Corrosion et inspection": "Corrosion and Inspection"
+ },
+ "modules": {
+  "m1": {
+   "title": "Piping, Materials and Flanges",
+   "body": "A process piping line is described by its **nominal size** (NPS in inches, DN in millimetres), its **wall thickness** (series or \"schedule\": SCH 40, SCH 80, STD, XS), its **material** and its **pressure class**. Be careful: NPS is not the actual outside diameter. From NPS 14 upward, NPS equals the outside diameter in inches; below that, a table is needed (NPS 2 = 60.3 mm, NPS 4 = 114.3 mm, NPS 6 = 168.3 mm). The inside diameter is calculated as: ID = OD − 2 × wall thickness.\n\nCommon materials in a refinery:\n- seamless carbon steel pipe **A106 Gr.B**;\n- forged flanges **A105**, butt-welding fittings **A234 WPB**;\n- austenitic stainless steel **A312 TP304/316**;\n- low-temperature carbon steel **A333 Gr.6**;\n- studs **A193 B7** with nuts **A194 2H**.\n\n**Flanges** are standardised by **ASME B16.5** up to NPS 24, in classes **150, 300, 600, 900, 1500 and 2500**. The higher the class, the thicker and heavier the flange. Above all, the allowable pressure of a class **decreases as temperature increases**: a Class 150 flange in A105 holds about 19.6 bar at 38 °C, and significantly less when hot.\n\nTypes of flanges: **weld neck** (the most robust, for severe services), **slip-on** (cheaper, for modest services), **socket weld** (small diameters), **threaded**, **lap joint** and **blind**, which closes off a line. The **facings** are flat face (FF), **raised face** (RF, the most common) or **ring-type joint** (RTJ) for high pressures.\n\nThe **gasket** must be suitable: compressed sheet, **spiral wound** (with an outer centering ring and an inner ring) or metallic RTJ. **Tightening** is done **in a cross pattern** (star pattern), in progressive passes, up to the specified torque, with lubricated bolts.\n\nOn an isometric drawing, you read the dimensions, the weld marks (shop welds and field welds), the bill of materials and the supports. On the horizontal suction of a pump, an **eccentric reducer with the flat side on top** is fitted to avoid air pockets.\n\n**In the field**\n- Before fitting a flange, check the class, the material and the sealing face, and use a new gasket every time it is opened.\n- Tighten in a cross pattern, in progressive passes: never take one bolt fully home at a time.\n- Eccentric reducer at a pump suction, flat side on top: do not leave an air pocket.",
+   "keyPoints": [
+    "NPS ≠ outside diameter; ID = OD − 2 × wall thickness",
+    "B16.5 classes: 150, 300, 600, 900, 1500, 2500; allowable pressure drops as temperature rises",
+    "Tighten flanges in a cross pattern, in passes, with a suitable gasket (spiral wound, RTJ)"
+   ],
+   "imgAlt": "Diagram of the main flange types: weld neck, slip-on, threaded, socket weld, blind"
+  },
+  "m2": {
+   "title": "Welding and ASME IX Qualifications",
+   "body": "Piping joints are made mainly by **butt welds** for pipes and fittings, and by **fillet welds** for slip-on flanges, socket welds and supports. A joint is described by its groove preparation (angle, root face, root gap), which governs penetration.\n\nCommon processes: **SMAW** (shielded metal arc, covered electrode), **GTAW/TIG** (tungsten electrode, **argon** shielding) for root passes, and **GMAW/FCAW** in the shop. The basic **E7018** electrode is low-hydrogen: it is kept in a **drying oven** because moisture brings in hydrogen, the cause of **cold cracking**. Cold cracking requires three factors together: diffusible hydrogen, a hard microstructure and tensile stresses. It is countered by **preheating**, dry electrodes and slow cooling.\n\nQuality rests on three **ASME Section IX** documents:\n- the **WPS** (Welding Procedure Specification): the parameters the welder must follow;\n- the **PQR** (Procedure Qualification Record): the tests (tensile, bend) that prove the WPS produces a sound weld;\n- the **WPQ** (Welder Performance Qualification): the welder's personal ability, valid for a process and a range of variables.\n\nA change in an **essential variable** (process, P-No. base metal group, F-No. filler metal, thickness beyond the range, etc.) requires a new qualification. A welder who has not welded with a process for **6 months** loses qualification for that process.\n\n**Heat input** is estimated by: Q (kJ/mm) = V (volts) × I (amps) × 60 / (1000 × travel speed in mm/min). Too much heat weakens some steels, too little promotes lack of fusion.\n\nClassic defects: **porosity** (blowholes), **slag inclusion**, **lack of fusion**, **lack of penetration**, **undercut** (a notch at the toe of the weld), **cracks** (the most serious). After welding, a **post-weld heat treatment (PWHT)** is required above a certain thickness (carbon steel, around 19 mm according to B31.3).\n\n**In the field**\n- Keep basic electrodes in the oven or in a heated box: a damp electrode means hydrogen in the weld.\n- The applicable WPS must be within the welder's reach, and the welder's qualification must cover the process and the metal.\n- Wind, rain and dust: shield the welding area, as an unprotected weld pool produces porosity.",
+   "keyPoints": [
+    "WPS = welding procedure; PQR = qualification tests; WPQ = welder qualification",
+    "Cold cracking: hydrogen + hard structure + stresses; remedies: preheating, dry electrodes",
+    "Welder qualification lapses after 6 months without welding with the process"
+   ],
+   "imgAlt": "Types of welded joints: butt, fillet, T-joint, lap"
+  },
+  "m3": {
+   "title": "Non-Destructive Testing (NDT)",
+   "body": "**NDT** (non-destructive testing) checks a weld or a component without damaging it. Each method has its own scope and limits: a good inspector chooses the method according to the defect being sought.\n\n**Visual testing (VT)**: always the first. It checks the appearance of the weld bead, undercut, misalignment and spatter. It is inexpensive and essential before any other examination.\n\n**Penetrant testing (PT)**: a dye or fluorescent penetrant enters by capillary action into defects **open to the surface**, then a developer draws it back out. It suits all **non-porous** materials, including austenitic stainless steel and aluminium. Steps: cleaning, penetrant application, dwell time, removal of excess, developer, reading.\n\n**Magnetic particle testing (MT)**: a magnetic field is created and ferromagnetic particles are applied; a flux leakage reveals surface defects and **slightly subsurface** ones. It applies **only to ferromagnetic materials** (carbon steel, not 304/316 stainless).\n\n**Radiographic testing (RT)**: X-rays or gamma rays (iridium 192, selenium 75) pass through the weld and expose a film or detector. It reveals **volumetric defects** well (porosity, inclusions) but may miss poorly oriented cracks. An **image quality indicator (IQI)** proves the sensitivity of the image. It carries a **radiation exposure** risk: cordoning off, evacuation, and the principles of time, distance and shielding.\n\n**Ultrasonic testing (UT)**: an ultrasonic wave is reflected by defects and walls; the round-trip time is measured. UT is excellent for **planar defects** (cracks, lack of fusion), for **thickness measurement** and, with TOFD or phased array techniques, for digital recording. It requires a couplant and a well-trained operator.\n\nNDT is carried out by **certified** personnel (Levels 1, 2, 3, ISO 9712 / EN 473 or ASNT), according to a written procedure. Acceptance criteria come from the code (ASME B31.3 Table 341.3.2). For \"normal\" service, volumetric examination covers a random sample of **5%** of circumferential welds, while severe services require more.\n\n**In the field**\n- Radiography: cordoned-off and evacuated area, nobody enters the perimeter during the exposure.\n- Prepare the surface: grinding and cleaning before penetrant or magnetic particle testing, otherwise defects will not show up.\n- Choose the method according to the material: no magnetic particle testing on austenitic stainless steel.",
+   "keyPoints": [
+    "PT: surface-breaking defects, non-porous materials; MT: ferromagnetic materials only",
+    "RT: volumetric defects, radiation risk; UT: planar defects and thickness",
+    "Certified NDT personnel; acceptance criteria given by the code (B31.3 Table 341.3.2)"
+   ],
+   "imgAlt": "Welders on a pipeline construction site"
+  },
+  "m4": {
+   "title": "ASME B31.3 and Pressure Tests",
+   "body": "**ASME B31.3 (Process Piping)** is the code for the design, fabrication, examination and testing of process piping (refineries, chemicals, oil and gas in plants). It differs from B31.1 (power plants), B31.4 (pipeline transportation of liquids) and B31.8 (gas transmission). Boilers and pressure vessels fall under ASME VIII.\n\nThe code defines **fluid service categories**: **normal fluid service**, **Category D** (non-flammable, non-toxic, low pressure and temperature), **Category M** (highly toxic fluid) and **high pressure**. The more severe the service, the more extensive the examination.\n\nThe **design thickness** of a pipe under internal pressure follows: t = P × D / (2 × (S × E × W + P × Y)), where S is the allowable stress, E the quality factor of the joint, W the weld joint strength reduction factor and Y a coefficient (0.4 for ferritic steels at low temperature). The **corrosion allowance** and the manufacturing tolerance are then added.\n\nThe **hydrostatic test** is the normal strength and leak test: **water** is brought to the **test pressure = 1.5 × design pressure**, multiplied by the ratio ST/S (allowable stress at test temperature over that at design temperature) when the design temperature is high. Precautions: vent air at high points, **isolate or remove the relief valves**, use calibrated pressure gauges, limit access to personnel, then drain and dry (especially stainless steel).\n\nThe **pneumatic test** (gas) is allowed only if a hydrostatic test is impossible; it is dangerous because of the stored energy. The pressure is **1.1 × the design pressure**, raised in stages, with a reinforced preliminary examination. The **sensitive leak test** (bubbles, helium detector) supplements it for certain categories.\n\n**Thermal expansion** must be controlled: carbon steel expands by about 12 mm per 100 m per 100 °C; expansion loops, expansion bends or suitable supports are needed.\n\n**In the field**\n- Before a hydrostatic test: relief valves isolated or removed, vents open at high points, calibrated pressure gauge in place.\n- Never re-tighten under pressure: depressurise, drain the area, then intervene.\n- The test record is signed with the inspector: pressure, duration, fluid and result.",
+   "keyPoints": [
+    "B31.3 = process piping; hydrostatic test at 1.5 × design pressure (× ST/S)",
+    "Pneumatic test: 1.1 × design pressure, as a last resort",
+    "Isolate the relief valves and vent the air before the test"
+   ],
+   "imgAlt": "Pyramid of applicable standards and codes"
+  },
+  "m5": {
+   "title": "Corrosion and In-Service Inspection (API 570)",
+   "body": "**API 570** is the code for the inspection, repair, alteration and rerating of **in-service** piping; **API 510** covers pressure vessels and **API 653** atmospheric storage tanks. Piping is classified into **Classes 1, 2 and 3** according to the severity of the consequences of a leak: Class 1 is the most critical and receives the shortest inspection intervals.\n\nThe inspector tracks **wall loss**: corrosion rate = (previous thickness − current thickness) / time. The **remaining life** = (current thickness − minimum required thickness) / corrosion rate. Inspection intervals must not exceed **half the remaining life** (within the code maximum). Measurements are taken at fixed points (**CMLs**, condition monitoring locations) by UT.\n\nDegradation mechanisms (API 571):\n- **CUI** (corrosion under insulation): external corrosion of steel under wet insulation, aggravated by hot-cold cycles; check low points, supports, nozzles;\n- **wet CO2 corrosion** (\"sweet\" corrosion): carbonic acid, localised wall loss;\n- **wet H2S**: sulfide stress cracking (SSC), blistering and hydrogen-induced cracking (HIC); hard steels (> 22 HRC) are the most susceptible;\n- **dead legs** (stagnant fluid), **erosion-corrosion** at elbows and downstream of valves, **chloride stress corrosion cracking** on 300-series stainless steel;\n- **external corrosion** of buried piping, limited by coating and **cathodic protection** (potential ≤ −850 mV versus Cu/CuSO4).\n\nRepairs (welding, overlay, sleeves) follow a plan approved by the authorised inspector, with the same qualifications as construction. For any anomaly, a **fitness-for-service assessment** (API 579) can justify continued operation. An **RBI** approach adapts the frequency to the risk (probability × consequence).\n\n**In the field**\n- Under damaged insulation or a perforated cladding sheet, suspect corrosion under insulation and have an inspection window opened.\n- Always measure thicknesses at the same marked points to calculate a reliable corrosion rate.\n- Dead legs and stagnant low points corrode faster: they belong in the inspection plan.",
+   "keyPoints": [
+    "API 570 = in-service piping; API 510 = pressure vessels; API 653 = tanks",
+    "Remaining life = (current thickness − tmin) / corrosion rate; interval ≤ half",
+    "CUI, CO2, H2S, dead legs: identify the risk areas"
+   ],
+   "imgAlt": "Hydrocarbon storage tanks"
+  }
+ },
+ "questions": {
+  "tech-tuyau-001": {
+   "q": "You are preparing a high-pressure, high-temperature line. In the flange diagram, which one is butt-welded to the pipe and preferred for severe services?",
+   "choices": [
+    "The weld neck flange (WN), butt-welded to the pipe",
+    "The slip-on flange (SO), slid over the pipe and fillet-welded",
+    "The threaded flange (TH), screwed onto the pipe without welding",
+    "The blind flange (BL), which closes off the end of the line"
+   ],
+   "explain": "The weld neck flange is butt-welded, which gives the best resistance to pressure, temperature and fatigue. The slip-on flange has two fillet welds, and the threaded flange is not welded.",
+   "imgAlt": "Cross-section of flange types: weld neck (WN) butt-welded, slip-on (SO), socket weld (SW), lap joint (LJ), threaded (TH), blind (BL)"
+  },
+  "tech-tuyau-002": {
+   "q": "The line specification requires ASME B16.5 flanges. Among these pressure classes, which one actually exists?",
+   "choices": [
+    "Class 200",
+    "Class 600",
+    "Class 450",
+    "Class 1000"
+   ],
+   "explain": "The ASME B16.5 standard defines Classes 150, 300, 400, 600, 900, 1500 and 2500. The values 200, 450 or 1000 do not exist."
+  },
+  "tech-tuyau-003": {
+   "q": "Temporary end of line awaiting an extension: you must close it off. Which flange from the diagram do you use?",
+   "choices": [
+    "The weld neck flange (WN)",
+    "The lap joint flange (LJ)",
+    "The blind flange (BL)",
+    "The socket weld flange (SW)"
+   ],
+   "explain": "The blind flange closes off the end of a line or a branch. The other flanges are bored through to continue the piping.",
+   "imgAlt": "Cross-section of flange types: weld neck (WN) butt-welded, slip-on (SO), socket weld (SW), lap joint (LJ), threaded (TH), blind (BL)"
+  },
+  "tech-tuyau-004": {
+   "q": "A high-pressure gas line receives an octagonal metallic ring gasket. Which flange facing goes with it?",
+   "choices": [
+    "The flat face (FF), with no groove or raised portion",
+    "The raised face (RF), with a smooth or serrated seating surface",
+    "The male-and-female facing, with a groove and a raised lip",
+    "The ring-type joint (RTJ) facing, machined with a groove"
+   ],
+   "explain": "The ring gasket sits in a groove machined into the RTJ face. It is suitable for high pressures. RF and FF faces are used with flat or spiral wound gaskets."
+  },
+  "tech-tuyau-005": {
+   "q": "You are fitting a spiral wound gasket with an outer centering ring. What is this ring for?",
+   "choices": [
+    "To improve the gasket's chemical resistance in contact with the fluid",
+    "To centre the gasket on the flange face and limit its compression",
+    "To spread the bolt load in place of tightening washers",
+    "To serve as a reference mark for measuring the bolt tightening torque"
+   ],
+   "explain": "The outer ring centres the gasket within the bolts and acts as a stop: it prevents over-compression of the spiral."
+  },
+  "tech-tuyau-006": {
+   "q": "A junior team member is tightening a twelve-bolt flange in circular order, taking one bolt fully home at a time. What do you have him correct?",
+   "choices": [
+    "Tighten every other bolt, then finish the rest by hand",
+    "Tighten in a single pass from top to bottom up to the final torque",
+    "Tighten in a cross pattern, in progressive passes, up to the specified torque on each bolt",
+    "Tighten each bolt fully at the maximum torque of the impact wrench"
+   ],
+   "explain": "Cross-pattern tightening in passes compresses the gasket evenly. Circular tightening to full torque tilts the flange and causes a leak."
+  },
+  "tech-tuyau-007": {
+   "q": "The steam line rises to its operating temperature. What happens to the allowable pressure of a B16.5 flange of a given class?",
+   "choices": [
+    "It increases in proportion to the temperature",
+    "It stays constant whatever the temperature",
+    "It depends only on the nominal size of the flange",
+    "It decreases as the temperature increases"
+   ],
+   "explain": "The ASME B16.5 pressure-temperature tables show that the allowable pressure falls as temperature rises."
+  },
+  "tech-tuyau-008": {
+   "q": "You are fitting the reducer on the horizontal suction of a centrifugal pump. Which type and position avoid air pockets?",
+   "choices": [
+    "Eccentric, with the flat side placed on top",
+    "Concentric, fitted on the axis of the piping",
+    "Eccentric, with the flat side underneath",
+    "A short-radius elbow with a drain at the low point"
+   ],
+   "explain": "The eccentric reducer with the flat side on top keeps the upper part straight: air escapes towards the pump without forming a pocket."
+  },
+  "tech-tuyau-009": {
+   "q": "An NPS 6 pipe has an outside diameter of 168.3 mm and a wall thickness of 7.11 mm (SCH 40). What is its inside diameter?",
+   "choices": [
+    "161.2 mm (only one wall removed)",
+    "147.0 mm",
+    "154.1 mm",
+    "168.3 mm (outside diameter)"
+   ],
+   "explain": "Inside diameter = OD − 2 × wall thickness = 168.3 − 14.22 = 154.08 mm. Forgetting the factor 2 gives 161.2 mm."
+  },
+  "tech-tuyau-010": {
+   "q": "On site, you must join two aligned pipes, face to face. Which joint type in the diagram is involved?",
+   "choices": [
+    "The lap joint, pipes overlapping",
+    "The T-joint, one pipe welded perpendicularly",
+    "The edge joint, two raised edges welded together",
+    "The butt joint (butt weld), pipes face to face"
+   ],
+   "explain": "Two pipes aligned end to end are welded with a V-groove butt joint. T-joints, lap joints or edge joints join parts in other positions.",
+   "imgAlt": "Types of welded joints: V-groove butt, T-joint, lap, fillet, edge, and anatomy of a fillet weld with throat, toe and root"
+  },
+  "tech-tuyau-011": {
+   "q": "In the rain, a welder leaves basic E7018 electrodes out in the open. What do you tell him?",
+   "choices": [
+    "To put them back in the oven: they absorb moisture and release hydrogen",
+    "Nothing: rain does not change how a basic-coated electrode melts",
+    "To use them faster to make up for the moisture absorbed while waiting",
+    "To dry them with a torch just before use to drive off the moisture"
+   ],
+   "explain": "Basic electrodes are hygroscopic. Moisture brings hydrogen into the weld bead and promotes cold cracking.",
+   "imgAlt": "Welder using a covered electrode to join a pipe outdoors, with sparks"
+  },
+  "tech-tuyau-012": {
+   "q": "In the photo, the welder is using a covered electrode on a pipe. What protects the weld pool from the air?",
+   "choices": [
+    "A flow of argon supplied by a cylinder connected to the machine",
+    "The gases and slag produced by the melting of the coating",
+    "The wind, which blows ambient air away from the weld pool",
+    "Compressed air blown around the weld pool by the torch"
+   ],
+   "explain": "With a covered electrode, the coating breaks down into shielding gas and slag. There is no cylinder gas in this process.",
+   "imgAlt": "Welder using a covered electrode to join a pipe outdoors, with sparks"
+  },
+  "tech-tuyau-013": {
+   "q": "The welder asks where to find the parameters (current, polarity, filler metal) to follow for the production weld. Which document do you give him?",
+   "choices": [
+    "The PQR (procedure qualification record)",
+    "The WPQ (welder qualification certificate)",
+    "The isometric (fabrication drawing of the line)",
+    "The WPS (welding procedure specification)"
+   ],
+   "explain": "The WPS is the procedure sheet the welder follows. The PQR is the report of the tests that qualify it, and the WPQ is the welder's qualification."
+  },
+  "tech-tuyau-014": {
+   "q": "The client asks for proof of the tests that qualified the welding procedure. Which document do you present?",
+   "choices": [
+    "The PQR (procedure qualification record)",
+    "The welder's card (individual qualification certificate)",
+    "The visual inspection sheet for the weld bead, completed by the inspector",
+    "The weld map (annotated isometric)"
+   ],
+   "explain": "The PQR records the procedure qualification tests. It justifies the WPS on which the welder works."
+  },
+  "tech-tuyau-015": {
+   "q": "A welder has not welded with the covered electrode process for seven months. What does the ASME IX rule say about his qualification?",
+   "choices": [
+    "It remains valid for life, as long as the welder stays with the same company",
+    "It ceases to be valid for that process after six months without welding",
+    "It is automatically extended by one year simply by renewing the WPS",
+    "It remains valid for twelve months without welding, after which requalification is required"
+   ],
+   "explain": "ASME IX provides for the welder's qualification to expire after six months without welding with a given process. The exact rules should be checked in the site procedures."
+  },
+  "tech-tuyau-016": {
+   "q": "During visual inspection, you see a continuous notch in the base metal at the toe of the weld. What is this defect and what is its probable cause?",
+   "choices": [
+    "A blowhole: current too low and arc too short above the base metal",
+    "A slag inclusion: excessive heat and a poorly cleaned pass",
+    "An undercut: current too high or travel speed too fast",
+    "A lack of penetration: electrode diameter too large"
+   ],
+   "explain": "Undercut is a notch at the toe of the weld bead that reduces the cross-section and concentrates stresses.",
+   "imgAlt": "Types of welded joints: V-groove butt, T-joint, lap, fillet, edge, and anatomy of a fillet weld with throat, toe and root"
+  },
+  "tech-tuyau-017": {
+   "q": "A welder works at 24 V, 200 A, with a travel speed of 240 mm/min. What is the heat input (without arc efficiency)?",
+   "choices": [
+    "1.2 kJ/mm",
+    "0.6 kJ/mm (arc efficiency 50%)",
+    "2.4 kJ/mm (speed 120 mm/min)",
+    "4.8 kJ/mm (speed 60 mm/min)"
+   ],
+   "explain": "Heat input = V × I × 60 / speed = 24 × 200 × 60 / 240 = 1,200 J/mm = 1.2 kJ/mm."
+  },
+  "tech-tuyau-018": {
+   "q": "Cracks appear in a thick steel weld 24 hours after welding. Which factors must be present together for cold cracking?",
+   "choices": [
+    "Oxygen, ductile microstructure and compressive stresses",
+    "Diffusible hydrogen, hard microstructure and tensile stresses",
+    "Nitrogen, fine ferrite and high workpiece temperature during welding",
+    "Chlorides, austenite and surface oxidation in a humid atmosphere"
+   ],
+   "explain": "Cold cracking requires diffusible hydrogen, a hard structure and tensile stress. Hence the drying oven, preheating and control of heat input."
+  },
+  "tech-tuyau-019": {
+   "q": "You are welding the root pass of a stainless steel line with the TIG process. Which shielding gas do you typically use?",
+   "choices": [
+    "Pure oxygen, an oxidising gas for the arc",
+    "Pure CO2, an active shielding gas",
+    "Pure argon, an inert shielding gas",
+    "Pure hydrogen, a reducing gas for the arc"
+   ],
+   "explain": "TIG uses an inert gas, generally argon, which protects the pool without reacting with it."
+  },
+  "tech-tuyau-020": {
+   "q": "You must inspect the circumferential welds of a gas line using radiation and film. Which method is used?",
+   "choices": [
+    "Penetrant testing (PT), using a liquid penetrant",
+    "Magnetic particle testing (MT), using magnetic flux",
+    "Visual testing (VT), by eye or with a magnifying glass",
+    "Radiographic testing (RT), using X-rays or gamma rays"
+   ],
+   "explain": "Radiography uses radiation that passes through the weld and reveals its internal defects on film or a detector.",
+   "imgAlt": "Pipe weld on site before inspection"
+  },
+  "tech-tuyau-021": {
+   "q": "You suspect a fine surface-breaking crack on a 316 austenitic stainless steel weld. Which surface method do you use?",
+   "choices": [
+    "Magnetic particle testing (MT), using magnetic flux",
+    "Penetrant testing (PT), using a liquid penetrant",
+    "Radiographic testing (RT), using X-rays or gamma rays",
+    "A hardness test on the weld metal"
+   ],
+   "explain": "Penetrant testing reveals surface-breaking defects on non-porous materials. Magnetic particle testing applies only to ferromagnetic materials."
+  },
+  "tech-tuyau-022": {
+   "q": "You must inspect a carbon steel weld by magnetic particle testing. On which of these materials would this method be impossible?",
+   "choices": [
+    "Carbon steel",
+    "Ferromagnetic low-alloy steel",
+    "316 austenitic stainless steel",
+    "Ferritic cast iron"
+   ],
+   "explain": "Magnetic particle testing requires a ferromagnetic material. 316 austenitic stainless steel is non-magnetic: penetrant testing is used instead."
+  },
+  "tech-tuyau-023": {
+   "q": "You are checking the thickness of an elbow with an ultrasonic gauge. What is its principle?",
+   "choices": [
+    "It measures the wall's surface temperature by infrared radiation",
+    "It measures the attenuation of the residual magnetic field in the wall",
+    "It measures the absorption of an X-ray beam passing through the wall",
+    "It measures the round-trip time of the ultrasonic wave in the wall"
+   ],
+   "explain": "Thickness is deduced from the wave's round-trip time and its velocity in the material."
+  },
+  "tech-tuyau-024": {
+   "q": "In a thick weld, you are looking for planar defects (lack of fusion, cracks). Which method is the most sensitive?",
+   "choices": [
+    "Advanced ultrasonics (TOFD, phased array)",
+    "Radiographic testing (RT), film or digital",
+    "Visual testing (VT), supplemented with a lamp",
+    "Ultrasonic gauging of the remaining thickness"
+   ],
+   "explain": "Planar defects are poorly seen in radiography if they are not aligned with the beam. Ultrasonics detects them well."
+  },
+  "tech-tuyau-025": {
+   "q": "A radiographic exposure is planned tonight on the piping. Why is the area cordoned off and evacuated?",
+   "choices": [
+    "To keep dust off the film during the exposure",
+    "To avoid interference with the site radios",
+    "To protect people from ionising radiation",
+    "To limit generator noise near the other crews"
+   ],
+   "explain": "Ionising radiation is dangerous. The perimeter is cordoned off and evacuated, and access is controlled during the exposure.",
+   "imgAlt": "Welder using a covered electrode to join a pipe outdoors, with sparks"
+  },
+  "tech-tuyau-026": {
+   "q": "On the weld to be radiographed, the radiographer places an image quality indicator (IQI). What is it for?",
+   "choices": [
+    "To measure the radiation dose received by the operator during the exposure",
+    "To measure the weld thickness from the developed film",
+    "To identify the welder and the weld mark on the film",
+    "To verify the sensitivity and quality of the radiographic image obtained"
+   ],
+   "explain": "The IQI shows that the image is sensitive enough to reveal defects at the threshold required by the code."
+  },
+  "tech-tuyau-027": {
+   "q": "For piping in normal fluid service, what percentage of random volumetric examination of circumferential welds is required as a baseline? (The project specification and site procedures take precedence.)",
+   "choices": [
+    "5% of the welds, chosen at random",
+    "100% by radiography, on all circumferential welds",
+    "Visual testing only, with no volumetric examination at all",
+    "50% of the welds, chosen by the client's inspector"
+   ],
+   "explain": "In normal fluid service, ASME B31.3 requires a baseline random volumetric examination of 5%. Severe services require more, and the specification may be stricter."
+  },
+  "tech-tuyau-028": {
+   "q": "On the film of a pipe weld, a continuous dark line follows the axis of the weld bead, at the root. Which defect is the most likely?",
+   "choices": [
+    "An external undercut at the toe of the weld",
+    "A lack of penetration at the root of the weld",
+    "An isolated spherical blowhole",
+    "Excessive weld reinforcement on the cap"
+   ],
+   "explain": "A continuous dark line on the axis, root side, corresponds to a lack of penetration: the metal did not melt through to the root."
+  },
+  "tech-tuyau-029": {
+   "q": "A weld has just been completed. What is the first inspection before NDT?",
+   "choices": [
+    "Radiographic testing (RT) of all the welds",
+    "TOFD ultrasonics over the full length",
+    "The hydrostatic test of the complete line",
+    "Visual testing (VT) of the welds"
+   ],
+   "explain": "Visual testing is the first examination: it spots apparent defects (undercut, cracks, porosity) and avoids unnecessary NDT.",
+   "imgAlt": "Welder using a covered electrode to join a pipe outdoors, with sparks"
+  },
+  "tech-tuyau-030": {
+   "q": "The file for a refinery process piping system cites a design and construction code. Which one?",
+   "choices": [
+    "ASME B31.3, process piping",
+    "ASME B31.8, gas transmission pipelines",
+    "ASME B31.1, power piping",
+    "ASME VIII, pressure vessels"
+   ],
+   "explain": "ASME B31.3 covers process piping (refineries, chemicals). B31.8 addresses gas transmission, B31.1 power plant piping, and VIII pressure vessels."
+  },
+  "tech-tuyau-031": {
+   "q": "You are preparing the strength test of a new line. Which fluid is normally chosen?",
+   "choices": [
+    "Compressed air",
+    "Water",
+    "Nitrogen",
+    "Oil"
+   ],
+   "explain": "Water is almost incompressible: in the event of a rupture, the energy released is low. The pneumatic test is only a controlled exception."
+  },
+  "tech-tuyau-032": {
+   "q": "For lack of water, a gas line will be tested with air. Relative to the design pressure, what is the B31.3 pneumatic test pressure, and what precaution is taken?",
+   "choices": [
+    "1.5 times the design pressure, with simple cordoning of the area",
+    "2.0 times the design pressure, with partial evacuation of the area",
+    "1.1 times the design pressure, with evacuation and cordoning of the area",
+    "0.9 times the design pressure, with evacuation and cordoning of the area"
+   ],
+   "explain": "B31.3 sets the pneumatic test at 1.1 times the design pressure. The energy stored in a gas is considerable: the area is evacuated and cordoned off."
+  },
+  "tech-tuyau-033": {
+   "q": "Vessel V-201 (PSV set at 10 barg) must undergo a hydrostatic test at 15 barg. What do you do about the relief valve and the air?",
+   "choices": [
+    "Isolate or remove the valve and vent the air at the high points",
+    "Leave the valve in place, set at 10 barg, to keep the protection",
+    "Fill the vessel with oil to prevent internal corrosion during the test",
+    "Close all vents and drains so that the pressure rises faster"
+   ],
+   "explain": "At 15 barg, the valve set at 10 barg would open: it is isolated or removed. Remaining air would distort the test and stores energy.",
+   "imgAlt": "Vessel V-201 protected by relief valve PSV 201 set at 10 barg, MAWP of 10 barg"
+  },
+  "tech-tuyau-034": {
+   "q": "A line has a design pressure of 20 bar (ST/S ratio equal to 1). What is the B31.3 hydrostatic test pressure?",
+   "choices": [
+    "25 bar (1.25 × P)",
+    "30 bar",
+    "33 bar (1.65 × P)",
+    "22 bar (1.1 × P)"
+   ],
+   "explain": "The basic hydrostatic test pressure is 1.5 × P × (ST/S) = 1.5 × 20 × 1 = 30 bar."
+  },
+  "tech-tuyau-035": {
+   "q": "A line with a design pressure of 20 bar is intended for 300 °C. The allowable stress is 138 MPa at test temperature and 110 MPa at 300 °C. What is the B31.3 hydrostatic test pressure?",
+   "choices": [
+    "30 bar (1.5 × P, no correction)",
+    "25 bar (1.25 × P)",
+    "About 37.6 bar (1.5 × P × 138/110)",
+    "45 bar (1.5 × P × 1.5)"
+   ],
+   "explain": "Test pressure = 1.5 × P × ST/S = 1.5 × 20 × 138/110 ≈ 37.6 bar. The code then caps the value so as not to exceed the yield strength."
+  },
+  "tech-tuyau-036": {
+   "q": "A 100 m carbon steel pipe goes from 20 °C to 120 °C. What is its approximate expansion (coefficient about 12 µm/m·°C)?",
+   "choices": [
+    "12 mm",
+    "1,200 mm",
+    "36 mm",
+    "120 mm"
+   ],
+   "explain": "ΔL = α × L × ΔT = 12.10⁻⁶ × 100 × 100 = 0.12 m = 120 mm. Expansion bends or expansion joints must be provided."
+  },
+  "tech-tuyau-037": {
+   "q": "During the hydrostatic test, you discover a leak at a flange at 30 bar. What do you do?",
+   "choices": [
+    "Re-tighten the flange under pressure while standing behind a screen",
+    "Depressurise and drain the area before working on the leaking flange",
+    "Place an absorbent cloth around the leak and continue the test",
+    "Increase the pressure by 10% to seat the spiral wound gasket"
+   ],
+   "explain": "A leak at test pressure can turn into a dangerous jet. Return to zero before intervening."
+  },
+  "tech-tuyau-038": {
+   "q": "At the foot of an insulated tank, streaks of rust run down from under the insulation and the cladding sheet is perforated. What phenomenon do you suspect?",
+   "choices": [
+    "Internal corrosion due to chlorides in the process fluid",
+    "Erosion wear due to the high velocity of the fluid in the line",
+    "Corrosion under insulation (CUI), from moisture trapped beneath the line's insulation",
+    "Fatigue due to vibrations transmitted by neighbouring pumps"
+   ],
+   "explain": "Marks at the foot of damaged insulation signal external corrosion of the steel under wet insulation, to be checked through an inspection window.",
+   "imgAlt": "Tank farm with vertical-walled tanks, guardrails and piping along a quay"
+  },
+  "tech-tuyau-039": {
+   "q": "The inspection plan for in-service piping at a refinery refers to which code?",
+   "choices": [
+    "API 510, inspection of pressure vessels",
+    "API 653, inspection of storage tanks",
+    "ASME IX, welding qualification",
+    "API 570, inspection of in-service piping"
+   ],
+   "explain": "API 570 governs the inspection, repair and rerating of in-service piping. API 510 addresses vessels, API 653 tanks."
+  },
+  "tech-tuyau-040": {
+   "q": "A line in a wet H2S environment is made of 28 HRC steel. Why is this a problem?",
+   "choices": [
+    "Above about 22 HRC, sulfide stress cracking is possible",
+    "Hard steels resist wet H2S better thanks to their mechanical strength",
+    "Dry H2S attacks hard steels more, hence the hardness limit",
+    "There is no risk as long as the line is protected by paint"
+   ],
+   "explain": "In the presence of wet H2S, hard steels are susceptible to SSC. The usual limit is around 22 HRC; the exact requirements are in the standard and the site procedures."
+  },
+  "tech-tuyau-041": {
+   "q": "A pipe measured 12.0 mm four years ago and 10.0 mm today. Its minimum required thickness is 7.0 mm. What is its remaining life?",
+   "choices": [
+    "4 years",
+    "8 years",
+    "6 years",
+    "10 years"
+   ],
+   "explain": "Corrosion rate = 2.0 / 4 = 0.5 mm/year. Remaining margin: 10.0 − 7.0 = 3.0 mm, so 3.0 / 0.5 = 6 years.",
+   "imgAlt": "Tank farm and piping along a quay"
+  },
+  "tech-tuyau-042": {
+   "q": "On a wet gas line containing CO2, you observe general corrosion. What is the mechanism?",
+   "choices": [
+    "Sulfate-reducing bacteria in the soil attacking the outer wall",
+    "Seawater in contact with galvanised steel, through a galvanic couple",
+    "Dry elemental sulfur deposited at the bottom of the line, in the absence of water",
+    "CO2 dissolved in water produces corrosive carbonic acid"
+   ],
+   "explain": "Dissolved CO2 produces carbonic acid, which attacks steel: this is sweet corrosion."
+  },
+  "tech-tuyau-043": {
+   "q": "On a round, you find a branch closed by a valve at the end of a line, where the fluid stagnates. What is it called and why inspect it?",
+   "choices": [
+    "A dead leg: stagnant fluid, local corrosion and deposits, often forgotten",
+    "A high-velocity line: local erosion on the line's elbows",
+    "A standby line: stagnant fluid, to be isolated during unit shutdowns",
+    "An uninsulated line: heat loss and risk of condensation"
+   ],
+   "explain": "In a dead leg, the fluid does not circulate: water and deposits accumulate and corrode. It is placed in the inspection plan.",
+   "imgAlt": "Tank farm and piping along a quay"
+  },
+  "tech-tuyau-044": {
+   "q": "The potential survey of a buried pipeline gives −720 mV versus a Cu/CuSO4 electrode. What do you conclude?",
+   "choices": [
+    "Adequate protection, since the usual criterion is −500 mV or less negative",
+    "Inadequate protection: the usual criterion is −850 mV or more negative",
+    "Adequate protection, since the usual criterion is −300 mV or more negative",
+    "Overprotection: the current of the impressed-current rectifier must be reduced"
+   ],
+   "explain": "For buried steel, the usual criterion is −850 mV or more negative versus Cu/CuSO4. −720 mV does not protect enough; the exact criteria come from the site procedures."
+  },
+  "tech-tuyau-045": {
+   "q": "A line has a calculated remaining life of 8 years. What maximum inspection interval does the API 570 logic apply?",
+   "choices": [
+    "The full 8 years of remaining life calculated by the inspector",
+    "Double the remaining life, i.e. 16 years, if the line is insulated",
+    "One year, regardless of the calculated remaining life of the line",
+    "Half the remaining life, i.e. 4 years, within the code limit"
+   ],
+   "explain": "API 570 limits the interval to half the remaining life, within the maximum intervals of the code.",
+   "imgAlt": "Tank farm and piping along a quay"
+  }
+ }
+}

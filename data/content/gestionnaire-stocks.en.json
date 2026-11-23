@@ -1,0 +1,459 @@
+{
+ "themes": {
+  "Codification et mouvements": "Coding and movements",
+  "Valorisation": "Valuation",
+  "Approvisionnement et rotation": "Replenishment and turnover",
+  "Inventaire, écarts et pièces de rechange": "Inventory, discrepancies and spare parts"
+ },
+ "modules": {
+  "m1": {
+   "title": "Item master, coding and stock movements",
+   "body": "A store is only well managed if **every item is uniquely identified**. The **item master** (nomenclature) is the structured, classified list of items, with their description, unit and code. **Coding** assigns each item a stable, meaningful code, for example *family - sub-family - sequence number* (PRE-ROU-0012 for a bearing). Basic rules: one item = one code, one code = one item, no duplicates, no reuse of an old code.\n\nThe same product under two codes fragments the stock: you think you are short of an item while it sits idle under the other code, and you over-order.\n\nThe **stock unit** may differ from the **purchase unit**: 5 cartons of 12 pieces received give 60 units in stock. This conversion is defined once and for all in the item record.\n\nEvery movement is backed by a document:\n- **receipt**: goods receipt note, issued after checking the delivery against the purchase order and the delivery note;\n- **issue**: issue voucher (or requisition), signed by the requester and authorized by a supervisor;\n- **return**: return note from a worksite or workshop, with a check of the condition and reinstatement under the correct code;\n- **transfer** between stores or locations.\n\nThe **stock card** follows the relation: closing stock = opening stock + receipts - issues. Example: 150 + 80 - 120 = 110 units. An issue without a voucher creates a **discrepancy** between theoretical stock (the one in the records) and physical stock (the one on the shelves): a discrepancy that will be hard to explain.\n\nIn inventory management software, movements are recorded the same day, so that the displayed stock remains reliable.\n\n**In the field**\n- No voucher, no movement: no issue without a signed document.\n- Before creating an item, check whether it already exists under another name.\n- Enter movements the same day, not at the end of the week.",
+   "keyPoints": [
+    "One item = one unique code; the item master classifies by family, sub-family and sequence number",
+    "Every movement (receipt, issue, return, transfer) is backed by a signed document",
+    "Closing stock = opening stock + receipts - issues; an issue without a voucher creates a discrepancy"
+   ],
+   "imgAlt": "Warehouse with shelving"
+  },
+  "m2": {
+   "title": "Valuing stock: weighted average cost and FIFO",
+   "body": "Valuing stock means giving it a **monetary value**: quantity multiplied by a unit cost. This value is used in the balance sheet, in cost calculation and to monitor what the company has tied up. Because purchase prices change, a **method** is needed to decide at what cost items are issued.\n\n**WAC** (weighted average cost): after each receipt, an average cost is recalculated. WAC = (value of stock before + value of receipt) / (quantity before + quantity received). Example: 100 units at 50 in stock, receipt of 100 units at 70: WAC = (5,000 + 7,000) / 200 = 60. An issue of 40 units is then valued at 40 x 60 = 2,400.\n\n**FIFO** (first in, first out): items are issued starting with the oldest, so they are valued at their **receipt cost**. With a lot of 100 at 50 and a lot of 100 at 70, an issue of 150 units is worth 100 x 50 + 50 x 70 = 8,500. 50 units at 70 remain, i.e. 3,500 in stock.\n\nComparison: when prices **rise**, FIFO values closing stock higher than WAC (the remaining units are the most recent), and the cost of issues lower. When prices fall, it is the opposite. WAC smooths out variations; FIFO follows the actual order of receipt, which is useful for dated products.\n\nAnother WAC example: 200 units at 10, receipt of 300 units at 12: (2,000 + 3,600) / 500 = 11.2; the 80 remaining units are worth 80 x 11.2 = 896.\n\nThe chosen method applies **permanently**: changing it during the year breaks the comparability of the figures, unless justified and disclosed.\n\n**In the field**\n- Recalculate the WAC at each receipt, never only at month-end without saying so.\n- Keep the order of physical lots consistent with the FIFO you value.\n- Write the chosen method into the store's procedure.",
+   "keyPoints": [
+    "WAC = (value before + value of receipt) / (quantity before + quantity received)",
+    "FIFO: the oldest lots are issued and valued first, at their receipt cost",
+    "Rising prices: FIFO closing stock is higher than under WAC; the method stays constant over time"
+   ]
+  },
+  "m3": {
+   "title": "Safety stock, reorder point and turnover",
+   "body": "Stock protects against uncertainty, but it ties up money and space and it can age. The stock manager seeks a balance between **service level** (no stockouts) and **carrying cost**.\n\n**Safety stock** absorbs variations in consumption or supplier delays. Simple method: daily consumption x maximum accepted delay. With 15 units per day and a possible delay of 4 days: 15 x 4 = 60 units.\n\nThe **reorder point** is the stock level that triggers an order: consumption during the **lead time** + safety stock. With 30 units per day, a lead time of 10 days and 90 of safety stock: 30 x 10 + 90 = 390 units. If the supplier's lead time goes from 10 to 15 days for a consumption of 20 units per day, the reorder point rises by 20 x 5 = 100 units: it is recalculated as soon as the lead time changes.\n\n**ABC classification** ranks items by consumed value: A items (few references, a large share of the value) require close monitoring and frequent inventory counts; C items, simple management.\n\n**Turnover** measures the speed of flow: turnover = annual consumption / average stock, with average stock = (opening stock + closing stock) / 2. With a stock of 120,000 at the start and 180,000 at the end, the average stock is 150,000. If the valued annual consumption is 900,000, turnover is 900,000 / 150,000 = 6 times per year. **Days of cover** = 360 / turnover = 60 days of consumption in stock.\n\nVery low turnover reveals overstock or dormant items; very high turnover may signal upcoming stockouts.\n\n**In the field**\n- A stockout of a cheap but critical item can shut down a facility: also classify by criticality.\n- Recalculate the reorder point and safety stock when consumption or lead time changes.\n- Identify items with no movement every quarter.",
+   "keyPoints": [
+    "Safety stock = daily consumption x maximum accepted delay",
+    "Reorder point = consumption during lead time + safety stock",
+    "Turnover = annual consumption / average stock; days of cover = 360 / turnover"
+   ],
+   "imgAlt": "ABC curve: cumulative percentage of value against cumulative percentage of items"
+  },
+  "m4": {
+   "title": "Inventory, discrepancies, storage and spare parts",
+   "body": "**Inventory** compares physical stock with theoretical stock. The **annual inventory** counts everything, often with a shutdown of activity. The **cycle count** counts part of the references every week, more often for A items, without stopping the store: everything is checked over the course of the year.\n\n**Inventory accuracy** = compliant locations / locations counted. With 285 compliant out of 300, it is 95%.\n\n**Handling a discrepancy**: you **recount**, **look for the cause** (data entry error, issue without voucher, wrong unit, breakage, theft, wrong location), document it, then **adjust** only after **written approval from a supervisor**. You never correct \"just to make the numbers look good\". Example: theoretical stock 240, count 232: discrepancy of -8; with a unit cost of 1,500, the discrepancy is worth 12,000. If the same item is repeatedly in discrepancy, look for a systemic cause (unit, location, data entry procedure) and fix the process.\n\n**Storage**: each item has an **identified and labelled location**; heavy items are stored at the bottom, high-demand items near the exit, aisles are kept clear, and hazardous products are stored separately with their safety data sheet.\n\n**Industrial spare parts**: they are classified taking into account **criticality** (effect of a failure on production), **lead time** and cost. A part that is expensive, rarely used, but whose absence shuts down a machine is kept in stock: the downtime cost exceeds the carrying cost. With downtime of 2,000,000 per day and a 10-day lead time, waiting costs 20,000,000, against a part of 600,000 on the shelf.\n\n**In the field**\n- Recount before adjusting, and have each adjustment approved.\n- Identify critical parts with maintenance, not alone.\n- Label every location and keep it up to date.",
+   "keyPoints": [
+    "Cycle counting: regular counting in fractions, class A more often, without stopping the store",
+    "Discrepancy: recount, find the cause, document, adjust after written approval",
+    "Spare parts: classified by criticality and lead time; a critical part is stocked despite its low turnover"
+   ],
+   "imgAlt": "Warehouse with pallet racking and forklifts"
+  }
+ },
+ "questions": {
+  "gestionnaire-stocks-001": {
+   "q": "Why are the items in a store coded?",
+   "choices": [
+    "To increase purchase prices",
+    "To identify each item uniquely and avoid duplicates",
+    "To hide items from visitors",
+    "To automatically reduce staff"
+   ],
+   "explain": "A unique code per item avoids duplicates and makes searching, recording movements and reliable tracking of quantities easier."
+  },
+  "gestionnaire-stocks-002": {
+   "q": "Which document normally authorizes the issue of items from the store?",
+   "choices": [
+    "The supplier's delivery note",
+    "The purchase invoice",
+    "The purchase order",
+    "The signed issue voucher (or requisition)"
+   ],
+   "explain": "The issue is backed by a voucher signed by the requester and authorized by a supervisor. The other documents relate to purchases and receipts."
+  },
+  "gestionnaire-stocks-003": {
+   "q": "On what basis is the receipt of a delivery recorded in stock?",
+   "choices": [
+    "The goods receipt note issued after checking against the purchase order",
+    "A visual estimate by the driver",
+    "A phone call from the supplier",
+    "An issue voucher from the neighbouring store"
+   ],
+   "explain": "Quantity and condition are checked against the purchase order and the delivery note, then the goods receipt note is issued, which triggers the receipt."
+  },
+  "gestionnaire-stocks-004": {
+   "q": "Opening stock of 150 units, receipts of 80 units, issues of 120 units. What is the theoretical closing stock?",
+   "choices": [
+    "350 units",
+    "190 units",
+    "110 units",
+    "70 units"
+   ],
+   "explain": "Closing stock = opening stock + receipts - issues = 150 + 80 - 120 = 110 units."
+  },
+  "gestionnaire-stocks-005": {
+   "q": "An item code of the form PRE-ROU-0012 is built on a family - sub-family - sequence number logic. What is the advantage?",
+   "choices": [
+    "It directly indicates the purchase price",
+    "It gives the delivery date",
+    "It places the item in its family and makes it uniquely identifiable",
+    "It replaces the issue voucher"
+   ],
+   "explain": "A structured code places the item in the item master and guarantees its uniqueness. It contains neither price nor date, which belong in other fields."
+  },
+  "gestionnaire-stocks-006": {
+   "q": "The same bearing exists under two different codes. What consequence is likely?",
+   "choices": [
+    "Fragmented stock: apparent stockout on one side and overstock on the other",
+    "Nothing changes in stock management",
+    "Stronger traceability",
+    "More accurate valuation"
+   ],
+   "explain": "The stock is split across two records: an item already present under the other code may be ordered, which creates both apparent stockouts and overstock."
+  },
+  "gestionnaire-stocks-007": {
+   "q": "A storekeeper serves a technician without issuing an issue voucher. What is the main risk?",
+   "choices": [
+    "Higher physical stock than expected, with no consequence",
+    "An automatic drop in the purchase price",
+    "Better stock turnover",
+    "A discrepancy between theoretical and physical stock, hard to explain"
+   ],
+   "explain": "The issue is not recorded: theoretical stock stays too high compared with the shelf, and the origin of the discrepancy becomes untraceable.",
+   "imgAlt": "Warehouse with shelving, preparation and item issue area"
+  },
+  "gestionnaire-stocks-008": {
+   "q": "Unused material comes back from a worksite to the store. What do you do?",
+   "choices": [
+    "I put it away without recording anything",
+    "I issue a return note, check the condition and reinstate the item under its code",
+    "I throw it away to free up space",
+    "I hand it back to the worksite with no record"
+   ],
+   "explain": "A return is a movement in its own right: return note, condition check and reinstatement under the correct code so that stock remains accurate.",
+   "imgAlt": "Warehouse with shelving and material receiving area"
+  },
+  "gestionnaire-stocks-009": {
+   "q": "An item is purchased in cartons of 12 pieces and managed by the piece. You receive 5 cartons. What quantity do you record in stock?",
+   "choices": [
+    "60 pieces",
+    "17 pieces",
+    "5 pieces",
+    "12 pieces"
+   ],
+   "explain": "The stock unit is the piece: 5 cartons x 12 pieces = 60 pieces. The conversion is set up in the item record."
+  },
+  "gestionnaire-stocks-010": {
+   "q": "What does the item master (nomenclature) of a store refer to?",
+   "choices": [
+    "The storekeepers' leave schedule",
+    "The company's annual budget",
+    "The structured, classified list of items, with codes and descriptions",
+    "The building's evacuation plan"
+   ],
+   "explain": "The item master classifies all items by family, with their code, description and unit. It is the basis of all inventory management."
+  },
+  "gestionnaire-stocks-011": {
+   "q": "What does WAC stand for?",
+   "choices": [
+    "Maximum anticipated unit cost",
+    "Weighted average cost",
+    "Monthly control of units produced",
+    "Permanent-use material account"
+   ],
+   "explain": "WAC is the weighted average cost: an average cost recalculated taking into account the quantities and prices of each receipt."
+  },
+  "gestionnaire-stocks-012": {
+   "q": "What is the principle of the FIFO method?",
+   "choices": [
+    "Last in are issued first",
+    "The cheapest item is always issued first",
+    "Items are issued by lottery",
+    "First in are issued first, valued at their receipt cost"
+   ],
+   "explain": "FIFO means first in, first out: the oldest lots are consumed first, valued at their own receipt cost."
+  },
+  "gestionnaire-stocks-013": {
+   "q": "Stock of 100 units at 50 FCFA, then a receipt of 100 units at 70 FCFA. What is the new WAC?",
+   "choices": [
+    "50 FCFA",
+    "55 FCFA",
+    "70 FCFA",
+    "60 FCFA"
+   ],
+   "explain": "WAC = (100 x 50 + 100 x 70) / 200 = 12,000 / 200 = 60 FCFA, an average weighted by quantities."
+  },
+  "gestionnaire-stocks-014": {
+   "q": "The WAC is 60 FCFA. 40 units are issued. What is the value of the issue?",
+   "choices": [
+    "2,000 FCFA",
+    "2,400 FCFA",
+    "2,800 FCFA",
+    "6,000 FCFA"
+   ],
+   "explain": "Value of the issue = quantity x WAC = 40 x 60 = 2,400 FCFA."
+  },
+  "gestionnaire-stocks-015": {
+   "q": "Lots in stock: 100 units at 50 FCFA (oldest) and 100 units at 70 FCFA. Under FIFO, what is the value of an issue of 150 units?",
+   "choices": [
+    "9,000 FCFA",
+    "7,500 FCFA",
+    "8,500 FCFA",
+    "10,500 FCFA"
+   ],
+   "explain": "The 100 units at 50 are issued first, then 50 units at 70: 5,000 + 3,500 = 8,500 FCFA."
+  },
+  "gestionnaire-stocks-016": {
+   "q": "After the issue of 150 units in the previous question (FIFO), what is the value of the remaining stock?",
+   "choices": [
+    "3,500 FCFA",
+    "5,000 FCFA",
+    "2,500 FCFA",
+    "7,000 FCFA"
+   ],
+   "explain": "50 units of the most recent lot remain, at 70 FCFA: 50 x 70 = 3,500 FCFA."
+  },
+  "gestionnaire-stocks-017": {
+   "q": "When purchase prices rise, how does the value of closing stock under FIFO compare with that under WAC?",
+   "choices": [
+    "It is lower",
+    "It is higher than or equal to it, because the remaining units are the most recent",
+    "It is always zero",
+    "It does not depend on prices"
+   ],
+   "explain": "Under FIFO, the remaining units are those bought last, hence the most expensive in a period of rising prices: closing stock is valued higher than under WAC."
+  },
+  "gestionnaire-stocks-018": {
+   "q": "Why is it advised not to change the valuation method during the year?",
+   "choices": [
+    "It breaks the comparability of the figures: the method must remain constant",
+    "Because it is prohibited in all cases",
+    "Because it automatically increases quantities",
+    "Because it changes suppliers' purchase prices"
+   ],
+   "explain": "Changing method midway distorts comparisons from one period to the next. The method applies permanently, unless justified and disclosed."
+  },
+  "gestionnaire-stocks-019": {
+   "q": "Stock of 200 units at 10 FCFA, then a receipt of 300 units at 12 FCFA. What is the WAC after the receipt?",
+   "choices": [
+    "11.0 FCFA",
+    "11.5 FCFA",
+    "12.0 FCFA",
+    "11.2 FCFA"
+   ],
+   "explain": "WAC = (200 x 10 + 300 x 12) / 500 = (2,000 + 3,600) / 500 = 11.2 FCFA."
+  },
+  "gestionnaire-stocks-020": {
+   "q": "80 units remain, valued at a WAC of 11.2 FCFA. What is the value of the stock?",
+   "choices": [
+    "800 FCFA",
+    "960 FCFA",
+    "896 FCFA",
+    "1,120 FCFA"
+   ],
+   "explain": "Value = quantity x WAC = 80 x 11.2 = 896 FCFA."
+  },
+  "gestionnaire-stocks-021": {
+   "q": "What is safety stock used for?",
+   "choices": [
+    "To increase the company's sales",
+    "To reduce the supplier's delivery lead time",
+    "To absorb variations in consumption or delays without a stockout",
+    "To replace the annual inventory"
+   ],
+   "explain": "Safety stock is a reserve that prevents a stockout when consumption exceeds the forecast or when the supplier is late."
+  },
+  "gestionnaire-stocks-022": {
+   "q": "What is the reorder point?",
+   "choices": [
+    "The maximum stock of the store",
+    "The place where orders are placed",
+    "The negotiated purchase price",
+    "The stock level that triggers an order"
+   ],
+   "explain": "When stock falls to this level, the order is placed so that delivery arrives before the stockout."
+  },
+  "gestionnaire-stocks-023": {
+   "q": "Consumption of 30 units per day, lead time of 10 days, safety stock of 90 units. What is the reorder point?",
+   "choices": [
+    "390 units",
+    "300 units",
+    "330 units",
+    "420 units"
+   ],
+   "explain": "Reorder point = consumption during lead time + safety stock = 30 x 10 + 90 = 390 units."
+  },
+  "gestionnaire-stocks-024": {
+   "q": "An item is consumed at 15 units per day. The supplier may be up to 4 days late. What safety stock do you adopt?",
+   "choices": [
+    "19 units",
+    "60 units",
+    "11 units",
+    "75 units"
+   ],
+   "explain": "Safety stock = daily consumption x maximum accepted delay = 15 x 4 = 60 units."
+  },
+  "gestionnaire-stocks-025": {
+   "q": "Valued annual consumption of 900,000 FCFA and average stock of 150,000 FCFA. What is the turnover?",
+   "choices": [
+    "0.17 times per year",
+    "150 times per year",
+    "15 times per year",
+    "6 times per year"
+   ],
+   "explain": "Turnover = annual consumption / average stock = 900,000 / 150,000 = 6 times per year."
+  },
+  "gestionnaire-stocks-026": {
+   "q": "Turnover is 6 per year. What are the days of cover, on a 360-day basis?",
+   "choices": [
+    "6 days",
+    "30 days",
+    "60 days",
+    "360 days"
+   ],
+   "explain": "Days of cover = 360 / turnover = 360 / 6 = 60 days of consumption in stock."
+  },
+  "gestionnaire-stocks-027": {
+   "q": "An item has had very low turnover for two years. Which interpretation is most likely?",
+   "choices": [
+    "The stock is perfectly sized",
+    "Overstock or dormant item",
+    "An imminent stockout",
+    "A very fast supplier"
+   ],
+   "explain": "Low turnover signals stock that moves little: overstock, or a dormant or obsolete item, to be reviewed and dealt with."
+  },
+  "gestionnaire-stocks-028": {
+   "q": "For an item consumed at 20 units per day, the supplier's lead time goes from 10 to 15 days. By how much must the reorder point increase, with safety stock unchanged?",
+   "choices": [
+    "100 units",
+    "5 units",
+    "20 units",
+    "300 units"
+   ],
+   "explain": "Five more days of lead time at 20 units per day: 5 x 20 = 100 more units to cover before delivery."
+  },
+  "gestionnaire-stocks-029": {
+   "q": "In an ABC classification, how are class A items handled?",
+   "choices": [
+    "With close monitoring and frequent inventory counts",
+    "With no particular monitoring",
+    "By ordering only once every five years",
+    "By ignoring them"
+   ],
+   "explain": "Class A represents a high share of the value with few references: close monitoring and frequent counts are justified."
+  },
+  "gestionnaire-stocks-030": {
+   "q": "A stock is worth 120,000 FCFA at the start of the year and 180,000 FCFA at the end. What is the average stock?",
+   "choices": [
+    "300,000 FCFA",
+    "150,000 FCFA",
+    "60,000 FCFA",
+    "180,000 FCFA"
+   ],
+   "explain": "Average stock = (opening stock + closing stock) / 2 = (120,000 + 180,000) / 2 = 150,000 FCFA."
+  },
+  "gestionnaire-stocks-031": {
+   "q": "What does a cycle count consist of?",
+   "choices": [
+    "Shutting down the whole store once a year",
+    "Counting only class C items",
+    "Regularly counting part of the references, without stopping the store",
+    "Never counting the items in stock"
+   ],
+   "explain": "The cycle count spreads counts across the year, with more passes on A items, and avoids the shutdown of a full annual inventory.",
+   "imgAlt": "Warehouse with pallet racking where references are counted zone by zone"
+  },
+  "gestionnaire-stocks-032": {
+   "q": "You notice a discrepancy between the count and the system stock. What is the first reflex?",
+   "choices": [
+    "Immediately adjust the system stock",
+    "Blame the storekeeper on duty",
+    "Ignore the discrepancy if it is small",
+    "Recount, then look for the cause before any adjustment"
+   ],
+   "explain": "A recount eliminates counting errors; looking for the cause (data entry, issue without voucher, unit) avoids masking a real problem.",
+   "imgAlt": "Warehouse with shelving where an inventory discrepancy must be checked location by location"
+  },
+  "gestionnaire-stocks-033": {
+   "q": "Theoretical stock of 240 pieces, count of 232 pieces. The unit cost is 1,500 FCFA. What is the value of the discrepancy?",
+   "choices": [
+    "8,000 FCFA",
+    "12,000 FCFA",
+    "18,000 FCFA",
+    "360,000 FCFA"
+   ],
+   "explain": "The discrepancy is 240 - 232 = 8 missing pieces; 8 x 1,500 = 12,000 FCFA."
+  },
+  "gestionnaire-stocks-034": {
+   "q": "During a count, 285 locations out of 300 are compliant. What is the inventory accuracy?",
+   "choices": [
+    "85%",
+    "90%",
+    "95%",
+    "99%"
+   ],
+   "explain": "Accuracy = compliant locations / locations counted = 285 / 300 = 95%."
+  },
+  "gestionnaire-stocks-035": {
+   "q": "Why keep in stock a costly spare part that is rarely used but critical for a machine?",
+   "choices": [
+    "To artificially improve turnover",
+    "Because it is very cheap",
+    "To prevent it from expiring",
+    "Its absence can shut down the machine and the downtime cost exceeds the carrying cost"
+   ],
+   "explain": "For a critical part, the cost of a prolonged breakdown is far higher than that of holding it. Low turnover is then accepted.",
+   "imgAlt": "Warehouse with shelving where spare parts are stored"
+  },
+  "gestionnaire-stocks-036": {
+   "q": "Beyond value, which criteria should be used to classify industrial spare parts?",
+   "choices": [
+    "Criticality in the event of failure and lead time",
+    "The colour of the packaging",
+    "The weight of the carton",
+    "The supplier's seniority"
+   ],
+   "explain": "Criticality measures the effect of a failure on production, and lead time tells how long you would wait without stock. These criteria guide the decision to stock.",
+   "imgAlt": "Warehouse with shelving of parts classified by family"
+  },
+  "gestionnaire-stocks-037": {
+   "q": "A machine shutdown costs 2,000,000 FCFA per day. The spare part is missing and its lead time is 10 days. What is the estimated downtime cost?",
+   "choices": [
+    "600,000 FCFA",
+    "2,000,000 FCFA",
+    "12,000,000 FCFA",
+    "20,000,000 FCFA"
+   ],
+   "explain": "Downtime cost = cost per day x duration = 2,000,000 x 10 = 20,000,000 FCFA. This amount often justifies stocking the part."
+  },
+  "gestionnaire-stocks-038": {
+   "q": "Under what conditions is stock adjusted after an inventory discrepancy?",
+   "choices": [
+    "After written approval from a supervisor, with supporting evidence",
+    "By the storekeeper alone, as soon as the count ends",
+    "Without leaving any trace",
+    "Never, even if the discrepancy is proven"
+   ],
+   "explain": "An adjustment changes the value of the stock: it must be approved by a supervisor and justified, to remain traceable and prevent abuse.",
+   "imgAlt": "Warehouse with shelving where a stock adjustment is approved by a supervisor"
+  },
+  "gestionnaire-stocks-039": {
+   "q": "Which storage rule is correct in a store?",
+   "choices": [
+    "Heavy items are stored at height",
+    "High-demand items are stored at the back",
+    "Each item has an identified location; heavy ones at the bottom, high-demand ones easy to reach",
+    "Items are stored at random without labels"
+   ],
+   "explain": "An identified location makes it possible to find and count each item; heavy loads at the bottom limit accidents; frequently used items near the exit save time.",
+   "imgAlt": "Warehouse with pallet racking, heavy loads at the bottom and clear aisles"
+  },
+  "gestionnaire-stocks-040": {
+   "q": "The same item shows an inventory discrepancy at every count. What do you do?",
+   "choices": [
+    "I adjust each time without digging further",
+    "I look for a systemic cause (unit, location, data entry) and fix the process",
+    "I remove the item from the item master",
+    "I stop counting this item"
+   ],
+   "explain": "Repeated discrepancies on an item indicate an underlying problem, such as a wrong unit or an unclear location. Fixing the cause prevents future discrepancies."
+  }
+ }
+}

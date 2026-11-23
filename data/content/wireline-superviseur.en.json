@@ -1,0 +1,685 @@
+{
+ "themes": {
+  "Programme d'intervention et analyse de risques": "Job program and risk analysis",
+  "Barrières de puits, pressions et tests": "Well barriers, pressures and tests",
+  "Contrôle de puits en wireline": "Well control in wireline",
+  "Gestion des incidents": "Incident management",
+  "Coordination, documents et leadership": "Coordination, documents and leadership"
+ },
+ "modules": {
+  "m1": {
+   "title": "Job program and risk analysis",
+   "body": "The supervisor turns an operating request into a written **job program**, approved before mobilization. It contains: objective, well data (completion schematic, nipple profiles, minimum ID, deviation, pressure and temperature, fluids, presence of H2S), history of wireline interventions, detailed sequence of operations, planned tool string, **maximum anticipated surface pressure** (MASP), tension limits (maximum overpull), **stop criteria**, emergency plan and contacts.\n\nThe **risk analysis** (JSA) identifies hazards and controls following the hierarchy of controls: eliminate, substitute, protect (engineering), organize (procedures), then PPE as the last resort. It is reviewed whenever conditions change. A change to the program on site goes through **management of change** (MoC): suspend, assess, obtain approval, then inform the crew.\n\nThe **pre-job safety meeting** brings together the whole team, subcontractors included: roles, signals, barriers, stop points, muster point.\n\n**Worked examples.**\n- MASP: reservoir at 5,200 psi at 10,000 ft, gas column of 0.10 psi/ft: wellhead pressure ≈ 5,200 − 0.10 × 10,000 = 4,200 psi.\n- Planned duration: 12,000 ft at 150 ft/min = 80 min running in, the same coming out, plus 90 min of work at depth: 80 + 80 + 90 = 250 min, or 4.17 h. Allow a margin for slowdowns.\n\nCheck that tools and completion are consistent: the outside diameter (OD) of each tool must pass the smallest restriction. For a gas lift job, specify the condition of the gas annulus before pulling a valve.\n\n**Key terminology**\n- Job program: the written intervention plan approved before mobilization\n- Maximum anticipated surface pressure: MASP\n- Stop criterion: an objective limit that obliges the crew to stop\n- Management of change (MoC): the formal process for approving any change to the program\n- Pre-job meeting: the safety briefing held before work starts\n- Maximum overpull: the highest tension allowed above the normal line weight\n- Completion schematic: the diagram of the well completion\n- Minimum ID: the smallest internal diameter in the completion",
+   "keyPoints": [
+    "The program sets the objective, sequence, MASP, tension limits and stop criteria.",
+    "The hierarchy of controls favors elimination and protection before PPE.",
+    "Any change to the program goes through an approved management of change.",
+    "MASP ≈ bottomhole pressure − gas gradient × depth."
+   ],
+   "imgAlt": "Photograph of an onshore wellhead: Christmas tree with valves, flanges and pressure gauges"
+  },
+  "m2": {
+   "title": "Well barriers, pressures and tests",
+   "body": "A **well barrier** is a set of elements that prevents the uncontrolled flow of formation fluids. Industry good practice (API, IWCF) calls for at least **two independent barriers**: a primary barrier and a secondary barrier. In pressure wireline, the **stuffing box** (or the grease head in braided line and e-line) acts as the primary dynamic barrier around the wire; the **wireline BOP** is the secondary barrier that closes on the wire; the master valve and the swab valve complete the defense. An untested barrier is not a barrier.\n\n**Tests**: testing is done in stages, first at **low pressure** to detect small leaks, then at **high pressure** at a value defined by the procedure (often a multiple of the MASP). The acceptance criterion sets the stability duration and the permitted drop; any drop beyond it stops the job.\n\n**Worked examples.**\n- Differential pressure across a plug: 3,500 psi below, 800 psi above: ΔP = 2,700 psi.\n- Force on a 2.5 in tool at 1,500 psi: area 4.909 in², force = 7,363 lbf. The stem must overcome this force, otherwise the tool moves up.\n- MASP 4,200 psi × 1.1 = 4,620 psi test pressure; a drop from 4,620 to 4,500 psi in 15 min: 8 psi/min, or 2.6%; the criterion is compared with the procedure.\n- Conversion: 345 bar × 14.504 = 5,004 psi.\n\nThe supervisor checks the calibration certificates of the pressure gauges, records a chart or test log, forbids any work under pressure on a connection, and requires bleeding down to zero pressure before disassembly.\n\n**Key terminology**\n- Well barrier: an element that prevents uncontrolled flow of fluids\n- Primary / secondary barrier: the first and second lines of defense\n- Pressure test: a test applying pressure to verify integrity\n- Differential pressure: the pressure difference across an element\n- Acceptance criterion: the pass/fail limit set by the procedure\n- Bleed off: to release pressure in a controlled way\n- Calibration certificate: proof that a gauge has been calibrated\n- Pressure recorder: the device that records test pressures",
+   "keyPoints": [
+    "Two independent, tested barriers are the minimum practice: stuffing box, then wireline BOP.",
+    "Two-stage test: low pressure then high pressure, with a written acceptance criterion.",
+    "Force = pressure × area; ΔP = pressure below − pressure above.",
+    "Calibrated gauges and recorded test results before the well is opened."
+   ],
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "m3": {
+   "title": "Pressures, gradients and well control in wireline",
+   "body": "In wireline, the well is not controlled by a column of mud filling the open hole but by **controlling surface pressure**: equipment and barriers matter more than density. The supervisor nevertheless reasons in gradients. Hydrostatic pressure is P (psi) = 0.052 × ρ (ppg) × TVD (ft), and the **gradient** is 0.052 × ρ (psi/ft).\n\n**Worked examples.**\n- Gradient of an 8.5 ppg brine: 0.052 × 8.5 = 0.442 psi/ft.\n- Hydrostatic pressure of a 10.2 ppg brine at 9,000 ft TVD: 0.052 × 10.2 × 9,000 = 4,774 psi. Against a 4,500 psi reservoir, the overbalance is 274 psi.\n- Shut-in tubing pressure (SITP): bottom at 4,200 psi at 8,500 ft. With an oil gradient of 0.35 psi/ft: 4,200 − 0.35 × 8,500 = 1,225 psi. With gas at 0.10 psi/ft: 3,350 psi. The lighter the fluid, the higher the wellhead pressure.\n- Volume of a lubricator with a 4 in inside diameter and 25 ft length: π/4 × 16 × 300 = 3,770 in³, or 16.3 US gal.\n\n**Control principles.** Equalize the pressure before opening the master valve to avoid a differential that would eject the tool or the wire. **Bleeding off** the lubricator is done slowly to a safe location; gas expansion cools the system and can form **hydrates** that plug the lines. In e-line, the grease head replaces the stuffing box. For work on gas lift, opening a side pocket puts the tubing in communication with the annulus: the annulus pressure must be known.\n\nOn the drilling BOP in the figure, only the **blind shear rams** (BSR) cut the string and close the well as a last resort; they are not typical of a wireline job but illustrate the notion of the ultimate barrier.\n\n**Key terminology**\n- Shut-in tubing pressure (SITP): the pressure at the wellhead with the well closed\n- Overbalance: the excess of hydrostatic pressure over reservoir pressure\n- Gradient: the pressure change per unit of depth\n- To equalize: to bring the pressure on both sides of a valve to the same value\n- Hydrate: an ice-like solid formed by gas and water at low temperature\n- Shear rams: BOP rams that cut the string\n- Side pocket: the offset pocket in a gas lift mandrel\n- Master valve: the main valve on the Christmas tree",
+   "keyPoints": [
+    "P (psi) = 0.052 × ρ (ppg) × TVD (ft); gradient = 0.052 × ρ.",
+    "Wellhead pressure = bottomhole pressure − gradient × depth; gas gives the highest.",
+    "Equalize before opening; bleed off slowly; beware of hydrates when gas expands.",
+    "On gas lift, know the annulus pressure before pulling a valve."
+   ],
+   "imgAlt": "Blowout preventer stack: annular preventer, blind shear rams (BSR), upper and lower pipe rams, choke and kill lines, casing head"
+  },
+  "m4": {
+   "title": "Wireline incident management",
+   "body": "Typical incidents are: **parted wire**, **tool blown out**, **stuffing box leak**, **stuck wire** and **gas at surface**. The supervisor first applies one principle: secure people first, then the well, then the equipment.\n\n- **Wire parted downhole**: stop the winch, note the tension and the depth at the time of the break, assess the length of the fish (wire left in the well) and start a fishing operation (wire grab, wire finder) according to the program.\n- **Tool blown out**: a frequent cause is pulling out too fast at the top of the lubricator. Prevent it by slowing down before the tool catcher, counting depth and monitoring tension.\n- **Stuffing box leak**: tighten the packing, then, if the leak persists, close the wireline BOP on the wire, bleed off above it and replace the packing.\n- **Stuck wire**: stop pulling beyond the working limit, inform the supervisors, apply the jarring then cutting sequence set out in the program.\n- **Gas at surface**: continuous detection, ignition sources eliminated, evacuation if the threshold is exceeded, notification of the control room.\n\n**Worked example.** Breaking load 1,400 lbf, working limit 50% = 700 lbf. Tool and wire already at 450 lbf: overpull margin = 700 − 450 = 250 lbf.\n\nAfter any incident: secure, report, investigate, update the risk analysis and obtain approval before resuming. Near misses are reported and analyzed like accidents. A loss of communication with the winch operator means an immediate stop and the brake applied until communication is restored.\n\n**Key terminology**\n- Parted wire: a wire that has broken\n- Tool blown out: a tool ejected from the well by pressure\n- Stuffing box leak: a leak around the wire at the stuffing box\n- Stuck wire: a wire that cannot be pulled free\n- Fishing: the recovery of objects left in the well\n- Near miss: an event that could have caused harm but did not\n- Fish: an object left in the well to be recovered\n- Working limit: the maximum tension allowed in normal operation",
+   "keyPoints": [
+    "Order of priority: people, then the well, then equipment.",
+    "Stuck wire: respect the working limit and the jarring then cutting sequence.",
+    "Persistent stuffing box leak: close the wireline BOP on the wire, then bleed off.",
+    "After an incident: investigation, risk update and approval before resuming."
+   ],
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "m5": {
+   "title": "Coordination, documents and leadership",
+   "body": "The supervisor is the point of contact between the wireline crew, **operations** (production), drilling or workover, the control room and the client. Before the job, he or she confirms with operations the production status, the isolations (lock-out), the intervention window and the constraints. With drilling and the other teams, the supervisor establishes a plan for **simultaneous operations** (SIMOPS): priorities, zones, communication. Offshore, the start and end of any well opening are announced to the control room by radio according to an agreed protocol.\n\n**Documents**: job program, PTW, JSA, equipment and calibration certificates, test logs, wire log with its history of use and cuts, tool string sketch, daily report and final report with hours, depths, pressures, incidents and lessons. At shift handover, the status of the well, the pressures, the barriers and the open items are passed on.\n\n**Communication.** Use **closed-loop communication**: the sender gives the order, the receiver repeats it, the sender confirms. Hand and radio signals are defined at the safety meeting.\n\n**Leadership.** The supervisor leads by example: following the rules, listening to concerns, asserting stop work authority. An operator who has doubts about a point in the program is listened to and work is suspended if necessary; safety takes priority over production. The supervisor checks competence (valid certificates, H2S training, IWCF or equivalent qualification according to site policy), monitors fatigue and organizes breaks.\n\n**Worked example.** For a 12 h shift with 4.17 h of planned intervention (250 min), the remaining time covers mobilization, tests, rig down and margin: check therefore that the total duration remains compatible with the shift limit.\n\n**Key terminology**\n- Simultaneous operations (SIMOPS): several activities carried out at the same time on a site\n- Shift handover: the transfer of information between outgoing and incoming crews\n- Wire log: the record of a wire's use and cuts\n- Daily report: the report of each day's operations\n- End of job report: the final report on the intervention\n- Closed-loop communication: order, repeat-back, confirmation\n- Stop work authority: the right of anyone to halt unsafe work\n- Lessons learned / after action review: the review held after a job to improve the next one",
+   "keyPoints": [
+    "Coordinate operations, drilling and the control room; plan SIMOPS.",
+    "Key documents: program, PTW, JSA, test logs, wire log, reports.",
+    "Closed-loop communication: order, repeat-back, confirmation.",
+    "Leadership: listen to concerns, assert stop work authority, safety comes first."
+   ],
+   "imgAlt": "Photograph of an offshore oil platform with its modules, crane and flare"
+  }
+ },
+ "questions": {
+  "wireline-superviseur-001": {
+   "q": "Which set of elements must a wireline job program contain?",
+   "choices": [
+    "Only the list of tools, the client name, the mobilization date and the job location",
+    "The job price, the payroll schedule, the transport budget and the crew meals",
+    "Objective, well data, sequence, tools, MASP, stop criteria, contacts",
+    "The field production history and its operating contracts, without the well data"
+   ],
+   "explain": "A complete program sets out the objective, well condition, sequence, limits and stop criteria before any mobilization."
+  },
+  "wireline-superviseur-002": {
+   "q": "What must the stop criteria of a job program define?",
+   "choices": [
+    "The names of the winch operators and the planned crew rotation for the whole duration of the wireline job",
+    "The invoice amount and the payment date",
+    "The maximum overpull, the maximum pressure and the conditions that require the job to be suspended",
+    "The color code of the lubricator sections"
+   ],
+   "explain": "Stop criteria set objective limits, such as tension, pressure and abnormal conditions, so that the crew stops without debate."
+  },
+  "wireline-superviseur-003": {
+   "q": "When must the job risk analysis be reviewed?",
+   "choices": [
+    "Only once, at the first intervention on the field, and then it remains valid",
+    "Whenever conditions change: pressure, weather, crew, program",
+    "Only after an accident with an injury",
+    "Only at the end of the job, for the report"
+   ],
+   "explain": "A risk analysis is a living document: any significant change requires it to be reviewed before continuing."
+  },
+  "wireline-superviseur-004": {
+   "q": "A job involves 12,000 ft of wire at 150 ft/min both going in and coming out, plus 90 min of work at depth. What is the total duration (in min)?",
+   "choices": [
+    "250 min",
+    "170 min",
+    "160 min",
+    "500 min"
+   ],
+   "explain": "Running in 80 min + pulling out 80 min + work 90 min = 250 min."
+  },
+  "wireline-superviseur-005": {
+   "q": "Which well data is essential for choosing the tool diameter?",
+   "choices": [
+    "The paint color of the tubing shown by the supplier on the schematic",
+    "The number of days since the last intervention on the well",
+    "The name of the wellhead manufacturer",
+    "The minimum inside diameter of the tubing (the narrowest restriction)"
+   ],
+   "explain": "Tools must pass the smallest restriction; the completion schematic gives it, together with the nipple profiles."
+  },
+  "wireline-superviseur-006": {
+   "q": "In the hierarchy of risk controls, which measure is the most effective?",
+   "choices": [
+    "Having people wear reinforced PPE",
+    "Eliminating the hazard at source",
+    "Posting a notice in the area",
+    "Training the team to be careful"
+   ],
+   "explain": "Eliminating or substituting the hazard is more effective than administrative measures or PPE, the last line of defense."
+  },
+  "wireline-superviseur-007": {
+   "q": "At the pre-job meeting, looking at the rig-up diagram, which element must be presented to the crew as a barrier tested before the well is opened?",
+   "choices": [
+    "The complete pressure control assembly: BOP, lubricator and stuffing box",
+    "Only the winch drum and the wire reel, the control assembly being the rig crew's business",
+    "Only the unit power supply and the fuel level of the generator",
+    "The paint color of the sheave and the layout of the control cabin"
+   ],
+   "explain": "The pressure control assembly is what contains well pressure; every connection must therefore be understood and tested before opening.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-008": {
+   "q": "Reservoir at 5,200 psi at 10,000 ft, gas column with a gradient of 0.10 psi/ft. What is the expected wellhead pressure (MASP, in psi)?",
+   "choices": [
+    "4,200 psi",
+    "5,200 psi",
+    "6,200 psi",
+    "1,000 psi"
+   ],
+   "explain": "MASP ≈ 5,200 − 0.10 × 10,000 = 4,200 psi."
+  },
+  "wireline-superviseur-009": {
+   "q": "Who must attend the pre-job meeting before a wireline operation?",
+   "choices": [
+    "Everyone involved, including subcontractors and the company representative",
+    "Only the supervisor and the winch operator, who then brief the others",
+    "Only the crew members who have already worked on this well",
+    "Only the winch operator and the company representative"
+   ],
+   "explain": "Everyone present on the job must hear the plan, roles and signals; subcontractors are therefore included."
+  },
+  "wireline-superviseur-010": {
+   "q": "On site, the crew proposes using a different tool from the one in the program, with a higher working pressure. What does the supervisor do?",
+   "choices": [
+    "Suspend, assess the risk, have the change approved, inform the crew",
+    "Authorize the tool immediately to save time on the job schedule",
+    "Refuse without examining it",
+    "Postpone the decision until the field manager returns from leave, then inform the crew"
+   ],
+   "explain": "Any deviation from the program follows management of change: stop, assessment, formal approval, then informing the crew."
+  },
+  "wireline-superviseur-011": {
+   "q": "In the photograph of the wellhead, what information must be recorded before finalizing the program?",
+   "choices": [
+    "The color of the flanges and valves",
+    "The number of flange bolts, without their size or pressure class",
+    "The make of the camera",
+    "The tubing and annulus pressures and the condition of the valves"
+   ],
+   "explain": "Tubing and annulus pressure and valve function determine the MASP, the equipment and the tests to plan.",
+   "imgAlt": "Photograph of an onshore wellhead: Christmas tree with valves, flanges and pressure gauges"
+  },
+  "wireline-superviseur-012": {
+   "q": "Before pulling a gas lift valve, which precaution appears in the program (see diagram)?",
+   "choices": [
+    "No precaution: the check valve stays in place in the empty pocket and isolates the annulus",
+    "Know and manage the gas annulus pressure, because the open pocket connects it to the tubing",
+    "Open the annulus to atmosphere to make it easier to pull the valve",
+    "Replace the valve's nitrogen dome with injection gas before pulling it"
+   ],
+   "explain": "Once the valve is pulled, the side pocket puts the tubing in communication with the annulus: this pressure must be controlled.",
+   "imgAlt": "Gas lift valve diagram: side pocket mandrels in the tubing, unloading valve and operating valve, gas annulus, packer, detail with nitrogen dome, bellows and check valve"
+  },
+  "wireline-superviseur-013": {
+   "q": "In the wireline assembly diagram, which elements form the primary dynamic barrier around the wire?",
+   "choices": [
+    "The wellhead master valve and swab valve, closed",
+    "The sheave located above the lubricator, which guides the wire to the winch",
+    "The stuffing box or grease head at the top of the lubricator",
+    "The tool string placed in the lubricator before opening"
+   ],
+   "explain": "The stuffing box (or grease head) seals around the moving wire: it is the primary dynamic barrier.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-014": {
+   "q": "How many independent well barriers does industry good practice generally require during wireline operations?",
+   "choices": [
+    "A single barrier, provided it was tested once at the start of the job",
+    "Three barriers in all cases, whatever the pressure",
+    "No barrier required when surface pressure is below 500 psi",
+    "Two independent barriers, one primary and one secondary"
+   ],
+   "explain": "API and IWCF-type practices call for at least two independent, verified barriers; site rules may be stricter."
+  },
+  "wireline-superviseur-015": {
+   "q": "In the diagram, which element is the secondary barrier when the stuffing box leaks?",
+   "choices": [
+    "The lubricator, through its threaded connections",
+    "The sheave, which cuts the wire",
+    "The winch, through its brake",
+    "The wireline BOP, which closes on the wire"
+   ],
+   "explain": "The wireline BOP rams close on the wire and isolate the well while the packing is replaced.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-016": {
+   "q": "A plug is subjected to 3,500 psi below and 800 psi above. What is the differential pressure (in psi)?",
+   "choices": [
+    "4,300 psi",
+    "2,700 psi",
+    "3,500 psi",
+    "800 psi"
+   ],
+   "explain": "ΔP = 3,500 − 800 = 2,700 psi."
+  },
+  "wireline-superviseur-017": {
+   "q": "A tool with a diameter of 2.5 in receives 1,500 psi under its lower end. What is the upward force (in lbf)?",
+   "choices": [
+    "3,682 lbf",
+    "3,750 lbf",
+    "7,363 lbf",
+    "29,452 lbf"
+   ],
+   "explain": "Area = π/4 × 2.5² = 4.909 in²; force = 1,500 × 4.909 = 7,363 lbf."
+  },
+  "wireline-superviseur-018": {
+   "q": "The procedure requires a test at 1.1 × MASP, with MASP = 4,200 psi. What is the test pressure (in psi)?",
+   "choices": [
+    "4,620 psi",
+    "4,200 psi",
+    "6,300 psi",
+    "3,780 psi"
+   ],
+   "explain": "Test = 1.1 × 4,200 = 4,620 psi, a value taken from the problem statement and not from a regulatory text."
+  },
+  "wireline-superviseur-019": {
+   "q": "Why is the test done first at low pressure and then at high pressure?",
+   "choices": [
+    "The high pressure must be above the equipment limit",
+    "The low pressure reveals small leaks that a high pressure could mask",
+    "The low pressure replaces the high-pressure test when the equipment is new and certified",
+    "Seals seat themselves with the minimum pressure"
+   ],
+   "explain": "At low pressure, the elastomer seals have not yet been energized: a small leak is visible there.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-020": {
+   "q": "A test drops from 4,620 psi to 4,500 psi in 15 min. What is the rate of decline (in psi/min)?",
+   "choices": [
+    "120 psi/min",
+    "8 psi/min",
+    "308.0 psi/min",
+    "2.7 psi/min"
+   ],
+   "explain": "(4,620 − 4,500) / 15 = 120 / 15 = 8 psi/min."
+  },
+  "wireline-superviseur-021": {
+   "q": "A pressure test drops from 4,620 psi to 4,500 psi in 15 minutes. What is the percentage drop?",
+   "choices": [
+    "About 26%",
+    "About 2.6%",
+    "About 0.26%",
+    "About 12%"
+   ],
+   "explain": "Drop = 120 / 4,620 = 0.026, or 2.6%; it must be compared with the acceptance criterion in the procedure."
+  },
+  "wireline-superviseur-022": {
+   "q": "According to the gradient chart, which fluid column gives the highest surface pressure for the same bottomhole pressure?",
+   "choices": [
+    "Fresh water, which has the highest gradient",
+    "Oil, which lies between the other two",
+    "Gas, which has the lowest gradient",
+    "All three give the same surface pressure"
+   ],
+   "explain": "Surface pressure = bottomhole pressure minus gradient × depth: the lightest fluid (gas, 0.10 psi/ft) removes the least pressure.",
+   "imgAlt": "Chart of pressure versus true vertical depth: fresh water 0.433 psi/ft, oil 0.35 psi/ft, gas 0.10 psi/ft (1,000 psi at 10,000 ft)"
+  },
+  "wireline-superviseur-023": {
+   "q": "Bottom at 4,200 psi at 8,500 ft. With a gas column with a gradient of 0.10 psi/ft (see chart), what is the wellhead pressure (in psi)?",
+   "choices": [
+    "1,225 psi",
+    "520 psi",
+    "3,350 psi",
+    "5,050 psi"
+   ],
+   "explain": "4,200 − 0.10 × 8,500 = 3,350 psi; oil would give 1,225 psi.",
+   "imgAlt": "Chart of pressure versus true vertical depth: fresh water 0.433 psi/ft, oil 0.35 psi/ft, gas 0.10 psi/ft (1,000 psi at 10,000 ft)"
+  },
+  "wireline-superviseur-024": {
+   "q": "A pressure of 345 bar must be expressed in psi (1 bar = 14.504 psi). What is the value?",
+   "choices": [
+    "500 psi",
+    "24 psi",
+    "50,040 psi",
+    "5,004 psi"
+   ],
+   "explain": "345 × 14.504 = 5,003.9 psi."
+  },
+  "wireline-superviseur-025": {
+   "q": "In the diagram, what does well control in pressure wireline depend on mainly?",
+   "choices": [
+    "The density of the drilling mud in the hole, as in drilling",
+    "The winch speed while running in the tubing",
+    "The diameter of the chosen wire and its breaking load",
+    "Surface pressure equipment and tested barriers"
+   ],
+   "explain": "In wireline, the well is controlled at surface by equipment barriers: stuffing box, wireline BOP, valves.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-026": {
+   "q": "What is the gradient (in psi/ft) of an 8.5 ppg brine? Use gradient = 0.052 × ρ.",
+   "choices": [
+    "163.5 psi/ft",
+    "0.442 psi/ft",
+    "4.42 psi/ft",
+    "8.552 psi/ft"
+   ],
+   "explain": "Gradient = 0.052 × 8.5 = 0.442 psi/ft."
+  },
+  "wireline-superviseur-027": {
+   "q": "What is the hydrostatic pressure (in psi) of a 10.2 ppg brine at 9,000 ft TVD?",
+   "choices": [
+    "4,774 psi",
+    "2,387 psi",
+    "91,800 psi",
+    "3,897 psi"
+   ],
+   "explain": "P = 0.052 × 10.2 × 9,000 = 4,774 psi."
+  },
+  "wireline-superviseur-028": {
+   "q": "Reservoir at 4,500 psi; 10.2 ppg brine column at 9,000 ft TVD (4,774 psi). What is the overbalance (in psi)?",
+   "choices": [
+    "-274 psi",
+    "274 psi",
+    "4,774 psi",
+    "9,274 psi"
+   ],
+   "explain": "Overbalance = column pressure − reservoir pressure = 4,774 − 4,500 = 274 psi."
+  },
+  "wireline-superviseur-029": {
+   "q": "Bottom at 4,200 psi at 8,500 ft, oil column with a gradient of 0.35 psi/ft. What is the wellhead pressure (in psi)?",
+   "choices": [
+    "3,350 psi",
+    "3,903 psi",
+    "4,200 psi",
+    "1,225 psi"
+   ],
+   "explain": "4,200 − 0.35 × 8,500 = 1,225 psi."
+  },
+  "wireline-superviseur-030": {
+   "q": "Why is the pressure equalized across the master valve before opening it?",
+   "choices": [
+    "To avoid a differential that could eject the tool or damage the seals and the wire",
+    "To warm up the lubricator before running the tool string throughout the job",
+    "To fill the lubricator with grease",
+    "To reset the depth counter to zero"
+   ],
+   "explain": "Opening against a large differential can throw the tool and wire upward or damage the seals; equalizing avoids this."
+  },
+  "wireline-superviseur-031": {
+   "q": "On this drilling BOP, which ram cuts the string and closes the well as a last resort?",
+   "choices": [
+    "The lower pipe rams, which close on the tubing",
+    "The blind shear rams (BSR)",
+    "The annular preventer, which closes on any diameter",
+    "The HCR valve on the choke line, on the choke outlet side"
+   ],
+   "explain": "The BSR shear the string and close the well: they are the ultimate barrier of a drilling BOP.",
+   "imgAlt": "Blowout preventer stack: annular preventer, blind shear rams (BSR), upper and lower pipe rams, choke and kill lines, casing head"
+  },
+  "wireline-superviseur-032": {
+   "q": "A leak persists at the stuffing box under 2,000 psi despite tightening the packing. What is done?",
+   "choices": [
+    "Raise the grease pressure to the equipment maximum without closing the wireline BOP",
+    "Remove the stuffing box under pressure for inspection",
+    "Close the wireline BOP on the wire, bleed off above it and replace the packing",
+    "Keep pulling out faster to finish the job"
+   ],
+   "explain": "The wireline BOP isolates the well; the pressure is bled off and the packing replaced without exposure risk.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-033": {
+   "q": "A lubricator has an inside diameter of 4 in and a length of 25 ft. What is its volume in US gallons (1 gal = 231 in³)?",
+   "choices": [
+    "65.3 gal",
+    "16.3 gal",
+    "1.36 gal",
+    "3,770 gal"
+   ],
+   "explain": "V = π/4 × 4² × 300 in = 3,770 in³; ÷ 231 = 16.3 gal."
+  },
+  "wireline-superviseur-034": {
+   "q": "Why is hydrate formation a concern when bleeding gas from the lubricator?",
+   "choices": [
+    "Hydrates thin the grease and cause a leak at the stuffing box",
+    "Gas expansion cools the line and hydrates can plug it",
+    "Hydrates make the wire heavier and increase the tension on the winch",
+    "Hydrates dissolve the rubber of the packing and the O-rings"
+   ],
+   "explain": "Rapid gas expansion cools the system; in the presence of water, hydrates can form and plug the bleed lines: bleed off slowly."
+  },
+  "wireline-superviseur-035": {
+   "q": "For an electric line job, what changes in the control assembly in the diagram?",
+   "choices": [
+    "The wireline BOP is removed",
+    "The sheave is replaced by a second lubricator",
+    "The grease head replaces the stuffing box at the top of the lubricator",
+    "The stuffing box is tightened by hand instead of hydraulically, to save time"
+   ],
+   "explain": "A multi-strand cable lets gas pass: grease is injected, hence a grease head in place of the stuffing box.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-036": {
+   "q": "How is the lubricator bled off at the end of the job?",
+   "choices": [
+    "Quickly to open air to save time",
+    "Slowly to a safe location, then zero pressure is verified before disassembly",
+    "After disconnecting a fitting to speed things up",
+    "Not at all if the well is shut in"
+   ],
+   "explain": "A slow, directed bleed-off avoids hydrates and ejections; zero pressure is verified before any disassembly.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-037": {
+   "q": "What is done first when the wire parts downhole?",
+   "choices": [
+    "Pull the remaining wire to maximum tension to free the broken end",
+    "Pull the tool out at full speed to limit the slack wire left at the bottom of the well",
+    "Stop the winch, note tension and depth, follow the fishing program",
+    "Close the master valve on the wire without a prior plan"
+   ],
+   "explain": "The data at the time of the break helps assess the fish; fishing follows the plan, never improvisation under tension."
+  },
+  "wireline-superviseur-038": {
+   "q": "A tool is blown out of the well at the top of the lubricator. What is the most frequent cause and how is it prevented?",
+   "choices": [
+    "Pulling out too fast at the end of the stroke; slow down before the tool catcher, monitor depth and tension",
+    "Excess grease in the stuffing box; remove all the grease from the packing before the next run",
+    "Use of a heavier stem; always take a lighter one",
+    "Closing the BOP too early; always leave it open"
+   ],
+   "explain": "Most tool ejections come from overspeed at the end of the pull out: slow down and monitor depth, tension and the tool catcher."
+  },
+  "wireline-superviseur-039": {
+   "q": "What must be done about a stuffing box leak that is getting worse?",
+   "choices": [
+    "Ignore the leak if the pressure is low",
+    "Tighten the packing, then close the wireline BOP on the wire if the leak persists",
+    "Pull the wire out as fast as possible",
+    "Remove the stuffing box under pressure"
+   ],
+   "explain": "Control sequence: tighten the packing, then close the wireline BOP and replace the packing.",
+   "imgAlt": "Wireline pressure control stack: wellhead, wireline BOP, lubricator, stuffing box with grease, sheave, wire and downhole tool"
+  },
+  "wireline-superviseur-040": {
+   "q": "The wire is stuck. Which rule do you apply?",
+   "choices": [
+    "Pull until the wire breaks to free the tool string",
+    "Use the winch at full power for 10 minutes",
+    "Close the wireline BOP to cut the wire immediately above the lubricator",
+    "Do not exceed the working limit; jarring then cutting according to the program"
+   ],
+   "explain": "Exceeding the limit endangers the crew: follow the sequence set out in the program and inform management."
+  },
+  "wireline-superviseur-041": {
+   "q": "A gas detector signals a leak at the surface equipment. What is done?",
+   "choices": [
+    "Continue the job while monitoring alarms and ventilating the area around the work well",
+    "Stop, cut ignition sources, evacuate at the threshold and alert the control room",
+    "Silence only the audible alarm so as not to interfere with communication",
+    "Close the wireline BOP and resume the job after waiting a few minutes"
+   ],
+   "explain": "Flammable gas: ignition sources are eliminated, people are evacuated according to the threshold and the control room is notified."
+  },
+  "wireline-superviseur-042": {
+   "q": "Wire breaking load 1,400 lbf; working limit 50%; tension already displayed 450 lbf. What is the overpull margin (in lbf)?",
+   "choices": [
+    "250 lbf",
+    "950 lbf",
+    "700 lbf",
+    "475 lbf"
+   ],
+   "explain": "Limit = 700 lbf; margin = 700 − 450 = 250 lbf."
+  },
+  "wireline-superviseur-043": {
+   "q": "After an incident, what must be done before restarting the job?",
+   "choices": [
+    "Secure, investigate, update the risk analysis, obtain approval",
+    "Restart immediately if nobody is injured and the equipment looks intact",
+    "Wait until the end of the week to write the report",
+    "Replace only the winch operator"
+   ],
+   "explain": "A restart requires a safe condition, an understood cause and an updated, approved plan."
+  },
+  "wireline-superviseur-044": {
+   "q": "In the wellhead photograph, a leak appears at a flange. What is the priority?",
+   "choices": [
+    "Make safe: stop, isolate, move people away, raise the alarm",
+    "Tighten the flange under pressure immediately with the appropriate wrench",
+    "Take photographs for the report before dealing with the leak",
+    "Carry on with the job to finish before nightfall and report the leak afterwards"
+   ],
+   "explain": "People first: stop, isolate safely, clear the area, then raise the alarm.",
+   "imgAlt": "Photograph of an onshore wellhead: Christmas tree with valves, flanges and pressure gauges"
+  },
+  "wireline-superviseur-045": {
+   "q": "What is the correct practice for a near miss?",
+   "choices": [
+    "Ignore it since nobody is hurt",
+    "Report it only verbally to the crew chief",
+    "Report it and analyze it like an accident",
+    "Record it only if it happens again"
+   ],
+   "explain": "A near miss reveals a barrier weakness: it is reported and analyzed to prevent the next one."
+  },
+  "wireline-superviseur-046": {
+   "q": "The radio link with the winch operator is lost during running in. What is done?",
+   "choices": [
+    "Continue at reduced speed to the bottom",
+    "Switch to hand signals without prior agreement",
+    "Stop the winch, apply the brake and restore communication before resuming",
+    "Pull out at maximum speed"
+   ],
+   "explain": "Without communication, stop: a misunderstood order can cause a serious incident."
+  },
+  "wireline-superviseur-047": {
+   "q": "According to the photograph, what additional equipment must rescuers have before entering an area where H2S is suspected?",
+   "choices": [
+    "A dust mask and sunglasses taken from the site store",
+    "Gloves only",
+    "A self-contained breathing apparatus (SCBA)",
+    "An extra high-visibility vest"
+   ],
+   "explain": "Rescuers must wear breathing apparatus before entering an area where H2S is suspected; otherwise they become victims themselves.",
+   "imgAlt": "Photograph of workers wearing PPE: hard hat, goggles, gloves and coveralls"
+  },
+  "wireline-superviseur-048": {
+   "q": "Which criterion can trigger an emergency stop of the job?",
+   "choices": [
+    "A verbal request from a site visitor or a subcontractor",
+    "A delay of more than 10 minutes against the initial schedule, reported to operations",
+    "The end of the night shift and the arrival of the relief crew",
+    "A program threshold exceeded: pressure or tension beyond the limit"
+   ],
+   "explain": "The written stop criteria in the program are objective: exceeding them means stopping and informing."
+  },
+  "wireline-superviseur-049": {
+   "q": "What does the supervisor confirm with operations before the job?",
+   "choices": [
+    "The oil price of the day and the quarterly production forecast",
+    "The color of the crew's PPE",
+    "The number of trucks needed to mobilize the equipment",
+    "Production status, isolations and the intervention window"
+   ],
+   "explain": "Operations must confirm the condition of the well and the isolations so that the intervention is safe."
+  },
+  "wireline-superviseur-050": {
+   "q": "Why is a SIMOPS plan established?",
+   "choices": [
+    "To choose the wire",
+    "To set the job price",
+    "To change the color of the PPE according to the work area",
+    "To coordinate priorities, zones and communication between simultaneous activities"
+   ],
+   "explain": "Simultaneous activities create cross risks; the SIMOPS plan manages them before the start."
+  },
+  "wireline-superviseur-051": {
+   "q": "On the offshore site shown, how must the wireline supervisor communicate with the control room?",
+   "choices": [
+    "Report by radio the start and end of the well opening according to an agreed protocol",
+    "Wait for the control room to ask for updates before reporting the well opening status",
+    "Use hand signals visible from the platform",
+    "Send a report once a week"
+   ],
+   "explain": "The control room must know when the well is open or closed; an agreed radio protocol keeps everyone informed.",
+   "imgAlt": "Photograph of an offshore oil platform with its modules, crane and flare"
+  },
+  "wireline-superviseur-052": {
+   "q": "What is the minimum content of a daily report?",
+   "choices": [
+    "Only the weather of the day, the sea state and the wind at the platform",
+    "Only the names of attendees, their shift hours, roles and signatures",
+    "Operations performed, hours, depths, pressures, incidents, next step",
+    "The client's marketing plan, its communication budget and its logo"
+   ],
+   "explain": "The daily report records what was done, with data and incidents, to ensure follow-up."
+  },
+  "wireline-superviseur-053": {
+   "q": "Which document keeps the history of use and cuts of a wire?",
+   "choices": [
+    "The work permit",
+    "The delivery report",
+    "The well location plan",
+    "The wire log"
+   ],
+   "explain": "The wire log tracks hours, loads and cuts: it helps decide when to retire the wire."
+  },
+  "wireline-superviseur-054": {
+   "q": "What is the main purpose of a shift handover?",
+   "choices": [
+    "To change the safety rules",
+    "To decide who works overtime on the next rotation",
+    "To pass on the status of the well, the pressures, the barriers and the open items",
+    "To rename the equipment"
+   ],
+   "explain": "The incoming crew must know the exact status of the well, the barriers and the unfinished actions in order to continue safely."
+  },
+  "wireline-superviseur-055": {
+   "q": "An operator voices a doubt about a point in the program. What is the supervisor's attitude?",
+   "choices": [
+    "Ignore it to keep to the planned schedule and not delay the crew",
+    "Reprimand the operator in front of the crew to preserve authority",
+    "Postpone the discussion to the end of the job, after the debrief",
+    "Listen, verify, suspend if necessary"
+   ],
+   "explain": "A doubt voiced is a valuable signal: verify before continuing, without pressure on the operator."
+  },
+  "wireline-superviseur-056": {
+   "q": "Production asks to resume the job quickly while the pressure test is failing. What does the supervisor do?",
+   "choices": [
+    "Maintain the stop until the test is satisfactory",
+    "Resume at reduced pressure to save time on the schedule",
+    "Ask the crew to decide by majority vote of those present",
+    "Continue and note the deviation in the job daily report"
+   ],
+   "explain": "Safety comes first: an unsatisfactory test prevents opening the well."
+  },
+  "wireline-superviseur-057": {
+   "q": "What is closed-loop communication?",
+   "choices": [
+    "The sender gives the order, the receiver repeats it, the sender confirms",
+    "Written communication only",
+    "An order given once, without repetition",
+    "A radio with a locked channel"
+   ],
+   "explain": "Repeat-back and confirmation prevent misunderstandings during sensitive operations."
+  },
+  "wireline-superviseur-058": {
+   "q": "What is the purpose of a lessons learned review after a job?",
+   "choices": [
+    "To assign to the teams involved the responsibility for delays and incidents",
+    "To close the work permit (PTW) and release the equipment",
+    "To replace the end of job report with a shorter summary",
+    "To capture what worked and what failed in order to improve the next job"
+   ],
+   "explain": "A lessons learned review turns experience into better programs and procedures."
+  },
+  "wireline-superviseur-059": {
+   "q": "How does the supervisor verify the competence of the crew?",
+   "choices": [
+    "By relying on the seniority each person states verbally",
+    "By asking operators to self-assess with an anonymous internal site questionnaire",
+    "By accepting any card presented even without a validity date",
+    "By checking valid certificates, H2S training and site qualifications"
+   ],
+   "explain": "Valid certificates and the required training are verified before each person is assigned."
+  },
+  "wireline-superviseur-060": {
+   "q": "How does the supervisor manage crew fatigue on a long job?",
+   "choices": [
+    "Ask the most tired to carry on because the job is nearly finished",
+    "Remove breaks to finish the job earlier",
+    "Monitor the signs, organize breaks and relief, adjust the schedule",
+    "Do nothing, since fatigue is personal and is each person's responsibility outside the shift"
+   ],
+   "explain": "Fatigue increases the risk of error: the supervisor plans breaks and relief and can stop the job."
+  }
+ }
+}

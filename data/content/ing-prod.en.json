@@ -1,0 +1,799 @@
+{
+ "themes": {
+  "Séparation et traitement des effluents": "Separation and treatment of well effluents",
+  "Mesure, tests et allocation": "Measurement, testing and allocation",
+  "Optimisation et analyse nodale": "Optimization and nodal analysis",
+  "Diagnostic et sécurité procédé": "Troubleshooting and process safety",
+  "Puits et technologies de production": "Wells and production technologies",
+  "Techniques d'activation": "Artificial lift methods"
+ },
+ "modules": {
+  "m1": {
+   "title": "Separation and treatment of well effluents",
+   "body": "The effluent from a well is a three-phase mixture of oil, water and gas, often carrying sand, dissolved salts and contaminants (H2S, CO2). The production engineer's first job is to separate it into three streams that meet export and discharge specifications.\n\nThe **separator** relies on gravity: the phases have different densities (gas far lighter than oil, oil lighter than water) and stratify if the residence time is long enough. In a horizontal three-phase separator, an inlet deflector breaks up the momentum, the settling section lets droplets separate out, a weir or an interface controller maintains the water/oil interface, and a mist extractor catches droplets before the gas outlet.\n\nThe settling velocity of a droplet follows **Stokes' law**: it is proportional to the square of the droplet diameter and to the density difference, and inversely proportional to the viscosity of the continuous fluid. Practical consequences: cold or heavy oil separates slowly; an emulsion with very fine droplets is hard to break.\n\nTo treat an emulsion, four levers are combined:\n- the chemical **demulsifier**;\n- **heat**, which lowers viscosity;\n- **residence time**;\n- in deep dehydration, electrostatic coalescence.\n\nExcessive shear upstream (choke nearly closed) produces finer droplets and makes the problem worse.\n\nClassic problems: **carry-over** (liquid entrained in the gas), **carry-under** (gas entrained in the liquid), **foam** that reduces the usable volume, and the arrival of slugs that saturate the levels. Staged separation (HP, MP, LP) limits abrupt degassing and stabilizes the oil before storage.\n\nExport specifications cover basic sediment and water (BS&W), vapor pressure and salt for oil, dew point for gas, and oil-in-water content for discharge.\n\n**Worked example.** A CPF receives 25,000 BLPD (3,975 m³/d) at 40% BSW: 15,000 BOPD (2,385 m³/d) of oil and 10,000 BWPD (1,590 m³/d) of water. A separator holding 120 m³ of liquid provides 43 min of residence time; if a slugging well pushes the inflow to 32,000 BLPD (5,088 m³/d), residence time drops to 34 min and the export BS&W drifts. An export at 0.5% BS&W on 15,000 BOPD tolerates at most 75 bbl/d of water (11.9 m³/d).\n\n**In the field**\n- A rising mist extractor ΔP (from 0.05 to 0.4 bar, i.e. 5.8 psi) should be dealt with before liquid reaches the flare KO drum.\n- When BS&W drifts, look first at temperature, choke shear (in 64ths of an inch) and demulsifier dosing, not only at the meter.\n- If a level controller is put in manual, settle who is watching it, until what time, and write it in the shift log.\n\n**Key terms**\n- Test separator: separator used to measure the output of one well\n- FWKO (free water knock-out): vessel that removes free water\n- Carry-over: liquid entrained in the gas stream\n- Demister / mist extractor: device that catches droplets in the gas outlet\n- Slug: plug of liquid arriving in the flowline\n- Demulsifier: chemical that breaks a water-in-oil emulsion\n- Flare KO drum: vessel that knocks out liquid ahead of the flare\n- Residence time: liquid volume divided by flow rate",
+   "keyPoints": [
+    "Separation relies on density differences and residence time: 120 m³ for 3,975 m³/d gives about 43 min.",
+    "Stokes' law: settling velocity varies with the square of the droplet diameter and inversely with viscosity (cold oil = rising BS&W).",
+    "Emulsion: demulsifier, heat, residence time; avoid excessive shear at the choke.",
+    "Carry-over = liquid in the gas (flare, compressor); carry-under = gas in the liquid."
+   ],
+   "imgAlt": "Diagram of a horizontal three-phase separator with inlet, gas, oil and water outlets"
+  },
+  "m2": {
+   "title": "Measurement, testing and allocation",
+   "body": "On a field, fiscal production is measured at a single point (export), while dozens of wells contribute to it. The production engineer must therefore **allocate** the measured production to wells and reservoirs, which requires reliable well tests.\n\nA **well test** consists of diverting a well to a test separator and measuring its oil, water and gas rates once flow has stabilized. From it we derive:\n- the **water cut** = water rate / (oil rate + water rate);\n- the **WOR** (water-oil ratio) = water rate / oil rate; a water cut of 90% corresponds to a WOR of 9;\n- the **GOR** (gas-oil ratio) = gas rate / oil rate, in scf/STB (or Sm³/Sm³; 1 scf/STB = 0.178 Sm³/Sm³).\n\nA test is a snapshot in time. Between two tests the well can drift (instability, water breakthrough, free gas). Hence the importance of test frequency, of sufficient test duration and of prior stabilization.\n\n**Allocation** applies a correction factor: allocation factor = measured fiscal production / sum of the wells' theoretical productions. Example: sum of tests 10,000 BOPD (1,590 m³/d), fiscal 9,500 BOPD (1,510.5 m³/d), factor 0.95; each well is multiplied by 0.95. A well tested at 1,200 BOPD (190.8 m³/d) is allocated 1,140 BOPD (181.3 m³/d). The difference comes from test errors, from shrinkage between the separator and storage, and from real variations between two tests.\n\n**Shrinkage** is the loss of liquid volume due to degassing between separator conditions and storage tank conditions. It must be taken into account when comparing volumes measured at different conditions.\n\nGood habits: calibrate flowmeters regularly, check the reference conditions (pressure, temperature), document uncertainties, and cross-check tests, wellhead pressure and field balances to spot an outlier test.\n\n**Worked example.** Test of well P-31: 800 BOPD (127.2 m³/d), 1,600 BWPD (254.4 m³/d) and 640 Mscf/d of gas (18,123 Sm³/d). Water cut = 1,600 / 2,400 = 66.7%, WOR = 2, GOR = 800 scf/STB (142 Sm³/Sm³). Even if the test lasts 24 h, it is only valid if stabilized: 4 h of drifting FTHP skews the result.\n\n**In the field**\n- Count the test duration from the moment FTHP, temperature and rates stabilize, not from the moment the operator opens the valve.\n- Compare the sum of tests with the fiscal measurement every day: an allocation factor moving away from 1 points to a bad test, a drifting well or a meter to be checked.\n- A single test on a well that sends slugs is not enough: retest before changing the month's allocation.\n\n**Key terms**\n- Well test: measurement of a well's rates on the test separator\n- Allocation factor / back-allocation: fiscal measurement divided by the sum of well tests\n- Shrinkage: liquid volume lost to degassing\n- FTHP (flowing tubing head pressure): tubing pressure at the wellhead while producing\n- Fiscal / custody metering: the official measurement used for sales and taxes\n- Water cut: water as a fraction of total liquid\n- GOR: gas rate divided by oil rate\n- WOR: water rate divided by oil rate",
+   "keyPoints": [
+    "The well test measures a well's oil, water and gas under stabilized flow (BOPD, BWPD, Mscf/d).",
+    "Water cut = qw/(qo+qw); WOR = qw/qo; GOR = qg/qo in scf/STB or Sm³/Sm³.",
+    "Allocation factor = fiscal production / sum of tested productions (9,500 / 10,000 = 0.95).",
+    "Shrinkage explains part of the volume differences between separator and storage."
+   ],
+   "imgAlt": "Diagram of a wellhead with Christmas tree, master, wing and choke valves"
+  },
+  "m3": {
+   "title": "Production optimization: from IPR to the choke",
+   "body": "A well's rate results from the balance between what the reservoir can deliver (**inflow**, the IPR curve) and what the completion and surface facilities can carry away (**outflow**, the VLP curve). Their intersection gives the operating point: this is the principle of nodal analysis.\n\nThe IPR relates the rate to the flowing bottomhole pressure Pwf. In the simple case, the productivity index is PI = q / (Pr − Pwf). Example: 500 BOPD (79.5 m³/d) with Pr = 3,000 psi (206.8 bar) and Pwf = 2,000 psi (137.9 bar) give PI = 0.5 bpd/psi, i.e. 1.15 m³/d/bar. Below the bubble point pressure, free gas appears in the reservoir and the curve bends (Vogel relationship).\n\nThe hydrostatic pressure of a column is written P (psi) = 0.052 × ρ (ppg) × TVD (ft). The fresh water gradient is 0.433 psi/ft. In the tubing, the pressure drop combines the weight of the column, friction and acceleration; in a vertical well, weight generally dominates.\n\nThe **choke** controls the rate at surface. Closing it increases back-pressure, raises Pwf and reduces the rate; opening it does the opposite, up to the reservoir safety limits (sand production, water or gas breakthrough). In critical flow, the rate depends on the upstream pressure and not on the downstream pressure.\n\nThe optimization levers are:\n- reduce surface back-pressure (bottlenecks, separator pressure);\n- lighten the column (gas lift) or add energy (ESP);\n- stimulate or clean the near-wellbore zone (skin);\n- rebalance the allocation of injection gas to the most profitable wells.\n\nWell decline is often modeled by an exponential: q = qi × e^(−D×t). With qi = 1,000 BOPD (159 m³/d) and D = 0.2 yr⁻¹ (20%/yr nominal), the rate after 2 years is about 670 BOPD (106.6 m³/d).\n\n**Worked example.** A naturally flowing well gives 1,500 BOPD (238.5 m³/d) with an FTHP of 40 bar (580 psi). Opening the choke from 24/64 to 32/64, the FTHP falls to 32 bar and oil rises to 1,620 BOPD (+120 BOPD, 19.1 m³/d). In gas lift, going from 2 to 3 MMscfd (56,634 to 84,951 Sm³/d) may bring nothing if the curve is already flat: gas is traded off between wells.\n\n**In the field**\n- Check a PI before using it: Pwf and Pr must be taken on the same date and at the same reference depth.\n- A more open choke is not always a gain: watch sand, gas and stability before leaving it as it is.\n- In gas lift, look for the economic optimum (gas, compression), not maximum BOPD; the injection gas is shared among wells.\n\n**Key terms**\n- IPR (inflow performance relationship): curve of rate versus flowing bottomhole pressure\n- Nodal analysis: method that finds the operating point at the intersection of inflow and outflow\n- PI (productivity index): rate per unit of drawdown\n- Pwf (flowing bottomhole pressure): pressure at the sandface while producing\n- Choke: surface restriction, sized in 64ths of an inch\n- Drawdown: difference between reservoir and flowing bottomhole pressure\n- Bubble point pressure: pressure at which gas starts to come out of the oil\n- Decline: rate of fall in production, in %/yr",
+   "keyPoints": [
+    "The operating point is the intersection of the IPR (inflow) and the VLP (outflow).",
+    "PI = q/(Pr − Pwf) in bpd/psi (or m³/d/bar); hydrostatic pressure = 0.052 × ρ(ppg) × TVD(ft).",
+    "Closing the choke raises Pwf and reduces the rate; opening it does the opposite, subject to sand and gas limits.",
+    "Exponential decline: q = qi × e^(−D×t), for example 1,000 BOPD at D = 20%/yr gives 670 BOPD at 2 years."
+   ],
+   "imgAlt": "IPR curve: flowing bottomhole pressure as a function of rate"
+  },
+  "m4": {
+   "title": "Troubleshooting and process safety",
+   "body": "A production engineer is judged on the ability to diagnose quickly and to stay within the safety envelope. Troubleshooting follows a logic: observe the symptoms, cross-check several parameters, rank the hypotheses, verify the most likely one at the lowest cost.\n\n**ESP case**: falling motor current, falling rate and a cooling surface temperature. A lightly loaded motor and falling production first suggest free gas or a level that is too low (the pump cavitates, risk of gas lock), then a broken shaft or coupling, then a tubing leak. Conversely, rising current suggests sand, scale, viscous emulsion or an electrical fault.\n\n**Unstable gas lift case**: cyclic oscillations of pressure and rate (heading). Check the injection rate and pressure, the operating orifice, the presence of a leaking unloading valve, and stabilize the injection.\n\n**Rising water cut case**: injection water breakthrough, water coning or channeling, casing leak. Compare well tests, WOR and its derivative, and check integrity before any decision.\n\n**Hydrates**: free water, gas, low temperature and high pressure favor them. They are prevented by injecting MEG or methanol and by insulating the lines.\n\n**Process safety**: the pressure safety valve (PSV) protects a vessel; its set pressure must be lower than or equal to the maximum allowable working pressure (MAWP). H2S is toxic and denser than air; at high concentration it paralyzes the sense of smell. Faced with a major gas leak, you raise the alarm, protect people and put the facility in a safe state (ESD) before any attempt to intervene.\n\nAlways document the event, analyze the root cause and update the procedures.\n\n**Worked example.** A gas lift well at 1.2 MMscfd (33,980 Sm³/d) sees its FTHP cycle from 12 to 20 bar (174 to 290 psi) every 25 min: heading, so stabilize the gas. An 8 km flowline restarted after 3 days of shutdown climbs from 60 to 110 bar (870 to 1,595 psi) with 4 °C (39 °F) at arrival: suspect hydrates, do not force with pressure. On a vessel with a MAWP of 10 barg (145 psig), the PSV is set at 10 barg at most; at an operating pressure of 9.5 barg (95%), it risks leaking.\n\n**In the field**\n- A PSV is not adjusted in the field to \"gain some margin\": set pressure and operating pressure are in the site file.\n- Never rely on the smell of H₂S: detector, wind, muster point.\n- Diagnose with a bundle of readings: current, rate in BLPD, temperature and FTHP together; a single measurement can mislead. Inform the control room before acting.\n\n**Key terms**\n- ESD (emergency shutdown): automatic or manual shutdown of the facility\n- PSV (pressure safety valve): relief valve protecting a vessel\n- MAWP: maximum allowable working pressure of the vessel\n- Heading: unstable gas lift with cyclic pressure and rate\n- Hydrate plug: blockage of ice-like crystals of gas and water\n- Pump-off: pump running with too little liquid, low level\n- Water breakthrough: arrival of injected or formation water at the well\n- Root cause: the underlying origin of an incident",
+   "keyPoints": [
+    "Troubleshooting: cross-check parameters, rank hypotheses, verify the most likely one.",
+    "ESP: falling current + falling BLPD + colder surface = gas or pump-off first.",
+    "Hydrates: water, gas, cold, pressure; prevention with MEG or methanol, restart per procedure.",
+    "PSV: set pressure lower than or equal to the MAWP; in a gas leak, people first."
+   ],
+   "imgAlt": "Diagram of a pressure vessel fitted with a safety valve"
+  },
+  "m6": {
+   "title": "Wells and production technologies",
+   "body": "A producing well is isolated from the surroundings by barriers. From the reservoir to the surface: perforations or sand completion, **packer** that isolates the A-annulus (between tubing and casing), **tubing** that carries the effluent, **DHSV/SSSV** (subsurface safety valve operated by a hydraulic line, which closes if the control pressure is lost) and **wellhead** with its Christmas tree: master valves, production wing valve, choke, swab valve for wireline access.\n\nThe annuli are the first sensors of integrity. A-annulus pressure varies with temperature or gas injection, but a pressure that builds back up after each bleed-off, or that follows the tubing head pressure, signals the loss of a barrier (tubing, joint, packer). Each annulus has a maximum allowable annulus surface pressure (MAASP); alarm thresholds and action deadlines are set by site procedures.\n\n**Sand** comes from too high a drawdown, water arrival or depletion. It erodes chokes and elbows, fills the bottom of the well and plugs perforations. It is controlled through the completion (screens, gravel pack), a rate below the onset threshold (acoustic detector) and monitoring of the fill level by wireline.\n\n**Scale and deposits** degrade productivity. Paraffin waxes crystallize below the cloud point, hence in the cold upper part of the tubing: scraping, hot circulation, inhibitor. Calcium carbonate and barium sulfate come from mixing incompatible waters; barium sulfate does not dissolve in hydrochloric acid. Hydrates form with gas and water at low temperature and high pressure: methanol or MEG.\n\n**Corrosion** comes mainly from CO2 (sweet corrosion) and H2S (stress cracking). Rule of thumb: pCO2 = mole fraction × total pressure; above about 2 bar, the risk is significant. Remedies: inhibitor, alloy steels, coupons, multi-finger caliper.\n\n**Well flow assurance** keeps temperature and pressure outside the deposition envelopes: insulation, inhibitors, shutdown and restart procedures.\n\n**Worked example.** A-annulus of a well at 40 bar wellhead pressure: from 12 to 45 bar (174 to 653 psi) in 10 days, bled to 5 bar, back to 30 bar in 2 days for a MAASP of 60 bar (870 psi): sustained pressure, barrier to be investigated. A sand detector that \"rings\" at 1,500 m³/d (9,435 BLPD) while the background noise reaches 1,200 m³/d (7,548 BLPD) sets the production ceiling. Gas at 120 bar with 5% CO₂: pCO₂ = 6 bar (87 psi), three times the 2 bar rule of thumb.\n\n**In the field**\n- An annulus pressure that builds back up after bleed-off is never a simple seep: test per the site procedure, then escalate.\n- Before reopening a closed DHSV, equalize the pressures on both sides of the flapper.\n- After a long shutdown, check the hydrate or wax risk before restarting, and keep the sand ceiling in mind.\n\n**Key terms**\n- Christmas tree (xmas tree): valve assembly on top of the wellhead\n- Wing valve: production side valve of the tree\n- Swab valve: top valve giving vertical access to the well\n- DHSV / SSSV: downhole safety valve\n- A-annulus: space between tubing and production casing\n- Scale and wax: mineral deposits and paraffin deposits\n- Fill clean-out: removal of sand that has accumulated at the bottom\n- Workover / well intervention: operation to repair or modify a well",
+   "keyPoints": [
+    "Packer, tubing, DHSV and Christmas tree form the chain of barriers of the producing well.",
+    "An A-annulus pressure that builds back up after bleed-off or follows the FTHP signals a failed barrier.",
+    "Sand (ceiling in m³/d), paraffin waxes, BaSO4, hydrates and CO2 corrosion each call for a different treatment.",
+    "CO2 partial pressure = mole fraction × total pressure (rule of thumb: about 2 bar, i.e. 29 psi)."
+   ],
+   "imgAlt": "Christmas tree of a production well: casing and tubing heads, master valves, cross, production wing valve, choke, kill and swab valves."
+  },
+  "m7": {
+   "title": "Artificial lift methods",
+   "body": "When reservoir pressure is no longer sufficient to bring the effluent to the separator, energy is added: this is **artificial lift**. The choice depends on rate, depth, GOR, water content (BSW), sand, deviation, viscosity and utilities (high-pressure gas, electricity).\n\n**Gas lift** injects gas into the tubing through valves on side-pocket mandrels, which lightens the column. In continuous mode, injection is permanent and as deep as possible; in intermittent mode, it pushes slugs of liquid (low rate, low bottomhole pressure). With no moving part downhole, it tolerates sand, gas and deviation, but requires a gas network and can become unstable (heading).\n\nThe **ESP** (multistage pump, gas separator, protector, motor, cable, variable speed drive) suits high rates and high BSW. It tolerates free gas, sand, heat and very viscous fluids poorly. Monitoring: current, intake pressure, motor temperature, cable insulation.\n\nThe **rod pump** (beam pump) is robust and economical for low rates and moderate depths, but sensitive to deviation, sand and gas. Diagnosis: dynamometer card, acoustic fluid level survey, fillage. The **PCP** (progressing cavity pump) tolerates viscous oils and sand, but dislikes free gas, dry running and aromatics that swell the elastomer.\n\n**Hydraulic pumps** use a power fluid: the jet pump has no moving parts and accepts sand, gas and deviation, at the cost of low efficiency; the piston pump is more efficient but more sensitive to abrasives. **Plunger lift** uses the well's own gas energy to lift a free piston and the liquid; it suits wells with a high GLR and a low liquid rate (rule of thumb: of the order of 300 scf/bbl per 1,000 ft of depth).\n\nWhatever the method, monitoring compares measured and expected rate and tracks the method's own parameters (current, torque, cards, injection pressure).\n\n**Worked example.** A well at 4,000 BLPD (636 m³/d), 85% BSW (600 BOPD, 95 m³/d), GOR 80 scf/STB and electricity available: ESP. A well at 12 m³/d (75 BLPD) at 1,200 m, vertical, no gas: rod pump. A well of 20 BLPD (3.2 m³/d) at 6,000 ft with GLR 150 scf/bbl: the plunger needs 1,800, so supplemental gas or another method is required.\n\n**In the field**\n- Do not raise an overload or underload threshold to \"keep an ESP running\": look for the cause first (gas, sand, scale) and keep the frequency in Hz within the manufacturer's range.\n- An oscillating gas lift is treated through gas rate (MMscfd), orifice and injection depth, not by choking back production.\n- Before choosing, list GOR, BSW, sand, deviation, depth, BLPD and available utilities.\n\n**Key terms**\n- Artificial lift: adding energy to bring fluids to surface\n- ESP: electric submersible pump\n- Lift gas / gas lift: injected gas that lightens the fluid column\n- Rod pump / pumping unit: beam-driven pump with a sucker rod string\n- PCP: progressing cavity pump\n- Jet pump: hydraulic pump with no moving parts\n- Pump intake pressure: pressure at the pump inlet\n- Dynamometer card: plot of rod load versus position",
+   "keyPoints": [
+    "The choice of method depends on GOR, BSW, sand, deviation, depth, BLPD and utilities.",
+    "Gas lift tolerates sand and gas but requires a gas network (MMscfd); the ESP suits high rates (several thousand BLPD).",
+    "Rod pump and PCP: diagnosis by dynamometer card, torque and fluid level.",
+    "Plunger lift: high GLR and low liquid rate; jet pump: tolerant but low efficiency."
+   ],
+   "imgAlt": "Gas lift well: gas injected into the annulus, unloading valves and operating valve on side-pocket mandrels, detail of a nitrogen-charged dome valve."
+  }
+ },
+ "questions": {
+  "ing-prod-001": {
+   "q": "Night round on the CPF three-phase test separator (see the diagram). The well on test flows 4,000 BOPD (636 m³/d); a junior operator asks you where the oil leaves. What do you show him?",
+   "choices": [
+    "The gas outlet, at the top, behind the mist extractor",
+    "The oil outlet, in the middle, after the weir and above the oil/water interface",
+    "The water outlet, in the lower part, below the oil/water interface",
+    "The separator inlet, going back through the deflector before returning to the manifold"
+   ],
+   "explain": "Water, being denser, settles at the bottom and leaves through the low outlet; oil flows over the weir and leaves at mid-height; gas leaves at the top. Here: 4,000 BOPD × 0.159 = 636 m³/d of oil to storage.",
+   "imgAlt": "Horizontal three-phase separator: inlet with deflector, mist extractor at the top, gas outlet at the top, weir, oil outlet in the middle, water outlet in the lower part, oil/water interface"
+  },
+  "ing-prod-002": {
+   "q": "The mist extractor ΔP on the HP separator rises from 0.05 to 0.4 bar (0.7 to 5.8 psi) in one week, at 18 MMscfd of gas (509,706 Sm³/d). Liquid appears in the flare KO drum. Hypothesis and first action?",
+   "choices": [
+    "Water/oil interface too low: raise the interface setpoint significantly to dry out the oil",
+    "Inlet deflector torn off: the mist extractor ΔP should have dropped, which contradicts the measurement",
+    "Separator pressure too high: less gas by volume, therefore less liquid carried over to the flare",
+    "Mist extractor plugged (wax, sand) or gas load too high: carry-over; reduce the load at the chokes and schedule cleaning"
+   ],
+   "explain": "ΔP multiplied by 8 (0.4 / 0.05) with liquid in the gas: the mist extractor is fouled and lets liquid through (carry-over). The load is reduced to protect the flare and compressors, then the cause is addressed. Conversion: 0.4 bar = 5.8 psi; 18 MMscfd × 28,317 = 509,706 Sm³/d.",
+   "imgAlt": "Horizontal three-phase separator: inlet with deflector, mist extractor at the top, gas outlet at the top, weir, oil outlet in the middle, water outlet in the lower part, oil/water interface"
+  },
+  "ing-prod-003": {
+   "q": "At the FWKO (20,000 BLPD, i.e. 3,180 m³/d), demulsifier injection raises the mean water droplet diameter from 100 to 200 µm. According to Stokes, by how much does their settling velocity increase, and what happens to a 20 min settling time over the same height?",
+   "choices": [
+    "Velocity multiplied by 2: the time falls to 10 min",
+    "Velocity multiplied by 8: the time falls to 2.5 min",
+    "Velocity multiplied by 4: the time falls to 5 min",
+    "Velocity multiplied by 1.4: the time falls to 14 min"
+   ],
+   "explain": "Stokes: v is proportional to d². (200 / 100)² = 4, so 20 min / 4 = 5 min. The demulsifier makes the droplets coalesce: this is why correct dosing matters. Flow treated: 20,000 BLPD × 0.159 = 3,180 m³/d."
+  },
+  "ing-prod-004": {
+   "q": "Cool season: oil arrives at the separator at 25 °C (77 °F) instead of 45 °C (113 °F) and the export BS&W goes from 0.3% to 1.5% on 12,000 BOPD (1,908 m³/d), with no other change. Most likely cause and lever?",
+   "choices": [
+    "Water density rising: it rises into the oil; the separator inlet needs to be cooled further",
+    "Less free gas: open the oil weir and lower the separator pressure by 2 bar (29 psi)",
+    "Interface too high: close the water outlet valve to bring it back down toward the oil",
+    "Higher viscosity: water settles more slowly; heat the inlet or increase demulsifier and residence time"
+   ],
+   "explain": "Cold oil is more viscous: the settling velocity (Stokes) drops and water stays entrained. At 1.5%, the export contains 12,000 × 0.015 = 180 bbl/d of water (28.6 m³/d) against 36 bbl/d (5.7 m³/d) at 0.3%. Levers: heat, chemistry, residence time."
+  },
+  "ing-prod-005": {
+   "q": "The FWKO interface controller is stuck, with the water outlet valve closed for 2 h, while water arrives at 6,000 BWPD (954 m³/d). The water section is only 60 m³. What is happening, and what do you do?",
+   "choices": [
+    "The gas level rises and the pressure drops sharply; lower the pressure setpoint and monitor the level",
+    "The exported oil becomes drier and the BS&W drops: nothing to do, quality is improving; record it in the shift log for the next team",
+    "The interface rises and water passes to the oil side (export BS&W out of spec); switch to manual, open the water outlet, inform the control room",
+    "Separator pressure falls to zero through the water outlet; stop the feed and isolate the well"
+   ],
+   "explain": "Accumulated water: 6,000 / 24 × 2 h = 500 bbl = 79.5 m³, more than the 60 m³ of the water section. The interface reaches the weir and water goes into the oil. Switch to manual, open the water outlet, then look for the cause of the blockage.",
+   "imgAlt": "Horizontal three-phase separator: inlet with deflector, mist extractor at the top, gas outlet at the top, weir, oil outlet in the middle, water outlet in the lower part, oil/water interface"
+  },
+  "ing-prod-006": {
+   "q": "To limit the gas from well P-14 (3.5 MMscfd, 99,110 Sm³/d), you close the choke from 32/64 to 16/64 in. One hour later, the oil BS&W at the separator outlet goes from 0.5% to 4%. Most likely hypothesis?",
+   "choices": [
+    "Failure of the water meter at the separator outlet: replace the meter before any other test",
+    "Finer, more stable emulsion: shear at the choke breaks up the droplets; reopen partially and adjust the demulsifier",
+    "Less gas produced, therefore proportionally more water in the effluent reaching the test separator; leave the choke as it is and recount",
+    "Level transmitter drift: the interface is poorly controlled and lets water into the oil"
+   ],
+   "explain": "A heavily closed choke creates a large pressure drop and shear: water droplets split and the emulsion becomes stable (Stokes velocity in d²), so BS&W climbs. Reducing gas does not change the quantity of water produced. 16/64 in = 6.35 mm."
+  },
+  "ing-prod-007": {
+   "q": "A slug arrives at the HP separator (30,000 BLPD, 4,770 m³/d): level at 85% (LAH alarm) and liquid detected in the flare KO drum. What phenomenon is this, and what is the immediate action?",
+   "choices": [
+    "Carry-under: open the water outlet, raise the separator pressure and watch the gas level",
+    "Shrinkage: cool the inlet to limit oil shrinkage and protect the flare",
+    "Carry-over: quickly reduce the inlet rate at the chokes, check the LCV and the cause (slug, foam, stuck valve), inform the control room",
+    "Flash degassing: open the gas valve fully to evacuate the released gas and lower the level; then raise the separator pressure to compensate"
+   ],
+   "explain": "Liquid in the outgoing gas is carry-over. The source is cut (chokes of the well sending slugs) before the flare or the compressor receives liquid. A 150 bbl slug (23.9 m³) arriving all at once on a separator already at 85% is enough to saturate it."
+  },
+  "ing-prod-008": {
+   "q": "On the production separator (22,000 BLPD, 3,498 m³/d), the level oscillates by ±20%, the oil is foamy in the sight glass and the gas ΔP fluctuates. Direct consequence and first action?",
+   "choices": [
+    "Foam eats up the usable volume and can pass into the gas: inject antifoam and reduce the load a little",
+    "Foam increases the contact area and improves separation: raise the feed rate",
+    "No effect on liquids: do nothing and keep watching the level in the sight glass; the high-level alarm simply stays acknowledged",
+    "Water density increases with foam: lower the interface setpoint to compensate"
+   ],
+   "explain": "Foam occupies the separation volume and can pass into the gas (carry-over). Antifoam is dosed and the load is reduced (for example by 10%: 22,000 → 19,800 BLPD, i.e. 3,498 → 3,148 m³/d) while things stabilize."
+  },
+  "ing-prod-009": {
+   "q": "To reduce the back-pressure on a well at 10,000 BOPD at the storage tank (1,590 m³/d), you lower the separator pressure from 20 to 10 barg (290 to 145 psig), with constant feed. What effect do you expect at the meters?",
+   "choices": [
+    "Less gas released and a larger liquid volume at the separator outlet",
+    "No change in gas or liquid volume, only the fluid temperature varies",
+    "More gas released and slightly less liquid at the separator outlet (shrinkage); to be checked at the meters",
+    "Increase in liquid volume and in GOR at the well outlet on the test meters; the test choke will have to be reopened to compensate"
+   ],
+   "explain": "Lower pressure releases more dissolved gas: the gas volume increases and the liquid volume decreases. To compare volumes from one pressure to another, always reason in storage tank conditions."
+  },
+  "ing-prod-010": {
+   "q": "The test separator holds 12 m³ of liquid and receives 1,500 m³/d of liquid (9,435 BLPD). What is the average residence time?",
+   "choices": [
+    "About 11.5 min (12 / 1,500 × 1,440)",
+    "About 1.2 min (12 / 1,500 × 144)",
+    "About 115 min (12 / 1,500 × 14,400)",
+    "About 3 h (12 / 100 × 24 h)"
+   ],
+   "explain": "Residence time = volume / flow rate = 12 / 1,500 = 0.008 d, i.e. 11.5 min (1,500 m³/d = 1.04 m³/min). This is too short to settle the water: reduce the flow rate or increase the retained liquid volume."
+  },
+  "ing-prod-011": {
+   "q": "A 20,000 bbl (3,180 m³) crude storage tank before export at 8,000 BOPD (1,272 m³/d): gauging shows 0.6 m of free water at the bottom. Where is the water drawn off, and with what precaution?",
+   "choices": [
+    "At the tank roof, through the breather vent provided for vapors",
+    "At the low point of the tank, through the water drain, monitoring the end of the water and H₂S",
+    "At mid-height of the shell, through the tank sampling valve",
+    "Through the oil draw-off line, opening the valve further until the water is emptied"
+   ],
+   "explain": "Water, being denser, accumulates at the bottom: it is drained at the low point, at a controlled rate, monitoring the end of the water (BS&W) and the H₂S or flammable risk. Tank capacity: 20,000 bbl × 0.159 = 3,180 m³.",
+   "imgAlt": "Crude oil storage tank farm beside a quay, with stairs and walkways"
+  },
+  "ing-prod-012": {
+   "q": "Test of well P-07: 400 BOPD (63.6 m³/d) of oil and 1,600 BWPD (254.4 m³/d) of water. What is its water cut?",
+   "choices": [
+    "20% (400 / (400 + 1,600))",
+    "25% (400 / 1,600, the oil/water ratio)",
+    "4 (1,600 / 400, this is the WOR and not the water cut)",
+    "80% (1,600 / (400 + 1,600))"
+   ],
+   "explain": "Water cut = water / (water + oil) = 1,600 / 2,000 = 80%. Liquid rate: 2,000 BLPD = 318 m³/d. The WOR is 4."
+  },
+  "ing-prod-013": {
+   "q": "Well P-22 produces 3,000 BLPD (477 m³/d) at 90% BSW. What are its oil rate and WOR?",
+   "choices": [
+    "300 BOPD (47.7 m³/d) and WOR = 9",
+    "2,700 BOPD (429.3 m³/d) and WOR = 0.11",
+    "300 BOPD (47.7 m³/d) and WOR = 0.11",
+    "300 BOPD (47.7 m³/d) and WOR = 0.9"
+   ],
+   "explain": "Oil = 3,000 × (1 − 0.90) = 300 BOPD; water = 2,700 BWPD (429.3 m³/d); WOR = 2,700 / 300 = 9."
+  },
+  "ing-prod-014": {
+   "q": "Test separator, well P-31: 800 BOPD (127.2 m³/d) and 640 Mscf/d of gas (18,123 Sm³/d). What is the GOR?",
+   "choices": [
+    "80 scf/STB (about 14 Sm³/Sm³)",
+    "0.8 scf/STB (about 0.14 Sm³/Sm³)",
+    "800 scf/STB (about 142 Sm³/Sm³)",
+    "8,000 scf/STB (about 1,425 Sm³/Sm³)"
+   ],
+   "explain": "GOR = gas / oil = 640,000 / 800 = 800 scf/STB. In metric: 18,123 Sm³/d / 127.2 m³/d = 142.5 Sm³/Sm³ (1 scf/STB = 0.178 Sm³/Sm³)."
+  },
+  "ing-prod-015": {
+   "q": "Daily balance: sum of the latest well tests = 10,000 BOPD (1,590 m³/d), fiscal metering at export = 9,500 BOPD (1,510.5 m³/d). Well P-07 was tested at 1,200 BOPD. What production do you assign to it in back-allocation?",
+   "choices": [
+    "1,260 BOPD (200.3 m³/d): allocation factor 1.05",
+    "1,200 BOPD (190.8 m³/d): the test is the reference, no correction",
+    "1,140 BOPD (181.3 m³/d): allocation factor 0.95",
+    "700 BOPD (111.3 m³/d): remove the 500 BOPD difference from the tested well"
+   ],
+   "explain": "Allocation factor = fiscal metering / sum of tests = 9,500 / 10,000 = 0.95. P-07: 1,200 × 0.95 = 1,140 BOPD, i.e. 181.3 m³/d. The 500 BOPD difference (79.5 m³/d) is spread over all wells, not charged to a single one."
+  },
+  "ing-prod-016": {
+   "q": "30 min after a choke change (28/64 to 36/64), the FTHP of P-14 is still drifting (42 to 38 bar, i.e. 609 to 551 psi) when the operator starts the test period. What do you do?",
+   "choices": [
+    "Let it start: the longer the test, the better the average, even if the FTHP keeps drifting during the next hour",
+    "Switch to a quick 1-minute test to keep to the day's testing schedule",
+    "Measure only the gas and estimate the oil with the GOR of the last test",
+    "Stop, wait for stabilization (FTHP, temperature, rates), then officially restart the test duration"
+   ],
+   "explain": "A test under unsteady-state conditions does not represent the well: wait for stabilization before counting the test duration. An FTHP drifting by 4 bar (58 psi) shows that the well has not reached steady state."
+  },
+  "ing-prod-017": {
+   "q": "The latest test of P-31 gives 600 BOPD (95.4 m³/d) against 900 BOPD (143.1 m³/d) three months ago. The well is known for slugging and the monthly allocation rests on this test. What do you do?",
+   "choices": [
+    "Allocate 600 BOPD without further checks: the latest test is the reference for the whole allocation month, correcting next month if needed",
+    "Schedule a longer retest before allocating: a one-off test on an unstable well may not be representative",
+    "Allocate the average (750 BOPD) without analyzing the stability of each test",
+    "Ignore the latest test and keep 900 BOPD until the end of the year"
+   ],
+   "explain": "Apparent drop of 300 BOPD (47.7 m³/d), i.e. 33.3% in 3 months: too large for normal decline on a well that sends slugs. A test is a snapshot: a longer retest and a consistency check against the fiscal measurement before allocating."
+  },
+  "ing-prod-018": {
+   "q": "Replacement of the choke bean on well P-09 (2,000 BOPD, 318 m³/d). On the Christmas tree in the figure, which valve do you close to shut off production without touching the master valve?",
+   "choices": [
+    "The production wing valve, upstream of the choke",
+    "The swab valve, at the very top of the tree",
+    "The kill valve, on the tree's kill line",
+    "The lower master valve, above the wellhead"
+   ],
+   "explain": "The wing valve isolates the branch to the choke; the master remains the main isolation of the well. The kill valve is used to kill the well, the swab valve for wireline or coiled tubing access. Before opening the choke body: bleed down and verify 0 bar.",
+   "imgAlt": "Christmas tree: lower and upper master valves, swab valve, production and kill wing valves, choke, pressure gauge"
+  },
+  "ing-prod-019": {
+   "q": "At export, 9,600 bbl (1,526.4 m³) of stabilized oil are counted for 10,000 bbl (1,590 m³) of liquid entering the HP separator. What is the shrinkage factor?",
+   "choices": [
+    "1.04 (10,000 / 9,600)",
+    "0.96 (9,600 / 10,000)",
+    "0.90 (9,000 / 10,000)",
+    "1.25 (12,000 / 9,600)"
+   ],
+   "explain": "Shrinkage factor = storage tank volume / separator volume = 9,600 / 10,000 = 0.96. That is a loss of 4% (400 bbl, 63.6 m³) degassed between the separator and storage."
+  },
+  "ing-prod-020": {
+   "q": "A well produces 2,500 BLPD (397.5 m³/d) at 70% BSW. What are its oil and water rates?",
+   "choices": [
+    "1,750 BOPD (278.3 m³/d) of oil and 750 BWPD (119.3 m³/d) of water",
+    "3,571 BOPD (567.8 m³/d) of oil and 1,071 BWPD (170.3 m³/d) of water",
+    "175 BOPD (27.8 m³/d) of oil and 2,325 BWPD (369.7 m³/d) of water",
+    "750 BOPD (119.3 m³/d) of oil and 1,750 BWPD (278.3 m³/d) of water"
+   ],
+   "explain": "Oil = liquid × (1 − BSW) = 2,500 × 0.30 = 750 BOPD (119.3 m³/d); water = 2,500 × 0.70 = 1,750 BWPD (278.3 m³/d). Check: 750 + 1,750 = 2,500."
+  },
+  "ing-prod-021": {
+   "q": "A well produces 1,500 BOPD (238.5 m³/d) with a GOR of 600 scf/STB. What is its gas rate, in MMscfd and in Sm³/d?",
+   "choices": [
+    "0.09 MMscfd (2,549 Sm³/d)",
+    "0.9 MMscfd (25,485 Sm³/d)",
+    "9 MMscfd (254,853 Sm³/d)",
+    "2.5 Mscf/d (71 Sm³/d)"
+   ],
+   "explain": "Gas = oil × GOR = 1,500 × 600 = 900,000 scf/d = 0.9 MMscfd, i.e. 0.9 × 28,317 = 25,485 Sm³/d. The figure of 2.5 comes from a wrong division 1,500 / 600."
+  },
+  "ing-prod-022": {
+   "q": "At the office, you read the IPR curve of well P-12 from the latest test (figure; Pr = 3,000 psi, i.e. 206.8 bar). What is the AOF, and what is the measured test point?",
+   "choices": [
+    "AOF of 700 bpd (111.3 m³/d); test of 1,000 bpd (159 m³/d) at Pwf = 1,500 psi (103.4 bar)",
+    "AOF of 1,000 bpd (159 m³/d); test of 700 bpd (111.3 m³/d) at Pwf = 1,500 psi (103.4 bar)",
+    "AOF of 3,000 bpd (477 m³/d); test of 700 bpd at Pwf = 0 psi",
+    "AOF of 1,500 bpd (238.5 m³/d); test of 700 bpd at Pwf = 3,000 psi (206.8 bar)"
+   ],
+   "explain": "The AOF is the rate at Pwf = 0: 1,000 bpd = 159 m³/d. The test point (700 bpd at 1,500 psi = 103.4 bar) lies on the curve. Vogel check: 1 − 0.2 × 0.5 − 0.8 × 0.5² = 0.7, i.e. 700 bpd.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, absolute open flow (AOF) 1,000 stb/d"
+  },
+  "ing-prod-023": {
+   "q": "Well test on P-05: 500 BOPD (79.5 m³/d) at Pwf = 2,000 psi (137.9 bar), reservoir pressure 3,000 psi (206.8 bar). What is its PI, assuming a linear IPR?",
+   "choices": [
+    "0.17 bpd/psi (500 / 3,000)",
+    "0.5 bpd/psi (about 1.15 m³/d/bar)",
+    "2 bpd/psi (1,000 / (3,000 − 2,500))",
+    "5 bpd/psi (500 / (3,000 − 2,900))"
+   ],
+   "explain": "Drawdown = 3,000 − 2,000 = 1,000 psi (68.9 bar). PI = 500 / 1,000 = 0.5 bpd/psi. In metric units: 79.5 m³/d / 68.9 bar ≈ 1.15 m³/d/bar."
+  },
+  "ing-prod-024": {
+   "q": "For the same well (PI = 0.5 bpd/psi, Pr = 3,000 psi), what Pwf is needed to target 800 BOPD (127.2 m³/d), linear IPR?",
+   "choices": [
+    "1,600 psi (110.3 bar): 800 / 0.5, the drawdown alone",
+    "1,400 psi (96.5 bar): 3,000 − 800 / 0.5",
+    "2,200 psi (151.7 bar): 3,000 − 800 without the PI",
+    "800 psi (55.2 bar): Pwf equal to the target rate"
+   ],
+   "explain": "Drawdown = q / PI = 800 / 0.5 = 1,600 psi (110.3 bar); Pwf = 3,000 − 1,600 = 1,400 psi (96.5 bar). Check: the linear AOF is 0.5 × 3,000 = 1,500 BOPD, so 800 BOPD is achievable.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, absolute open flow (AOF) 1,000 stb/d"
+  },
+  "ing-prod-025": {
+   "q": "You open the choke of the naturally flowing well P-03 from 24/64 to 32/64: the FTHP goes from 40 to 32 bar (580 to 464 psi) and oil from 1,500 to 1,620 BOPD (238.5 to 257.6 m³/d, +8%), water cut unchanged. How do you explain it?",
+   "choices": [
+    "Back-pressure falls so Pwf falls: larger drawdown and higher rate along the IPR",
+    "Reservoir pressure gained 8%, which alone explains the increase; the IPR would need to be recalibrated",
+    "The choke lowers the well's GOR, so the oil rate increases mechanically",
+    "The separator lowered its interface level, which frees up capacity and flow"
+   ],
+   "explain": "Opening the choke reduces the pressure loss and the Pwf; the rate rises until the new IPR / VLP intersection. Gain: 1,620 − 1,500 = 120 BOPD (19.1 m³/d), i.e. 8%. Watch for: sand, gas, stability.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, absolute open flow (AOF) 1,000 stb/d"
+  },
+  "ing-prod-026": {
+   "q": "Well P-18 (3,000 BLPD, 477 m³/d) produces sand and the elbow after the choke is eroding. You close the choke from 40/64 to 25/64. What effect do you expect?",
+   "choices": [
+    "Pwf down and rate up: more velocity, hence more erosion in the elbow; on the contrary it should be opened further to blow the sand toward the separator",
+    "Pwf up, drawdown and rate down: velocity in the elbow and sand production decrease, at the price of lost production",
+    "No effect on Pwf: only the FTHP varies, without changing the rate or the erosion",
+    "Water cut certain to fall: a more closed choke filters the produced water better"
+   ],
+   "explain": "Closing the choke increases back-pressure, reduces drawdown and rate, hence velocity and erosion. The lost production is real: at −20%, 3,000 → 2,400 BLPD, i.e. 477 → 381.6 m³/d.",
+   "imgAlt": "Christmas tree: lower and upper master valves, swab valve, production and kill wing valves, choke, pressure gauge"
+  },
+  "ing-prod-027": {
+   "q": "A well follows an exponential decline: qi = 1,000 BOPD (159 m³/d), D = 20%/yr nominal (0.2 yr⁻¹). What is its rate after 2 years?",
+   "choices": [
+    "About 819 BOPD (130.2 m³/d): 1,000 × e^(−0.2)",
+    "About 600 BOPD (95.4 m³/d): 1,000 × (1 − 0.2 × 2)",
+    "About 449 BOPD (71.4 m³/d): 1,000 × e^(−0.8)",
+    "About 670 BOPD (106.6 m³/d): 1,000 × e^(−0.4)"
+   ],
+   "explain": "q = qi × e^(−D·t) = 1,000 × e^(−0.4) = 670.3 BOPD, i.e. 106.6 m³/d. The effective annual decline is 1 − e^(−0.2) = 18.1%/yr; 819 BOPD corresponds to a single year."
+  },
+  "ing-prod-028": {
+   "q": "Gas lift test on P-21: at 1, 2 and 3 MMscfd injected (28,317, 56,634 and 84,951 Sm³/d), the oil rate is 800, 950 and 940 BOPD (127.2, 151.1 and 149.5 m³/d). Where do you set the injection rate?",
+   "choices": [
+    "Around 2 MMscfd: beyond that, no more gain and the gas is expensive (compression, friction)",
+    "At 3 MMscfd: more injected gas always gives more oil, and the compression is already paid for by the field gas contract",
+    "At 1 MMscfd, to save injection gas",
+    "Toward 4 MMscfd: the curve is rising, so more can be injected"
+   ],
+   "explain": "From 1 to 2 MMscfd, +150 BOPD (23.9 m³/d); from 2 to 3 MMscfd, −10 BOPD. The maximum is at 2 MMscfd, with an injection GLR of 2,000,000 / 950 = 2,105 scf/bbl. Beyond that, friction cancels the lightening effect: the economic optimum is close to the maximum.",
+   "imgAlt": "Gas lift valve: gas injection from the annulus into the tubing"
+  },
+  "ing-prod-029": {
+   "q": "P-30 produces 1,000 BOPD (159 m³/d) at Pwf = 1,800 psi (124.1 bar), below the bubble point pressure of 2,200 psi (151.7 bar). A colleague extrapolates in a straight line and announces 1,500 BOPD at 1,000 psi (68.9 bar). What do you tell him?",
+   "choices": [
+    "He is right: the IPR stays linear below the bubble point pressure",
+    "The IPR becomes horizontal below the bubble point: the rate no longer increases as Pwf drops, which caps the well at 1,000 BOPD at any bottomhole pressure",
+    "The IPR no longer exists below the bubble point: no calculation is possible without a new pressure test",
+    "Probable overestimate: below the bubble point pressure the IPR curves; use Vogel or retest at a lower Pwf"
+   ],
+   "explain": "Below the bubble point pressure, gas is released in the reservoir and the rate is no longer proportional to the drawdown: the straight line overestimates. Vogel (or a test at low Pwf) gives a more realistic rate than the 1,500 BOPD (238.5 m³/d) announced.",
+   "imgAlt": "Vogel IPR curve: Pws 3,000 psi, test point 700 stb/d at Pwf 1,500 psi, absolute open flow (AOF) 1,000 stb/d"
+  },
+  "ing-prod-030": {
+   "q": "Killing the well with fresh water before a workover: a 10,000 ft (3,048 m) column full of fresh water at 0.433 psi/ft (figure). What is the hydrostatic pressure at the bottom?",
+   "choices": [
+    "4,330 psi (298.5 bar)",
+    "3,500 psi (241.3 bar), oil gradient",
+    "1,000 psi (68.9 bar), gas gradient",
+    "433 psi (29.9 bar), column of only 1,000 ft"
+   ],
+   "explain": "P = gradient × depth = 0.433 × 10,000 = 4,330 psi, i.e. 298.5 bar (÷ 14.5038).",
+   "imgAlt": "Pressure gradients: fresh water 0.433 psi/ft (4,330 psi at 10,000 ft), oil 0.35 psi/ft (3,500 psi), gas 0.10 psi/ft (1,000 psi)"
+  },
+  "ing-prod-031": {
+   "q": "Well P-09 is shut in, full of oil to surface (0.35 psi/ft, figure). Reservoir pressure 4,000 psi (275.8 bar) at 10,000 ft (3,048 m). What SIWHP is read at the wellhead?",
+   "choices": [
+    "500 psi (34.5 bar)",
+    "3,000 psi (206.8 bar), gas column at 0.10 psi/ft",
+    "4,000 psi (275.8 bar), same as at the bottom",
+    "1,000 psi (68.9 bar)"
+   ],
+   "explain": "SIWHP = bottomhole pressure − weight of the column = 4,000 − 0.35 × 10,000 = 500 psi (34.5 bar). With a gas column (0.10 psi/ft), you would read 3,000 psi (206.8 bar).",
+   "imgAlt": "Pressure gradients: fresh water 0.433 psi/ft (4,330 psi at 10,000 ft), oil 0.35 psi/ft (3,500 psi), gas 0.10 psi/ft (1,000 psi)"
+  },
+  "ing-prod-032": {
+   "q": "At a constant drawdown of 1,000 psi (68.9 bar), well P-12 went from 800 to 500 BOPD (127.2 to 79.5 m³/d) in one year: its PI falls from 0.8 to 0.5 bpd/psi, at constant reservoir pressure. Hypothesis and next step?",
+   "choices": [
+    "Reservoir pressure rising: shut in the well to preserve it and wait for the drawdown to rebalance over several months",
+    "GOR rising: install a smaller choke and monitor the gas",
+    "Skin rising near the wellbore (mineral scale, fines): pressure build-up test, then acidizing or cleaning",
+    "Water cut falling: no action, monthly monitoring"
+   ],
+   "explain": "Loss of 37.5% of the PI (300 BOPD, 47.7 m³/d) at constant pressure: local productivity is degraded. The skin is confirmed by a pressure test before deciding on a treatment."
+  },
+  "ing-prod-033": {
+   "q": "Vessel V-201 on the CPF (figure): normal operation at 8 barg (116 psig), PAH alarm at 9 barg (131 psig), MAWP 10 barg (145 psig). Pressure keeps rising to 10.5 barg. What should happen at 10 barg?",
+   "choices": [
+    "Nothing: the PSV only opens at 11 barg, i.e. 110% of the MAWP, a transient overpressure allowed by the code",
+    "The PAH alarm automatically closes the inlet and isolates the gas outlet",
+    "PSV-201, set at 10 barg (equal to the MAWP), opens and discharges to the flare",
+    "The PSV closes the vessel's liquid outlet to stop the pressure rise"
+   ],
+   "explain": "The valve opens at its set pressure (10 barg = 145 psig) and protects the vessel. The 10% overpressure (11 barg) is tolerated during discharge, never as an intended opening point.",
+   "imgAlt": "Vessel V-201, MAWP 10 barg, PSV 201 set at 10 barg, PAH alarm at 9 barg, normal operation 0 to 8 barg, discharge to the flare"
+  },
+  "ing-prod-034": {
+   "q": "Round near the separator: the operator smells rotten eggs, then nothing a few seconds later, while the H₂S detector sounds (high alarm at 20 ppm). How do you interpret this?",
+   "choices": [
+    "Olfactory fatigue: the danger remains or increases; evacuate to the muster point, raise the alert, do not rely on smell",
+    "The leak has stopped: the smell has gone, the round can resume after acknowledging the H₂S detector alarm in the control room",
+    "Detector at fault since the smell has gone: inhibit it and recalibrate it later",
+    "H₂S, lighter than air, has dispersed upward: resume the round normally"
+   ],
+   "explain": "At high concentration, H₂S paralyzes the sense of smell; it is heavier than air (relative density 1.19) and stays in low points. Only the detector can be trusted: evacuate according to the emergency plan, upwind."
+  },
+  "ing-prod-035": {
+   "q": "During your round, you discover a major gas leak on a flange of the production manifold (total flow 25 MMscfd, i.e. 707,925 Sm³/d). What is your first priority?",
+   "choices": [
+    "Tighten the flange under pressure with an ordinary wrench before informing the control room",
+    "Finish the measurement in progress and report the leak at the end of the round",
+    "Increase the other wells to compensate for the lost gas and maintain the export rate",
+    "Raise the alarm, protect people and make the facility safe (ESD, evacuate the area)"
+   ],
+   "explain": "Personnel safety comes before production and repair: alarm, ESD, controlled access. The 707,925 Sm³/d at stake never justify working on a leak under pressure."
+  },
+  "ing-prod-036": {
+   "q": "ESP well (figure) at 50 Hz: motor current from 48 to 35 A, rate from 3,500 to 2,100 BLPD (556.5 to 333.9 m³/d), surface temperature and FTHP falling and fluctuating. Hypothesis no. 1?",
+   "choices": [
+    "Plugged surface choke: the FTHP and motor current would rise, and the drive would quickly trip on overload at 60 A",
+    "Free gas at the intake or low level (pump-off): the pump delivers less liquid and the motor is lightly loaded",
+    "Motor short circuit: the drive would trip with a rising current",
+    "Excess liquid in the pump: current, temperature and FTHP would rise"
+   ],
+   "explain": "Current (−27%), rate (−40%) and temperature falling with a falling FTHP: the pump is delivering only little liquid or gas. A plugged choke would make the FTHP rise.",
+   "imgAlt": "ESP system: transformer, variable speed drive, cable, multistage pump, gas separator, protector, motor and downhole sensor"
+  },
+  "ing-prod-037": {
+   "q": "The water cut of P-27 goes from 20% to 60% in six months, with a stable liquid rate of 5,000 BLPD (795 m³/d) and a stable GOR: oil falls from 4,000 to 2,000 BOPD (636 to 318 m³/d). Which hypothesis do you check first?",
+   "choices": [
+    "Gas meter failure: the displayed GOR is wrong and distorts the water cut",
+    "Water arrival (injection breakthrough, water coning): tests, Chan diagnostic, monitoring of the injectors",
+    "Rising GOR that lowers the PI and raises the measured water cut",
+    "Plugged flare: back-pressure inflates the water cut measured at the separator; the flare network should be inspected"
+   ],
+   "explain": "Water cut at constant liquid rate: oil = 5,000 × (1 − 0.20) = 4,000 then 5,000 × (1 − 0.60) = 2,000 BOPD. Such a rise suggests water arrival; the diagnostic distinguishes coning from channeling before any action."
+  },
+  "ing-prod-038": {
+   "q": "Gas lift well P-21 (constant injection of 1.2 MMscfd, 33,980 Sm³/d): the FTHP oscillates between 12 and 20 bar (174 and 290 psi) every 25 min. Frequent cause and action?",
+   "choices": [
+    "Heading (column instability): oversized orifice or injection too low; stabilize the gas rate",
+    "Reservoir static pressure too high: shut in the well and wait several days for the regime to stabilize",
+    "Too much demulsifier: stop the chemical injection and flush the line",
+    "Oversized separator: lower its level to speed up draining"
+   ],
+   "explain": "Heading is a cycle of liquid accumulation then discharge, linked to an injection rate that is too low or an unsuitable orifice. Amplitude here: 8 bar (116 psi). The gas is regulated before touching the choke.",
+   "imgAlt": "Gas lift valve: gas from the annulus to the tubing through the operating valve"
+  },
+  "ing-prod-039": {
+   "q": "Restart of an 8 km flowline after 3 days of shutdown: the upstream pressure goes from 60 to 110 bar (870 to 1,595 psi), the rate collapses and the arrival temperature is 4 °C (39 °F). Hypothesis and course of action?",
+   "choices": [
+    "Wax: sharply increase the pumping pressure to push the plug toward the separator, as long as the flowline is not depressurized",
+    "Separator choke plugged: dismantle it to clean it",
+    "Hydrate plug: do not force with pressure, make safe, apply the hydrate procedure (controlled depressurization)",
+    "Reservoir underpressure: open the choke fully to restart the well"
+   ],
+   "explain": "Water, gas, low temperature and pressure: hydrate conditions. Pushing at high pressure can propel the plug (danger): the site procedure is followed, with controlled depressurization from both sides."
+  },
+  "ing-prod-040": {
+   "q": "Vessel V-201 (figure: normal operation 0 to 8 barg, PSV-201 set at 10 barg) has been running for a week at 9.5 barg (138 psig) after a controller adjustment, and the PSV discharge line is warm. What do you conclude?",
+   "choices": [
+    "Normal situation: a PSV warms up when pressure stays close to the set pressure, with no consequence",
+    "The valve is leaking: operation at 95% of set pressure; return to the normal range and have the PSV checked",
+    "PSV too small: replace it with a model set above 10 barg",
+    "PAH alarm misadjusted: raise it to 11 barg to avoid alarms during the adjustment"
+   ],
+   "explain": "9.5 / 10 = 95% of set pressure: a valve stressed above about 90% can leak. The set pressure must never exceed the MAWP: the operating pressure is corrected and the PSV is checked.",
+   "imgAlt": "Vessel V-201, MAWP 10 barg, PSV 201 set at 10 barg, PAH alarm at 9 barg, normal operation 0 to 8 barg, discharge to the flare"
+  },
+  "ing-prod-041": {
+   "q": "The warehouse delivers a spare PSV set at 11 barg (160 psig) for V-201 (MAWP 10 barg, 145 psig). What do you do?",
+   "choices": [
+    "Accept it: 11 barg remains within the 10% overpressure margin allowed by the code",
+    "Accept it after raising the PAH alarm and the controller setpoint above 9 barg",
+    "Reject it: the set pressure of a single valve must be lower than or equal to the MAWP (10 barg)",
+    "Accept it by reducing the vessel's test pressure at the next shutdown and informing the site inspector"
+   ],
+   "explain": "The 10% overpressure is tolerated during discharge, not as a set pressure. A valve set at 11 barg (160 psig) no longer provides protection before the MAWP: reject it and return it to the warehouse.",
+   "imgAlt": "Vessel V-201, MAWP 10 barg, PSV 201 set at 10 barg, PAH alarm at 9 barg, normal operation 0 to 8 barg, discharge to the flare"
+  },
+  "ing-prod-042": {
+   "q": "Workover preparation: well at 8,000 ft TVD (2,438 m) killed with 8.5 ppg brine (1.02 sg), reservoir pressure 3,300 psi (227.5 bar). What is the hydrostatic pressure at the bottom (P = 0.052 × ρ × TVD) and the overbalance on the reservoir?",
+   "choices": [
+    "680 psi (46.9 bar); well underbalanced",
+    "35,360 psi (2,438 bar); factor-of-10 error on the coefficient",
+    "1,768 psi (121.9 bar); well kicking",
+    "3,536 psi (243.8 bar); overbalance of 236 psi (16.3 bar)"
+   ],
+   "explain": "P = 0.052 × 8.5 × 8,000 = 3,536 psi = 243.8 bar. Overbalance = 3,536 − 3,300 = 236 psi (16.3 bar): the well is killed with a margin. 35,360 psi comes from using 0.52 instead of 0.052."
+  },
+  "ing-prod-043": {
+   "q": "Onshore well (photo): the FTHP goes from 60 to 45 bar (870 to 653 psi) in three weeks, oil from 1,200 to 1,020 BOPD (190.8 to 162.2 m³/d, −15%), choke unchanged, water cut stable. Which hypothesis do you favor?",
+   "choices": [
+    "Plugged choke: the FTHP would rise instead of falling",
+    "Gas meter failure, unrelated to the FTHP or the oil rate",
+    "Rising water cut: it would explain the rate drop, but it has remained stable; the water meter should still be recalibrated",
+    "Falling reservoir pressure (depletion) or damage: pressure test and IPR recalibration"
+   ],
+   "explain": "FTHP −25% and oil −15% at constant choke: less energy or productivity on the reservoir side. A plugged choke would make the upstream pressure rise.",
+   "imgAlt": "Onshore wellhead with Christmas tree, valves, production line and fence"
+  },
+  "ing-prod-101": {
+   "q": "Slickline job on P-09 (2,000 BOPD, 318 m³/d): you must run a slickline into the tubing through the tree in the figure (lower and upper master valves, wing valve, kill valve, swab valve at the top). Which sequence is consistent?",
+   "choices": [
+    "Open the kill valve toward the production line, then rig up the wireline lubricator on the wing valve",
+    "Close both master valves, rig up the lubricator on the tubing head and open the choke fully",
+    "Close the wing valve, rig up the wireline lubricator on the swab valve, then open the swab valve and the master valves",
+    "Leave the wing valve open to evacuate the gas and open the swab valve without a wireline lubricator"
+   ],
+   "explain": "The wire enters from the top: production is isolated (wing valve closed), the lubricator is rigged up on the swab valve, then the swab valve and the master valves are opened to access the tubing. Without a lubricator or with the master valves closed, access is impossible or a leak is certain.",
+   "imgAlt": "Christmas tree: lower and upper master valves, cross, production wing valve, choke, kill valve, swab valve at the top."
+  },
+  "ing-prod-102": {
+   "q": "A hydraulic DHSV closed on ESD. FTHP 20 bar (290 psi), pressure below the flapper estimated at 180 bar (2,611 psi), i.e. 160 bar (2,321 psi) of differential. The technician wants to pressurize the control line to reopen it. What do you do?",
+   "choices": [
+    "Immediately pressurize the control line to its maximum pressure: the hydraulic force will overcome the 160 bar, then check the pressure build-up at the wellhead during the monthly closure test",
+    "First equalize the pressure on both sides of the flapper from the wellhead (pumping or pressuring up per procedure), then pressurize the control line",
+    "Open the lower master valve fully so that the reservoir pushes the flapper upward",
+    "Set the control line to 0 bar: the spring will reopen the flapper despite the differential"
+   ],
+   "explain": "A DHSV flapper does not open under a high differential (160 bar = 2,321 psi): equalize first, then apply the control pressure. The spring closes the valve, it does not open it."
+  },
+  "ing-prod-103": {
+   "q": "Shut-in well, packer at 10,000 ft TVD (3,048 m). Tubing full of oil at 0.35 psi/ft (3,500 psi at this depth), FTHP 500 psi (34.5 bar); A-annulus full of fresh water at 0.433 psi/ft (4,330 psi), surface pressure zero. What differential pressure acts on the tubing at the packer, and in which direction?",
+   "choices": [
+    "330 psi (22.8 bar), from inside to outside (burst risk), if only the oil pressure is counted",
+    "830 psi (57.2 bar), from outside to inside (collapse risk)",
+    "330 psi (22.8 bar), from outside to inside (collapse risk)",
+    "30 psi (2.1 bar), from outside to inside (collapse risk)"
+   ],
+   "explain": "Tubing: 500 + 3,500 = 4,000 psi. Annulus: 0 + 4,330 = 4,330 psi. The external pressure exceeds the internal by 330 psi (22.8 bar): collapse loading. 830 psi forgets the wellhead pressure; 30 psi is a calculation error.",
+   "imgAlt": "Pressure gradients: fresh water 0.433 psi/ft (4,330 psi at 10,000 ft), oil 0.35 psi/ft (3,500 psi), gas 0.10 psi/ft (1,000 psi)."
+  },
+  "ing-prod-104": {
+   "q": "Naturally flowing well at 40 bar wellhead pressure. A-annulus pressure goes from 12 to 45 bar (174 to 653 psi) in 10 days at stable temperature; bled to 5 bar with gas returns, it builds back to 30 bar in 2 days. A-annulus MAASP: 60 bar (870 psi). First action?",
+   "choices": [
+    "Apply the diagnostic test of the site procedure (bleed-off, build-up, nature of the fluid), log it and escalate to integrity",
+    "Bleed continuously to the flare to keep the annulus at 5 bar, since the MAASP is not reached, and resume weekly measurement",
+    "Raise the alarm threshold to 55 bar: the build-up would be thermal since the MAASP is not exceeded",
+    "Inject corrosion inhibitor into the A-annulus and resume monthly monitoring"
+   ],
+   "explain": "A pressure that builds back up after bleed-off with gas returns is sustained pressure: probable loss of a barrier. 5 → 30 bar in 2 days cannot be explained by temperature. The site procedure is followed, documented and escalated; masking it with continuous bleed-off or raising the alarm does not address the risk."
+  },
+  "ing-prod-105": {
+   "q": "Acoustic sand detector on well P-33: background noise up to 1,200 m³/d (7,548 BLPD), clear sand signal at 1,500 m³/d (9,435 BLPD), and the elbow downstream of the choke is eroding. What do you retain for routine operations?",
+   "choices": [
+    "Cap the rate just below the sand onset threshold (1,200 to 1,300 m³/d), with acoustic monitoring and elbow thickness checks",
+    "Keep 1,500 m³/d and replace the elbow more often: erosion is just normal wear",
+    "Go to 1,800 m³/d: a higher rate carries the sand to the separator instead of letting it settle at the bottom",
+    "Reduce the rate to a quarter of the current value and keep it there permanently, without further monitoring"
+   ],
+   "explain": "The aim is a sand-free operating envelope: limit the rate just below the onset threshold, with acoustic monitoring and thickness measurement. 1,200 m³/d = 7,548 BLPD and 1,300 m³/d = 8,177 BLPD; the cost compared with 1,500 m³/d is about 200 to 300 m³/d (1,258 to 1,887 BLPD). Increasing the rate worsens erosion; restricting too much loses production."
+  },
+  "ing-prod-106": {
+   "q": "Bottom of perforations at 3,050 m (10,007 ft). Slickline tag at 2,990 m (9,810 ft); previous tag at 3,040 m six months ago; the PI has dropped by 30% (800 to 560 BOPD for the same drawdown, i.e. 127.2 to 89.0 m³/d). Interpretation and next step?",
+   "choices": [
+    "Wax deposit at the bottom of the well: scraping then hot oil circulation, without further analysis of sand control or the PI",
+    "Wireline poorly calibrated: the tag at 2,990 m is wrong, recalculate the PI without intervention",
+    "Casing collapsed above the perforations: milling then immediate casing replacement",
+    "60 m (197 ft) of sand fill over the perforations: coiled tubing clean-out, then review of sand control and rate"
+   ],
+   "explain": "The bottom moves from 3,040 to 2,990 m: 60 m of fill covers part of the perforations, hence the PI loss (−30%: 800 → 560 BOPD). Clean out, then address the cause. Wax at 3,000 m is unlikely and nothing points to collapsed casing."
+  },
+  "ing-prod-107": {
+   "q": "Onshore well at 1,200 BOPD (190.8 m³/d), oil with a cloud point (WAT) of 38 °C (100 °F). Fluid temperature: 38 °C at 450 m (1,476 ft) and 31 °C at the wellhead. The slickline scraper sticks at 450 m and the rate falls gradually. Most likely cause?",
+   "choices": [
+    "BaSO₄ scale due to water mixing: dissolution with HCl then scale inhibitor",
+    "Hydrate plug: methanol, since free water and gas form hydrates from 31 °C at the wellhead",
+    "Sand fill at 450 m: coiled tubing clean-out, temperature playing no role; slickline check of the bottom afterwards",
+    "Wax deposit in the upper tubing, below the WAT: scraping, hot circulation or inhibitor"
+   ],
+   "explain": "Wax crystallizes below the WAT: the deposit starts where the fluid falls below 38 °C, i.e. around 450 m. Barium sulfate does not dissolve in HCl, hydrates require low temperatures, and sand fill is found at the bottom, not at 450 m."
+  },
+  "ing-prod-108": {
+   "q": "P-17 goes from 5 to 40% BSW after breakthrough of injected seawater (4,000 BLPD stable: oil from 3,800 to 2,400 BOPD, i.e. 604 to 382 m³/d). The formation water contains barium, the seawater sulfates. The PI drops by 35% and the slickline hits a diameter restriction at 2,100 m (6,890 ft). Hypothesis and appropriate response?",
+   "choices": [
+    "Calcium carbonate scale: HCl dissolves it, barium playing no role",
+    "Wax deposit: water breakthrough cools the well; scraping and hot oil circulation",
+    "BaSO₄ scale: HCl is ineffective; chelating dissolver or mechanical clean-out, then inhibitor squeeze",
+    "Asphaltene deposit: water precipitates them; xylene wash alone, with no inhibitor or follow-up"
+   ],
+   "explain": "Formation barium + seawater sulfates give BaSO₄, which is very sparingly soluble and unaffected by HCl. Oil: 4,000 × 0.95 = 3,800 then 4,000 × 0.60 = 2,400 BOPD. Treat with a chelating agent or mechanical means, then prevent with an inhibitor (squeeze)."
+  },
+  "ing-prod-109": {
+   "q": "Gas at the wellhead of a well at 120 bar (1,740 psi) with 5 mol% CO₂ and produced water (water cut 30%). What is the CO₂ partial pressure, and what do you conclude (rule of thumb: significant risk above ~2 bar)?",
+   "choices": [
+    "6 bar (87 psi): above the threshold, sweet corrosion likely; provide inhibitor and monitoring coupons",
+    "0.6 bar: below the threshold, no corrosion monitoring needed as long as the well stays below 200 bar",
+    "60 bar: far above the threshold, corrosion certain, only a nickel alloy tubing is suitable",
+    "6 bar: above the threshold, but CO₂ only attacks steel in the absence of water, nothing to provide"
+   ],
+   "explain": "pCO₂ = 0.05 × 120 = 6 bar (87 psi), three times the 2 bar rule of thumb, with produced water: dissolved CO₂ forms a weak acid that corrodes steel. Provide inhibitor, coupons and a choice of metallurgy."
+  },
+  "ing-prod-110": {
+   "q": "Confirmed tubing leak on P-08: A-annulus pressure equals the FTHP of 40 bar (580 psi) and follows its variations. What is the consequence for the well barriers?",
+   "choices": [
+    "No consequence: the A-annulus is already a barrier, the FTHP of 40 bar changes nothing as long as the DHSV is open",
+    "The tubing no longer plays its role as a barrier: the casing is exposed to the produced pressure and fluid, hence risk assessment and repair (workover)",
+    "The packer is sound by definition: a tubing leak can never expose the casing; A-annulus monitoring can therefore be spaced out",
+    "The secondary barrier is reinforced: the pressurized annulus protects better against the reservoir"
+   ],
+   "explain": "When the A-annulus follows the wellhead, the tubing is leaking: the production casing, the secondary barrier, sees the produced pressure and fluid. The risk must be assessed (MAASP, casing condition) and repaired per site procedures."
+  },
+  "ing-prod-111": {
+   "q": "On the wellhead in the figure (casing head, tubing head, master valves, cross, swab valve, choke), you must connect a pressure gauge to the A-annulus for weekly monitoring. On which element is the side outlet to this annulus conventionally located?",
+   "choices": [
+    "The upper master valve, above the cross, which isolates the tubing from the production line",
+    "The cross, whose swab valve gives direct access to the A-annulus from the top",
+    "The tubing head, which carries the tubing hanger and offers side outlets to the A-annulus",
+    "The choke, placed after the wing valve, which also measures annulus pressure"
+   ],
+   "explain": "The tubing hanger sits in the tubing head, whose side outlets communicate with the A-annulus. Master valves, cross and choke concern the tubing fluid, not the annulus.",
+   "imgAlt": "Christmas tree: casing head, tubing head, master valves, cross, swab valve, choke."
+  },
+  "ing-prod-112": {
+   "q": "Deepwater well shut in for 3 days. At restart, the fluid at the Christmas tree has cooled to 6 °C (43 °F) under 120 bar (1,740 psi); the hydrate formation temperature at 120 bar is 18 °C (64 °F). What do you do before opening the well?",
+   "choices": [
+    "Inject the inhibitor (MEG or methanol) at the designated point, then increase the rate gradually per the restart procedure",
+    "Open the choke fully to quickly warm the line through flow: the inhibitor is only useful in steady state",
+    "Wait for the temperature to rise back to 18 °C before any restart, the inhibitor being useless above this value, even if it takes several days of shutdown",
+    "Raise the pressure to 200 bar from the wellhead to dissolve any hydrates before opening the choke"
+   ],
+   "explain": "At 6 °C, well below the equilibrium temperature of 18 °C (margin of 12 °C), you enter the hydrate zone: the inhibitor is injected before and during the ramp-up. Higher pressure favors hydrates, and waiting without flow will not warm the tree."
+  },
+  "ing-prod-113": {
+   "q": "Multi-finger caliper on P-12 (corrosive well, 1,500 BOPD, 238.5 m³/d): 35% wall loss on 20 tubing joints between 1,200 and 1,400 m (3,937 to 4,593 ft). What do you do?",
+   "choices": [
+    "Recalculate the residual strength (burst, collapse, tension), revise the pressure limits and plan replacement (workover)",
+    "Continue unchanged: uniform corrosion, simple annual follow-up of the caliper and corrosion coupons, the rated pressure being kept",
+    "Raise the annulus pressure to compensate for the thinned wall",
+    "Inject more inhibitor and stop the measurements: the wall loss would be stabilized"
+   ],
+   "explain": "A wall thinned by 35% reduces the allowable burst, collapse and tension: recalculate with the residual thickness, revise the operating limits and plan replacement. The inhibitor slows corrosion but does not restore the wall; raising annulus pressure worsens collapse."
+  },
+  "ing-prod-114": {
+   "q": "Onshore well deviated at 50°, 1,800 m (5,906 ft), very viscous 18 °API oil, sand 3%, GOR 20 Sm³/Sm³ (112 scf/STB), 80 m³/d (503 BLPD), water cut 40%. Electrical grid available, no high-pressure gas. Which artificial lift method should be preferred?",
+   "choices": [
+    "Continuous gas lift: with no moving part downhole, it suits sand and viscous oils",
+    "PCP: it tolerates viscous oil, sand and low GOR, needs no injection gas, and copes with moderate deviation",
+    "ESP: the 80 m³/d and the viscosity are no problem, and 3% sand does not wear the stages",
+    "Plunger lift: the low GOR of 20 Sm³/Sm³ provides the energy to lift the plunger"
+   ],
+   "explain": "Viscous oil, sand and low GOR point to the PCP. Gas lift lacks available gas and struggles with the viscosity; the ESP is penalized by sand and viscosity; plunger lift requires a high GLR."
+  },
+  "ing-prod-115": {
+   "q": "Well of 6,000 ft (1,829 m), 20 BLPD (3.2 m³/d), GLR 150 scf/bbl (26.7 Sm³/m³). A plunger lift is being considered; empirical rule of thumb: about 300 scf/bbl per 1,000 ft of depth. What conclusion?",
+   "choices": [
+    "Acceptable GLR: the need is about 300 scf/bbl in total, whatever the depth, the shut-in time making up the rest of the required gas",
+    "Plunger unsuitable: 20 BLPD is too low a rate, several hundred are needed",
+    "GLR far below the 1,800 scf/bbl required (321 Sm³/m³): plunger alone unreliable, provide supplemental gas or another method",
+    "GLR insufficient, but running the plunger deeper reduces the gas required per barrel"
+   ],
+   "explain": "Requirement = 300 × 6 = 1,800 scf/bbl, i.e. 12 times the available GLR of 150: the well's gas is not enough. A low liquid rate, on the contrary, suits the plunger. Consider an assisted plunger (external gas) or a pump."
+  },
+  "ing-prod-116": {
+   "q": "Pumping unit in the figure at 6 SPM, 150 BLPD (23.9 m³/d), water cut 50%. The dynamometer card shows a slow, rounded load pickup at the start of the upstroke, with no shock. High GOR, intake pressure close to the bubble point pressure. Which hypothesis?",
+   "choices": [
+    "Gas interference: compressible gas fills the chamber; install a gas anchor and set the pump below the perforations",
+    "Fluid pound: the chamber fills poorly, hence the shock on the downstroke; reduce the pumping speed or the stroke length",
+    "Standing valve leak: worn ball and seat; replace the pump without analyzing the intake fluid",
+    "Rod parting: the load stays at the weight of the buoyed rods; pull the rods and replace the pump"
+   ],
+   "explain": "Compressible gas makes the load rise gradually (it has to be compressed before the traveling valve opens): rounded card, no shock. Fluid pound gives a sharp shock; a worn valve and a parted rod have other signatures.",
+   "imgAlt": "Beam pumping unit: horse head, pitman arm, crank and counterweight, polished rod, sucker rods, downhole pump (plunger + valves)."
+  },
+  "ing-prod-117": {
+   "q": "On the pumping unit in the figure, you stop the beam in mid-upstroke: traveling valve closed, fluid column carried by the rods. The polished rod load falls from 8,500 to 6,700 lbf (37.8 to 29.8 kN) in 2 min, high fluid level. Hypothesis?",
+   "choices": [
+    "Gas interference: the compressed gas supports the column and the load collapses gradually; install a gas anchor",
+    "Standing valve leak: fluid falls back into the well during the upstroke; change the standing valve",
+    "Traveling valve or plunger leak (slippage): worn pump, to be replaced in a workover",
+    "Rod parting: the load drops to the weight of the free rods; pull the rods urgently"
+   ],
+   "explain": "When stopped on the upstroke, the traveling valve is closed and supports the column: if the load decays (−1,800 lbf), fluid is leaking through the traveling valve or the plunger. A standing valve leak does not make this load drop; a parted rod would give an immediately low load.",
+   "imgAlt": "Beam pumping unit with sucker rods and downhole pump (plunger + valves)."
+  },
+  "ing-prod-118": {
+   "q": "ESP in the figure at 50 Hz, normal current 48 A, overload threshold 60 A and underload threshold 30 A. The drive trips on overload at 62 A, then after restart on underload at 27 A. The downhole sensor shows intake pressure oscillating from 35 to 12 bar (508 to 174 psi), bubble point pressure 60 bar (870 psi). Hypothesis and action?",
+   "choices": [
+    "Pump jammed by sand; raise the overload threshold to 70 A to free it by jerks, then restart at full frequency without checking the intake",
+    "Cable insulation fault; raise the underload threshold to 20 A to avoid the repeated trips",
+    "Motor short circuit; raise the frequency to increase the rate and cool the motor better",
+    "Free gas at the intake: liquid/gas slugs make the current oscillate; lower the frequency to raise the intake pressure and check gas separation"
+   ],
+   "explain": "An intake at 12-35 bar, below the bubble point pressure of 60 bar, releases gas: heavy liquid (high current) then gas (low current). The intake pressure is raised (lower frequency, submergence) and gas separation is checked. Changing the thresholds masks the cause and risks destroying the motor.",
+   "imgAlt": "ESP system: transformer, variable speed drive, junction box, power cable, multistage pump, intake / gas separator, protector, motor, downhole sensor."
+  },
+  "ing-prod-119": {
+   "q": "An ESP (figure) must lift a fluid of specific gravity 0.9 from a dynamic level 900 m (2,953 ft) below surface. FTHP 10 bar (145 psi, i.e. 113 m of column of this fluid), tubing losses 40 m. Each stage gives 6 m. How many stages minimum (next whole number up)?",
+   "choices": [
+    "150 stages",
+    "169 stages",
+    "326 stages (pump depth 1,800 m)",
+    "176 stages"
+   ],
+   "explain": "Total head = 900 + 113 + 40 = 1,053 m; 1,053 / 6 = 175.5, i.e. 176 stages. 150 forgets the FTHP and losses (900 / 6); 169 forgets the losses ((900 + 113) / 6 = 168.8); 326 takes the pump depth of 1,800 m: (1,800 + 113 + 40) / 6 = 325.5.",
+   "imgAlt": "ESP system with a multistage centrifugal pump above the protector and motor, inside the casing, below the production string."
+  },
+  "ing-prod-120": {
+   "q": "Gas lift (figure): surface gas pressure 100 bar (1,450 psi), gas gradient in the annulus 0.025 bar/m, tubing full of liquid at 0.09 bar/m, FTHP 10 bar, margin of 5 bar in favor of the annulus. What is the maximum depth of the first unloading valve?",
+   "choices": [
+    "About 944 m",
+    "About 1,385 m",
+    "About 1,462 m",
+    "About 1,308 m (4,290 ft)"
+   ],
+   "explain": "Balance: 100 + 0.025 Z − 5 = 10 + 0.09 Z, so 85 = 0.065 Z and Z = 1,308 m (4,290 ft). 944 m neglects the gas gradient; 1,385 m forgets the 5 bar margin; 1,462 m forgets the 10 bar FTHP.",
+   "imgAlt": "Gas lift well: injected gas annulus, unloading valves on side-pocket mandrels, operating valve, packer, tubing."
+  },
+  "ing-prod-121": {
+   "q": "Continuous gas lift on P-21: injection of 1.2 MMscfd (33,980 Sm³/d), injection line stable at 85 bar (1,233 psi), orifice 24/64 in. Annulus pressure oscillates from 70 to 82 bar and the FTHP from 11 to 19 bar in 20 min. Which action addresses the cause rather than the symptom?",
+   "choices": [
+    "Close the production choke to 30% of the current opening, gas unchanged, even if oil is lost, and wait for the cycles to dampen by themselves",
+    "Gradually increase the injected gas (1.2 then 1.5 MMscfd, i.e. 42,476 Sm³/d) while following the cycles; otherwise reduce the orifice or inject deeper",
+    "Reduce the gas to 0.8 MMscfd (22,654 Sm³/d) so that the valve closes less often",
+    "Raise the separator pressure from 8 to 20 bar to flatten the FTHP variations"
+   ],
+   "explain": "These annulus cycles (casing heading) come from an injection rate too low for the orifice: the valve opens and closes. Increase the gas, reduce the orifice or inject deeper. Choking production masks the symptom; less gas worsens the instability."
+  },
+  "ing-prod-122": {
+   "q": "On the gas lift valve in the figure (casing pressure operated valve), the nitrogen-charged dome is at 70 bar (1,015 psi) at downhole conditions; the annulus gas pressure at the valve goes from 60 to 75 bar (870 to 1,088 psi). What happens?",
+   "choices": [
+    "The valve stays closed: the annulus must exceed the tubing pressure by more than 70 bar to open it fully",
+    "The valve closes above 70 bar, the compressed bellows pressing the ball against its seat",
+    "The valve opens, but the check valve lets the tubing fluid flow back toward the annulus",
+    "The valve opens as soon as the gas pressure exceeds 70 bar and gas passes from the annulus to the tubing"
+   ],
+   "explain": "For a casing pressure operated valve, opening occurs when the gas pressure exceeds the dome pressure: 75 bar against 70 bar, the valve opens and gas passes into the tubing. The check valve prevents reverse flow.",
+   "imgAlt": "Detail of a gas lift valve: nitrogen-charged dome, bellows, stem-ball-seat, check valve; opens when the gas pressure exceeds the dome pressure."
+  },
+  "ing-prod-123": {
+   "q": "Well at 2,400 m (7,874 ft), 4,000 BLPD (636 m³/d), BSW 85% (600 BOPD of oil, 95.4 m³/d), GOR 80 scf/STB (14.2 Sm³/Sm³), negligible sand. No injection gas available, electrical grid available. Which artificial lift method do you choose?",
+   "choices": [
+    "Rod pump: it easily delivers 4,000 BLPD at 2,400 m with a large pumping unit",
+    "Plunger lift: the high liquid rate provides the energy to lift the free piston",
+    "Continuous gas lift: injected gas works without a gas network by recycling the well's gas at GOR 80",
+    "ESP: high liquid rate, high water content, little free gas and electrical power available"
+   ],
+   "explain": "High rate, high water content, low GOR and electricity: this is the textbook case for the ESP. Rod pumps are limited in rate at this depth, plunger lift suits low liquid rates, and gas lift lacks injection gas. Water rate: 3,400 BWPD (540.6 m³/d)."
+  },
+  "ing-prod-124": {
+   "q": "Vertical onshore well at 1,200 m (3,937 ft): 12 m³/d of liquid (75 BLPD), water cut 70% (3.6 m³/d of oil, 22.6 BOPD), GOR 15 Sm³/Sm³ (84 scf/STB), sand 0.1%. No injection gas, electrical grid available. The unit in the figure (motor, rods, downhole pump) can be installed. Which method is consistent?",
+   "choices": [
+    "The ESP: 12 m³/d corresponds to the best efficiency of a multistage pump",
+    "Intermittent gas lift: it supplies the volume needed for the cycles without a gas network",
+    "The rod pump: low rate, moderate depth, vertical well, little gas and sand",
+    "The jet pump: its efficiency above 60% makes it the most economical at low rates"
+   ],
+   "explain": "Low rate (75 BLPD), 1,200 m, vertical, little gas and sand: the rod pump is the robust and economical solution. An ESP is ill-suited to very low rates, intermittent gas lift requires gas, and the jet pump has an efficiency of the order of 20 to 30%.",
+   "imgAlt": "Beam pumping unit with motor, gearbox, sucker rods in the tubing and downhole pump."
+  },
+  "ing-prod-125": {
+   "q": "PCP at 200 rpm: the rate drops from 60 to 35 m³/d (377 to 220 BLPD), the fluid level stays high above the pump and the motor torque has decreased. What is the hypothesis and the next step?",
+   "choices": [
+    "Stator and rotor wear (slippage); compensate for a while with speed and plan the pump replacement",
+    "Elastomer swelling by aromatics: reduce the rotation speed to limit interference",
+    "Pump-off: the low level causes dry running; stop the well then reduce the speed",
+    "Rod string parting: pull the rod and rotor assembly for inspection"
+   ],
+   "explain": "Rate falling (−42%) with high level and falling torque: fluid slips through a worn stator and rotor. Elastomer swelling would make the torque rise; a pump-off requires a low level; a rod parting would zero the rate."
+  },
+  "ing-prod-126": {
+   "q": "Well deviated at 65° producing 150 m³/d (943 BLPD) with fine sand; no electricity on site, but a power fluid pumping unit is available. A jet pump is selected. What trade-off do you announce to the OIM?",
+   "choices": [
+    "No moving part downhole, hence tolerance to sand and deviation, but low efficiency (20 to 30%) and high surface power",
+    "High efficiency (above 60%) and low surface power, but no tolerance to sand or deviation; to be ruled out for this 65° well",
+    "No moving part downhole, but a rate limited to 10 m³/d and no tolerance to any free gas",
+    "No power fluid needed because the jet uses the well's gas, but rapid wear of the downhole valves"
+   ],
+   "explain": "The jet pump works with a pressurized power fluid: no moving part, hence good tolerance to sand, gas and deviation, at the price of low efficiency and high surface power."
+  }
+ }
+}

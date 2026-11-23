@@ -1,0 +1,558 @@
+{
+ "themes": {
+  "Incoterms 2020": "Incoterms 2020",
+  "Gestion des stocks": "Inventory Management",
+  "Achats et fournisseurs": "Procurement and Suppliers",
+  "Transport et douane": "Transport and Customs",
+  "Magasin et inventaire": "Warehouse and Inventory"
+ },
+ "modules": {
+  "m1": {
+   "title": "Incoterms 2020: Risks and Costs",
+   "body": "The **Incoterms** of the International Chamber of Commerce (2020 edition) are rules that allocate between seller and buyer the **delivery obligations**, the **transfer of risk** and the **burden of costs** (transport, insurance, customs formalities). They must be cited in the contract together with the precise place: for example \"FOB Antwerp, Incoterms 2020\". They govern neither the **transfer of ownership**, nor the price, nor the payment terms, nor the remedies in case of breach.\n\nThere are two families. The rules for **any mode of transport**: EXW, FCA, CPT, CIP, DAP, DPU, DDP. The **sea and inland waterway** rules: FAS, FOB, CFR, CIF.\n\nThe most widely used rules:\n- **EXW** (Ex Works): the seller makes the goods available at its premises. The buyer bears everything: loading, transport, export and import formalities. This is the seller's minimum obligation.\n- **FCA**: the seller hands over the goods, cleared for export, to the carrier nominated by the buyer. Risk passes at that moment.\n- **FOB** (sea): the seller loads on board the vessel at the port of shipment and clears the goods for export. Risk passes to the buyer once the goods are on board.\n- **CIF** (sea): the seller pays the freight and minimum insurance to the port of destination, but **risk passes to the buyer as soon as the goods are loaded on board**, at the port of shipment. This is a classic trap: the seller pays, but no longer bears the risk.\n- **DAP**: the seller delivers at the agreed place of destination, with the vehicle ready for unloading. The buyer unloads, clears the goods for import and pays duties and taxes.\n- **DDP**: the seller bears everything, including import clearance and duties and taxes. This is the seller's maximum obligation.\n\nIncoterms 2020 replaced **DAT with DPU** (Delivered at Place Unloaded) and strengthened the insurance cover under CIP. For an importer at the port of Owendo or Port-Gentil, the choice of Incoterm determines who pays the freight, who insures and who is responsible in case of damage at sea.\n\n**In practice**\n- Before accepting an Incoterm, write in one line who pays the main carriage, who insures, who clears customs on import and where the risk passes.\n- CIF or CIP does not mean you are covered on arrival: risk passes to the buyer as soon as the goods are shipped.\n- Always state the place after the Incoterm: FOB Antwerp is not FOB Douala.",
+   "keyPoints": [
+    "Incoterms allocate risks, costs and formalities, but govern neither ownership nor payment",
+    "FOB and CIF: risk passes to the buyer on board the vessel at the port of shipment; under CIF the seller pays freight and insurance",
+    "EXW = seller's minimum obligation; DDP = maximum obligation; DAT replaced by DPU in 2020"
+   ],
+   "imgAlt": "Diagram of the supply chain from supplier to customer"
+  },
+  "m2": {
+   "title": "Inventory Management: ABC, Reorder Point, Turnover",
+   "body": "**Inventory** protects the company against supply and demand uncertainty, but it ties up money (capital, rent, insurance, obsolescence). The manager seeks a balance between the **service level** and the **holding cost**.\n\n**ABC classification** (Pareto principle): items are ranked by annual consumption value. **Class A** covers about 20% of items for about 80% of the value: tight monitoring, fine-grained forecasts, frequent counts. **Class B** is intermediate. **Class C** covers about half of the items for less than 10% of the value: simplified management, large quantities, grouped orders.\n\n**Safety stock**: it covers consumption variability or supplier delays. A simple method: daily consumption x maximum acceptable delay. Example: 20 units per day and a possible delay of 5 days give 100 units.\n\n**Reorder point** (or replenishment threshold) = average consumption during the lead time + safety stock. Example: 20 units per day, a lead time of 15 days and a safety stock of 100 give 20 x 15 + 100 = 400 units. When stock reaches 400, the order is placed.\n\n**Economic order quantity** (Wilson formula): Q = square root of (2 x D x Co / Ch), where D is the annual demand, Co the cost of placing an order and Ch the annual holding cost per unit. With D of 10,000, Co of 200 and Ch of 4, we get Q = square root of (2 x 10,000 x 200 / 4) = 1,000 units.\n\n**Inventory turnover** = annual consumption (or cost of goods sold) / average inventory. **Average inventory** is (opening stock + closing stock) / 2. With consumption of 1,200,000 and average inventory of 200,000, turnover is 6 per year. **Days of coverage** is 360 / 6 = 60 days. High turnover reflects well-sized inventory; low turnover reveals overstocking or dormant items.\n\n**In practice**\n- A stockout on a class C item can stop a unit: also classify your items by criticality, not only by value.\n- Recalculate the reorder point and the safety stock as soon as the supplier's lead time changes.\n- Cycle counting of A items is better than one large annual count.",
+   "keyPoints": [
+    "ABC: ~20% of items make up ~80% of the value (class A); class C under simplified management",
+    "Reorder point = consumption x lead time + safety stock",
+    "Turnover = annual consumption / average inventory; coverage = 360 / turnover (in days)"
+   ],
+   "imgAlt": "ABC curve: cumulative percentage of value against cumulative percentage of items"
+  },
+  "m3": {
+   "title": "Procurement: Tendering and Supplier Evaluation",
+   "body": "The **procurement** function is not limited to obtaining the lowest price. It must ensure the right product, at the right time, in the right quantity, at the best **total cost**, while complying with the company's compliance, ethics and safety requirements.\n\nThe purchasing cycle follows these stages: **statement of need** (specifications), supplier search and consultation, evaluation of bids, negotiation, **purchase order**, **receipt**, invoice verification, payment and performance monitoring.\n\nA **call for tenders** puts several suppliers in competition under rules announced from the outset: specifications, deadlines, criteria and weighting, submission deadline, opening of bids in the presence of several people. Equal treatment of bidders is essential. A bid that fails a disqualifying requirement (mandatory document, safety specification) is rejected before scoring. The others are scored on weighted criteria: price, quality, lead time, references, financial capacity, after-sales service, HSE compliance.\n\nExample of weighted scoring: price 40%, quality 30%, lead time 20%, service 10%. Supplier B scores 7, 9, 7 and 8 out of 10: 0.4 x 7 + 0.3 x 9 + 0.2 x 7 + 0.1 x 8 = 7.7 out of 10.\n\nThe **total cost of ownership** (TCO) adds the purchase price and the costs of transport, storage, poor quality, maintenance and end of life. An offer that is cheaper to buy can cost more to use.\n\n**Internal control** relies on **segregation of duties**: the person who expresses the need, the one who orders, the one who receives and the one who pays are different people. Before any payment, a **three-way match** is performed: purchase order, goods receipt note, invoice. Any **conflict of interest** (family or financial link with a bidder) must be declared and lead to the buyer concerned stepping away from the decision. The periodic evaluation of suppliers (quality, lead times, complaints, compliance with the rules) feeds the approved supplier list.\n\n**In practice**\n- Consulting a single supplier is not a call for tenders: set and document the criteria and the scoring before opening the bids.\n- The match of order, receipt and invoice is done before payment, not after.\n- Declare any personal link with a supplier as soon as you become aware of it.",
+   "keyPoints": [
+    "Call for tenders: rules, criteria and weighting announced in advance, equal treatment",
+    "A bid failing a disqualifying criterion is rejected before scoring; the rest receive a weighted score",
+    "Segregation of duties, three-way match (order, receipt, invoice), declaration of conflicts of interest"
+   ],
+   "imgAlt": "Supply chain: upstream (suppliers, procurement), internal (storage, production), downstream (distribution, customers); physical flow, information flow and financial flow."
+  },
+  "m4": {
+   "title": "Transport, Port and Customs",
+   "body": "**Sea transport** carries most imports of equipment and consumables for the oil and mining sectors. In Gabon, goods arrive mainly through the port of Owendo (Libreville) and through Port-Gentil, which plays a major role for oil activity. Goods travel in **containers**: the 20-foot container equals 1 **TEU** (twenty-foot equivalent unit) and the 40-foot container equals 2 TEU. A distinction is made between **FCL** (full container load for a single shipper) and **LCL** (less than container load, consolidating several shippers).\n\nThe **bill of lading** plays three roles: receipt for the goods, evidence of the contract of carriage and **document of title to the goods**. Other documents accompany the shipment: **commercial invoice**, **packing list** (contents, weight and dimensions of each package), certificate of origin, insurance policy. **Demurrage** is charged by the shipping line when a container is not returned within the free time; storage charges are billed by the port for prolonged storage.\n\n**Road transport** relies on the **consignment note** (road waybill), which evidences the contract of carriage.\n\n**Customs** controls and taxes goods entering and leaving the territory. The key notions are:\n- **tariff classification** under the **Harmonized System** (an international nomenclature whose first six digits are common to all countries);\n- the **origin** of the goods;\n- the **customs value**, which on import includes the price of the goods, freight and insurance up to the point of entry (CIF value). Example: goods of 10,000,000 FCFA, freight of 1,500,000 and insurance of 500,000 give 12,000,000; with a duty rate of 10%, the duty is 1,200,000 FCFA;\n- the **detailed customs declaration**, often prepared by a licensed **freight forwarder** or customs broker;\n- the **customs procedures**: release for free circulation (duties paid), **temporary admission** (equipment imported temporarily then re-exported, with suspension of duties), transit, warehousing, export.\n\nAn inaccurate declaration exposes the declarant to reassessments and penalties.\n\n**In practice**\n- Track each container: arrival date, end of free time, missing document; demurrage accrues every day.\n- Check the consistency of the invoice, packing list and bill of lading before the vessel arrives.\n- For equipment that must leave again, request the appropriate customs procedure before shipment, not after.",
+   "keyPoints": [
+    "20-foot = 1 TEU, 40-foot = 2 TEU; bill of lading = receipt, contract of carriage and document of title",
+    "Customs value on import = CIF value (goods + freight + insurance)",
+    "Temporary admission: equipment imported for a limited time with suspension of duties, then re-exported"
+   ],
+   "imgAlt": "Container terminal of a port"
+  },
+  "m5": {
+   "title": "Warehouse: FIFO, Receiving and Stocktaking",
+   "body": "The **warehouse** is the place where goods are received, stored, picked and shipped. A well-run warehouse protects the value of the inventory and the safety of people.\n\n**Receiving**: on arrival, **quantity** checks (number of packages, quantities) and **quality** checks (condition, references, dates) are carried out against the purchase order and the delivery note. In case of an anomaly, **precise reservations** are written on the delivery note before signing it, and then the buyer and the carrier are notified within the deadlines.\n\n**Storage and flows**: each item has an identified location; heavy items are stored at the bottom; aisles are kept clear; hazardous products are stored separately according to their incompatibilities, with the **safety data sheet** (SDS) available.\n\n**Rotation rules**:\n- **FIFO** (first in, first out): the items that came in first go out first;\n- **FEFO** (first expired, first out): for perishable or dated products, those with the nearest expiry date go out first.\n\n**Stock card**: closing stock = opening stock + receipts - issues. Example: 120 + 80 - 150 = 50 units.\n\n**Stocktaking**: the **annual physical inventory** (periodic) stops activity to count everything. **Cycle counting** consists of counting part of the items each day or week, with a higher frequency for class A items, so that everything is counted within the year without stopping the warehouse. **Inventory accuracy** = locations in agreement / locations counted: 190 out of 200 give 95%.\n\n**Handling a discrepancy**: when the physical stock differs from the book stock, first recount, then look for the causes (data entry error, wrong issue, theft, breakage), document, and adjust only after approval by a manager. Never adjust \"to make the figures look good\" without understanding the origin of the discrepancy.\n\n**In practice**\n- At receiving, check quantity, condition and references; reservations are written on the note before signing.\n- An inventory discrepancy is recounted and explained before any adjustment.\n- Hazardous products are stored according to the SDS and their incompatibilities, not according to the space available.",
+   "keyPoints": [
+    "Receiving: quantity and quality checks, precise reservations on the delivery note",
+    "FIFO by default; FEFO for products with an expiry date",
+    "Cycle counting: continuous counting in fractions, class A more often; discrepancy = recount, find the cause, then adjust with approval"
+   ],
+   "imgAlt": "Warehouse with racking"
+  }
+ },
+ "questions": {
+  "logistique-001": {
+   "q": "An Italian supplier offers you equipment EXW factory, for delivery to Owendo. Who must arrange and pay for loading onto the truck at the factory?",
+   "choices": [
+    "The seller",
+    "The buyer",
+    "The shipping line",
+    "Italian customs"
+   ],
+   "explain": "Under EXW, the seller makes the goods available at its premises: loading, transport and formalities are for the buyer's account."
+  },
+  "logistique-002": {
+   "q": "The CEO wants an \"all-inclusive\" offer in which the supplier bears almost all costs and risks, including import clearance. Which Incoterm do you request?",
+   "choices": [
+    "EXW",
+    "FCA",
+    "DAP (import not included)",
+    "DDP"
+   ],
+   "explain": "DDP (Delivered Duty Paid) puts transport, risks, import clearance, duties and taxes on the seller. EXW is the opposite, with the seller's minimum obligation."
+  },
+  "logistique-003": {
+   "q": "For parts shipped in a container by truck and then by air, a supplier proposes FOB. Why is this unsuitable?",
+   "choices": [
+    "FOB is reserved for sea and inland waterway transport",
+    "FOB is reserved for air transport",
+    "FOB requires the buyer to clear customs for export only",
+    "FOB has not existed since 2020"
+   ],
+   "explain": "Among the Incoterms 2020 rules, FOB, FAS, CFR and CIF are reserved for sea and inland waterway transport. FCA, DAP, CPT or CIP suit any mode of transport."
+  },
+  "logistique-004": {
+   "q": "Equipment is purchased FOB Antwerp for delivery to Owendo. At what point does risk pass from the seller to the buyer?",
+   "choices": [
+    "When leaving the seller's factory, before loading",
+    "When the vessel arrives at the port of Owendo, before unloading",
+    "When the goods are loaded on board the vessel at Antwerp",
+    "When the goods are unloaded on the quay at Owendo"
+   ],
+   "explain": "Under FOB, risk passes to the buyer as soon as the goods are on board the vessel at the port of shipment (Antwerp). Sea freight is then for the buyer's account.",
+   "imgAlt": "Photograph of a container terminal illustrating loading on board a vessel"
+  },
+  "logistique-005": {
+   "q": "CIF Owendo sale. The vessel sinks at sea after leaving the port of shipment. Who legally bears the risk of loss of the goods?",
+   "choices": [
+    "The seller, because it paid the freight and took out the transport insurance",
+    "The freight forwarder at the destination port, which took charge of the goods",
+    "The buyer, compensated by the insurance the seller took out",
+    "The shipping line, liable for any loss occurring on the high seas"
+   ],
+   "explain": "Under CIF, risk passes to the buyer as soon as the goods are loaded on board, even though the seller paid the freight and took out the insurance. The buyer is the beneficiary of the policy in case of loss."
+  },
+  "logistique-006": {
+   "q": "A contract provides for DAP Port-Gentil delivery. Who pays the import duties and taxes in Gabon?",
+   "choices": [
+    "The seller",
+    "The buyer",
+    "The shipping line",
+    "The manufacturer of the products"
+   ],
+   "explain": "Under DAP, the seller delivers at destination, but import clearance and duties and taxes are for the buyer's account. Only DDP puts them on the seller."
+  },
+  "logistique-007": {
+   "q": "Under FCA, when has the seller fulfilled its delivery obligation?",
+   "choices": [
+    "When it hands over the goods, cleared for export, to the buyer's carrier",
+    "When the goods arrive at the buyer's warehouse after import clearance",
+    "When the buyer has paid the invoice and received the seller's certificate of origin",
+    "When the goods are loaded on board the vessel at the port of shipment"
+   ],
+   "explain": "FCA means \"Free Carrier\": delivery and transfer of risk take place on handover to the carrier nominated by the buyer, after export clearance by the seller."
+  },
+  "logistique-008": {
+   "q": "Your supplier proposes \"DPU, Libreville terminal\". What does it commit to and which rule from earlier versions does it replace?",
+   "choices": [
+    "Deliver the goods on the truck, without unloading; DPU replaces DAP",
+    "Deliver on board the vessel at the port of shipment; DPU replaces CIF",
+    "Deliver import-cleared to the customer's premises; DPU replaces DDP",
+    "Deliver the goods unloaded at the agreed terminal; DPU replaces DAT"
+   ],
+   "explain": "DPU (Delivered at Place Unloaded) is the only rule under which the seller delivers after unloading, at the agreed place. It replaces DAT (Delivered at Terminal) in Incoterms 2020."
+  },
+  "logistique-009": {
+   "q": "In an FOB contract, the supplier claims that ownership passes to the buyer upon loading. Do the Incoterms govern this point?",
+   "choices": [
+    "No: the transfer of ownership is governed by the sales contract and the applicable law",
+    "Yes: the Incoterms set the time of transfer of ownership together with that of risk",
+    "Yes, but only for sea sales, where the bill of lading amounts to a transfer",
+    "Yes: ownership passes with risk, which is the principle of all the Incoterms"
+   ],
+   "explain": "The Incoterms govern delivery, the transfer of risk and the allocation of costs; they govern neither the transfer of ownership, nor the price, nor the consequences of a breach. A specific clause is needed."
+  },
+  "logistique-010": {
+   "q": "On your warehouse's ABC curve, 20% of the items account for 80% of the stock value. Which zone is this and how do you manage it?",
+   "choices": [
+    "Zone C: simplified management, grouped orders and annual count",
+    "Zone B: intermediate monitoring, quarterly review of stock levels",
+    "Zone A: strict monitoring, frequent counts, rigorous ordering and secured access",
+    "Unclassified zone: stock managed on simple request from the warehouse"
+   ],
+   "explain": "Zone A covers about 20% of the items for 80% of the value: it justifies tight monitoring. Zone C, 50% of the items for 5% of the value, is managed simply.",
+   "imgAlt": "ABC curve: zone A = 20% of items for 80% of value, zone B = 30% for 15%, zone C = 50% for 5%; A tightly monitored, C simple management."
+  },
+  "logistique-011": {
+   "q": "The warehouse manager asks you for the inventory turnover: annual consumption of 1,200,000 FCFA, average inventory of 200,000 FCFA. What result do you report?",
+   "choices": [
+    "0.17 times per year",
+    "6 times per year",
+    "12 times per year",
+    "200 times per year"
+   ],
+   "explain": "Turnover = annual consumption / average inventory = 1,200,000 / 200,000 = 6 times per year."
+  },
+  "logistique-012": {
+   "q": "The gasket supplier sometimes delivers five days late and consumption varies from one week to the next. Which stock protects you from this uncertainty?",
+   "choices": [
+    "Dead stock",
+    "Obsolete stock",
+    "Systematic consignment stock",
+    "Safety stock"
+   ],
+   "explain": "Safety stock covers consumption variability or supplier delays, to avoid a stockout between two deliveries."
+  },
+  "logistique-013": {
+   "q": "For handling gloves: consumption of 20 pairs per day, lead time of 15 days, safety stock of 100 pairs. What is the reorder point?",
+   "choices": [
+    "300 pairs (without safety stock)",
+    "115 pairs",
+    "400 pairs",
+    "500 pairs"
+   ],
+   "explain": "Reorder point = consumption during lead time + safety stock = 20 × 15 + 100 = 400 pairs."
+  },
+  "logistique-014": {
+   "q": "For oil filters, the storekeeper gives you: annual demand 10,000 units, ordering cost 200 FCFA per order, annual holding cost 4 FCFA per unit. What is the economic order quantity (Wilson)?",
+   "choices": [
+    "1,000 units",
+    "500 units",
+    "2,000 units",
+    "10,000 units"
+   ],
+   "explain": "Q = square root of (2 x 10,000 x 200 / 4) = square root of 1,000,000 = 1,000 units. This is the lot size that minimizes the sum of ordering and holding costs."
+  },
+  "logistique-015": {
+   "q": "The warehouse's inventory turnover is 6 per year. The CFO wants the average days of coverage (360-day year). What do you tell them?",
+   "choices": [
+    "90 days (turnover × 15)",
+    "30 days",
+    "6 days",
+    "60 days"
+   ],
+   "explain": "Coverage = 360 / 6 = 60 days: the average inventory covers two months of consumption."
+  },
+  "logistique-016": {
+   "q": "Which management policy is best suited to class C items (many references, low value)?",
+   "choices": [
+    "A daily count of each reference with tracking of every movement",
+    "Simplified management with large lots and grouped orders",
+    "Detailed item-by-item forecasts, updated every week",
+    "Eliminating stock of these references, with direct delivery to the customer"
+   ],
+   "explain": "For class C, the cost of fine-grained management would exceed the gain: it is simplified. Fine-grained forecasts and frequent checks are reserved for class A.",
+   "imgAlt": "ABC curve: zone A = 20% of items for 80% of value, zone B = 30% for 15%, zone C = 50% for 5%; A tightly monitored, C simple management."
+  },
+  "logistique-017": {
+   "q": "Consumption is 20 units per day. The supplier lead time is normally 15 days but can reach 20 days, and you want to cover this maximum delay of 5 days. What safety stock do you choose?",
+   "choices": [
+    "400 units (20 × 20)",
+    "100 units",
+    "300 units (20 × 15)",
+    "20 units"
+   ],
+   "explain": "Safety stock = daily consumption × delay to cover = 20 × 5 = 100 units. The normal reorder point remains 20 × 15 + 100."
+  },
+  "logistique-018": {
+   "q": "The filter supplier cuts its lead time from 15 to 10 days. Consumption is 20 units per day, safety stock is 100. What is your new reorder point?",
+   "choices": [
+    "300 units",
+    "400 units (old reorder point)",
+    "200 units (without safety stock)",
+    "100 units (safety stock only)"
+   ],
+   "explain": "New reorder point = 20 x 10 + 100 = 300 units. A shorter lead time allows you to order later and reduce average inventory."
+  },
+  "logistique-019": {
+   "q": "The maintenance manager asks you for twelve valves \"for Thursday\". Before launching the purchase, what do you do?",
+   "choices": [
+    "Place the order by phone with the usual supplier to meet the deadline",
+    "Wait for the supplier's invoice and check the specifications afterwards",
+    "First negotiate the price with three suppliers before defining the need",
+    "Formalize the need (specifications, quantity, lead time) in a purchase requisition"
+   ],
+   "explain": "A purchase starts with the statement of need and the specifications: without them, bids cannot be compared nor can receipt be checked."
+  },
+  "logistique-020": {
+   "q": "Three suppliers can deliver PPE. Why launch a call for tenders rather than renew the usual supplier?",
+   "choices": [
+    "To avoid drafting specifications and save several weeks",
+    "To reduce the number of orders placed and group annual purchases",
+    "To put suppliers in competition according to announced criteria",
+    "To justify the choice of the usual supplier to management"
+   ],
+   "explain": "A call for tenders puts several suppliers in competition according to criteria known in advance: price, quality, lead time, service. It improves the offer and transparency."
+  },
+  "logistique-021": {
+   "q": "Criteria: price 40%, quality 30%, lead time 20%, service 10%. Supplier A: 8, 6, 9, 7 out of 10. Supplier B: 7, 9, 7, 8 out of 10. Which supplier has the best weighted score?",
+   "choices": [
+    "A with 7.5",
+    "A perfect tie between the two suppliers at 7.5",
+    "B with 7.5",
+    "B with 7.7"
+   ],
+   "explain": "A: 3.2 + 1.8 + 1.8 + 0.7 = 7.5. B: 2.8 + 2.7 + 1.4 + 0.8 = 7.7. B wins, thanks to its quality despite a lower price score."
+  },
+  "logistique-022": {
+   "q": "An invoice of 4,500,000 FCFA arrives for 40 pumps. The purchase order states 40 pumps, the goods receipt note 36. What do you do?",
+   "choices": [
+    "I pay the full invoice, since the purchase order does show 40 pumps",
+    "I withhold payment for the 4 pumps not received until a credit note or delivery",
+    "I pay half of the invoice pending explanations from the supplier",
+    "I correct the goods receipt note to show 40 pumps, then I pay"
+   ],
+   "explain": "The three-way match (order, receipt, invoice) validates what is owed. Here 4 pumps are missing: only what was received is paid and the matter is settled with the supplier."
+  },
+  "logistique-023": {
+   "q": "Marc places orders for small supplies, receives them and also approves payment of the invoices. What risk does this create?",
+   "choices": [
+    "A risk of stockout, for lack of sufficiently frequent orders",
+    "A risk of demurrage, for lack of container tracking at the port",
+    "A risk of fraud or undetected error, for lack of segregation of duties",
+    "No risk: a single agent speeds up the process and reduces costs"
+   ],
+   "explain": "Segregation of duties (ordering, receiving, paying) limits fraud and errors: each person checks the other."
+  },
+  "logistique-024": {
+   "q": "Supplier X: price 1,000,000 FCFA, transport, storage and poor-quality costs estimated at 300,000. Supplier Y: price 1,150,000, ancillary costs of 50,000. Which supplier is cheaper in total cost of ownership?",
+   "choices": [
+    "Y with 1,200,000 FCFA (price + 50,000)",
+    "X with 1,300,000 FCFA (price + 300,000)",
+    "X with 1,000,000 FCFA (purchase price only)",
+    "Y with 1,150,000 FCFA (purchase price only)"
+   ],
+   "explain": "TCO of X = 1,000,000 + 300,000 = 1,300,000; TCO of Y = 1,150,000 + 50,000 = 1,200,000. Y is more advantageous despite a higher purchase price."
+  },
+  "logistique-025": {
+   "q": "A bidder has not provided a document that the specifications declare mandatory (disqualifying criterion). What is done with its bid?",
+   "choices": [
+    "It is rejected before scoring",
+    "It is scored anyway and a point is deducted",
+    "It is asked to pay a penalty",
+    "It is quietly kept until the end"
+   ],
+   "explain": "A disqualifying requirement must be applied in the same way to all bidders: the non-compliant bid is rejected before the weighted criteria are evaluated."
+  },
+  "logistique-026": {
+   "q": "A buyer learns that a close relative runs a company bidding in a tender he is handling. What is the right course of action?",
+   "choices": [
+    "Say nothing, since the choice will be made on objective, announced criteria",
+    "Quietly favor another company to avoid any suspicion of bias",
+    "Wait for the contract award notification to inform management",
+    "Declare the conflict of interest to management and withdraw from the award decision"
+   ],
+   "explain": "A conflict of interest, even a potential one, must be declared immediately; the person concerned is removed from the decision-making process to protect the company and the bidder itself."
+  },
+  "logistique-027": {
+   "q": "A vessel brings 30 forty-foot containers to the port. How many TEU (twenty-foot equivalent units) does this represent?",
+   "choices": [
+    "30 TEU",
+    "120 TEU",
+    "60 TEU",
+    "1,200 TEU"
+   ],
+   "explain": "A 40-foot container equals 2 TEU: 30 × 2 = 60 TEU.",
+   "imgAlt": "Container port gantry cranes seen at night, at the water's edge."
+  },
+  "logistique-028": {
+   "q": "To collect the goods at the port, the shipping line requires the original bill of lading. Why?",
+   "choices": [
+    "Because it replaces the commercial invoice for customs",
+    "Because it is the document of title to the goods transported",
+    "Because it sets the amount of customs duties to be paid at the port",
+    "Because it details the weight and dimensions of each package"
+   ],
+   "explain": "The bill of lading is at once a receipt for the goods, evidence of the contract of carriage by sea and the document of title to the goods.",
+   "imgAlt": "Container port gantry cranes seen at night, at the water's edge."
+  },
+  "logistique-029": {
+   "q": "Goods of 10,000,000 FCFA, freight of 1,500,000 FCFA, insurance of 500,000 FCFA. With a customs duty of 10% on the CIF value, what is the duty payable?",
+   "choices": [
+    "1,000,000 FCFA (on the goods alone)",
+    "1,150,000 FCFA (excluding insurance)",
+    "1,500,000 FCFA",
+    "1,200,000 FCFA"
+   ],
+   "explain": "CIF value = 10,000,000 + 1,500,000 + 500,000 = 12,000,000. Duty = 10% x 12,000,000 = 1,200,000 FCFA."
+  },
+  "logistique-030": {
+   "q": "Your container stays twelve days at the port while the free time is seven days. The shipping line invoices \"demurrage\". What is this?",
+   "choices": [
+    "Additional customs duties on containers left at the port",
+    "The increased marine insurance premium for late delivery of the vessel",
+    "Charges billed when the container stays at the port beyond the free time",
+    "The dockworkers' handling charges for unloading the vessel"
+   ],
+   "explain": "Demurrage penalizes exceeding the free storage time of the container at the terminal. It accrues for each additional day.",
+   "imgAlt": "Container port gantry cranes seen at night, at the water's edge."
+  },
+  "logistique-031": {
+   "q": "Before shipment, the carrier asks for the details of the contents of each package (number, weight, dimensions, marking). Which document must the supplier provide?",
+   "choices": [
+    "The insurance certificate",
+    "The packing list",
+    "The purchase order",
+    "The trade register"
+   ],
+   "explain": "The packing list describes each package and is used by the carrier, the freight forwarder and customs."
+  },
+  "logistique-032": {
+   "q": "A company imports drilling equipment for 6 months on a site, then re-exports it. Which customs procedure is suitable to suspend duties during this period?",
+   "choices": [
+    "Temporary admission",
+    "Release for free circulation",
+    "Definitive export",
+    "Public auction"
+   ],
+   "explain": "Temporary admission allows the import of goods intended to be re-exported in the same state, with total or partial suspension of duties and taxes, subject to time conditions. Release for free circulation requires payment of duties."
+  },
+  "logistique-033": {
+   "q": "Your freight forwarder asks you for the HS code of the imported pump. What is it used for?",
+   "choices": [
+    "To pay customs duties online to the customs administration",
+    "To classify the goods in the international nomenclature, the basis for calculating duties",
+    "To identify the licensed freight forwarder who will file the customs declaration",
+    "To set the sea freight rate according to the weight and volume of the pump"
+   ],
+   "explain": "The Harmonized System is the international nomenclature of goods: classification determines duties, taxes and formalities.",
+   "imgAlt": "Container port gantry cranes seen at night, at the water's edge."
+  },
+  "logistique-034": {
+   "q": "For truck transport from Libreville to Franceville, which document evidences the contract of carriage?",
+   "choices": [
+    "The sea bill of lading",
+    "The hull insurance policy",
+    "The duty-free certificate",
+    "The consignment note"
+   ],
+   "explain": "The consignment note evidences the contract of road carriage; the bill of lading is the maritime document."
+  },
+  "logistique-035": {
+   "q": "In the warehouse, lots of cement bags arrive every week. Which issue rule limits stock ageing?",
+   "choices": [
+    "FIFO: items that came in first go out first",
+    "LIFO: the last items in go out first",
+    "The most expensive go out first to reduce value",
+    "The heaviest go out first to clear the warehouse floor"
+   ],
+   "explain": "FIFO (first in, first out) issues the oldest lots first, which limits ageing and losses.",
+   "imgAlt": "Warehouse with pallet racking, forklifts and operators in high-visibility vests."
+  },
+  "logistique-036": {
+   "q": "Your warehouse receives products with an expiry date. Which issue rule do you favor?",
+   "choices": [
+    "LIFO",
+    "The largest stock goes out first",
+    "FEFO: first expired, first out",
+    "Chance"
+   ],
+   "explain": "FEFO (first expired, first out) issues first the products with the nearest expiry date, regardless of their date of receipt.",
+   "imgAlt": "Warehouse with pallet racking, forklifts and operators in high-visibility vests."
+  },
+  "logistique-037": {
+   "q": "On delivery, you notice that a package is damaged. What is the best practice before signing the delivery note?",
+   "choices": [
+    "Sign without reservation so as not to delay the driver, then report the damage later",
+    "Refuse to sign and send the driver away without recording the package's condition in writing",
+    "Write precise reservations on the delivery note and notify the buyer",
+    "Repair the package on the spot with the warehouse's means, then sign the note"
+   ],
+   "explain": "Precise, dated reservations on the delivery note preserve the right of recourse against the carrier. Signing without reservation amounts to accepting the apparent condition.",
+   "imgAlt": "Photograph of a warehouse receiving area"
+  },
+  "logistique-038": {
+   "q": "What does cycle counting consist of?",
+   "choices": [
+    "Closing the warehouse one weekend a year to count all the stock at once",
+    "Counting part of the references each week, class A more often",
+    "Counting only the items for which a customer reports a delivery discrepancy",
+    "Rotating items between several warehouses to equalize levels"
+   ],
+   "explain": "Cycle counting spreads the counts over the year, without stopping activity, and corrects discrepancies faster. Class A items are counted more frequently.",
+   "imgAlt": "Photograph of racking where regular counts are taking place"
+  },
+  "logistique-039": {
+   "q": "The stock audit counts 200 locations; 190 match the book stock. What is the inventory accuracy?",
+   "choices": [
+    "95%",
+    "5% (discrepancy rate)",
+    "90% (190 out of 210)",
+    "99% (service level)"
+   ],
+   "explain": "Accuracy = locations in agreement / locations counted = 190 / 200 = 95%. 5% is the discrepancy rate."
+  },
+  "logistique-040": {
+   "q": "The opening stock of an item is 120 units; 80 receipts and 150 issues are recorded. What is the theoretical closing stock?",
+   "choices": [
+    "350 units",
+    "200 units",
+    "70 units",
+    "50 units"
+   ],
+   "explain": "Closing stock = 120 + 80 - 150 = 50 units. This is the value compared with the physical count during the stocktake."
+  },
+  "logistique-041": {
+   "q": "The count gives 45 units while the stock card shows 50. What is the first step?",
+   "choices": [
+    "Recount and look for the cause of the discrepancy before any approved adjustment",
+    "Immediately correct the card to 45 so that it reflects the count",
+    "Correct the count to 50 to make it match the stock card",
+    "Classify the discrepancy as minor and leave it until the next annual inventory"
+   ],
+   "explain": "First recount, then look for the origin (data entry error, wrong issue, breakage, theft). The adjustment is made only after analysis and approval by a manager."
+  },
+  "logistique-042": {
+   "q": "A new chemical product arrives at the warehouse. Where do you find its storage instructions and incompatibilities?",
+   "choices": [
+    "The purchase order drawn up with the supplier",
+    "The packing list attached to the shipment",
+    "The product's safety data sheet (SDS)",
+    "The bill of lading issued by the carrier"
+   ],
+   "explain": "The SDS specifies hazards, storage conditions, incompatibilities and what to do in case of an incident. It must be available in the warehouse."
+  },
+  "logistique-043": {
+   "q": "In negotiation, the supplier proposes CIF Owendo instead of FOB Antwerp. What must you understand about the transfer of risk?",
+   "choices": [
+    "The seller pays the freight and also bears the risks up to Owendo",
+    "The seller pays the freight, but risk passes to the buyer upon loading",
+    "The buyer pays the freight and bears the risks from unloading",
+    "Risk passes to the buyer when the vessel arrives at the port of Owendo"
+   ],
+   "explain": "CIF (Cost, Insurance and Freight) includes freight and insurance paid by the seller, but risk is transferred upon loading on board at the port of shipment. The buyer must therefore make sure to be the beneficiary of the insurance."
+  },
+  "logistique-044": {
+   "q": "A delay by your parts supplier is blocking production. According to the supply chain diagram, how do you place it and which flows circulate between you?",
+   "choices": [
+    "It is downstream: it receives goods from the customer and sends it invoices",
+    "It is in the internal zone: all flows stay within the company",
+    "It is upstream, but only the physical flow circulates, without orders or payments",
+    "It is upstream: physical flow (parts) to you, orders and payments in return"
+   ],
+   "explain": "On the diagram, suppliers are upstream, before procurement and storage. Three flows circulate: goods, orders and forecasts (information), payments (financial).",
+   "imgAlt": "Supply chain: upstream (suppliers, procurement), internal (storage, production), downstream (distribution, customers); physical flow, information flow and financial flow."
+  },
+  "logistique-045": {
+   "q": "A bid arrives one hour after the deadline set in the tender rules. What do you do?",
+   "choices": [
+    "I open it anyway, because it is cheaper than the other bids received",
+    "I extend the deadline for this candidate alone so as not to lose the bid",
+    "I reject it as late and record the reason in the tender file",
+    "I set it aside to compare prices with the compliant bids received"
+   ],
+   "explain": "The tender rules set the deadline; accepting a bid from a single candidate would break equal treatment and expose the company to a challenge."
+  },
+  "logistique-046": {
+   "q": "A container of critical parts has been held at the port for six days awaiting customs clearance, while the customer is waiting for these parts on site. What do you do first?",
+   "choices": [
+    "I identify the cause of the hold-up with the freight forwarder, resolve it and inform the customer",
+    "I wait for customs to release the container on its own and follow up in a week",
+    "I change freight forwarder today, without looking for the cause of the hold-up at the port",
+    "I do not tell the customer before the container is released so as not to worry them"
+   ],
+   "explain": "Faced with a transit delay, you deal with the precise cause together with the freight forwarder, inform the customer with a realistic lead time and monitor the free time to limit demurrage.",
+   "imgAlt": "Container port gantry cranes seen at night, at the water's edge."
+  },
+  "logistique-047": {
+   "q": "The stock of a critical pump is at zero and a production shutdown threatens within 48 hours. What do you do first?",
+   "choices": [
+    "Wait for the normal delivery scheduled in three weeks while warning production",
+    "Order the usual quantity from the usual supplier, with no expediting",
+    "Inform management after production stops and only then place the order",
+    "Look for emergency supply: secondary supplier, another site, express shipping"
+   ],
+   "explain": "In a critical stockout, the emergency is handled first (alternative sources, express), then the cause is analyzed (reorder point, lead time, consumption) to prevent recurrence.",
+   "imgAlt": "Warehouse with pallet racking, forklifts and operators in high-visibility vests."
+  },
+  "logistique-048": {
+   "q": "In the warehouse photo, pedestrians walk between forklifts. Which organizational measure reduces the risk of collision?",
+   "choices": [
+    "Ask pedestrians to walk faster in the aisles and stay focused",
+    "Separate and mark out pedestrian and vehicle routes, with mandatory vests",
+    "Remove the vest requirement so it does not hinder forklift maneuvers",
+    "Let forklifts travel at free speed in all the warehouse aisles"
+   ],
+   "explain": "Separation of pedestrian and vehicle flows, floor marking and visibility (vests) are effective organizational measures in a warehouse.",
+   "imgAlt": "Warehouse with pallet racking, forklifts and operators in high-visibility vests."
+  }
+ }
+}

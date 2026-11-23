@@ -1,0 +1,520 @@
+{
+ "themes": {
+  "Capteurs et mesure": "Sensors and measurement",
+  "Boucle 4-20 mA": "4-20 mA loop",
+  "Vannes de régulation et PID": "Control valves and PID",
+  "Étalonnage, ATEX et sécurité": "Calibration, ATEX and safety",
+  "Automates et sécurité (SIS)": "PLCs and safety systems (SIS)"
+ },
+ "modules": {
+  "m1": {
+   "title": "Process Sensors and Measurements",
+   "body": "The instrument technician measures four main quantities: **pressure**, **temperature**, **flow** and **level**.\n\nFor **pressure**, we distinguish gauge pressure (relative to the atmosphere), absolute pressure (relative to vacuum) and differential pressure. A pressure gauge reading 5 barg corresponds to about 6 bar absolute. Transmitters convert pressure into a standard 4-20 mA electrical signal.\n\nFor **temperature**, two families dominate. The **Pt100** probe is a platinum resistor of 100 Ω at 0 °C and about 138.5 Ω at 100 °C; it is used up to about 850 °C and is wired with 3 or 4 wires to compensate for cable resistance. The **thermocouple** (type K nickel-chromium / nickel-aluminium, type J iron / constantan) generates a voltage of a few millivolts, with cold junction compensation; it is suited to high temperatures, for example 1,000 °C.\n\nFor **flow**, the **differential pressure** principle (orifice plate, Venturi tube) measures a differential pressure ΔP: the flow is proportional to the **square root** of ΔP. If ΔP is multiplied by 4, the flow is multiplied by 2. The **electromagnetic** flowmeter requires a conductive liquid; the **Coriolis** flowmeter directly measures mass flow and density; vortex and ultrasonic flowmeters complete the range.\n\nFor **level**, hydrostatic pressure is used, P = ρ × g × h: 5 metres of water exert about 0.49 bar. Other technologies: guided-wave or non-contact radar, ultrasonic, float, displacer, capacitance.\n\nThe choice depends on the fluid (corrosive, viscous, fouling), the range and the accuracy. On a P&ID, the tags follow the ISA 5.1 standard: **PT** pressure transmitter, **TT** temperature transmitter, **FT** flow transmitter, **LT** level transmitter, **FIC** flow indicating controller, **PSV** pressure safety valve.\n\n**In the field**\n- Before trusting a measurement, check it another way: another reading, a simple calculation, a test (ice bath for a Pt100).\n- A transmitter that drifts at zero is adjusted according to the calibration procedure, never by tampering with the DCS scale.\n- The right sensor for the right fluid: electromagnetic only on conductive liquids, thermocouple for high temperatures.",
+   "keyPoints": [
+    "Gauge pressure + about 1.013 bar = absolute pressure",
+    "Pt100 = 100 Ω at 0 °C; thermocouple for high temperatures",
+    "Differential pressure flow is proportional to √ΔP",
+    "Hydrostatic pressure: about 0.1 bar per metre of water"
+   ],
+   "imgAlt": "Pressure vessel with safety valve and instrumentation"
+  },
+  "m2": {
+   "title": "The 4-20 mA Loop and Signals",
+   "body": "The **4-20 mA** signal is the analogue standard of industry. **4 mA** represents 0% of the measurement span, **20 mA** 100%. The \"live zero\" at 4 mA makes it possible to distinguish a low measurement from a **loop break** (0 mA) and to power the transmitter.\n\nThe scaling formula is: I (mA) = 4 + 16 × (X − Xmin) / (Xmax − Xmin). For a 0-10 bar transmitter: 5 bar gives 12 mA, 6 bar gives 13.6 mA. Conversely, for a 0-200 °C range, 8 mA corresponds to 25%, i.e. 50 °C.\n\nA **2-wire** loop comprises a 24 V DC power supply, the transmitter (which draws its power from the loop itself) and the analogue input of the PLC or DCS. A 250 Ω resistor converts 4-20 mA into **1-5 V**: at 16 mA, the voltage across it is 4 V. A **4-wire** transmitter has a separate power supply.\n\nThe **HART** protocol superimposes a digital signal (FSK modulation) on the loop without disturbing the analogue value: the device can be configured and diagnosed remotely. A loop resistance of about 250 Ω is required. Other links exist: Foundation Fieldbus, Profibus, Modbus RTU (often over RS-485).\n\nDiagnostics: a current close to 0 mA indicates an open loop; according to the NAMUR NE43 recommendation, a current below 3.6 mA or above 21 mA is a fault state. For wiring, shielded twisted pairs are used, with the shield grounded at one end only (cabinet side) to avoid ground loops. Intrinsically safe cables are identified in light blue.\n\n**In the field**\n- A signal at 0 mA, below 3.6 mA or above 21 mA is not a measurement, it is a faulty loop.\n- For troubleshooting: break the loop with a milliammeter in series, not in parallel.\n- Remember the table 4 / 8 / 12 / 16 / 20 mA = 0 / 25 / 50 / 75 / 100% to check a signal at a glance.",
+   "keyPoints": [
+    "4 mA = 0%, 20 mA = 100%; I = 4 + 16 × fraction of scale",
+    "250 Ω converts 4-20 mA into 1-5 V",
+    "HART: digital superimposed on analogue",
+    "Below 3.6 mA: probable loop fault"
+   ],
+   "imgAlt": "4-20 mA loop: 24 V power supply, transmitter, resistor, PLC input"
+  },
+  "m3": {
+   "title": "Control Valves and the PID Controller",
+   "body": "A **control loop** comprises a sensor-transmitter, a controller (PID in the DCS or PLC) and a final control element, most often a pneumatically actuated **control valve**. The controller compares the measurement (PV) with the setpoint (SP) and calculates the output (OP) to the valve.\n\nThe valve consists of a body, a plug and a seat, a diaphragm actuator and a **positioner** that matches the stem position to the control signal, despite friction and pressure variations. The **fail-safe** position is defined at design stage: \"air-to-open\" (the valve closes on loss of air) or \"air-to-close\" (it opens on loss of air). The choice depends on the process: a flare valve will open, a furnace feed valve will close.\n\nThe **Cv** expresses flow capacity: it is the flow of water in US gallons per minute passing with a pressure drop of 1 psi. Common inherent characteristics are linear, **equal percentage** (relative change in flow proportional to the change in stroke) and quick opening.\n\nThe **PID** combines three actions:\n- **P** (proportional): reacts to the current error;\n- **I** (integral): eliminates the steady-state error;\n- **D** (derivative): anticipates by reacting to the rate of change.\n\nThe **action** is direct or reverse depending on the direction of the process: on a separator pressure control with an air-to-open gas outlet valve, if the pressure rises, the output must increase to open the valve further (direct action). Also consider **anti-windup**, cascade control and switching to manual before any work on the loop.\n\n**In the field**\n- Before operating a control valve in manual, warn the control room and note the output before switching to manual.\n- A loop that oscillates continuously: first look at excessive gain or valve friction.\n- Check a valve's fail-safe direction (air-to-open or air-to-close) before cutting the instrument air.",
+   "keyPoints": [
+    "Measurement (PV), setpoint (SP), output (OP)",
+    "Fail-safe: air-to-open or air-to-close, chosen according to the process",
+    "I eliminates steady-state error, D anticipates",
+    "Cv = flow in gpm for 1 psi of pressure drop"
+   ],
+   "imgAlt": "P&ID of a flow control loop: FT transmitter, FIC controller, FV valve"
+  },
+  "m4": {
+   "title": "Calibration, Intrinsic Safety, PLCs and SIS",
+   "body": "**Calibration** compares the instrument against a traceable standard. At least five points (0, 25, 50, 75, 100%) are checked, rising and falling, to reveal non-linearity and **hysteresis**. The standard must be significantly more accurate than the instrument, at least four times. The error is expressed as a % of span: on a 0-10 bar device, an output of 11.2 mA at 5 bar (12 mA expected) shows a deviation of 0.8 mA out of 16, i.e. 5%. A loop calibrator, a hand pump and a HART communicator are used.\n\nBefore any work on a line instrument: work permit, **isolation, depressurisation, purging** and lockout/tagout. In an **ATEX zone**, certified equipment is used; with **intrinsic safety (Ex i)**, a Zener barrier or a galvanic isolator limits the energy sent into the hazardous area.\n\nThe **programmable logic controller (PLC)** executes a cycle: reading the inputs, executing the program, updating the outputs. Inputs/outputs are digital (on/off: limit switch, pressure switch) or analogue (4-20 mA). The IEC 61131-3 standard defines the languages LD (ladder), FBD, ST (structured text), SFC and IL.\n\nThe **safety instrumented system (SIS)** performs **safety instrumented functions (SIF)** made up of a sensor, a logic solver and a final element. The **SIL** safety integrity level (1 to 4) is defined by the IEC 61508 and 61511 standards. Redundant architectures 1oo2 and **2oo3** (majority voting) improve safety and availability. The **proof test** reveals hidden dangerous failures. **Bypassing** a safety sensor requires formal authorisation and compensating measures, because the function is inactive during that time.\n\n**In the field**\n- Calibration: five points, rising and falling, standard four times more accurate, with a current certificate.\n- A bypass on a safety sensor requires written authorisation and compensating measures.\n- Before removing a transmitter: isolation, depressurisation, purging, work permit.",
+   "keyPoints": [
+    "Calibration: 5 points, rising and falling, standard at least 4 times more accurate",
+    "Intrinsic safety: energy limitation by barrier",
+    "PLC cycle: inputs, program, outputs",
+    "SIF = sensor + logic solver + final element; bypass strictly controlled"
+   ],
+   "imgAlt": "Ladder logic program of a PLC"
+  }
+ },
+ "questions": {
+  "tech-instru-001": {
+   "q": "You measure 100.0 Ω across a Pt100 probe immersed in a bath of water and melting ice. What temperature does this confirm?",
+   "choices": [
+    "0 °C",
+    "100 °C",
+    "25 °C",
+    "− 40 °C"
+   ],
+   "explain": "A Pt100 reads 100 Ω at 0 °C, hence its name. The ice-water bath is a simple way to check a probe in the field."
+  },
+  "tech-instru-002": {
+   "q": "You need to measure the temperature of furnace flue gases, about 1,000 °C. Which sensor do you choose?",
+   "choices": [
+    "A Pt100 probe",
+    "A thermocouple",
+    "An NTC thermistor",
+    "A bimetallic bench thermometer"
+   ],
+   "explain": "The thermocouple withstands very high temperatures. The Pt100 and the NTC are limited to a few hundred degrees."
+  },
+  "tech-instru-003": {
+   "q": "The DCS displays \"probe fault\" on the Pt100 of a heat exchanger. You immerse it in boiling water (100 °C, sea level) and measure with an ohmmeter. What value do you expect?",
+   "choices": [
+    "About 119.4 Ω",
+    "About 110 Ω",
+    "About 138.5 Ω",
+    "About 200 Ω (value at 260 °C)"
+   ],
+   "explain": "A Pt100 gives 138.5 Ω at 100 °C. A large deviation or an infinite value indicates a faulty probe or cable."
+  },
+  "tech-instru-004": {
+   "q": "The pressure gauge of a drum reads 5 barg. The calculation requires the absolute pressure. Which value do you use?",
+   "choices": [
+    "About 4 bar absolute (5 − 1 bar)",
+    "5 bar absolute (unchanged)",
+    "0.5 bar absolute (5 / 10)",
+    "About 6 bar absolute (5 + 1)"
+   ],
+   "explain": "Absolute pressure = gauge pressure + atmospheric pressure (≈ 1 bar): 5 + 1 = 6 bar.",
+   "imgAlt": "Vessel V-201 with pressure gauge in barg, PSV set at 10 barg"
+  },
+  "tech-instru-005": {
+   "q": "A pressure transmitter at the base of a 5 m high tank measures the water level (ρ = 1,000 kg/m³, g ≈ 9.81 m/s²). What gauge pressure is read when the tank is full?",
+   "choices": [
+    "About 0.05 bar (order-of-magnitude error)",
+    "About 0.49 bar",
+    "About 5 bar (height read as bar)",
+    "About 4.9 bar (order-of-magnitude error)"
+   ],
+   "explain": "P = ρ g h = 1,000 × 9.81 × 5 ≈ 49,000 Pa = 0.49 bar. Confusing metres of water with bar gives 5 bar."
+  },
+  "tech-instru-006": {
+   "q": "On the line of orifice plate FE 103, the differential pressure read goes from 100 to 400 mbar. What happens to the flow?",
+   "choices": [
+    "It is multiplied by 4",
+    "It is multiplied by 16",
+    "It is multiplied by 2",
+    "It remains unchanged"
+   ],
+   "explain": "For a differential pressure device, the flow is proportional to the square root of the differential pressure: √4 = 2.",
+   "imgAlt": "Control loop: FE 103 orifice plate, FT 103, FIC 103 in the control room, FV 103 valve, LT 101 and LIC 101 level in cascade"
+  },
+  "tech-instru-007": {
+   "q": "An electromagnetic flowmeter is to be installed on a diesel line. Why will it not work?",
+   "choices": [
+    "The viscosity of diesel is too high for the measuring tube",
+    "Diesel is too dense for the sensor electrodes",
+    "The diesel temperature exceeds the limit of the electronics",
+    "Diesel is a non-conductive fluid"
+   ],
+   "explain": "The electromagnetic flowmeter requires a conductive liquid, which rules out pure hydrocarbons. A Coriolis or vortex meter is suitable."
+  },
+  "tech-instru-008": {
+   "q": "For a hydrocarbon transfer whose density varies with temperature, why choose a Coriolis flowmeter?",
+   "choices": [
+    "It measures mass flow directly, without depending on the density of the fluid measured",
+    "It measures the speed of sound in the fluid to deduce the flow",
+    "It measures the differential pressure across a calibrated orifice",
+    "It counts the vortices shed by a bar placed in the flow"
+   ],
+   "explain": "The Coriolis meter measures the mass passing through and deduces the density. The result does not depend on density, hence its use in metering."
+  },
+  "tech-instru-009": {
+   "q": "With the tank empty and open, the level transmitter reads 3% instead of 0%. What do you do?",
+   "choices": [
+    "Change the span to 100% to compensate for the observed deviation",
+    "Ignore the deviation, since 3% is within the process tolerance",
+    "Isolate, then adjust the zero according to the calibration procedure",
+    "Immediately replace the measurement loop cable"
+   ],
+   "explain": "A zero offset is corrected by a zero adjustment after isolation. Changing the span would only move the error elsewhere."
+  },
+  "tech-instru-010": {
+   "q": "A 0-10 bar pressure transmitter delivers 12 mA at the clamp. What pressure is it measuring?",
+   "choices": [
+    "6 bar (12 mA out of 20 mA)",
+    "2 bar",
+    "8 bar (12 − 4)",
+    "5 bar"
+   ],
+   "explain": "12 mA corresponds to 50% of the scale: 50% of 10 bar is 5 bar, as shown in the table of the diagram.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-011": {
+   "q": "At the DCS, a signal reads 0 mA on a measurement in service. Why does a healthy transmitter never drop to 0 mA?",
+   "choices": [
+    "Because the live zero is at 4 mA, which makes it possible to detect a broken loop",
+    "To filter out mains harmonics that disturb the signal",
+    "To limit the signal energy in an ATEX classified hazardous area",
+    "To make it easier to convert the measurement into degrees Celsius at the DCS"
+   ],
+   "explain": "At 4 mA the transmitter remains powered, and zero current reveals a loop break.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-012": {
+   "q": "A temperature transmitter is set to 0-200 °C on 4-20 mA. What current does it deliver at 50 °C?",
+   "choices": [
+    "5 mA",
+    "8 mA",
+    "6 mA",
+    "10 mA"
+   ],
+   "explain": "50 °C represents 25% of the span: 4 + 0.25 × 16 = 8 mA.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-013": {
+   "q": "You place a 250 Ω resistor in series in the loop to read the signal at the input card. What voltage range do you obtain for 4-20 mA?",
+   "choices": [
+    "0 to 10 V",
+    "4 to 20 V",
+    "0.5 to 2.5 V",
+    "1 to 5 V"
+   ],
+   "explain": "U = R × I: 250 × 0.004 = 1 V and 250 × 0.020 = 5 V.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-014": {
+   "q": "The loop current is 16 mA and the reading resistor is 250 Ω. What voltage do you read across it?",
+   "choices": [
+    "4 V",
+    "3.2 V",
+    "5 V",
+    "16 V"
+   ],
+   "explain": "U = 0.016 × 250 = 4 V, which corresponds to 75% of the scale.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-015": {
+   "q": "In the cable gland of a level transmitter, you find only two wires. How is it powered?",
+   "choices": [
+    "By a separate 230 V power supply",
+    "By the current loop itself (2-wire transmitter)",
+    "By a coaxial cable",
+    "It is not powered, it is a passive sensor with no signal"
+   ],
+   "explain": "A 2-wire transmitter receives its power and returns its measurement on the same pair: the loop (24 V) powers it."
+  },
+  "tech-instru-016": {
+   "q": "The HART communicator connects to a transmitter's loop without breaking it. How does the digital data pass?",
+   "choices": [
+    "Over a 24 V digital bus that replaces the analogue current",
+    "Through a 3 to 15 psi pneumatic signal in a capillary tube",
+    "Through an FSK signal superimposed on the 4-20 mA analogue current",
+    "Over a separate optical link connected to the transmitter housing"
+   ],
+   "explain": "HART superimposes an FSK digital signal on the 4-20 mA: analogue measurement and configuration coexist."
+  },
+  "tech-instru-017": {
+   "q": "The analogue input of a PLC reads 2.0 mA on a loop whose transmitter is in service. What is the most likely interpretation?",
+   "choices": [
+    "Fault: open loop, cut cable or faulty transmitter",
+    "Normal value at 0% of the transmitter's measurement scale",
+    "Normal value at 12.5% of the scale, since 2 mA out of 16 mA",
+    "Measurement in HART multidrop mode, with no effect on the value"
+   ],
+   "explain": "Below 3.6 mA, the signal is a fault according to NAMUR NE 43: a real measurement lies between 4 and 20 mA.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-018": {
+   "q": "The DCS reads a fixed 22 mA on a level loop while the tank is half full. What is the interpretation?",
+   "choices": [
+    "The tank is overflowing: the actual level reaches 112% of the scale",
+    "Value above 21 mA: NAMUR fault, the measurement is invalid",
+    "Normal value at 50%: the signal is frozen by the filter",
+    "Correct measurement in HART mode, the signal being deliberately saturated"
+   ],
+   "explain": "NAMUR NE 43 reserves values below 3.6 mA and above 21 mA for faults. A half-full level would give 12 mA.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-019": {
+   "q": "On the P&ID, you are looking for where to adjust the flow setpoint. What does the tag FIC 103 represent?",
+   "choices": [
+    "A flow transmitter installed on the field line",
+    "A high level alarm displayed in the control room",
+    "A flow indicating controller, located in the control room",
+    "A fast-closing safety valve on the line"
+   ],
+   "explain": "FIC stands for Flow Indicating Controller. On the diagram, it is in the control room, while the FT and FE are in the field.",
+   "imgAlt": "Control loop: FE 103 orifice plate, FT 103, FIC 103 in the control room, FV 103 valve, LT 101 and LIC 101 level in cascade"
+  },
+  "tech-instru-020": {
+   "q": "For a furnace fuel gas supply valve, it must close on loss of instrument air. What type of action do you choose?",
+   "choices": [
+    "Air-to-close (the spring opens it on loss of air)",
+    "A valve that stays in its last position on loss of air",
+    "A manually operated valve with no pneumatic actuator",
+    "Air-to-open (the spring closes it on loss of air)"
+   ],
+   "explain": "The fail-safe direction is chosen according to the process. A fuel gas valve must close, hence air-to-open."
+  },
+  "tech-instru-021": {
+   "q": "The controller sends 12 mA but the valve stem stays at 30% of stroke: packing too tight. Which component is supposed to correct the gap between position and setpoint?",
+   "choices": [
+    "The flow transmitter",
+    "The positioner",
+    "The instrument air filter",
+    "The 24 V power supply"
+   ],
+   "explain": "The positioner compares the stem position with the control signal and adjusts the air to make them match. Overly tight packing prevents it from succeeding."
+  },
+  "tech-instru-022": {
+   "q": "The flow stays 3% below the setpoint despite the proportional action. Which controller action eliminates this steady-state error?",
+   "choices": [
+    "Derivative action",
+    "A lower proportional gain",
+    "Integral action",
+    "Additional filtering of the measurement"
+   ],
+   "explain": "Integral action accumulates the error and moves the output until the error is eliminated. Proportional alone leaves a residual error."
+  },
+  "tech-instru-023": {
+   "q": "A furnace temperature varies very quickly. Which PID action reacts to the rate of change of the error?",
+   "choices": [
+    "Integral action",
+    "Proportional action alone",
+    "The setpoint",
+    "Derivative action"
+   ],
+   "explain": "Derivative action anticipates: it acts according to the rate of change. It is sensitive to noise, so it is little used on flows."
+  },
+  "tech-instru-024": {
+   "q": "The pressure of a separator is controlled by an air-to-open valve on the gas outlet. The pressure rises above the setpoint. What must the controller output do?",
+   "choices": [
+    "Increase to open the valve further (direct controller action)",
+    "Decrease to close the valve and reduce the gas outlet",
+    "Stay constant until the operator has changed the setpoint",
+    "Go to zero, then wait for the pressure to return to the setpoint"
+   ],
+   "explain": "To lower the pressure, more gas is vented, so the valve opens. With an air-to-open valve, the output must increase."
+  },
+  "tech-instru-025": {
+   "q": "A flow loop oscillates continuously: the valve swings from 20 to 80% every ten seconds. What is the most likely cause on the tuning side?",
+   "choices": [
+    "A proportional gain that is too low, the valve responding too slowly",
+    "A setpoint that is too low relative to the measurement range",
+    "A proportional gain that is too high (or an integral action that is too fast)",
+    "A sensor that is too accurate for the selected measurement range"
+   ],
+   "explain": "Excessive gain makes the loop unstable: the valve hunts continuously. Reduce the gain before touching anything else."
+  },
+  "tech-instru-026": {
+   "q": "A valve must pass 100 US gpm of water with a 4 psi pressure drop. What minimum Cv is required?",
+   "choices": [
+    "25",
+    "100",
+    "400",
+    "50"
+   ],
+   "explain": "Cv = Q / √ΔP for water: 100 / √4 = 50. A valve with a smaller Cv will not pass the required flow."
+  },
+  "tech-instru-027": {
+   "q": "On an equal-percentage valve, how does the flow vary when the stroke increases by 10%?",
+   "choices": [
+    "It increases by the same relative percentage, regardless of position",
+    "It increases by the same absolute amount at each step of stroke",
+    "It stays constant until the valve is open beyond 50%",
+    "It goes from zero to its maximum over the first half of the stroke"
+   ],
+   "explain": "An equal-percentage characteristic gives a relative change in flow proportional to the change in stroke."
+  },
+  "tech-instru-028": {
+   "q": "According to the P&ID, what does level controller LIC 101 command in the level → flow cascade?",
+   "choices": [
+    "Directly valve FV 103 through a 4-20 mA signal",
+    "The setpoint of flow controller FIC 103 in cascade",
+    "Flow transmitter FT 103, for its calibration",
+    "The tank high level alarm, through its threshold"
+   ],
+   "explain": "In a cascade, the master controller (level) sets the setpoint of the slave controller (flow), which acts on the valve.",
+   "imgAlt": "Control loop: FE 103 orifice plate, FT 103, FIC 103 in the control room, FV 103 valve, LT 101 and LIC 101 level in cascade"
+  },
+  "tech-instru-029": {
+   "q": "You are calibrating a pressure transmitter. How many points do you record and in which direction?",
+   "choices": [
+    "A single point at 50% of the measurement span, rising",
+    "Three points, 0, 50 and 100%, recorded rising only",
+    "A single full-scale point, recorded after stabilisation",
+    "At least five points (0 to 100%), rising then falling"
+   ],
+   "explain": "Five points rising then falling reveal linearity and hysteresis. One or two points do not detect intermediate errors."
+  },
+  "tech-instru-030": {
+   "q": "The transmitter to be calibrated has an accuracy of 0.2% of span. Which standard is acceptable under the 4:1 ratio rule?",
+   "choices": [
+    "A standard of 0.05% at most, four times more accurate",
+    "A standard of 0.2%, identical to the transmitter",
+    "A standard of 0.1%, twice as accurate",
+    "A standard of 0.5%, of a common class"
+   ],
+   "explain": "The standard must be at least four times more accurate: 0.2 / 4 = 0.05%."
+  },
+  "tech-instru-031": {
+   "q": "A 0-10 bar transmitter, subjected to 5 bar, delivers 11.2 mA. What is the error as a percentage of the measurement span?",
+   "choices": [
+    "0.8%",
+    "5%",
+    "8%",
+    "0.5%"
+   ],
+   "explain": "At 5 bar, 12 mA is expected. The deviation is 0.8 mA out of a 16 mA span: 0.8 / 16 = 5%.",
+   "imgAlt": "4-20 mA loop: 4 mA = 0%, 8 mA = 25%, 12 mA = 50%, 16 mA = 75%, 20 mA = 100%, 250 Ω resistor giving 1 to 5 V, NAMUR fault threshold below 3.6 mA or above 21 mA"
+  },
+  "tech-instru-032": {
+   "q": "A transmitter located in zone 1 is powered through an intrinsically safe barrier. What is the role of this barrier?",
+   "choices": [
+    "To amplify the transmitter signal before the PLC",
+    "To convert the analogue signal into a HART digital signal",
+    "To limit the energy transmitted to the classified hazardous area",
+    "To protect the transmitter against lightning and surges"
+   ],
+   "explain": "The barrier limits voltage and current to the hazardous area, so that no spark can ignite the atmosphere."
+  },
+  "tech-instru-033": {
+   "q": "While pulling cables in zone 1, you must identify those of the intrinsically safe circuits. What is the usual colour of their sheath?",
+   "choices": [
+    "Light blue, the colour of Ex i circuits",
+    "Red, reserved for alarm circuits",
+    "Green/yellow, reserved for earth conductors",
+    "Black, the usual colour of power cables"
+   ],
+   "explain": "Intrinsically safe circuits are identified in light blue so they are not mixed with others. Green/yellow is the protective conductor."
+  },
+  "tech-instru-034": {
+   "q": "To avoid ground loops on an analogue measurement cable, how do you generally connect the shield?",
+   "choices": [
+    "At both ends, to guarantee the best shielding effect",
+    "At one end only, generally on the control cabinet side",
+    "In the middle of the cable, through a lug connected to earth",
+    "At neither end: the shield stays floating along the whole run"
+   ],
+   "explain": "Connecting the shield at both ends creates a current loop that injects noise. It is connected on the cabinet side."
+  },
+  "tech-instru-035": {
+   "q": "Before removing a pressure transmitter connected to a process line, what do you do?",
+   "choices": [
+    "Disconnect the fitting by loosening it slowly, then check the residual pressure",
+    "Close the isolation valve without purging, the pressure will drain by itself into the process",
+    "Isolate, depressurise and purge the impulse line, with a work permit",
+    "Wait until the end of the shift and work under a hot work permit"
+   ],
+   "explain": "An impulse line can remain pressurised behind a poorly closed valve. Isolate, purge and verify before disconnecting."
+  },
+  "tech-instru-036": {
+   "q": "During the calibration of a safety system sensor, the control room suggests bypassing it. What must be required?",
+   "choices": [
+    "Nothing in particular: a bypass of a few hours has no consequence",
+    "A simple verbal notice given to the control room operator",
+    "A permanent bypass to avoid repeating the calibration",
+    "Formal authorisation and compensating measures during the bypass"
+   ],
+   "explain": "During a bypass, the safety function no longer protects. An authorisation, a limited duration and compensating measures are required."
+  },
+  "tech-instru-037": {
+   "q": "On the diagram of vessel V-201, transmitter PT 201 feeds PAH 201. At what pressure must the PAH alarm trip during the test?",
+   "choices": [
+    "8 barg",
+    "9 barg",
+    "10 barg",
+    "11 barg"
+   ],
+   "explain": "The diagram places the PAH alarm at 9 barg, before the PSV set pressure of 10 barg. During the test, the alarm must trip at this value.",
+   "imgAlt": "Vessel V-201: normal service 0 to 8 barg, PAH 201 at 9 barg, PSV 201 set at 10 barg, MAWP of 10 barg"
+  },
+  "tech-instru-038": {
+   "q": "A limit switch changes state while the PLC is executing its program. When does it take this into account?",
+   "choices": [
+    "Immediately, instruction by instruction, thanks to the input image",
+    "Only after a PLC restart to re-read the inputs",
+    "On the next cycle, because the inputs are read once at the start of the cycle",
+    "After 24 hours, at the automatic backup of the program"
+   ],
+   "explain": "The cycle is: read the inputs, execute the program, update the outputs. An input that changes mid-cycle is seen in the next cycle."
+  },
+  "tech-instru-039": {
+   "q": "You are wiring the inputs of a PLC. Which sensor goes on a digital (on/off) input?",
+   "choices": [
+    "A Pt100 probe connected with three wires",
+    "A pressure transmitter with 4-20 mA output",
+    "A Coriolis flowmeter with analogue output",
+    "A limit switch or a pressure switch with a contact"
+   ],
+   "explain": "A contact that opens or closes gives binary information. Pt100 and 4-20 mA go on analogue inputs."
+  },
+  "tech-instru-040": {
+   "q": "A programmer wants to write a calculation with loops in a text-based language close to Pascal. Which IEC 61131-3 language do they choose?",
+   "choices": [
+    "Structured text (ST)",
+    "Ladder (LD)",
+    "Function block diagram (FBD)",
+    "Sequential function chart (SFC)"
+   ],
+   "explain": "Structured text (ST) is text-based and close to Pascal. LD and FBD are graphical, SFC describes sequences."
+  },
+  "tech-instru-041": {
+   "q": "You connect an analyser to the PLC via Modbus RTU. Which physical link do you most often use?",
+   "choices": [
+    "Multimode optical fibre with converter",
+    "4-20 mA analogue signal on a shielded pair",
+    "RS-485 serial link on a twisted pair",
+    "3-15 psi compressed air in a copper tube"
+   ],
+   "explain": "Modbus RTU generally runs over an RS-485 serial link on a twisted pair, which is robust and multidrop."
+  },
+  "tech-instru-042": {
+   "q": "The risk assessment requires SIL 3 for separator protection. On what scale does this value sit?",
+   "choices": [
+    "A scale from A to E (ATEX standard)",
+    "A scale from 0 to 10 (ISO 9001 standard)",
+    "A scale from 1 to 5 (API 14C standard)",
+    "A scale from 1 to 4 (IEC 61508)"
+   ],
+   "explain": "Safety integrity levels range from SIL 1 to SIL 4, SIL 4 being the most demanding."
+  },
+  "tech-instru-043": {
+   "q": "The separator's very high level SIF comprises a transmitter, a safety PLC and a shutdown valve. What are the three subsystems of a safety instrumented function?",
+   "choices": [
+    "Sensor, logic solver and final element",
+    "Sensor, stop button and indicator light",
+    "Valve, positioner and control loop",
+    "Power supply, cable and junction cabinet"
+   ],
+   "explain": "A SIF chains a sensor, a logic solver and a final element. The SIL depends on the reliability of the whole."
+  },
+  "tech-instru-044": {
+   "q": "A 2oo3 sensor architecture is selected for the protection of a reactor. What does it mean?",
+   "choices": [
+    "All three sensors must detect together to trigger the shutdown",
+    "Two out of three sensors must detect to trigger the unit shutdown",
+    "Only one of the three sensors is enough to trigger the unit shutdown",
+    "Two redundant safety logics, with no voting between sensors"
+   ],
+   "explain": "2oo3 voting tolerates one sensor's dangerous failure or false alarm without tripping spuriously or going blind."
+  },
+  "tech-instru-045": {
+   "q": "The annual proof test of a SIF is postponed by two years \"because there has been no alarm\". Why is this a problem?",
+   "choices": [
+    "It replaces the annual calibration of the transmitters of the SIS safety loop",
+    "It is mainly used to measure the wear of paint and instrument supports",
+    "It automatically reduces the installation's SIL by one level after two years",
+    "It reveals undetected dangerous failures: the SIL is no longer guaranteed"
+   ],
+   "explain": "A SIF can be failed without showing it. The proof test uncovers these hidden failures, and the interval is an assumption of the SIL calculation."
+  }
+ }
+}

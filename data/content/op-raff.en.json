@@ -1,0 +1,528 @@
+{
+ "themes": {
+  "Distillation": "Distillation",
+  "Fours et échangeurs": "Furnaces and heat exchangers",
+  "Machines et utilités": "Rotating machinery and utilities",
+  "Démarrage et arrêt": "Startup and shutdown",
+  "Sécurité procédé": "Process safety"
+ },
+ "modules": {
+  "m1": {
+   "title": "Atmospheric crude distillation",
+   "body": "**Atmospheric distillation** is the first step of refining: it separates crude oil into **fractions (cuts)** according to their **boiling temperatures**. The crude is first **desalted** in a **desalter** (wash water, electric field) to remove salts and water, which cause corrosion and fouling. It is preheated in a heat-recovery exchanger train, then heated in a **furnace** to about **350-370 °C** before entering the flash zone of the column.\n\nInside the column, vapors rise through **trays** (or packing) where they come into contact with the descending liquid: light components go up, heavy ones go down. The temperature decreases from bottom to top. From **top to bottom**, the following are withdrawn:\n- **gas and LPG** (overhead, with light naphtha);\n- **naphtha / gasoline**;\n- **kerosene** (jet fuel);\n- **gas oil** (diesel), sometimes in several draws;\n- **atmospheric residue** at the bottom of the column.\n\nThe **overhead reflux** (part of the condensed overhead distillate returned to the column) improves fractionation and controls the overhead temperature: more reflux produces a lighter, purer naphtha; insufficient reflux raises the overhead temperature and the product becomes heavier. Side draws pass through steam **strippers** that remove light fractions to adjust the flash point or the distillation range of the product. **Circulating reflux** (pumparounds) removes heat from the middle of the column.\n\nThe **atmospheric residue** is too heavy to be distilled at atmospheric pressure without thermal cracking: it is sent to **vacuum distillation**, where the reduced pressure (about 20 to 50 mmHg abs.) lowers boiling temperatures and yields the **vacuum distillates**, the feed for the conversion units. Unit operation involves monitoring the overhead, draw and bottom temperatures, the pressure, the levels, and the reflux and stripping steam flows.\n\nOverhead corrosion (HCl and water at the dew point) is controlled by desalting and by injecting neutralizing amine and corrosion inhibitor.\n\n**In the field**\n- Lab analyses guide operation: a naphtha that is too heavy or a kerosene with a flash point that is too low is corrected through reflux and stripping, in small steps.\n- Never allow poorly settled crude into the feed: free water in a hot column vaporizes violently.\n- Watch the overhead temperature, the overhead pressure and the reflux drum level: they are the first indicators of an upset.",
+   "keyPoints": [
+    "Separation based on boiling temperatures; desalting before the furnace",
+    "Order from top to bottom: gas/LPG, naphtha, kerosene, gas oil, atmospheric residue",
+    "Overhead reflux controls the overhead temperature; the residue goes to the vacuum unit"
+   ],
+   "imgAlt": "Atmospheric distillation column with its side draws"
+  },
+  "m2": {
+   "title": "Furnaces and heat exchangers",
+   "body": "A **process furnace** heats the feed flowing through tubes by means of **burners** fired with fuel gas or fuel oil. The **radiant section** receives heat directly from the flame, while the **convection section** recovers heat from the flue gases, which leave through the stack. The parameters to monitor are: feed outlet temperature, **tube metal temperature (TMT)**, firebox pressure, **excess air** (O2 content of the flue gas), and feed flow in each pass.\n\nKey watch points for a furnace:\n- **combustion**: too little excess air gives incomplete combustion (CO, black smoke, explosion risk); too much wastes energy;\n- **draft**: the firebox is kept at a slight negative pressure so that flames do not come out;\n- **flame impingement** on the tubes: hot spots, coke formation, risk of rupture;\n- **coke** in the tubes: it insulates and raises the tube skin temperature;\n- **feed flow**: a loss of flow in the tubes can cause them to overheat, hence the protection (low flow trip, burner shutdown).\n\n**Lighting**: before any lighting, the **firebox is purged** to remove any trace of combustible gas; check that there is no fuel gas leak, light the **pilots** before the main burners, and never on a hot firebox that is suspect. A lost flame requires shutting off the supply and a new purge.\n\nThe **shell-and-tube exchanger** (the most common type) has a tube bundle inside a **shell**, with baffles that guide the fluid on the shell side. The **fouling**, **corrosive** or high-pressure fluid is placed on the **tube** side, because tubes are easier to clean and protect. **Countercurrent** flow is more efficient than cocurrent flow. **Fouling** reduces the heat transfer coefficient: outlet temperatures deteriorate and the pressure drop increases. **Air coolers** (air-cooled exchangers) condense or cool without water, using fans with adjustable blades.\n\nFor operation, temperature differences, pressure drops and flows are tracked in order to schedule cleaning without losing unit performance.\n\n**In the field**\n- Before lighting a furnace: purge the firebox, check the valves, confirm the pilot is present. Never relight \"by eye\" after a trip.\n- Flame licking a tube, tube glowing red: reduce the firing of the burner concerned and report it immediately.\n- Preheated crude outlet colder and pressure drop higher: think exchanger fouling.",
+   "keyPoints": [
+    "Furnace: purge before lighting, pilots first, monitor TMT, O2 and draft",
+    "Exchanger: fouling or corrosive fluid on the tube side; countercurrent is more efficient",
+    "Fouling: degraded outlet temperatures and rising pressure drop"
+   ],
+   "imgAlt": "Shell-and-tube exchanger with tube-side and shell-side inlets and outlets"
+  },
+  "m3": {
+   "title": "Rotating machinery and utilities",
+   "body": "**Centrifugal pumps** convert motor energy into pressure. Their **characteristic curve** gives the head as a function of flow: when the flow increases, the head **decreases**. The operating point is the intersection of this curve with the system curve. A centrifugal pump is started with the suction open, the casing primed (filled with liquid), and the discharge closed or only slightly open, then opened gradually: the absorbed power is lowest at zero flow. Never run it dry, nor with the valve closed for too long (overheating).\n\n**Cavitation** occurs when the suction pressure falls below the vapor pressure of the liquid: bubbles form and then collapse, causing noise, vibration and erosion of the impeller. Condition: the **available NPSH** must remain higher than the pump's **required NPSH**. Remedies: sufficient suction level, clean strainer, short suction line, reduced flow.\n\n**Positive displacement pumps** (piston, gear) deliver a nearly constant flow: they are **never** started with the discharge closed, because the pressure would rise until rupture if no relief valve is present.\n\n**Compressors** (centrifugal, reciprocating) require monitoring of surge, temperatures, lube oil and vibration.\n\nRefinery **utilities**:\n- **steam** (high, medium, low pressure): heating, stripping, turbine drive;\n- **cooling water** (cooling towers) for condensers and coolers;\n- treated **boiler water**;\n- **instrument air**: dried, clean compressed air that operates pneumatic valves and instruments; a loss of instrument air generally puts valves in their safe position;\n- **plant air**, **nitrogen** (inerting, purging, drying), **fuel gas** for the furnaces;\n- **electricity** and backup (diesel generators);\n- **flare**: a system for collecting and burning relief gases from safety valves and depressurizations, with permanent pilots, a flare knockout drum and a water seal.\n\nA loss of utility (electricity, steam, instrument air, cooling water) is a classic scenario of the emergency response plan: the operator must know the effect of each loss on their unit.\n\n**In the field**\n- Standby pump: suction open, casing primed, ready to start, checked on every round.\n- Loss of cooling water or instrument air: these are alarms to handle immediately, as they degrade the entire unit.\n- Nitrogen purge before any introduction of hydrocarbons, backed by an oxygen check.",
+   "keyPoints": [
+    "Centrifugal pump: head decreases as flow increases; available NPSH > required NPSH",
+    "Positive displacement pump: never with the discharge closed and no relief valve",
+    "Utilities: steam, cooling water, instrument air, nitrogen, fuel gas, flare"
+   ],
+   "imgAlt": "Characteristic curve of a centrifugal pump: head as a function of flow"
+  },
+  "m4": {
+   "title": "Startups, shutdowns and preparation for interventions",
+   "body": "**Startup and shutdown** phases are the most dangerous in the life of a unit: deviations from procedure during these phases cause a significant share of accidents. They are carried out according to **written procedures** and validated checklists.\n\n**Startup** (after a planned shutdown, general outline):\n- end-of-work checks: removal of **blinds** (spectacle blinds), removal of lockouts, testing of safety systems;\n- **leak test** with air or nitrogen, then **oxygen purge** with nitrogen to avoid a flammable mixture when hydrocarbons are introduced;\n- starting up the utilities (steam, water, instrument air, flare);\n- gradual introduction of the feed, then **furnace heat-up** at a controlled rate (so as not to shock the tubes and refractory);\n- **circulation at total reflux** in the column to stabilize temperatures before opening the draws;\n- gradual tuning of the control loops in manual, then in automatic.\n\n**Normal shutdown**: the feed is reduced, the unit is cooled at a controlled rate, drained and cleared of hydrocarbons (steam, nitrogen, washing), depressurized to the flare, then **isolated with blinds**.\n\n**Preparation for intervention** (principle: isolate, drain, purge, inert, lock out, test): equipment is opened only after positive isolation (blinds or double block and bleed), **lockout** (padlock and tag for each worker), and gas testing. For **confined space entry**, an oxygen content of **19.5 to 23.5%**, an LEL below a very low threshold and an outside attendant are required. **Iron sulfide**, which is pyrophoric, can ignite on contact with air: keep it wet.\n\nThe **work permit** is issued by the operator (area authority), who checks the isolation and the conditions on site; it specifies the hazards and the measures, and it is closed out at the end of the work.\n\nAn **emergency shutdown (ESD)** brings the unit to a safe state: firing and feeds are cut, the unit is isolated and depressurized to the flare. After an emergency shutdown, restart requires analysis of the cause before any return to service.\n\n**In the field**\n- Before opening equipment: isolate, drain, purge, lock out, measure the gas, and only then the permit.\n- A valve locked out by someone else is never touched, however urgent the situation; contact the owner.\n- Iron sulfide removed from equipment: keep it wet until disposal, as it ignites in dry air.",
+   "keyPoints": [
+    "Startup: leak test and oxygen purge before hydrocarbons",
+    "Heat up gradually; total reflux before the draws",
+    "Isolate, drain, purge, lock out, test before intervention; O2 between 19.5 and 23.5%"
+   ],
+   "imgAlt": "Lockout: padlock and tag on a valve"
+  },
+  "m5": {
+   "title": "Process safety",
+   "body": "**Process safety** aims to prevent releases of hazardous materials, fires and explosions. It differs from personal safety (falls, burns): a process accident can affect the entire facility.\n\nThe **fire triangle** describes the three elements required: a **fuel**, an **oxidizer** (oxygen in the air) and an **ignition energy source**. Removing any one of them extinguishes or prevents the fire. For a gas or vapor, the **lower explosive limit (LEL)** is the minimum concentration in air that allows ignition; below the LEL, the mixture is too lean; above the upper explosive limit (UEL), it is too rich. Work is always done far below the LEL (alarms at 10-20% of the LEL).\n\n**H2S** (hydrogen sulfide) is present in many processes: it is a highly toxic gas with a rotten-egg smell at low concentrations, but it **deadens the sense of smell** at high concentrations: you can never rely on your nose. Fixed and portable detectors are essential, with self-contained breathing apparatus in at-risk areas.\n\n**Safety barriers** (defense in depth) include: safe design, control, alarms, **safety instrumented systems (SIS)**, **pressure safety valves (PSV)** set at the set pressure to relieve to the flare, retaining walls and dikes, and fire water systems. A relief valve is never isolated without authorization and a procedure.\n\nThe **Bird pyramid** (1 - 10 - 30 - 600) shows that a serious accident is preceded by many minor events: for every 1 serious accident, there are about 10 accidents with minor injury, 30 with property damage and 600 incidents with no injury or damage. The base (near misses) must be reported and addressed.\n\nThe **HAZOP** risk analysis examines each node of a P&ID using guide words (no, more, less, reverse...) to identify deviations and safeguards. **Management of change (MOC)** governs any modification to facilities or procedures. The operator contributes through **strict application of instructions**, vigilance regarding small leaks, rounds, and reporting of anomalies. A **loss of containment** (uncontrolled release outside the equipment) is the top-priority event to prevent.\n\n**In the field**\n- Near miss: report it; it is the base of the Bird pyramid that must be reduced.\n- At the slightest doubt about H2S, move away first, raise the alarm afterwards: your nose is not enough.\n- An alarm or a safety system is never inhibited without authorization and a compensating measure.",
+   "keyPoints": [
+    "Fire triangle: fuel, oxidizer, energy; LEL = lower explosive limit",
+    "H2S: toxic, deadens the sense of smell at high concentrations; do not rely on odor",
+    "Bird pyramid 1-10-30-600: report near misses"
+   ],
+   "imgAlt": "Bird pyramid: serious accidents, minor injuries, property damage, incidents"
+  }
+ },
+ "questions": {
+  "op-raff-001": {
+   "q": "A trainee asks why crude is heated before being sent to the column. On which physical property is the separation of the fractions based?",
+   "choices": [
+    "The difference in boiling temperatures between the components",
+    "The difference in density at 15 °C between the components of the crude",
+    "The difference in kinematic viscosity between the crude fractions",
+    "The difference in solubility of the components in the wash water"
+   ],
+   "explain": "Light components vaporize at low temperature and heavy ones at high temperature: the column separates them by fractionation.",
+   "imgAlt": "Distillation column: feed, stripping zone with trays, reboiler, residue at the bottom, rectification zone, condenser, reflux drum, reflux and overhead distillate"
+  },
+  "op-raff-002": {
+   "q": "You are recording the draws of an atmospheric distillation column, from top to bottom. What is the order?",
+   "choices": [
+    "Gas and kerosene, naphtha, atmospheric residue, then gas oil at the bottom",
+    "Gas and naphtha, kerosene, gas oil, atmospheric residue",
+    "Naphtha, gas oil, kerosene, then gas and atmospheric residue at the bottom",
+    "Atmospheric residue, gas oil, kerosene, then gas and naphtha at the bottom"
+   ],
+   "explain": "The lightest products (gas, naphtha) leave at the top, the heaviest at the bottom. The atmospheric residue is withdrawn from the bottom."
+  },
+  "op-raff-003": {
+   "q": "The bottoms of the atmospheric column are pumped to the vacuum unit. What is this product?",
+   "choices": [
+    "Heavy gas oil, drawn from the last tray of the column",
+    "Kerosene, drawn from the lower side draw",
+    "Atmospheric residue, drawn from the bottom of the column",
+    "Heavy naphtha, drawn overhead after condensation"
+   ],
+   "explain": "The column bottom contains the heaviest, unvaporized fractions: the atmospheric residue, which feeds the vacuum distillation.",
+   "imgAlt": "Distillation column: feed, stripping zone with trays, reboiler, residue at the bottom, rectification zone, condenser, reflux drum, reflux and overhead distillate"
+  },
+  "op-raff-004": {
+   "q": "The overhead temperature is rising and the naphtha drawn off is too heavy according to analysis. On the diagram, which flow do you increase?",
+   "choices": [
+    "Increase the heating medium to the column bottom reboiler",
+    "Increase the crude feed rate to the column",
+    "Reduce the bottom residue draw by the pump",
+    "Increase the overhead reflux, the return from the reflux drum to the column"
+   ],
+   "explain": "Increasing the reflux cools the top and improves fractionation: heavy fractions fall back down and the naphtha becomes lighter.",
+   "imgAlt": "Distillation column: feed, stripping zone with trays, reboiler, residue at the bottom, rectification zone, condenser, reflux drum, reflux and overhead distillate"
+  },
+  "op-raff-005": {
+   "q": "The flash point of the kerosene is too low: it contains residual light ends. What operating action do you take on the side draw?",
+   "choices": [
+    "Decrease the stripping steam to the stripper of this side draw",
+    "Cool the side draw with water before the corresponding stripper",
+    "Increase the stripping steam to the stripper of this side draw",
+    "Reduce the overhead reflux to warm up the draw zone"
+   ],
+   "explain": "The steam stripper removes the light ends from the draw and raises the flash point. Less stripping would leave more light ends."
+  },
+  "op-raff-006": {
+   "q": "The desalter is down and salts are passing into the feed. What consequence do you fear for the unit?",
+   "choices": [
+    "Increase in the octane number of the naphtha drawn overhead",
+    "Drop in the flash point of the gas oil due to residual light ends",
+    "No significant consequence, since the furnace removes salts by heating",
+    "Overhead corrosion and fouling of the exchangers and the furnace"
+   ],
+   "explain": "The salts hydrolyze into hydrochloric acid at the column top and deposit in the exchangers and the furnace."
+  },
+  "op-raff-007": {
+   "q": "The crude leaves the atmospheric furnace at about 360 °C. Why is it not heated much higher? (the exact values are set by the unit procedures)",
+   "choices": [
+    "At around 360-370 °C, the crude starts to crack thermally and form coke",
+    "At around 360-370 °C, the kerosene would freeze and plug the side draws",
+    "At around 360-370 °C, residual salts redissolve and corrode the tubes",
+    "At around 360-370 °C, the naphtha becomes heavier and exits at the wrong level"
+   ],
+   "explain": "Above about 360-370 °C, thermal cracking degrades the products and fouls the furnace. This is why the residue is then distilled under vacuum."
+  },
+  "op-raff-008": {
+   "q": "Why is the atmospheric residue sent to a vacuum column rather than being heated further?",
+   "choices": [
+    "Vacuum raises boiling temperatures and improves the separation",
+    "Vacuum lowers boiling temperatures and avoids cracking",
+    "Vacuum completes the desalting of the residue by removing the remaining salts",
+    "Vacuum removes water and dissolved air before the furnace"
+   ],
+   "explain": "Under vacuum, heavy fractions evaporate at a lower temperature, without cracking."
+  },
+  "op-raff-009": {
+   "q": "Conversely, the overhead temperature is falling and the naphtha is becoming too light (end point too low). What operating action do you choose?",
+   "choices": [
+    "Increase the overhead reflux rate, in small successive steps",
+    "Decrease the overhead reflux rate, in small successive steps",
+    "Shut down the atmospheric furnace to cool the entire column",
+    "Close the stripping steam on all side draws"
+   ],
+   "explain": "Less reflux warms the top and lets heavier fractions rise into the naphtha. Corrections are made in small steps.",
+   "imgAlt": "Distillation column: feed, stripping zone with trays, reboiler, residue at the bottom, rectification zone, condenser, reflux drum, reflux and overhead distillate"
+  },
+  "op-raff-010": {
+   "q": "After a crude tank changeover, the overhead pressure suddenly rises, the reflux drum level climbs and the column vibrates. What is the most likely cause?",
+   "choices": [
+    "Free water that arrived with the feed, violently vaporized in the hot column",
+    "Excess overhead reflux flooding the trays of the rectification zone",
+    "Insufficient stripping steam on the gas oil side draw",
+    "Excessive desalting leaving too much wash water in the feed"
+   ],
+   "explain": "Water vaporizes with a large increase in volume: pressure surges, vibration and flooding. Reduce the feed and raise the alarm."
+  },
+  "op-raff-011": {
+   "q": "During exchanger maintenance, the bundle is pulled. On the diagram, which element surrounds the tube bundle?",
+   "choices": [
+    "The channel (distribution box), which distributes the fluid among the tubes",
+    "The tubesheet, which holds the tubes at their ends",
+    "The baffles, which guide the shell-side fluid between the tubes",
+    "The shell, the cylindrical casing that contains the tube bundle"
+   ],
+   "explain": "The shell is the cylindrical casing that contains the bundle. The baffles are inside, the tubesheet at the end.",
+   "imgAlt": "Shell-and-tube countercurrent exchanger: shell inlet (cold fluid), tube inlet (hot fluid), baffles, tubesheet, distribution channel"
+  },
+  "op-raff-012": {
+   "q": "The exchanger receives a fouling and corrosive fluid and a clean fluid. Where is the fouling fluid placed?",
+   "choices": [
+    "Shell side, because the larger volume limits fouling",
+    "Shell side, because the tube bundle is cleaned faster there",
+    "Tube side, which is easier to clean and replace than the shell",
+    "Tube side only if it is the hottest fluid"
+   ],
+   "explain": "The fouling or corrosive fluid goes on the tube side: it is accessed by opening the channel heads for cleaning or replacement.",
+   "imgAlt": "Shell-and-tube countercurrent exchanger: shell inlet (cold fluid), tube inlet (hot fluid), baffles, tubesheet, distribution channel"
+  },
+  "op-raff-013": {
+   "q": "To improve the heat recovery of an exchanger, which flow arrangement is the most efficient?",
+   "choices": [
+    "Cocurrent flow, which avoids thermal shock on the tubesheet",
+    "Cross flow without baffles, which reduces pressure drop",
+    "High-velocity cocurrent flow, which limits bundle fouling",
+    "Countercurrent flow, which maintains a larger temperature difference"
+   ],
+   "explain": "In countercurrent flow, the temperature difference stays larger along the whole length: the heat transfer is better.",
+   "imgAlt": "Shell-and-tube countercurrent exchanger: shell inlet (cold fluid), tube inlet (hot fluid), baffles, tubesheet, distribution channel"
+  },
+  "op-raff-014": {
+   "q": "After 18 months, the outlet temperature of the preheated crude is dropping and the exchanger pressure drop is increasing. What is the diagnosis?",
+   "choices": [
+    "Cavitation at the exchanger inlet on the crude side",
+    "An increase in crude flow that cools the preheated crude",
+    "Fouling of the exchanger by deposits on the crude side",
+    "A lack of fuel gas at the furnace located downstream of the exchanger"
+   ],
+   "explain": "A deposit reduces heat transfer (colder outlet) and narrows the flow passage (higher pressure drop)."
+  },
+  "op-raff-015": {
+   "q": "Why does the feed pass through a furnace before entering the column?",
+   "choices": [
+    "To cool it in order to stabilize the column inlet temperature",
+    "To heat it to the partial vaporization required for fractionation",
+    "To homogenize it before the desalter so water separates faster",
+    "To filter out sediments and salts before the column inlet"
+   ],
+   "explain": "The furnace provides the heat that vaporizes the feed and allows fractionation in the column."
+  },
+  "op-raff-016": {
+   "q": "After a burner trip, an operator wants to relight the pilot immediately. Which operation must come first?",
+   "choices": [
+    "Purge the combustion chamber, then relight according to the procedure",
+    "Close the stack to retain heat, then relight the pilot",
+    "Open the fuel gas fully to clear the flue gases, then relight",
+    "Light the main burner directly to save time"
+   ],
+   "explain": "Unburned gas in the firebox explodes on ignition. The purge confirms the absence of fuel before any relighting."
+  },
+  "op-raff-017": {
+   "q": "Looking at the furnace, a flame is licking a tube that is glowing red at one point. What is the risk and what do you do?",
+   "choices": [
+    "Local overheating, coking, risk of rupture; reduce the burner and report",
+    "Better heat transfer to the tube; continue while monitoring the flow",
+    "Lower tube skin temperature; no action required",
+    "Simple change in tube color; note it in the shift logbook"
+   ],
+   "explain": "A flame touching the tube creates a hot spot, cokes the inside and can rupture the tube. Act on the burner and raise the alarm."
+  },
+  "op-raff-018": {
+   "q": "The smoke from the furnace stack is black and the analyzer shows CO. What is the most likely cause?",
+   "choices": [
+    "Excess oxygen in the flue gas, hence too much combustion air",
+    "A short, white flame, a sign of complete combustion",
+    "A low stack temperature, a sign of too low a feed rate",
+    "A lack of combustion air, hence incomplete combustion"
+   ],
+   "explain": "CO and black smoke indicate incomplete combustion due to lack of air. Excess air would give high O2."
+  },
+  "op-raff-019": {
+   "q": "A flame is coming out of a furnace sight port. What is the most likely cause?",
+   "choices": [
+    "Excessive negative pressure in the firebox, which draws in the flames",
+    "Insufficient draft: the firebox is no longer at a slight negative pressure",
+    "Feed flow too high in the convection tubes",
+    "Fuel gas too lean, lengthening the flames toward the sight port"
+   ],
+   "explain": "The firebox is kept at a slight negative pressure so that flames and flue gases do not come out through the openings. Weak draft makes flames come out."
+  },
+  "op-raff-020": {
+   "q": "On the charge pump, you open the discharge valve and the flow goes from 60 to 70 m³/h. According to the curve, what happens to the head?",
+   "choices": [
+    "The head increases along the pump curve",
+    "The head remains constant regardless of flow",
+    "The head decreases along the pump curve",
+    "The head doubles when the flow goes from 60 to 70 m³/h"
+   ],
+   "explain": "The pump curve drops as flow increases: more flow, less head.",
+   "imgAlt": "H-Q curve of a centrifugal pump: 55 m at zero flow, operating point 60 m³/h at 40 m, system static head 15 m"
+  },
+  "op-raff-021": {
+   "q": "You are starting the charge pump after an overhaul. Which sequence do you follow?",
+   "choices": [
+    "Suction closed, discharge open, then gradually open the suction",
+    "Casing empty, discharge fully open to prime faster",
+    "Suction open, casing primed, discharge almost closed, then open",
+    "Suction and discharge closed, then open both fully at the same time"
+   ],
+   "explain": "A centrifugal pump is started primed, with the discharge valve almost closed, then opened gradually. Run dry, the mechanical seal is destroyed."
+  },
+  "op-raff-022": {
+   "q": "The suction tank is low and the charge pump is making a gravel-like noise. Which condition is missing to avoid cavitation?",
+   "choices": [
+    "An available NPSH lower than the required NPSH",
+    "An available NPSH higher than the required NPSH",
+    "A suction partially closed by the valve",
+    "Prolonged operation of the pump at zero flow"
+   ],
+   "explain": "Cavitation occurs when the available NPSH falls below the required NPSH: raise the level, clean the strainer, clear the line."
+  },
+  "op-raff-023": {
+   "q": "A colleague wants to start the piston metering pump with the discharge closed. What do you tell him?",
+   "choices": [
+    "No: the pump would lose its prime and overheat within a few minutes",
+    "Yes: a closed discharge reduces the power absorbed at no load",
+    "Yes, but only for a few seconds, until the motor is up to speed",
+    "No: at constant flow, the pressure would rise until rupture"
+   ],
+   "explain": "A positive displacement pump pushes a fixed volume: with the discharge closed, the pressure rises without limit until the casing or piping breaks."
+  },
+  "op-raff-024": {
+   "q": "The instrument air compressor stops and the control valves go to their safe position. What is instrument air used for?",
+   "choices": [
+    "To operate the unit's pneumatic valves and instruments",
+    "To cool the mechanical seals of the charge pumps",
+    "To supply combustion air to the furnace burners",
+    "To stir the products stored in the tanks by bubbling"
+   ],
+   "explain": "Instrument air supplies pneumatic positioners and actuators. Its loss sends the valves to their safe position."
+  },
+  "op-raff-025": {
+   "q": "The cooling water to the overhead condenser is cut off. What is the immediate consequence on the column?",
+   "choices": [
+    "The overhead temperature drops, with a lighter naphtha at the outlet",
+    "The overhead pressure rises, with a risk of the relief valves opening",
+    "The reflux drum level rises, for lack of condensation",
+    "The overhead pressure drops, with a risk of pulling the column under vacuum"
+   ],
+   "explain": "Without water, vapors no longer condense: the pressure rises up to the relief valves. Reduce the feed and raise the alarm."
+  },
+  "op-raff-026": {
+   "q": "A visitor asks you why the flare burns continuously. What is its function?",
+   "choices": [
+    "To light the units at night and mark the area for aircraft",
+    "To heat the crude storage tanks with purge gases",
+    "To safely burn the relief gases from safety valves and depressurizations",
+    "To generate electricity by recovering process gases"
+   ],
+   "explain": "The flare collects the releases from safety valves and drains and burns them to prevent them from accumulating. Black smoke must be reported.",
+   "imgAlt": "Flare stack of an oil facility with flame and black smoke"
+  },
+  "op-raff-027": {
+   "q": "Before reintroducing hydrocarbons after work, the equipment is purged with nitrogen. Why?",
+   "choices": [
+    "To drive out oxygen to avoid a flammable mixture",
+    "To cool the equipment before reintroducing hot hydrocarbons",
+    "To remove scale from the walls before returning to service",
+    "To raise the operating pressure before the crude arrives"
+   ],
+   "explain": "Remaining air would form a flammable mixture with the hydrocarbons. Inert nitrogen replaces it and an oxygen check verifies the purge."
+  },
+  "op-raff-028": {
+   "q": "On the night shift, you notice that the standby pump, on automatic start, has its suction valve closed. What is likely to happen when it starts?",
+   "choices": [
+    "Normal start: the pump primes itself thanks to the tank level",
+    "Higher flow at startup, with no risk to the mechanical seal",
+    "Motor overheating with no other damage; only the circuit breaker trips",
+    "Dry start: cavitation and destruction of the seal"
+   ],
+   "explain": "A standby pump must always be ready: suction open, casing primed. Otherwise it starts dry and breaks just when it is needed."
+  },
+  "op-raff-029": {
+   "q": "You must enter a drum for an inspection. Which sequence do you follow?",
+   "choices": [
+    "Open the manway and wait for the residual product to drain",
+    "Put up a warning sign and enter with a portable detector",
+    "Have a colleague watch the entry without isolating the lines",
+    "Isolate, drain, purge, lock out, then check for the absence of gas"
+   ],
+   "explain": "First the sources of product and energy are removed, then the equipment is purged, locked out and the atmosphere is measured before entry.",
+   "imgAlt": "Lockout before intervention: separate, secure with padlock and tag, identify, verify, ground"
+  },
+  "op-raff-030": {
+   "q": "After a planned shutdown, what do you do before introducing crude into the unit?",
+   "choices": [
+    "Leak-test with nitrogen and remove oxygen from the unit",
+    "Open the flare wide to evacuate the purge gases",
+    "Raise the furnace to its maximum temperature to dry out the unit",
+    "Remove the safety lockouts that are no longer needed after the shutdown"
+   ],
+   "explain": "The nitrogen test detects leaks safely, and the purge removes oxygen before the hydrocarbons arrive."
+  },
+  "op-raff-031": {
+   "q": "During startup, the shift supervisor wants to bring the furnace to full temperature in one hour \"to save time.\" What do you tell him?",
+   "choices": [
+    "Yes: the furnace can withstand a fast heat-up if the burners stay stable",
+    "Yes: a fast heat-up also dries the stack refractory",
+    "No: a controlled heat-up avoids thermal shock to the furnace",
+    "No, but only to limit fuel gas consumption"
+   ],
+   "explain": "Tubes and refractory expand: heating up too fast cracks them. Follow the heat-up curve in the procedure."
+  },
+  "op-raff-032": {
+   "q": "At startup, the team puts the column on total reflux before opening the draws. Why?",
+   "choices": [
+    "To empty the column of its inventory before starting the draws",
+    "To stabilize temperatures and profiles before drawing off products",
+    "To desalt the crude by recirculation before opening the draws",
+    "To reduce the furnace load during heat-up"
+   ],
+   "explain": "Total reflux establishes the vapor-liquid equilibrium on the trays. On-spec products are then drawn off."
+  },
+  "op-raff-033": {
+   "q": "The analyzer shows 18.5% oxygen at the entry of a drum. Do you authorize entry? (see the site procedures)",
+   "choices": [
+    "No: ventilate and retest; the range is generally 19.5-23.5%",
+    "Yes: 18.5% is still sufficient for a short entry of under 10 minutes",
+    "Yes: 18.5% is acceptable if the inspector wears a dust mask",
+    "Yes: 18.5% is acceptable if a colleague watches the entry from outside"
+   ],
+   "explain": "Below 19.5%, the atmosphere is oxygen-deficient. The exact threshold is set by the site procedures."
+  },
+  "op-raff-034": {
+   "q": "When a drum was opened, black deposits of iron sulfide came out. An operator leaves them to dry in the sun on the ground. What do you tell him?",
+   "choices": [
+    "Leave them to dry in the sun, which makes them easier to remove",
+    "Keep them wet: when dry, they ignite spontaneously in air",
+    "Burn them on site to eliminate the sulfur before disposal",
+    "Mix them with dry sand to stabilize them before sorting"
+   ],
+   "explain": "Iron sulfide oxidizes on contact with air and heats up until it ignites. Keep it wet until disposal."
+  },
+  "op-raff-035": {
+   "q": "Work is planned on a pump in an operating area. Who issues the work permit?",
+   "choices": [
+    "The welder, who knows the hazards of the job best",
+    "The storekeeper, who checks the availability of work equipment",
+    "The operator, the area authority, after checking conditions on site",
+    "The subcontractor alone, after their own risk analysis"
+   ],
+   "explain": "The permit is issued by the operator, who is responsible for the area and who checks the isolation and the hazards."
+  },
+  "op-raff-036": {
+   "q": "An emergency shutdown (ESD) has just tripped on the unit. What must it have done?",
+   "choices": [
+    "It increased the feed rates to empty the unit faster",
+    "It opened all the vents to quickly evacuate the hydrocarbons",
+    "It started only the standby pumps to maintain circulation",
+    "It put the unit in a safe state: firing cut, depressurization to the flare"
+   ],
+   "explain": "The ESD puts the unit in a safe state: firing cut, feeds isolated, inventories depressurized to the flare."
+  },
+  "op-raff-037": {
+   "q": "You find a valve with a padlock and the tag of an absent colleague. What do you do?",
+   "choices": [
+    "Remove the lockout with bolt cutters if the tag is more than one shift old",
+    "Operate it with an extension to check that the isolation holds",
+    "Leave it as is and contact the owner and the supervisor",
+    "Replace the tag with your own and take over the padlock"
+   ],
+   "explain": "The padlock protects a worker who may be in danger. It is never removed yourself: follow the lockout removal procedure."
+  },
+  "op-raff-038": {
+   "q": "A fire starting on a hydrocarbon pool is smothered with foam. Which side of the fire triangle was acted upon?",
+   "choices": [
+    "The fuel: the foam absorbs the hydrocarbons of the pool",
+    "The ignition energy: the foam cuts the electrical supply to the area",
+    "None of the three: the foam merely masks the flames",
+    "The oxidizer: the foam isolates the pool from the oxygen in the air"
+   ],
+   "explain": "The foam forms a film that cuts off contact with air: it is an action on the oxidizer.",
+   "imgAlt": "Fire triangle: fuel, oxidizer, ignition energy, and ways to remove each side"
+  },
+  "op-raff-039": {
+   "q": "Drum V-201 reaches 10 barg. What does the safety valve do?",
+   "choices": [
+    "It opens at its set pressure, relieves to the flare, then recloses",
+    "It controls the drum level by opening the liquid outlet",
+    "It measures the pressure and sends the signal to the control room",
+    "It increases the inlet flow to bring the drum pressure back up"
+   ],
+   "explain": "The PSV is set at the maximum allowable pressure (10 barg here). It opens at this threshold to protect the drum.",
+   "imgAlt": "Drum V-201: PSV 201 set at 10 barg, relieving to the flare, PAH alarm at 9 barg"
+  },
+  "op-raff-040": {
+   "q": "An operator does not report a near miss (\"nobody was hurt\"). According to the Bird pyramid, why is this a mistake?",
+   "choices": [
+    "Near misses have no link with the serious accidents at the top",
+    "The near misses at the base foreshadow the serious accidents at the top",
+    "Only fatal accidents need to be reported according to the pyramid",
+    "The base of the pyramid represents the rarest fatal accidents"
+   ],
+   "explain": "The 1-10-30-600 pyramid shows that every serious accident is preceded by many events of no consequence. Acting on the base lowers the top.",
+   "imgAlt": "Bird pyramid 1-10-30-600: serious accident, minor injuries, property damage, near misses"
+  },
+  "op-raff-041": {
+   "q": "You smell a rotten-egg odor near the charge pump, then nothing. What do you do?",
+   "choices": [
+    "Continue the round: the odor has gone, so the H2S has dissipated",
+    "Leave the area and raise the alarm: H2S deadens the sense of smell",
+    "Look for the leak while breathing through a damp cloth",
+    "Wait until the end of the shift to report the odor to the shift supervisor"
+   ],
+   "explain": "H2S is toxic and deadens the sense of smell at high concentrations: the absence of odor proves nothing. Move away and raise the alarm."
+  },
+  "op-raff-042": {
+   "q": "A gas detector reads 50% of the LEL near an LPG pump (propane, LEL of about 2% by volume). What concentration does this represent and what do you do?",
+   "choices": [
+    "About 1% by volume: hazardous area, cut ignition sources, raise the alarm",
+    "About 50% by volume: inert atmosphere, work can proceed without risk",
+    "About 0.1% by volume: harmless concentration, continue the round",
+    "About 2% by volume: threshold reached, but no consequence before 100% LEL"
+   ],
+   "explain": "50% of the LEL = 0.5 × 2% = 1% by volume. This is halfway to the explosive range: cut the ignition sources and raise the alarm."
+  },
+  "op-raff-043": {
+   "q": "Three mechanics are working on the same locked-out pump. How does each of them protect their own safety?",
+   "choices": [
+    "A single padlock for the team, with the key held by the team leader",
+    "A warning sign on the valve for the whole team",
+    "The shift supervisor locks out and keeps all the keys during the work",
+    "Each person places their own personal padlock and keeps the key on them"
+   ],
+   "explain": "Each personal padlock guarantees that the pump will not be returned to service as long as its owner is exposed.",
+   "imgAlt": "Lockout with padlock and danger tag, with the key kept on one's person"
+  },
+  "op-raff-044": {
+   "q": "The facilitator of a HAZOP study reads \"no,\" \"more,\" \"less\" on each line of the P&ID. What does the method consist of?",
+   "choices": [
+    "A financial audit of the unit applied to the lines of the P&ID",
+    "A pressure leak test applied to the nodes of the P&ID",
+    "A guide-word risk analysis applied to the nodes of the P&ID",
+    "An evacuation drill carried out in each area of the P&ID"
+   ],
+   "explain": "HAZOP examines each node with guide words to imagine deviations and check that the barriers are sufficient.",
+   "imgAlt": "Flow control P&ID: FE 103, FT 103, FIC 103, FV 103, LT 101, LIC 101"
+  },
+  "op-raff-045": {
+   "q": "On a round, a purge hose fails and naphtha flows onto the ground, outside its equipment. How is this event classified and what do you do?",
+   "choices": [
+    "Planned line shutdown: continue the round and note the leak",
+    "Power outage: notify the electrician to restore power",
+    "Drop in furnace efficiency: adjust the firing before resuming the round",
+    "Loss of containment: raise the alarm, isolate, remove ignition sources"
+   ],
+   "explain": "An uncontrolled release of product outside its equipment is a loss of containment. First make safe, then raise the alarm and eliminate ignition sources."
+  }
+ }
+}

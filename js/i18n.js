@@ -24,6 +24,10 @@ export function tr(s) {
   if (term !== undefined) return m[1] + term + m[3];
   const hit = EXACT[core];
   if (hit !== undefined) return m[1] + hit + m[3];
+  const mp = core.match(/^\+ (.+)$/);
+  if (mp) { const base = TERMS.get(mp[1]) ?? EXACT[mp[1]]; if (base !== undefined) return m[1] + '+ ' + base + m[3]; }
+  const mc = core.match(/^(.*\S) \((\d+)\)$/);
+  if (mc) { const base = TERMS.get(mc[1]) ?? EXACT[mc[1]]; if (base !== undefined) return m[1] + base + ' (' + mc[2] + ')' + m[3]; }
   for (const [re, t] of PAT) if (re.test(core)) return m[1] + core.replace(re, t) + m[3];
   return s;
 }
@@ -56,6 +60,7 @@ export function startI18n() {
   if (!isEn() || started) return;
   started = true;
   translateNode(document.body);
+  fetch('data/themes.en.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) { registerTerms(j); translateNode(document.body); } }).catch(() => { /* facultatif */ });
   document.title = tr(document.title);
   const obs = new MutationObserver((muts) => {
     for (const m of muts) {

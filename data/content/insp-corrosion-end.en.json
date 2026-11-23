@@ -1,0 +1,525 @@
+{
+ "themes": {
+  "Corrosion et protection cathodique": "Corrosion and cathodic protection",
+  "Contrôles non destructifs": "Non-destructive testing",
+  "Vitesse de corrosion et épaisseur minimale": "Corrosion rate and minimum thickness",
+  "Inspection basée sur le risque": "Risk-based inspection",
+  "Lecture de rapports et pratique d'inspection": "Report reading and inspection practice"
+ },
+ "modules": {
+  "m1": {
+   "title": "Corrosion mechanisms and cathodic protection",
+   "body": "**Corrosion** is the degradation of a metal through reaction with its environment. For carbon steel, it requires an **anode**, a **cathode**, an **electrolyte** (water) and an electrical contact: it is fought by removing one of these elements. In the upstream oil and gas industry, three mechanisms dominate.\n\n**Sweet** corrosion is caused by CO2 dissolved in produced water, which forms carbonic acid: it produces general or localized wall loss, especially at low points where water settles and in turbulent zones. **Sour** corrosion is linked to H2S, which causes metal loss but above all cracking: **SSC** (sulfide stress cracking in hard steels), **HIC** (hydrogen-induced blisters and internal cracks, with no applied stress) and **SOHIC**. Material selection in H2S service is governed by the **NACE MR0175 / ISO 15156** standard. **Corrosion under insulation (CUI)** attacks insulated steel when water infiltrates; it is most severe at intermediate temperatures (in the order of 50 to 120 °C for carbon steel) and is hidden beneath the insulation, hence the targeted inspections at low points, at penetrations and at damaged insulation joints.\n\nOther forms must also be known: **pitting corrosion** (localized perforations, difficult to measure), **galvanic corrosion** (the less noble metal, which becomes the anode, corrodes when in contact with a more noble metal in the presence of an electrolyte), **erosion-corrosion** (sand, high velocities, elbows), and **microbiologically influenced corrosion** (MIC) under deposits and in stagnant water.\n\n**Cathodic protection** imposes a more negative potential on a buried or immersed structure so that it becomes a cathode. Two techniques exist. **Sacrificial anodes** (zinc or aluminium alloys at sea, magnesium in soils) are consumed in place of the steel, without any power source. **Impressed current** (rectifier and inert anodes) suits large structures or resistive soils. It complements the coating, which limits the current required; where a coating is damaged, the bare steel must be protected. It does **not protect the inside** of a pipe, nor areas shielded by a disbonded coating. Potentials are measured with a reference electrode (Cu/CuSO4 in soil, Ag/AgCl in seawater); overprotection can disbond the coating and cause hydrogen embrittlement.\n\n**Inhibitors**, internal linings, corrosion-resistant materials (stainless steel, duplex) and water control (drying, deoxygenation) are the other lines of defence.",
+   "keyPoints": [
+    "Corrosion = anode + cathode + electrolyte + electrical contact.",
+    "CO2: sweet corrosion; H2S: cracking (SSC, HIC); CUI: water under insulation.",
+    "Galvanic: the less noble metal corrodes.",
+    "Cathodic protection: sacrificial anodes or impressed current; it does not protect the inside of pipes."
+   ],
+   "imgAlt": "Photo of a pipeline welding site"
+  },
+  "m2": {
+   "title": "Non-destructive testing: choosing the right method",
+   "body": "**Non-destructive testing** (NDT) assesses the condition of a component without damaging it. The choice of method depends on the flaw being sought (surface or internal, planar or volumetric) and on the material.\n\n**Visual testing** (VT) remains the first method: quick and inexpensive, it reveals corrosion, deformation, leaks and apparent weld defects. It requires good lighting, a reasonable viewing distance and angle, and sometimes a magnifying glass, a borescope or a weld gauge.\n\n**Liquid penetrant testing** (PT) detects **surface-breaking** flaws on non-porous surfaces: cleaning, application of the penetrant, dwell time, removal of the excess, application of the developer, examination. **Magnetic particle testing** (MT) detects surface and near-surface flaws on **ferromagnetic** materials: a magnetic field is created, and the flaw produces a flux leakage that holds the powder. It is faster and more sensitive than penetrant testing on carbon steel. Austenitic stainless steels, which are non-magnetic, are inspected by penetrant testing.\n\n**Ultrasonic testing** (UT) sends pulses into the material using a probe coupled with a gel: the echo from the back wall or from a flaw returns, and the travel time gives the distance (thickness = velocity × round-trip time ÷ 2, with about 5,900 m/s in steel). It is used for **thickness measurement** and for detecting internal flaws using angle probes, **TOFD** or **phased array**. Calibration on a reference block is essential, at a temperature close to that of the measurement; hot surfaces require a suitable couplant.\n\n**Radiographic testing** (RT) uses X-rays or gamma rays (Ir-192, Se-75) that expose a film or a digital detector: it mainly reveals volumetric defects (porosity, inclusions), and is less effective for poorly oriented planar cracks. It requires a marked-off **safety zone**, an authorized operator and compliance with radiation protection rules. **Eddy current testing** (ET) is used to inspect heat exchanger tubes.\n\nFor general corrosion, thickness **mapping** is carried out. Personnel are certified (**ISO 9712** or equivalent, levels 1, 2, 3): only a level 2 or 3 interprets results and writes the report; level 1 performs the work under supervision.",
+   "keyPoints": [
+    "VT first; PT for surface-breaking flaws; MT for ferromagnetic steel.",
+    "UT: thickness = velocity × round-trip time ÷ 2 (≈ 5,900 m/s in steel).",
+    "RT: volumetric defects, safety zone mandatory.",
+    "ISO 9712: level 1 under supervision, level 2 interprets and reports."
+   ],
+   "imgAlt": "Diagram of weld joint types"
+  },
+  "m3": {
+   "title": "Corrosion rate and minimum thickness",
+   "body": "The inspector monitors wall **thickness** at fixed points, the **thickness measurement locations** (TML or CML, condition monitoring locations), marked on the isometric drawing or the inspection plan. Measurements are always taken at the same point, with the same method, so that they can be compared.\n\nThe **corrosion rate** is the thickness loss divided by time: **CR = (previous thickness − current thickness) ÷ years**. The **long-term rate** compares the first and the last measurement; the **short-term rate** compares the last two. The more conservative of the two is generally used to assess remaining life.\n\nThe **minimum required thickness** (t_min) is the thickness below which the wall no longer complies with the code for the design pressure and temperature. For piping under ASME B31.3, the pressure formula is **t = P × D ÷ [2 × (S × E + P × Y)]**, where P is the design pressure, D the outside diameter, S the allowable stress, E the weld quality factor and Y a coefficient (0.4 for ferritic steels below 482 °C). This calculation does not include the corrosion allowance, which is consumed at a known rate.\n\nThe **remaining life** is **(current thickness − t_min) ÷ CR**. In-service inspection codes (API 570 for piping, API 510 for pressure vessels) require that the interval before the next inspection not exceed **half of the remaining life**, within a maximum set by the code or by the line class. When this life is short, inspections are brought closer together, or a decision is made on repair, a fitness-for-service assessment (API 579) or replacement.\n\nMeasurements must be **read critically**. A value lower than its neighbours may indicate a local defect (pit, delamination) or an error: the measurement is repeated around the point. A thickness that seems to increase between two campaigns reveals measurement uncertainty, not a gain of metal. Temperature, surface condition, calibration and operator all influence the result.\n\nFinally, a loss of **40%** of the nominal thickness is never trivial: depending on the initial corrosion allowance (often in the order of 1.5 to 3 mm), it may already exceed the planned margin. It calls for a t_min calculation, mapping of the area and immediate notification of the integrity engineer.",
+   "keyPoints": [
+    "CR = thickness loss ÷ years; remaining life = (current thickness − t_min) ÷ CR.",
+    "Inspection interval ≤ half the remaining life (within the code maximum).",
+    "An increasing thickness = measurement uncertainty, not added material.",
+    "40% loss: calculate t_min, map the area, alert the integrity engineer."
+   ],
+   "imgAlt": "Photo of a pipeline welding site"
+  },
+  "m4": {
+   "title": "Risk-based inspection (RBI)",
+   "body": "**Risk-based inspection** (RBI) prioritizes inspection effort according to **risk**, that is, the **probability of failure** multiplied by the **consequence** (safety, environment, production, cost). The references are **API 580** (principles) and **API 581** (quantitative method). High-risk equipment is inspected earlier, more often and with more effective methods; low-risk equipment may be inspected less, but is never forgotten.\n\nThe analysis begins by identifying the plausible **damage mechanisms** for each item of equipment (general corrosion, CUI, cracking, fatigue, erosion) by cross-referencing material, fluid, temperature and pressure. Homogeneous lines are grouped into **corrosion loops**, which share the same fluid, the same material and the same conditions: a finding made on one applies in principle to the whole loop.\n\nProbability depends on the **corrosion rate**, the age, the remaining margin and the **effectiveness of past inspections**. Consequence depends on the inventory, the toxicity or flammability of the fluid, the presence of people and the environment. The **risk matrix** (for example 5 × 5) places probability on the vertical axis and consequence on the horizontal axis; the high zone requires action, the low zone monitoring.\n\nThe **sensitive points** to target are: low points where water stagnates, **dead legs** with no circulation, chemical **injection points**, elbows and reducers (erosion), fluid mixing zones, supports and soil-to-air interfaces of piping, and damaged insulation (CUI).\n\nThe inspection plan defines for each point the **method** (visual, UT, RT, weld NDT), the **frequency** and the acceptance criteria. It is a living document: each result updates the corrosion rate, hence the risk, hence the plan. **Changes** (of fluid, temperature, flow rate, inhibitor injection) must be reported, because they alter the mechanisms and invalidate the assumptions. RBI does not replace statutory inspections: legal requirements and those of approved bodies remain applicable, in accordance with site procedures.",
+   "keyPoints": [
+    "Risk = probability × consequence (API 580 / 581).",
+    "Corrosion loop: same fluid, material and conditions.",
+    "Target low points, dead legs, injection points, elbows, damaged insulation.",
+    "A process change requires the plan to be revised; RBI does not remove statutory inspections."
+   ],
+   "imgAlt": "5 × 5 risk matrix"
+  },
+  "m5": {
+   "title": "Reading reports and inspection practice",
+   "body": "An **inspection report** is both a technical and a legal document. It must allow a third party to repeat the inspection and reach the same finding. It identifies the **equipment** (tag, line, location), the **date**, the **inspector** and their **certification**, the **method** and the **procedure** used, the **instrumentation** (serial number, calibration date, probe, reference block), the **conditions** (surface temperature, accessibility), the **results** (values measured at each point), the **comparison** with t_min and with the previous campaign, the **conclusion** and the **recommendations** with a deadline.\n\nFindings are classified (for example acceptable, to be monitored, to be repaired) according to the criteria of the inspection plan. Any value close to or below the minimum thickness triggers an **immediate alert** to the integrity engineer, even before the formal report is issued. Raw data are never \"tidied up\": a doubtful value is remeasured, commented on and recorded.\n\nIn the field, **preparation** determines quality: inspection plan, history of the point, safe access (scaffolding, work permit), cleaning of the surface, calibration of the instrument before and after the series of measurements. In confined spaces, when working at height, in ATEX zones or near radiography, the corresponding **permits** and protective measures are required.\n\n**Visual indications** of corrosion are described by type (general, localized, pitting), extent and approximate depth, with a tagged photograph. On a **storage tank**, the floor is a critical area (soil-side corrosion, stagnant water), as is the floor-to-shell junction. On a **flange**, one examines the face, the bolts (corrosion, length) and any traces of leakage. On a **pressure vessel**, the shells, heads, nozzles and supports are inspected.\n\nAn inspection never replaces the vigilance of the team: a weep, a smell, a rust stain must be reported. Dialogue with operations and maintenance makes it possible to link observations to actual service conditions.\n\nThe inspector remains independent: they report what they find, not what suits the schedule. This independence protects the company as well as the teams.",
+   "keyPoints": [
+    "Reproducible report: equipment, method, calibrated instrumentation, results, conclusion.",
+    "Value close to t_min: immediate alert to the integrity engineer.",
+    "Never tidy up a value: remeasure and comment.",
+    "Tank floor and floor-to-shell junction: critical areas."
+   ],
+   "imgAlt": "Photo of storage tanks"
+  }
+ },
+ "questions": {
+  "insp-corrosion-end-001": {
+   "q": "Which elements must be present for electrochemical corrosion of steel to occur?",
+   "choices": [
+    "A strong acid, an organic solvent, heat and a catalyst",
+    "Oxygen and dry heat, with no moisture at all",
+    "An anode, a cathode, an electrolyte and an electrical contact",
+    "A magnetic field and an external alternating current"
+   ],
+   "explain": "Corrosion is a cell: anode, cathode, electrolyte and electrical contact. Removing just one of these elements (coating, cathodic protection, drying) stops the process."
+  },
+  "insp-corrosion-end-002": {
+   "q": "A carbon steel pipe is connected to a stainless steel pipe in seawater. Which metal corrodes preferentially?",
+   "choices": [
+    "Carbon steel, which is less noble and acts as the anode",
+    "Stainless steel, which is the more noble of the two and therefore the more attacked",
+    "Both in the same way, at the same rate",
+    "Neither: seawater is a neutral environment"
+   ],
+   "explain": "In a galvanic couple, the less noble metal becomes the anode and dissolves. The larger the surface area of the cathode (stainless steel) relative to the anode, the faster the attack."
+  },
+  "insp-corrosion-end-003": {
+   "q": "On a storage tank resting on the ground, what does cathodic protection protect?",
+   "imgAlt": "Photo of storage tanks resting on the ground",
+   "choices": [
+    "The inside of the shell in contact with the stored product",
+    "The shell above the product level, exposed to open air",
+    "The tank's exterior paint against UV radiation",
+    "The outer face of the floor, in contact with the soil, made the cathode of the circuit"
+   ],
+   "explain": "Cathodic protection acts on steel in contact with an electrolyte (soil, water). It protects neither dry above-ground surfaces nor the inside where there is no current-conducting electrolyte."
+  },
+  "insp-corrosion-end-004": {
+   "q": "What is an advantage of sacrificial anodes over impressed current?",
+   "imgAlt": "Photo of a pipeline site with an area of coated pipes",
+   "choices": [
+    "They are never consumed, even after years",
+    "They work without an electrical power supply",
+    "They are mainly suited to extremely resistive soils",
+    "They also protect the inside of the pipe carrying the fluid"
+   ],
+   "explain": "Sacrificial anodes (zinc, aluminium, magnesium) are consumed in place of the steel without external energy. They wear out and must be replaced, and they protect only the exterior in contact with the electrolyte."
+  },
+  "insp-corrosion-end-005": {
+   "q": "On a buried pipeline protected by anodes, an area of coating is damaged. What is the consequence?",
+   "choices": [
+    "The current required increases and the anodes wear out faster",
+    "The steel automatically becomes passive over the whole damaged area",
+    "The current decreases because the damaged area is electrically isolated from the soil",
+    "Corrosion stops because the damaged coating absorbs all the current"
+   ],
+   "explain": "An area of bare steel demands protection current: demand increases and the anodes are depleted more quickly. Coating and cathodic protection complement each other."
+  },
+  "insp-corrosion-end-006": {
+   "q": "In a horizontal crude oil line containing free water at low velocity, where is localized sweet (CO2) corrosion most likely?",
+   "imgAlt": "Diagram of flange types on a horizontal line",
+   "choices": [
+    "On the top of the line, where the gas condenses",
+    "At the connecting flanges, rather than in the plain straight run",
+    "Near the welds of the pipe supports, on the pads",
+    "In the bottom part (6 o'clock position) and at low points, where free water settles"
+   ],
+   "explain": "At low velocity, water separates from the oil and wets the bottom of the pipe. This is where wall loss is concentrated: inspections target the bottom of the pipe and low points."
+  },
+  "insp-corrosion-end-007": {
+   "q": "Among these conditions, which one most exposes insulated carbon steel to corrosion under insulation?",
+   "choices": [
+    "Wall at 250 °C in continuous service, dry and intact insulation",
+    "Wall at around 100 °C, wet insulation and damaged vapour barrier",
+    "Wall at 300 °C with new, sealed insulation",
+    "Wall at 20 °C with no insulation, simply painted"
+   ],
+   "explain": "CUI requires water trapped under the insulation and a wall at an intermediate temperature that lets the water stay liquid or cycle. Dry insulation that is continuously hot is much less exposed."
+  },
+  "insp-corrosion-end-008": {
+   "q": "Which signs suggest microbiologically influenced corrosion (MIC)?",
+   "choices": [
+    "Uniform wall loss over an entire high-flow line",
+    "Branched stress cracks in stainless steel in hot service",
+    "Pitting under deposits, with black corrosion products",
+    "Hydrogen blisters in steel in wet H2S environment"
+   ],
+   "explain": "MIC develops under deposits and in stagnant water, with deep pits and black sulfide deposits. The other pictures suggest erosion, chloride SCC and HIC."
+  },
+  "insp-corrosion-end-009": {
+   "q": "What is the risk of cathodic overprotection, with a potential that is too negative?",
+   "choices": [
+    "Accelerated, uniform corrosion of all the steel in the structure",
+    "Immediate disappearance of all the anodes in the system",
+    "None: the more negative the potential, the better the steel is protected",
+    "Coating disbondment and hydrogen embrittlement"
+   ],
+   "explain": "A potential that is too negative produces hydrogen at the steel surface: it disbonds the coating and can embrittle hard steels. There is therefore a potential range that must be respected."
+  },
+  "insp-corrosion-end-010": {
+   "q": "What is the first inspection method to apply to a weld, being quick and inexpensive?",
+   "choices": [
+    "Gamma radiography",
+    "Visual testing",
+    "Phased array ultrasonics",
+    "Eddy currents"
+   ],
+   "explain": "Visual testing already reveals corrosion, deformation, leaks and apparent weld defects. It precedes the other, more costly methods."
+  },
+  "insp-corrosion-end-011": {
+   "q": "In the diagram of weld joints (butt, T-joint with fillet weld, lap), how is a fillet weld sized?",
+   "imgAlt": "Diagram of weld joints: butt, T-joint with fillet weld, lap",
+   "choices": [
+    "By its diameter, like a bolt",
+    "Only by the height of the reinforcement",
+    "By its leg length and throat",
+    "By the width of the bead on the face alone"
+   ],
+   "explain": "A fillet weld is measured by the length of its legs and the height of its throat, using a suitable gauge. Visual testing checks these dimensions."
+  },
+  "insp-corrosion-end-012": {
+   "q": "On a carbon steel support, which surface method is generally faster and more sensitive than penetrant testing?",
+   "imgAlt": "Diagram of the welded joints of a carbon steel support",
+   "choices": [
+    "Magnetic particle testing",
+    "Acoustic emission",
+    "Thickness-measurement ultrasonics",
+    "Bubble leak testing"
+   ],
+   "explain": "Carbon steel is ferromagnetic: magnetic particle testing detects surface and near-surface flaws with high sensitivity. It does not apply to austenitic stainless steels."
+  },
+  "insp-corrosion-end-013": {
+   "q": "An ultrasonic probe measures a round-trip time of 6.8 µs in steel (sound velocity 5,900 m/s). What is the thickness?",
+   "choices": [
+    "About 40 mm, without dividing by 2",
+    "About 20 mm, path divided by 2",
+    "About 10 mm, dividing by 4",
+    "About 2 mm, by shifting the decimal point"
+   ],
+   "explain": "Thickness = velocity × time ÷ 2 = 5,900 × 6.8·10⁻⁶ ÷ 2 ≈ 0.020 m, i.e. 20 mm. Forgetting to divide by two gives 40 mm."
+  },
+  "insp-corrosion-end-014": {
+   "q": "Why is a gel (couplant) used between the ultrasonic probe and the part?",
+   "choices": [
+    "To cool the probe during repeated measurements",
+    "To clean off corrosion before the thickness reading is taken",
+    "To expel the air, which would block transmission of the ultrasound into the part",
+    "To increase the speed of sound in the steel being inspected"
+   ],
+   "explain": "Air between probe and part reflects almost everything. The couplant ensures the transmission of the ultrasound into the part."
+  },
+  "insp-corrosion-end-015": {
+   "q": "You are measuring the thickness of a line at 150 °C using ultrasonics. What precaution is necessary?",
+   "choices": [
+    "Use a high-temperature couplant and calibrate under these conditions",
+    "No precaution: temperature never influences the ultrasonic measurement",
+    "Cool the line abruptly by wetting it before the measurement",
+    "Measure dry, without couplant, to prevent it evaporating on the wall"
+   ],
+   "explain": "Temperature changes the speed of sound and damages standard couplants. High-temperature equipment is used and the temperature is taken into account in the calibration. Abrupt cooling is dangerous."
+  },
+  "insp-corrosion-end-016": {
+   "q": "During a UT inspection of a plate, a stable intermediate echo is observed at one third of the thickness, together with loss of the back-wall echo. Which interpretation is most likely?",
+   "imgAlt": "Pressure vessel with a plate area inspected by ultrasonics",
+   "choices": [
+    "Uniform corrosion of the outer face of the plate",
+    "A sound plate of normal thickness over the whole area",
+    "A thick layer of paint on the surface of the plate",
+    "A delamination (planar flaw parallel to the surface)"
+   ],
+   "explain": "An intermediate echo with loss of back-wall echo indicates a planar flaw parallel to the surface (lamination) that reflects the energy before the back wall. Paint does not produce this signal."
+  },
+  "insp-corrosion-end-017": {
+   "q": "Which approach makes it possible to assess the wall loss of a line under insulation without removing the insulation?",
+   "choices": [
+    "Penetrant testing applied on the insulation cladding",
+    "Magnetic particle testing carried out through the installed insulation",
+    "Profile radiography, through the insulation",
+    "Visual testing from the ground, with no access to the line"
+   ],
+   "explain": "Profile radiography passes through the insulation and shows the wall in cross-section. Penetrant and magnetic particle testing require access to the bare metal surface."
+  },
+  "insp-corrosion-end-018": {
+   "q": "On a butt joint in the weld diagram, which method is best suited to look for internal porosity?",
+   "imgAlt": "Diagram of weld joints including a butt joint",
+   "choices": [
+    "Radiography",
+    "Penetrant testing",
+    "Magnetic particle testing",
+    "Direct visual testing"
+   ],
+   "explain": "Internal porosity is a volumetric defect. Radiography (or UT) reveals it; penetrant and magnetic particle testing see only the surface."
+  },
+  "insp-corrosion-end-019": {
+   "q": "How is the corrosion rate of a measurement point calculated?",
+   "choices": [
+    "Current thickness divided by nominal thickness",
+    "Operating pressure divided by measured thickness",
+    "Elapsed time divided by thickness loss",
+    "Thickness loss divided by elapsed time"
+   ],
+   "explain": "CR = (previous thickness − current thickness) ÷ years. It is expressed in mm/year."
+  },
+  "insp-corrosion-end-020": {
+   "q": "What does the minimum required thickness (t_min) of a pipe represent?",
+   "choices": [
+    "The average thickness recorded during the last campaign",
+    "The minimum thickness required by the code for the design conditions",
+    "The thickness ordered when the pipe was purchased by the procurement department",
+    "The corrosion allowance originally provided for in the project by the design office"
+   ],
+   "explain": "Below t_min, the wall no longer satisfies the code calculation: it must be repaired, derated or replaced."
+  },
+  "insp-corrosion-end-021": {
+   "q": "A point measured 10.0 mm at commissioning and 7.6 mm six years later. What is the average corrosion rate?",
+   "choices": [
+    "0.4 mm/year",
+    "0.76 mm/year",
+    "1.27 mm/year",
+    "2.4 mm/year"
+   ],
+   "explain": "(10.0 − 7.6) ÷ 6 = 0.4 mm/year. 1.27 comes from dividing the remaining thickness by six."
+  },
+  "insp-corrosion-end-022": {
+   "q": "Current thickness 9.7 mm, t_min 7.2 mm, corrosion rate 0.6 mm/year. What is the remaining life?",
+   "choices": [
+    "About 12 years (7.2 ÷ 0.6)",
+    "About 16 years (9.7 ÷ 0.6)",
+    "About 1.2 years (7.2 ÷ 6.0 mm/year)",
+    "About 4.2 years (2.5 ÷ 0.6)"
+   ],
+   "explain": "Life = (9.7 − 7.2) ÷ 0.6 ≈ 4.2 years. Using t_min alone (7.2 ÷ 0.6 = 12 years) is an error: the margin is used, not the total thickness."
+  },
+  "insp-corrosion-end-023": {
+   "q": "According to the usual rule of API 570 / 510, what is the maximum interval before the next inspection for a remaining life of 6 years (excluding the code maximum limit)?",
+   "choices": [
+    "6 years, i.e. the whole remaining life",
+    "3 years, i.e. half the remaining life",
+    "10 years, the maximum value applicable to any line",
+    "1 year, i.e. one sixth of the remaining life"
+   ],
+   "explain": "The interval does not exceed half the remaining life, within the maximum set by the code. Here, 3 years."
+  },
+  "insp-corrosion-end-024": {
+   "q": "A line of 10.0 mm nominal thickness, in service for 8 years, measures 6.0 mm at one point (40% loss). Its t_min is 5.0 mm. What are the long-term corrosion rate and the remaining life?",
+   "imgAlt": "Photo of a pipeline site: line whose thickness has been measured",
+   "choices": [
+    "0.5 mm/year and 12 years",
+    "0.75 mm/year and 8 years",
+    "0.5 mm/year and 2 years",
+    "0.4 mm/year and 2.5 years"
+   ],
+   "explain": "CR = (10.0 − 6.0) ÷ 8 = 0.5 mm/year; life = (6.0 − 5.0) ÷ 0.5 = 2 years. 12 years comes from the total thickness divided by the rate."
+  },
+  "insp-corrosion-end-025": {
+   "q": "In this case (0.5 mm/year, remaining life of 2 years), which decision is most appropriate?",
+   "imgAlt": "Photo of a pipeline site: line whose thickness has been measured",
+   "choices": [
+    "Continue unchanged: the line is still above 5 mm and remains compliant",
+    "Wait for the next campaign scheduled in four years under the plan",
+    "Repaint the corroded area and close the point with no further action",
+    "Alert integrity and inspect within 1 year, mapping the area"
+   ],
+   "explain": "With 2 years of remaining life, the maximum interval is 1 year. The area must be mapped, calculations made, the relevant people informed, and a repair or fitness-for-service assessment planned. Repainting does not address the wall loss."
+  },
+  "insp-corrosion-end-026": {
+   "q": "Using t = P × D ÷ [2 × (S × E + P × Y)], with P = 10 MPa, D = 219.1 mm, S = 138 MPa, E = 1.0 and Y = 0.4, what is the minimum pressure thickness?",
+   "choices": [
+    "About 7.9 mm",
+    "About 7.7 mm",
+    "About 15.9 mm",
+    "About 3.9 mm"
+   ],
+   "explain": "t = 10 × 219.1 ÷ [2 × (138 + 4)] = 2,191 ÷ 284 ≈ 7.7 mm. 7.9 mm omits the P × Y term; 15.9 omits the factor 2."
+  },
+  "insp-corrosion-end-027": {
+   "q": "Two successive measurements at the same point on a line give 12.4 mm and then 12.6 mm two years later. How should they be interpreted?",
+   "choices": [
+    "The metal has rebuilt itself in the meantime thanks to the protection in place",
+    "A limescale deposit has added steel thickness to the pipe wall",
+    "Measurement uncertainty: a wall cannot gain metal",
+    "The pipe was replaced in the meantime without anyone being informed"
+   ],
+   "explain": "A wall cannot gain metal: the 0.2 mm difference is within measurement uncertainty (surface condition, temperature, instrument). The measurement must be taken with the same method at the same point."
+  },
+  "insp-corrosion-end-028": {
+   "q": "Why are the low points of a piping system priority inspection points?",
+   "imgAlt": "Diagram of piping with a flange and a low point",
+   "choices": [
+    "Water and deposits accumulate there, which promotes corrosion",
+    "Pressure is lowest there in the line, hence it is the most sensitive",
+    "Temperature is highest there in the line, hence it is the most aggressive",
+    "The wall thickness is thinner there from the time the line was manufactured"
+   ],
+   "explain": "Water and deposits settle at low points and create a corrosive environment. These points are therefore targeted in inspection plans."
+  },
+  "insp-corrosion-end-029": {
+   "q": "On the 5 × 5 risk matrix, a line is placed at probability 4 and consequence D, in the high zone. What must be done?",
+   "imgAlt": "5 × 5 risk matrix with the line placed at probability 4, consequence D, high zone",
+   "choices": [
+    "Deprioritize it because the risk is already known to the teams",
+    "Raise its priority: inspect earlier and more effectively",
+    "Ignore it: the matrix applies only to new or modified equipment",
+    "Wait for the scheduled shutdown without changing the inspection plan"
+   ],
+   "explain": "A high cell calls for action: inspect earlier and more effectively, or reduce the risk. A known but untreated risk remains a risk."
+  },
+  "insp-corrosion-end-030": {
+   "q": "Which API document sets out the general principles of risk-based inspection?",
+   "choices": [
+    "API Std 650",
+    "API Spec 5L",
+    "API RP 580",
+    "API Std 526"
+   ],
+   "explain": "API 580 defines the principles of RBI and API 581 gives the quantitative method. API 650 concerns tanks, 5L line pipe and 526 relief valves."
+  },
+  "insp-corrosion-end-031": {
+   "q": "What is a corrosion loop?",
+   "choices": [
+    "A group of lines with the same fluid, material and service conditions",
+    "A closed piping loop in which the fluid recirculates continuously",
+    "An impressed-current cathodic protection electrical circuit",
+    "The path of a corrosion inhibitor injected throughout the network"
+   ],
+   "explain": "Grouping homogeneous lines makes it possible to apply the same diagnosis and to share inspection results from one point to the whole loop."
+  },
+  "insp-corrosion-end-032": {
+   "q": "Inhibitor injection into a line is stopped for three months. What is the effect on the RBI plan?",
+   "choices": [
+    "No effect: the plan is frozen for ten years once validated",
+    "The risk decreases and inspection can be spaced out",
+    "Only the cost of the inspection programme changes slightly",
+    "The corrosion rate may increase: revise the plan"
+   ],
+   "explain": "A change in operating conditions alters the mechanisms and the corrosion rate. RBI requires the plan to be revised."
+  },
+  "insp-corrosion-end-033": {
+   "q": "Which area should be monitored as a priority downstream of a chemical injection point?",
+   "choices": [
+    "The upstream end of the line, before the injection point",
+    "The dead-end section with no flow, furthest from the injection point",
+    "The mixing zone and the first elbows downstream of the injection point",
+    "The line supports located on the control room side"
+   ],
+   "explain": "The injected product mixes poorly at first: local concentration and turbulence accelerate corrosion and erosion in the first elbows. These are classic points to inspect."
+  },
+  "insp-corrosion-end-034": {
+   "q": "In the risk equation (probability × consequence), what does consequence represent?",
+   "imgAlt": "Risk matrix with the consequence axis from A to E",
+   "choices": [
+    "The severity of a leak: safety, environment and production",
+    "The probability that a leak occurs in the coming year",
+    "The cost of the scheduled inspection over the plan period",
+    "The time elapsed since the last thickness measurement"
+   ],
+   "explain": "Consequence assesses the severity of the failure: inventory, toxicity or flammability, exposure of people, environment. Probability is the other term."
+  },
+  "insp-corrosion-end-035": {
+   "q": "Line 1: sour gas, near a residential area, medium probability (3), very high consequence (E). Line 2: non-flammable liquid, remote area, high probability (4), consequence B. Which should be inspected first?",
+   "imgAlt": "5 × 5 risk matrix with two lines positioned: (3, E) and (4, B)",
+   "choices": [
+    "Line 2, because its probability is higher",
+    "Neither before all the lines in the matrix have been reassessed",
+    "Both together, with no prioritization",
+    "Line 1, because the very high consequence dominates the risk"
+   ],
+   "explain": "Risk combines both axes. 3 × E (very high) exceeds 4 × B: the sour gas line is the priority."
+  },
+  "insp-corrosion-end-036": {
+   "q": "An item of equipment is classified as low risk by RBI. What does this mean for inspection?",
+   "imgAlt": "5 × 5 risk matrix with an item of equipment in the low zone",
+   "choices": [
+    "No further inspection is needed on this equipment",
+    "A lighter but maintained inspection, within the statutory framework",
+    "It is inspected only after a first leak or an incident",
+    "It is excluded from the inspection plan for its entire life"
+   ],
+   "explain": "Low risk means reduced effort, not an absence of inspection. Legal requirements and periodic checks remain applicable."
+  },
+  "insp-corrosion-end-037": {
+   "q": "What content must not be missing from an inspection report?",
+   "choices": [
+    "Tag, date, method, results, conclusion and recommendations",
+    "The signature of the department head and the approval of management",
+    "The date, the place and the name of the contractor company",
+    "Photos of the equipment with a brief caption"
+   ],
+   "explain": "A report must allow a third party to repeat the inspection and reach the same finding: all these elements are necessary."
+  },
+  "insp-corrosion-end-038": {
+   "q": "What does an ISO 9712 level 2 certificate in NDT allow?",
+   "choices": [
+    "Carrying out measurements under the supervision of a level 3, without interpreting",
+    "Qualifying the company's procedures and personnel",
+    "Modifying the acceptance criteria of the applicable code",
+    "Performing, interpreting and recording inspections according to written procedures"
+   ],
+   "explain": "Level 2 performs and interprets according to procedures. Level 1 carries out the work under supervision; level 3 writes and validates procedures and qualifies personnel."
+  },
+  "insp-corrosion-end-039": {
+   "q": "You record 5.4 mm at a point whose t_min is 5.5 mm. What do you do?",
+   "imgAlt": "Pressure vessel with marked thickness measurement points",
+   "choices": [
+    "Enter it in the monthly report without telling anyone beforehand",
+    "Confirm the measurement, then alert the integrity engineer without delay",
+    "Remeasure until a value above 5.5 mm is obtained",
+    "Recalibrate the instrument and ignore the value found if it seems low"
+   ],
+   "explain": "A value below t_min is urgent. The measurement is quickly confirmed, then the integrity engineer is alerted without waiting for the formal report."
+  },
+  "insp-corrosion-end-040": {
+   "q": "Why is the surface temperature recorded in an ultrasonic thickness measurement report?",
+   "choices": [
+    "Because the inspector must check their thermal comfort",
+    "Because it determines the colour of the coating to be redone",
+    "Because it influences the speed of sound and therefore the measurement",
+    "Because the law requires it for the photographs in the report"
+   ],
+   "explain": "The speed of sound depends on temperature: the measurement must be corrected or calibrated under comparable conditions so as to be comparable with the previous campaign."
+  },
+  "insp-corrosion-end-041": {
+   "q": "On a storage tank resting on the ground, which area is particularly critical to inspect?",
+   "imgAlt": "Photo of cylindrical storage tanks",
+   "choices": [
+    "The roof, where corrosion is fastest",
+    "The handrail of the roof access staircase",
+    "The steps of the external staircase and the landing",
+    "The floor and the floor-to-shell junction, in contact with the soil"
+   ],
+   "explain": "The floor suffers corrosion on the soil side and the product side, with stagnant water. The floor-to-shell junction concentrates stresses. These areas are critical for inspection."
+  },
+  "insp-corrosion-end-042": {
+   "q": "Three neighbouring measurements give 8.1 mm, 7.4 mm and then 8.0 mm. What should be done?",
+   "imgAlt": "Pressure vessel with a grid of thickness measurement points",
+   "choices": [
+    "Keep 8.0 mm as the reference value for the campaign",
+    "Map around the 7.4 mm point before concluding on the loss",
+    "Calculate the average of 7.8 mm and record it in the report",
+    "Delete the 7.4 mm value as an outlier in the set"
+   ],
+   "explain": "A lower value between two higher values may indicate a pit or a local loss. Mapping is done before concluding, and a value is never removed without justification."
+  },
+  "insp-corrosion-end-043": {
+   "q": "The access scaffolding to the point to be inspected is not certified. What does the inspector do?",
+   "choices": [
+    "They climb carefully, protecting themselves with a harness",
+    "They do the work from the ground, estimating visually",
+    "They do not climb and request that the access be brought into compliance",
+    "They inspect very quickly to limit their exposure"
+   ],
+   "explain": "Safe access is a prerequisite. Climbing an uncertified scaffold exposes the person to a fall, even with a harness if no anchor point is provided."
+  },
+  "insp-corrosion-end-044": {
+   "q": "The shutdown schedule is tight: you are asked to reduce the number of measurement points on a high-risk line. What do you do?",
+   "choices": [
+    "Maintain the plan and flag the risk, with any reduction being reassessed",
+    "Reduce as requested, since the shutdown schedule takes priority",
+    "Measure only the easily accessible points and note the rest for later",
+    "Defer the remaining points to the next shutdown without informing anyone"
+   ],
+   "explain": "The inspection plan for a high-risk line is not reduced under schedule pressure. Any change is reassessed and validated by the integrity engineer."
+  }
+ }
+}

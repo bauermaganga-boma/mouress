@@ -1,0 +1,586 @@
+{
+ "themes": {
+  "Conception process": "Process design",
+  "Dimensionnement simple": "Basic sizing",
+  "Soupapes, torche et relief": "Relief valves, flare and pressure relief",
+  "MOC, HAZOP, LOPA, SIL et pré-démarrage": "MOC, HAZOP, LOPA, SIL and pre-startup",
+  "Interfaces, matériaux et topside offshore": "Interfaces, materials and offshore topsides"
+ },
+ "modules": {
+  "m1": {
+   "title": "Process design: separation, compression, dehydration",
+   "body": "Process design turns the well effluent into on-specification products: stabilized oil, export or reinjection gas, and dischargeable water. It starts from the material and energy balance and from the operating cases (start-up, normal, end of life with high water production, turndown), and then the PFDs and P&IDs are developed.\n\n**Separation.** A staged train (HP, MP, LP) reduces pressure in steps: more stable liquid is recovered and abrupt degassing downstream is limited. The phases separate by gravity according to the residence time; a mist extractor retains the gas droplets.\n\n**Stabilization.** It lowers the vapour pressure (TVP or RVP) of the oil by removing the light fractions (C1 to C4), so that it can be stored and transported without excessive degassing.\n\n**Compression.** The compression ratio is r = P discharge / P suction, in absolute pressures. When the total ratio is high, the compression is staged with similar ratios per stage: r stage = r total^(1/n), limited by the discharge temperature (materials, seals, lube oil). **Intercooling** brings the gas back close to the suction temperature, which reduces the work of the following stage(s). A centrifugal compressor requires anti-surge protection (recycling the discharge back to the suction to keep the flow above the surge limit); a reciprocating compressor requires pulsation dampers.\n\n**TEG dehydration.** The wet gas rises in the contactor, counter-current to the lean TEG fed at the top; the rich TEG is regenerated in a reboiler at about 200 °C (limit of about 204 °C, because TEG decomposes at around 206 °C), optionally with a stripping gas to reach a high purity. Gas is dehydrated to avoid hydrates and free-water corrosion in the presence of CO2 or H2S.\n\n**Shell-and-tube exchangers.** The fouling or corrosive fluid goes on the tube side: mechanical cleaning is easier and only the tube alloy is expensive. The heat duty is Q = U × A × LMTD × F; in counter-current flow, LMTD = (ΔT1 − ΔT2) / ln(ΔT1/ΔT2).\n\n**Worked example.** An FPSO at 40,000 BOPD (6,360 m³/d) exports 60 MMscfd of gas (1,699,020 Sm³/d) dehydrated with TEG. Compression from 4 to 64 barg (58 to 928 psig): total ratio 13, hence 2 stages at 3.6. A 1.2 MW oil cooler with an LMTD of 69.5 °C and U = 500 W/m²·K requires 34.5 m².\n\n**On site**\n- When the compressor trips at low flow, first check the anti-surge margin and the recycle before suspecting the machine.\n- TEG reboiler: do not exceed the temperature limit (≈ 204 °C) to \"dry more\"; use the stripping gas.\n- A fouled exchanger drifts in ΔT: track the temperatures and the tube-side pressure drop in the shift report.\n\n**Key terms**\n- Staged separation train (HP / MP / LP)\n- Crude stabilization\n- True / Reid vapour pressure (TVP / RVP)\n- Staged compression\n- Anti-surge\n- TEG dehydration\n- Shell-and-tube exchanger\n- Compression ratio",
+   "keyPoints": [
+    "Staged HP-MP-LP separation: more stable liquid at export (BOPD), less abrupt degassing.",
+    "r = P discharge / P suction (absolute); 4 → 64 barg gives r = 13, i.e. 2 stages at 3.6.",
+    "TEG: counter-current, reboiler ≈ 200 °C, decomposition at around 206 °C.",
+    "Exchanger: fouling fluid on the tube side; LMTD in counter-current flow."
+   ],
+   "imgAlt": "Three-phase separator with inlet and gas, oil and water outlets"
+  },
+  "m2": {
+   "title": "Basic sizing: velocities, pressure drops, capacity",
+   "body": "Preliminary sizing relies on simple relationships that you must be able to redo by hand.\n\n**Velocity.** v = Q / A, with A = π D² / 4. Project guidelines limit velocity to contain erosion, noise and vibration. For a two-phase mixture, API RP 14E practice proposes an erosional velocity Ve = C / √ρ (Ve in ft/s, ρ in lb/ft³), with C of the order of 100 for continuous service; this value serves as a first limit and is refined according to sand and corrosion.\n\n**Pressure drop.** Darcy-Weisbach: ΔP = f × (L/D) × ρ v² / 2. In fully developed turbulent flow, the pressure drop varies as the square of the flow rate: +50% flow gives about ×2.25. At a given flow rate, going from a diameter D to 1.25 D divides the pressure drop by about 3 (as D⁻⁵).\n\n**Pumps and NPSH.** Available NPSH = (P surface − P vapour) / (ρ g) + static head − suction pressure losses. It must exceed the required NPSH with a margin, otherwise the pump cavitates.\n\n**Separators.** The residence time is t = V liquid / Q liquid. The gas capacity is checked with the Souders-Brown velocity, v max = K √((ρL − ρG)/ρG), with a coefficient K of the order of a few hundredths to one tenth of a m/s depending on the internals.\n\n**Gas flow.** A standard flow rate is converted to an actual flow rate by Q actual = Q std × (P std / P) × (T / T std) × Z.\n\n**Control valves.** An oversized valve works at a low opening: poor control and seat wear; an undersized valve cannot pass the maximum flow.\n\n**Strength.** For ASME B31.3 piping, the pressure thickness is t = P D / (2 (S E + P Y)), to which the corrosion allowance and the mill tolerance (12.5% for seamless pipe) are added. The B31.3 hydrotest is performed at at least 1.5 times the design pressure (corrected for the stress ratio); ASME VIII Div. 1 uses 1.3 times the MAWP (also corrected).\n\n**Worked example.** A 4,000 BLPD (636 m³/d) flowline going up to 6,000 BLPD (954 m³/d) sees its pressure drop multiplied by 2.25. A 254.5 mm export line at 600 m³/h (14,400 m³/d, 90,573 BLPD) has a velocity of 3.3 m/s; over 200 m with 850 kg/m³, the loss is 0.65 bar (9.4 psi). A water injection pump of 250 m³/h (37,739 BWPD) at 12 bar requires 119 kW at the shaft.\n\n**On site**\n- When the flow rate rises (new wells in BLPD), recalculate velocity and ΔP: +50% flow gives ×2.25 on ΔP.\n- A control valve selected \"oversized to have margin\" works poorly at low opening: check its actual opening rate.\n- NPSH: before blaming the pump for cavitation, check the level, the suction drum pressure and the line losses.\n\n**Key terms**\n- Erosional velocity\n- Pressure drop\n- Residence time\n- Net positive suction head (NPSH)\n- Standard / actual flow\n- Control valve\n- Wall thickness\n- Hydrotest",
+   "keyPoints": [
+    "v = Q/A; API RP 14E: Ve = C/√ρ with C ≈ 100 for continuous service (e.g. 15.8 ft/s at 40 lb/ft³).",
+    "ΔP = f(L/D)ρv²/2: proportional to Q² in fully developed turbulent flow (+50% BLPD = ×2.25).",
+    "NPSHa = (P surface − P vapour)/(ρg) + static head − losses; NPSHa > NPSHr.",
+    "B31.3: t = PD/[2(SE + PY)] + corrosion; hydrotest ≥ 1.5 × design pressure."
+   ],
+   "imgAlt": "Flow control loop with transmitter, controller and valve"
+  },
+  "m3": {
+   "title": "Relief valves, relief and flare",
+   "body": "Relief devices protect vessels and piping against overpressure. The **pressure safety valve (PSV)** opens at its set pressure, at most equal to the MAWP, and recloses after relieving. According to ASME VIII Div. 1, the maximum pressure reached (accumulation) does not exceed 10% above the MAWP for a single valve (non-fire case), 16% with multiple valves, and 21% for the external fire case.\n\n**Relief scenarios**: blocked outlet, external fire, control valve failing open, loss of cooling or reflux, exchanger tube rupture, thermal expansion of trapped liquid, utility failure. The design load is that of the most demanding credible scenario for a given valve, not the sum of independent scenarios. For a blocked outlet, the load is the maximum flow that continues to arrive, minus what condenses or is deposited.\n\n**Back pressure.** For a conventional valve, the superimposed back pressure adds to the spring and increases the opening pressure; the flow-induced (built-up) back pressure reduces the capacity. A balanced-bellows valve or a pilot-operated valve tolerates a higher back pressure. The upstream and downstream isolation valves of a PSV, where they exist, are locked or sealed in the open position, with a key management procedure.\n\n**Flare.** The valves discharge into a flare header. A **flare KO drum** retains the liquids, so that they do not fall back as burning droplets. Thermal radiation is calculated by K = τ × F × Q / (4 π D²), with τ the atmospheric transmissivity, F the fraction of heat radiated, Q the combustion power and D the distance. API 521 uses 1.58 kW/m² as the allowable level for continuous personnel exposure; higher levels are accepted for limited durations when shelter or escape is possible.\n\n**HIPPS.** A high integrity pressure protection system closes the feed before the pressure exceeds the limit: it allows the downstream to be designed for a lower pressure and reduces the flare load. Its integrity level (often SIL 3) results from a risk analysis (LOPA).\n\n**Worked example.** A HP separator with a MAWP of 20 barg (290 psig) and a single PSV can rise to 22 barg during relief (+10%), 23.2 barg with multiple valves (+16%), 24.2 barg in fire (+21%). A PSV set at 10 barg with 2 barg of superimposed back pressure opens at 12 barg. A 50 MW flare (about 4.3 MMscfd burned) requires 22 m (74 ft) for 1.58 kW/m².\n\n**On site**\n- Check that the PSV isolation valves are locked open and that key management is kept up to date.\n- A flare KO drum whose level rises during a depressurization is dealt with before liquid flaring is lit.\n- Never change a set pressure or a discharge diameter without MOC and a new relief calculation.\n\n**Key terms**\n- Pressure safety valve (PSV / PRV)\n- Maximum allowable working pressure (MAWP)\n- Accumulation\n- Back pressure\n- Flare KO drum\n- Blocked outlet\n- External fire case\n- High integrity pressure protection system (HIPPS)",
+   "keyPoints": [
+    "ASME VIII accumulation: 10% (single valve, non-fire), 16% (multiple valves), 21% (fire).",
+    "Relief load: the single most demanding scenario; blocked outlet = maximum incoming flow.",
+    "Back pressure: raises the opening pressure of a conventional valve; bellows or pilot types tolerate it better.",
+    "Flare: flare KO drum; K = τFQ/(4πD²); 1.58 kW/m² for continuous exposure (API 521)."
+   ],
+   "imgAlt": "Pressure vessel fitted with a safety valve"
+  },
+  "m4": {
+   "title": "MOC, HAZOP, LOPA, SIL and pre-startup",
+   "body": "Any modification to a facility in operation or under construction may create a new hazard. **Management of change (MOC)** requires, before implementation, a formal request, a risk assessment, approval by the right functions, the updating of documents (P&IDs, procedures, training) and a check before return to service. A like-for-like replacement does not trigger an MOC; any change of design, safety setpoint or material does.\n\nThe **HAZOP** is a structured, node-by-node review of the P&ID: guide words (NO, MORE, LESS, REVERSE, OTHER THAN…) are applied to parameters (flow, pressure, temperature, level) to identify deviations, causes, consequences, existing safeguards and actions. The guide word REVERSE applied to flow leads, for example, to considering a non-return valve.\n\nTo decide whether the safeguards are sufficient, the **LOPA** compares the frequency of a scenario, after reduction by the independent protection layers (IPLs), with a tolerable risk criterion. An IPL is independent of the initiator and of the other layers, effective and verifiable. Example: initiator 0.1 per year, an alarm with operator action of PFD 0.1, target 5×10⁻⁵ per year: the required PFD of the instrumented function is 5×10⁻⁵ / (0.1 × 0.1) = 5×10⁻³.\n\nThe IEC 61508 standard defines four safety integrity levels (SIL). In low demand mode: SIL 1, PFDavg from 10⁻² to 10⁻¹; SIL 2, from 10⁻³ to 10⁻²; SIL 3, from 10⁻⁴ to 10⁻³; SIL 4, from 10⁻⁵ to 10⁻⁴.\n\nFinally, the **pre-startup safety review (PSSR)** verifies, before hydrocarbons are introduced, that construction conforms to the design, that HAZOP and safety actions are closed out, and that procedures, training, tests and emergency plans are in place. Punch list items are classified by category: category A, related to safety or integrity, is closed out before startup; the others are scheduled afterwards. A waiver on a critical action is only possible through a documented compensating measure approved at the appropriate level of authority.\n\n**Worked example.** A 12,000 BWPD (1,908 m³/d) water injection pump in HAZOP: guide word REVERSE on flow leads to the non-return valve. LOPA: initiator 0.1/yr, operator alarm PFD 0.1, target 5×10⁻⁵/yr: required PFD 5×10⁻³, i.e. SIL 2. At the PSSR of a 20,000 BOPD (3,180 m³/d) platform, a missing LAHH blocks startup unless a compensating waiver is in place.\n\n**On site**\n- Raising a high-high level alarm threshold to avoid trips during slugs is a modification: MOC before acting.\n- At the PSSR, critical HAZOP actions and category A punch list items are closed out before the first hydrocarbons, whatever the schedule pressure.\n- Record each waiver with its compensating measure, its approver and its lifting date.\n\n**Key terms**\n- Management of change (MOC)\n- Pre-startup safety review (PSSR)\n- Punch list\n- Independent protection layer (IPL)\n- Safety integrity level (SIL)\n- Guide word\n- Node\n- Compensating measure",
+   "keyPoints": [
+    "MOC: risk assessment before execution; like-for-like replacement excluded.",
+    "HAZOP: nodes, guide words, deviations, causes, consequences, safeguards.",
+    "LOPA: required PFD = target frequency / (initiator frequency × PFD of the IPLs); SIL 3 = 10⁻⁴ to 10⁻³.",
+    "PSSR: critical actions closed out before hydrocarbons are introduced; category A punch items before startup."
+   ],
+   "imgAlt": "Risk matrix with green, yellow and red zones"
+  },
+  "m5": {
+   "title": "Interfaces, corrosion, materials and offshore topsides",
+   "body": "A facility succeeds or fails at the **interfaces** between disciplines. On the electrical side: a pump motor is sized from the hydraulic power P = Q × ΔP, divided by the pump efficiency, then increased by a margin (for example 10%) before rounding up to the next standard rating; a direct-on-line start draws a current of the order of 5 to 8 times the rated current, hence the possible choice of a soft starter or a variable speed drive. On the instrumentation side: a 4-20 mA loop gives 4 mA for 0% and 20 mA for 100% of the measuring range; a current clearly outside the range signals a fault (a broken wire, for example). On the hazardous area side: zone 1 is where an explosive gas atmosphere may occasionally form during normal operation; the equipment must be certified for the zone and the gas group.\n\n**Corrosion.** CO2 in the presence of water produces carbonic acid that corrodes carbon steel; it is managed with an inhibitor, a corrosion allowance and monitoring (coupons, probes), or with an alloy. H2S requires a material compliant with ISO 15156 (NACE MR0175) as soon as the partial pressure exceeds a low threshold (of the order of 0.3 kPa for carbon steels). The partial pressure is the product of the mole fraction and the absolute pressure. Seawater is conveyed in suitable alloys (CuNi 90/10, super duplex, titanium) or in GRE composites; 316L stainless steel is encountered but is sensitive to crevice corrosion in warm seawater.\n\n**Offshore topsides.** The constraints are weight and centre of gravity (tracked by weight control), space, safety distances and prevailing winds. Living quarters and the helideck are placed upwind of the process areas, the flare and vents downwind and far from these areas, and hazardous areas are isolated by fire walls. Electrical and control rooms are kept at a slight overpressure relative to the hazardous area to prevent flammable gas from entering.\n\nThe facilities engineer coordinates these interfaces through design reviews, responsibility matrices and strict document control.\n\n**Worked example.** Motor of a 250 m³/h (37,739 BWPD) water injection pump at 12 bar: 83.3 kW hydraulic, 119 kW at the shaft at 70%, 131 kW with a 10% margin: 132 kW motor. A 0-10 bar transmitter reading 12 mA indicates 5 bar. Gas at 40 bar abs with 2% H₂S: pH₂S = 0.8 bar, sour service. An 8 in line at 100 bar (1,450 psi): 7.7 mm of pressure wall thickness, 10.7 mm with 3 mm of corrosion allowance.\n\n**On site**\n- A direct-on-line start of a large pump draws 5 to 8 times the rated current: warn the electrician before starting on a weak platform grid.\n- A 4-20 mA current clearly outside the range: think broken wire before blaming the process.\n- Quarters upwind, flare downwind, electrical rooms pressurized: any change to these principles goes through MOC.\n\n**Key terms**\n- Hazardous area\n- 4-20 mA loop\n- Soft starter\n- Variable speed drive (VSD)\n- Sour service\n- Corrosion allowance\n- Living quarters (LQ)\n- Pressurized electrical room",
+   "keyPoints": [
+    "Motor power = Q·ΔP / pump η, with margin, then standard rating (250 m³/h at 12 bar: 132 kW).",
+    "4-20 mA loop: 4 mA = 0%, 20 mA = 100%; 12 mA = 50%.",
+    "H₂S: partial pressure = mole fraction × absolute pressure; ISO 15156 above the threshold.",
+    "Offshore: living quarters upwind, flare downwind, electrical rooms pressurized."
+   ],
+   "imgAlt": "Offshore oil platform with process modules and flare"
+  }
+ },
+ "questions": {
+  "ing-facilities-001": {
+   "q": "On an FPSO processing 40,000 BOPD (6,360 m³/d), why is the separation train organized in several pressure stages (HP, MP, LP) rather than a single one?",
+   "choices": [
+    "To deliberately increase the water content of the exported oil to make pumping to the tanker easier",
+    "To recover more stable liquid and limit abrupt degassing toward the tanks",
+    "Because a single stage cannot separate water from oil",
+    "To eliminate the oil stabilization step downstream of the last separator"
+   ],
+   "explain": "Staged let-down captures the gas progressively and keeps more intermediate fractions in the liquid, which reaches storage more stable: that means more BOPD at export and less gas to flare.",
+   "imgAlt": "Three-phase separator with inlet, gas outlet, oil outlet and water outlet"
+  },
+  "ing-facilities-002": {
+   "q": "The field gas export is 60 MMscfd (1,699,020 Sm³/d) to a subsea pipeline where the seawater is at 4 °C (39 °F). Why is the gas dehydrated before transport?",
+   "choices": [
+    "To avoid hydrates and free-water corrosion in the pipeline",
+    "To increase the calorific value of the exported gas by about half",
+    "To reduce the methane content before it enters the pipeline",
+    "To do without compression on the transmission line"
+   ],
+   "explain": "Free water in a cold pipeline leads to hydrate plugs and, with CO₂ or H₂S, rapid corrosion. TEG dehydration avoids both risks on 1,699,020 Sm³/d of gas."
+  },
+  "ing-facilities-003": {
+   "q": "At the platform's TEG contactor, an operator asks where the lean glycol enters the column. What do you answer?",
+   "choices": [
+    "At the bottom of the column, with the gas, in co-current flow",
+    "At the top of the column, counter-current to the wet gas entering at the bottom",
+    "In the middle of the column, in parallel with the dry gas",
+    "Directly into the export line, downstream of the column"
+   ],
+   "explain": "Counter-current flow maximizes the transfer of water to the glycol: the driest gas meets the leanest glycol, at the top."
+  },
+  "ing-facilities-004": {
+   "q": "Why is the reboiler temperature of a TEG regenerator limited to about 200-204 °C (392-399 °F), even though a purer glycol would be desirable?",
+   "choices": [
+    "TEG decomposes thermally at around 206 °C (403 °F)",
+    "Water only boils from 220 °C (428 °F)",
+    "TEG freezes above 200 °C",
+    "Contactor corrosion increases sharply above 200 °C"
+   ],
+   "explain": "Above about 206 °C (403 °F), TEG degrades (acidic products, glycol loss). It is therefore regenerated up to the limit, and extra purity is obtained with a stripping gas."
+  },
+  "ing-facilities-005": {
+   "q": "The 30,000 BOPD (4,770 m³/d) export crude degasses in the tanks and on the tanker: the TVP exceeds the specification of 0.7 bar (10.2 psi). What is the purpose of oil stabilization?",
+   "choices": [
+    "To reduce the TVP by removing the light fractions (C₁ to C₄)",
+    "To increase the salt content to ease pumping to the loading tanker",
+    "To separate only the free water from the crude oil",
+    "To cool the oil down to its freezing point"
+   ],
+   "explain": "An unstabilized oil degasses in the tanks and on board the tanker; stabilization removes the light ends down to a compliant TVP, here below 0.7 bar (10.2 psi).",
+   "imgAlt": "Stabilized oil storage tanks"
+  },
+  "ing-facilities-006": {
+   "q": "On the platform gas compressor (25 MMscfd, 707,925 Sm³/d), why is the gas cooled between two compression stages?",
+   "choices": [
+    "To increase the suction pressure of the next stage",
+    "To limit the discharge temperature and the work of the next stage",
+    "To condense all of the methane between the stages",
+    "To avoid hydrates by heating the compressed gas"
+   ],
+   "explain": "A colder gas occupies a smaller volume at the same pressure and therefore requires less work; this also protects seals, lube oil and materials."
+  },
+  "ing-facilities-007": {
+   "q": "Compression staging for the gas export package (8 MMscfd, 226,536 Sm³/d). Suction at 4 barg (58 psig), discharge at 64 barg (928 psig); atmospheric pressure 1 bar. The ratio per stage must not exceed 4, with equal ratios per stage. What is the minimum number of stages and the ratio per stage?",
+   "choices": [
+    "2 stages, ratio of about 3.6",
+    "1 stage, ratio 13",
+    "3 stages, ratio of about 2.35",
+    "2 stages, ratio of about 6.5"
+   ],
+   "explain": "Total ratio = (64 + 1) / (4 + 1) = 13 (absolute pressures). One stage exceeds 4; two stages give √13 = 3.61 < 4. Three stages (13^(1/3) = 2.35) are not the minimum. 6.5 corresponds to 13 divided by 2, not to the square root.",
+   "imgAlt": "Gas compressor at a facility"
+  },
+  "ing-facilities-008": {
+   "q": "On a crude oil cooler on the platform (seawater on one side, sandy and fouling crude on the other), where is the most fouling or corrosive fluid generally placed in a shell-and-tube exchanger?",
+   "choices": [
+    "Shell side, so that it cools faster",
+    "Shell side, because access is generally easier there",
+    "Tube side, which is easier to clean mechanically",
+    "It does not matter: both sides are equivalent here"
+   ],
+   "explain": "Tubes can be cleaned mechanically or with high-pressure jets; by placing the corrosive fluid inside them, the costly alloy is limited to the tubes.",
+   "imgAlt": "Shell-and-tube exchanger: hot fluid on the shell side, cold fluid on the tube side"
+  },
+  "ing-facilities-009": {
+   "q": "Counter-current oil cooler: hot fluid 150 to 90 °C (302 to 194 °F), cold fluid 30 to 70 °C (86 to 158 °F). Duty 1.2 MW (about 4.1 MMBtu/h); U = 500 W/m²·K; F = 1. What heat transfer area (A = Q / (U × LMTD))?",
+   "choices": [
+    "About 43 m² (co-current LMTD, wrong arrangement)",
+    "About 20 m²",
+    "About 34.5 m²",
+    "About 160 m²"
+   ],
+   "explain": "ΔT1 = 150 − 70 = 80 °C; ΔT2 = 90 − 30 = 60 °C; LMTD = 20 / ln(80/60) = 69.5 °C. A = 1.2×10⁶ / (500 × 69.5) = 34.5 m². Co-current flow would give an LMTD of 55.8 °C and 43 m²: the area of the actual configuration is needed.",
+   "imgAlt": "Shell-and-tube exchanger with inlet and outlet temperatures of both fluids"
+  },
+  "ing-facilities-010": {
+   "q": "The centrifugal export compressor (35 MMscfd, 991,095 Sm³/d) trips every time the wells' load drops. What is the role of the anti-surge valve?",
+   "choices": [
+    "To recycle gas from the discharge to the suction to keep the flow above the surge limit",
+    "To increase the discharge pressure of the machine",
+    "To vent gas to the flare during normal operation",
+    "To protect the lube oil against overheating"
+   ],
+   "explain": "When the flow falls close to the surge limit, the flow reverses in jerks and destroys the machine. Recycling restores a sufficient flow through the compressor, at the cost of recompressed gas."
+  },
+  "ing-facilities-011": {
+   "q": "Production line from the manifold to the HP separator: two-phase mixture with density ρ = 40 lb/ft³ (641 kg/m³), constant C = 100 for continuous service; Ve (ft/s) = C / √ρ. What is the erosional velocity limit?",
+   "choices": [
+    "About 4 ft/s (1.2 m/s): typical velocity of a liquid line",
+    "About 15.8 ft/s (4.8 m/s)",
+    "About 100 ft/s (30 m/s)",
+    "About 2.5 ft/s (0.8 m/s)"
+   ],
+   "explain": "√40 = 6.32; 100 / 6.32 = 15.8 ft/s, i.e. 4.8 m/s. Beyond this, the line is exposed to erosion-corrosion; C is refined according to sand and corrosion."
+  },
+  "ing-facilities-012": {
+   "q": "A well flowline goes from 4,000 BLPD (636 m³/d) to 6,000 BLPD (954 m³/d), i.e. +50%, in fully developed turbulent flow (friction assumed constant). How does the pressure drop vary approximately?",
+   "choices": [
+    "Multiplied by 1.5, like the flow rate",
+    "Multiplied by about 2.25",
+    "Multiplied by about 3",
+    "It remains almost constant"
+   ],
+   "explain": "ΔP varies as the square of the flow rate: 1.5² = 2.25. A flowline with a 1 bar loss at 4,000 BLPD would lose 2.25 bar at 6,000 BLPD."
+  },
+  "ing-facilities-013": {
+   "q": "Export line sizing: liquid flow of 600 m³/h (14,400 m³/d, i.e. about 90,573 BLPD) in a pipe of 254.5 mm inside diameter. What is the approximate velocity?",
+   "choices": [
+    "About 0.8 m/s, a typical low-flow value for this line",
+    "About 3.3 m/s",
+    "About 6.6 m/s",
+    "About 9.8 m/s"
+   ],
+   "explain": "Q = 600 / 3,600 = 0.1667 m³/s; A = π/4 × 0.2545² = 0.0509 m²; v = 0.1667 / 0.0509 = 3.3 m/s. The lower value comes from using the diameter as if it were the radius."
+  },
+  "ing-facilities-014": {
+   "q": "The test separator has a useful liquid volume of 18 m³ and receives 1,500 m³/d of liquid (9,435 BLPD). What is the residence time?",
+   "choices": [
+    "About 2 minutes",
+    "About 29 minutes",
+    "About 173 minutes",
+    "About 17 minutes"
+   ],
+   "explain": "1,500 m³/d = 62.5 m³/h; t = 18 / 62.5 = 0.288 h = 17.3 min. A time that is too short impairs water settling.",
+   "imgAlt": "Horizontal separator with a useful liquid volume of 18 cubic metres"
+  },
+  "ing-facilities-015": {
+   "q": "Hydrotest of ASME B31.3 piping on the export line: design pressure 40 barg (580 psig), at ambient temperature (stress ratio equal to 1). What is the minimum test pressure?",
+   "choices": [
+    "52 barg (754 psig)",
+    "60 barg (870 psig)",
+    "40 barg (580 psig)",
+    "120 barg (1,740 psig)"
+   ],
+   "explain": "B31.3 requires at least 1.5 times the design pressure: 1.5 × 40 = 60 barg (870 psig). 52 barg corresponds to 1.3 × 40, the factor for ASME VIII Div. 1 vessels (applied to the MAWP)."
+  },
+  "ing-facilities-016": {
+   "q": "Oil line of 200 m, inside diameter 254.5 mm, oil of 850 kg/m³ (about 35 °API), velocity 3.28 m/s (10.8 ft/s, i.e. 91 kBLPD), f = 0.018. ΔP = f × (L/D) × ρ v²/2. What pressure drop?",
+   "choices": [
+    "About 6.5 bar (93.8 psi)",
+    "About 0.065 bar (0.94 psi)",
+    "About 1.3 bar (18.8 psi)",
+    "About 0.65 bar (9.4 psi)"
+   ],
+   "explain": "L/D = 785.9; ρv²/2 = 850 × 10.76 / 2 = 4,572 Pa; ΔP = 0.018 × 785.9 × 4,572 ≈ 64,677 Pa = 0.65 bar. 1.3 bar forgets the factor 1/2."
+  },
+  "ing-facilities-017": {
+   "q": "NPSH check on the transfer pump: suction drum at 1.5 bar abs (21.8 psia), liquid vapour pressure 0.9 bar abs, density 800 kg/m³, liquid level 3 m above the pump axis, suction line pressure losses 0.4 m. g = 9.81 m/s². What is the available NPSH?",
+   "choices": [
+    "About 10.2 m (34 ft)",
+    "About 10.65 m (suction losses ignored)",
+    "About 21.7 m",
+    "About 7.6 m"
+   ],
+   "explain": "(1.5 − 0.9) × 10⁵ / (800 × 9.81) = 7.65 m; + 3 m − 0.4 m = 10.2 m (34 ft). The 10.6 m value forgets the suction losses; the largest one forgets the vapour pressure; the 7.6 m one forgets the static head and the losses."
+  },
+  "ing-facilities-018": {
+   "q": "On the crude export flow control loop (600 m³/h, i.e. 14,400 m³/d), with transmitter FT, controller FIC and valve FV (figure), what does the FIC do?",
+   "choices": [
+    "It compares the upstream pressure with the downstream pressure of the valve",
+    "It compares the FT measurement with the setpoint and drives the FV",
+    "It compares the separator level with the temperature",
+    "It compares the flow with that of the standby pump"
+   ],
+   "explain": "The controller calculates the error between measurement and setpoint and acts on the valve to reduce it: this is the principle of closed-loop control.",
+   "imgAlt": "Flow control loop: transmitter FT, controller FIC and valve FV on the line"
+  },
+  "ing-facilities-019": {
+   "q": "A control valve on the HP separator was selected twice as large \"to have margin\"; it works at 8% opening. What is the consequence?",
+   "choices": [
+    "Better control because its capacity is larger",
+    "Process pressure drop reduced to zero in practice",
+    "Poor control at low opening and seat wear",
+    "No problem as long as the positioner is new"
+   ],
+   "explain": "At low opening, a small change in stroke changes the flow considerably; the seat erodes. A well-selected valve works rather between 30 and 80% opening at normal flow."
+  },
+  "ing-facilities-020": {
+   "q": "Export compressor: standard flow 1 MMSm³/d (35.3 MMscfd; standard conditions 15 °C, 1.01325 bar abs). Gas at 60 bar abs (870 psia), 40 °C (104 °F), Z = 0.9. What is the actual flow at discharge?",
+   "choices": [
+    "About 688 m³/h",
+    "About 765 m³/h",
+    "About 633 m³/h",
+    "About 41,667 m³/h"
+   ],
+   "explain": "Q actual = 10⁶ × (1.01325 / 60) × (313.15 / 288.15) × 0.9 = 16,517 m³/d ≈ 688 m³/h. 765 forgets Z; 633 forgets the temperature correction; 41,667 is the hourly standard flow.",
+   "imgAlt": "Gas compressor at a facility"
+  },
+  "ing-facilities-021": {
+   "q": "HP separator with a MAWP of 20 barg (290 psig) protected by a single PSV (non-fire case). What maximum pressure reached during relief does ASME VIII Div. 1 allow?",
+   "choices": [
+    "24.2 barg (351 psig), i.e. 21% above the MAWP",
+    "23.2 barg (336 psig), i.e. 16% above the MAWP",
+    "22 barg (319 psig), i.e. 10% above the MAWP",
+    "40 barg (580 psig), i.e. 100% above the MAWP"
+   ],
+   "explain": "For a single non-fire valve, the accumulation is 10% of the MAWP: 20 × 1.1 = 22 barg. 16% (23.2 barg) applies to multiple valves, 21% (24.2 barg) to the external fire case.",
+   "imgAlt": "Pressure vessel with a safety valve set at the MAWP"
+  },
+  "ing-facilities-022": {
+   "q": "Same HP separator (MAWP 20 barg): for the external fire case, what maximum pressure reached does ASME VIII Div. 1 permit during relief?",
+   "choices": [
+    "22 barg (319 psig), i.e. 10% above the MAWP",
+    "23.2 barg (336 psig), i.e. 16% above the MAWP",
+    "24.2 barg (351 psig), i.e. 21% above the MAWP",
+    "27.1 barg (393 psig), i.e. 35.5% above the MAWP"
+   ],
+   "explain": "Fire is a rare scenario with a high risk of rupture, for which the code tolerates 21%: 20 × 1.21 = 24.2 barg. 10% is the general case of a single valve, 16% that of multiple valves.",
+   "imgAlt": "Vessel exposed to fire with a safety valve"
+  },
+  "ing-facilities-023": {
+   "q": "In the HP separator relief review, which of these situations is NOT a typical relief scenario to be considered for PSV sizing?",
+   "choices": [
+    "Normal start-up of a duty pump on the transfer line",
+    "Blocked outlet of the vessel in operation",
+    "External fire around a process vessel",
+    "Loss of cooling of a column"
+   ],
+   "explain": "Relief scenarios are losses of control or abnormal events; a normal start-up is not one of them."
+  },
+  "ing-facilities-024": {
+   "q": "A conventional (spring-loaded) PSV set at 10 barg (145 psig) is subject to a constant superimposed back pressure of 2 barg (29 psi) from the flare header. At what upstream pressure does it open?",
+   "choices": [
+    "About 8 barg (116 psig): the back pressure helps the valve open",
+    "About 12 barg (174 psig): the back pressure adds to the spring force",
+    "About 10 barg: the superimposed back pressure has no effect on the set pressure, like an auxiliary spring",
+    "Only at the valve's test pressure, well above the set pressure"
+   ],
+   "explain": "The back pressure adds to the spring force: 10 + 2 = 12 barg. A balanced-bellows valve or a pilot-operated valve compensates for this effect.",
+   "imgAlt": "Spring-loaded safety valve discharging into a header under back pressure"
+  },
+  "ing-facilities-025": {
+   "q": "Liquid arrives at the base of the flare during a platform depressurization. What is the role of the flare KO drum?",
+   "choices": [
+    "To increase the pressure in the flare network",
+    "To burn the sour gas before it is sent to the flare",
+    "To retain the liquids carried over toward the flare",
+    "To store the gas for reinjection later"
+   ],
+   "explain": "Burning liquid droplets falling to the ground would be very dangerous. The drum separates the liquids from the gas sent to the flare.",
+   "imgAlt": "Flare in operation"
+  },
+  "ing-facilities-026": {
+   "q": "For flare design, what thermal radiation level does API 521 use as allowable for continuous personnel exposure?",
+   "choices": [
+    "0.158 kW/m²",
+    "1.58 kW/m² (about 500 Btu/h·ft²)",
+    "15.8 kW/m²",
+    "37.5 kW/m²"
+   ],
+   "explain": "1.58 kW/m² is the level used for continuous personnel exposure; higher levels are allowed for limited durations. 37.5 kW/m² is an equipment damage level."
+  },
+  "ing-facilities-027": {
+   "q": "Flare safe distance: combustion power Q = 50 MW (about 4.3 MMscfd of flared gas at 35.8 MJ/Sm³), radiated fraction F = 0.2, transmissivity τ = 1. K = τ F Q / (4 π D²). Target: 1.58 kW/m² at ground level. What minimum distance D?",
+   "choices": [
+    "About 8 m (radiated fraction applied twice)",
+    "About 50 m",
+    "About 112 m",
+    "About 22 m (74 ft)"
+   ],
+   "explain": "D² = 0.2 × 50,000 kW / (4π × 1.58) = 504 m²; D ≈ 22.4 m. The 50 m value comes from forgetting the radiated fraction F.",
+   "imgAlt": "Production flare and ground exclusion zone"
+  },
+  "ing-facilities-028": {
+   "q": "On an export pipeline at 120 bar (1,740 psi) whose downstream section is designed for 80 bar, a HIPPS is installed. What is the principle of this system (high integrity pressure protection system)?",
+   "choices": [
+    "To open a large valve to the atmosphere",
+    "To continuously regulate the feed pressure in normal operation",
+    "To dispense with periodic testing of isolation valves",
+    "To isolate the feed with fast instrumented valves before overpressure occurs"
+   ],
+   "explain": "The HIPPS is an instrumented safety function (often SIL 3): it isolates the pressure source instead of relieving, which allows the downstream design pressure and the flare load to be reduced."
+  },
+  "ing-facilities-029": {
+   "q": "During a round, you find the upstream isolation valve of an HP separator PSV closed, with no padlock. What is the usual rule for these isolation valves, upstream and downstream?",
+   "choices": [
+    "Locked or sealed open, with key management",
+    "Closed to avoid leaks during normal operation",
+    "Left without a lock, because the valve is sufficient on its own",
+    "Open only during unit start-ups"
+   ],
+   "explain": "An isolation valve closed by mistake renders the safety valve inoperative: it is locked open and key management is controlled. Here, you reopen it and notify the control room.",
+   "imgAlt": "Safety valve with upstream and downstream isolation valves"
+  },
+  "ing-facilities-030": {
+   "q": "The HP separator receives at most 30,000 kg/h of gas (about 30 MMscfd for a molecular weight of 20), with all outlets blocked and no condensation. What relief load should be used for the blocked outlet?",
+   "choices": [
+    "15,000 kg/h, i.e. half of the incoming flow",
+    "60,000 kg/h, i.e. twice the incoming flow",
+    "0 kg/h, because the level compensates the incoming flow",
+    "30,000 kg/h, the maximum incoming flow"
+   ],
+   "explain": "When all outlets are blocked, the entire incoming flow must be discharged through the valve. There is no compensation by level for a gas. Order of magnitude: 30,000 kg/h ≈ 30 MMscfd."
+  },
+  "ing-facilities-031": {
+   "q": "On the platform, the operations team proposes raising the separator's high-high level alarm threshold (LAHH) from 80 to 90% to avoid trips during slugs. Which procedure applies?",
+   "choices": [
+    "No MOC: a simple setpoint adjustment is up to the operator, without risk analysis",
+    "Simply informing the shift supervisor at the next handover",
+    "An MOC: changing a safety setting changes the risk analysis",
+    "A request to paint the line only"
+   ],
+   "explain": "Changing a safety setting changes the risk analysis: MOC is mandatory. A like-for-like replacement (pump, seal) does not change its assumptions."
+  },
+  "ing-facilities-032": {
+   "q": "The project manager announces \"a HAZOP of the separation train\" for next week. What is a HAZOP?",
+   "choices": [
+    "A sizing calculation of the line's relief valves",
+    "A factory test of equipment before its delivery",
+    "A financial audit of the project before the investment decision",
+    "A node-by-node P&ID review applying guide words to parameters"
+   ],
+   "explain": "The HAZOP systematically examines deviations (more, less, reverse...) on each P&ID node, with their causes, consequences and safeguards."
+  },
+  "ing-facilities-033": {
+   "q": "On the water injection pump (12,000 BWPD, 1,908 m³/d), a HAZOP applies the guide word REVERSE to the flow parameter. What does it lead to consider?",
+   "choices": [
+    "Flow in the opposite direction (backflow from the well toward the pump), hence a non-return valve",
+    "Too low a flow, due to partial closure of a valve",
+    "Too high a flow, due to excessive opening of the valve",
+    "A pulsating flow caused by a positive displacement pump"
+   ],
+   "explain": "REVERSE corresponds to the opposite of the design intent: here a return of product from the injector, which points to a non-return valve or an equivalent protection."
+  },
+  "ing-facilities-034": {
+   "q": "In a LOPA on the separator protection, a level alarm is proposed as a protection layer. What characteristic is required to credit it as an IPL?",
+   "choices": [
+    "Relying on an action by the operator on duty without independent confirmation",
+    "Being independent of the initiator, effective and verifiable",
+    "Being a procedural alarm on the unit's DCS",
+    "Being built by the operator itself on site"
+   ],
+   "explain": "An IPL must remain effective even if the initiator or another layer has failed, and be verifiable by testing or audit."
+  },
+  "ing-facilities-035": {
+   "q": "LOPA on the HP separator level loop. Initiating event: failure of the level control loop, 0.1 per year. Existing independent protection layer (IPL): operator alarm and response, PFD = 0.1. Tolerable frequency of the consequence (overpressure and flare KO drum overflow): 5×10⁻⁵ per year. What SIL is required for the added instrumented function?",
+   "choices": [
+    "SIL 1",
+    "SIL 3",
+    "No instrumented function needed",
+    "SIL 2"
+   ],
+   "explain": "Mitigated frequency = 0.1 × 0.1 = 10⁻² per year. Required PFD = 5×10⁻⁵ / 10⁻² = 5×10⁻³, between 10⁻³ and 10⁻²: SIL 2.",
+   "imgAlt": "Risk matrix used to set the tolerable risk criterion"
+  },
+  "ing-facilities-036": {
+   "q": "For the platform's instrumented protection function, which PFDavg range corresponds to SIL 3 in low demand mode (IEC 61508)?",
+   "choices": [
+    "10⁻² to 10⁻¹ (that is SIL 1)",
+    "10⁻³ to 10⁻²",
+    "10⁻⁵ to 10⁻⁴",
+    "10⁻⁴ to 10⁻³"
+   ],
+   "explain": "SIL 1: 10⁻² to 10⁻¹; SIL 2: 10⁻³ to 10⁻²; SIL 3: 10⁻⁴ to 10⁻³; SIL 4: 10⁻⁵ to 10⁻⁴."
+  },
+  "ing-facilities-037": {
+   "q": "Before first gas on the new platform (expected production: 20,000 BOPD, 3,180 m³/d), what is the purpose of the pre-startup safety review (PSSR)?",
+   "choices": [
+    "To carry out the guaranteed performance tests after startup",
+    "To check, before hydrocarbons are introduced, that the facility is ready",
+    "To draw up the maintenance schedule for the following year",
+    "To replace the project HAZOP with a final review"
+   ],
+   "explain": "The PSSR is the last barrier before hazardous fluids are introduced: it confirms that the facility as built is the one that was studied."
+  },
+  "ing-facilities-038": {
+   "q": "An item on the project punch list is classified category A. What does this mean for the startup date?",
+   "choices": [
+    "It can be closed out within the year following startup",
+    "It concerns only painting and finishing",
+    "It must be closed out before startup (safety or integrity)",
+    "It is tracked only by the equipment supplier"
+   ],
+   "explain": "Category A groups the items that block startup; the other categories are scheduled afterwards."
+  },
+  "ing-facilities-039": {
+   "q": "At the PSSR, it is found that the independent high-high level alarm (LAHH) recommended by the HAZOP is not installed. The project manager proposes fitting it at the next shutdown and starting up at 20,000 BOPD right now. Which decision is consistent?",
+   "choices": [
+    "Start up, because the action is only a recommendation",
+    "Do not start up, unless there is a documented and approved compensating measure",
+    "Start up, informing the operators after startup",
+    "Remove the recommendation from the report to close the review"
+   ],
+   "explain": "A critical safety action from the HAZOP must be closed out before hydrocarbons are introduced. A deferral requires a formal waiver with a compensating measure. The lost revenue from a delay changes nothing."
+  },
+  "ing-facilities-040": {
+   "q": "During construction, a last-minute modification changes the diameter of a PSV discharge line to the flare header. Which step is essential before execution?",
+   "choices": [
+    "Inform the operator at the end of the works, before handover",
+    "Update the P&ID only after startup",
+    "A new relief calculation and MOC approval before execution",
+    "Nothing special, if the diameter is increased by one size"
+   ],
+   "explain": "The diameter influences the back pressure and the valve capacity; even an increase requires a calculation, approval and a document update before execution."
+  },
+  "ing-facilities-041": {
+   "q": "On the platform, a crude transfer pump is installed in a ventilated room where an explosive atmosphere may occasionally form during normal operation. Which zone is it classified in?",
+   "choices": [
+    "Zone 0: present continuously or for long periods",
+    "Zone 2: unlikely and, if it occurs, of short duration",
+    "Zone 1: explosive atmosphere occasionally present in normal operation",
+    "Unclassified zone: absent in normal operation as well as in abnormal conditions"
+   ],
+   "explain": "Zone 0: continuous or long-term presence; zone 1: occasional presence in normal operation; zone 2: unlikely in normal operation and of short duration. The equipment must be certified for the zone."
+  },
+  "ing-facilities-042": {
+   "q": "Pressure transmitter on the HP separator, range 0 to 10 bar (0 to 145 psi). The DCS reads 12 mA. What is the measured pressure?",
+   "choices": [
+    "6 bar (87.0 psi)",
+    "1.2 bar (17.4 psi)",
+    "10 bar (145.0 psi)",
+    "5 bar (72.5 psi)"
+   ],
+   "explain": "(12 − 4) / (20 − 4) = 0.5, i.e. 5 bar (72.5 psi). 6 bar comes from 12 / 20: the range starts at 4 mA, not at 0.",
+   "imgAlt": "4-20 mA loop with power supply, transmitter and PLC input"
+  },
+  "ing-facilities-043": {
+   "q": "A 132 kW water injection pump is about to be started direct-on-line on the platform grid. What is the order of magnitude of the starting current of an induction motor started direct-on-line?",
+   "choices": [
+    "5 to 8 times the rated current",
+    "1 to 1.5 times the rated current",
+    "Equal to the rated current",
+    "20 to 30 times the rated current"
+   ],
+   "explain": "In a direct-on-line start, the stationary rotor behaves like a short-circuited secondary. A soft starter or a variable speed drive limits this current, which matters on a platform grid.",
+   "imgAlt": "Diagram of a direct-on-line motor starter with contactor and thermal relay"
+  },
+  "ing-facilities-044": {
+   "q": "Water injection pump sizing: flow 250 m³/h (6,000 m³/d, i.e. about 37,739 BWPD); ΔP = 12 bar (174 psi); pump efficiency 70%. 10% margin on shaft power. Standard motor ratings: 90, 110, 132, 160, 200 kW. What shaft power and which motor?",
+   "choices": [
+    "About 83 kW at the shaft, 90 kW motor, efficiency neglected",
+    "About 119 kW at the shaft, 110 kW motor",
+    "About 170 kW at the shaft, 200 kW motor",
+    "About 119 kW at the shaft, 132 kW motor"
+   ],
+   "explain": "Hydraulic power = 0.0694 m³/s × 1.2×10⁶ Pa = 83.3 kW; at the shaft: 83.3 / 0.70 = 119 kW; with 10%: 131 kW, hence 132 kW. 83 kW forgets the efficiency; 110 kW is too small; 170 kW divides twice by 0.7."
+  },
+  "ing-facilities-045": {
+   "q": "A 6 in carbon steel line carries wet gas with 3% CO₂ together with formation water. What is the usual countermeasure against CO₂ corrosion?",
+   "choices": [
+    "Reinforced thermal insulation along the entire line",
+    "Increasing the water content to dilute the dissolved CO₂",
+    "An external coating with high mechanical strength",
+    "A corrosion inhibitor and monitoring by coupons"
+   ],
+   "explain": "CO₂ corrodes the inside of the line: inhibitor, thickness allowance and monitoring (coupons, probes) are combined, or an alloy is chosen."
+  },
+  "ing-facilities-046": {
+   "q": "Sour service check: gas at 40 bar abs (580 psia) containing 2 mol% H₂S. The H₂S partial pressure threshold that triggers sour service for carbon steels is about 0.3 kPa (ISO 15156). What do you conclude?",
+   "choices": [
+    "pH₂S = 0.8 bar, above the threshold: sour service materials required",
+    "pH₂S = 0.8 bar, but below the threshold: no consequence",
+    "pH₂S = 8 bar: ordinary carbon steel is sufficient",
+    "pH₂S = 0.02 bar: ordinary carbon steel is sufficient"
+   ],
+   "explain": "pH₂S = 0.02 × 40 = 0.8 bar = 80 kPa, far above 0.3 kPa: compliant materials are required (limited hardness, etc.). Even 0.02 bar (2 kPa) would exceed the threshold."
+  },
+  "ing-facilities-047": {
+   "q": "For the platform's cooling seawater piping, which materials are commonly used?",
+   "choices": [
+    "Bare carbon steel, with no internal lining",
+    "Unprotected grey cast iron, standard grade",
+    "CuNi 90/10, super duplex or GRE composite",
+    "Unprotected 304 stainless steel in immersion"
+   ],
+   "explain": "These materials resist seawater. Bare carbon steel or 304 stainless steel degrade quickly."
+  },
+  "ing-facilities-048": {
+   "q": "On the platform (photo), with the prevailing wind from the west sector, how are the main blocks laid out?",
+   "choices": [
+    "Living quarters below the flare to limit cables and gas piping",
+    "Flare above the quarters to save weight",
+    "Process areas upwind of the quarters to ease access",
+    "Living quarters and helideck upwind, flare downwind"
+   ],
+   "explain": "Any gas that is released or leaks must be carried away from people: the process and the flare are placed downwind of the living block.",
+   "imgAlt": "Oil platform with flare, process modules and living quarters"
+  },
+  "ing-facilities-049": {
+   "q": "Why is the platform's electrical room kept at a slight overpressure relative to the hazardous area?",
+   "choices": [
+    "To draw the gases from the area into the room",
+    "To avoid corrosion by filling the room with oxygen",
+    "To prevent flammable gas from entering the room",
+    "To allow the doors to be left open permanently"
+   ],
+   "explain": "The overpressure, provided by clean air, protects against gas ingress; the doors are interlocked and alarms monitor the pressure."
+  },
+  "ing-facilities-050": {
+   "q": "Thickness check of the 8 in export line: outside diameter D = 219.1 mm; P = 100 bar (1,450 psi, 10 MPa); S = 138 MPa; E = 1; Y = 0.4; corrosion allowance 3 mm. t = P D / (2 (S E + P Y)). What required thickness, corrosion allowance included, before mill tolerance?",
+   "choices": [
+    "About 10.7 mm",
+    "About 7.7 mm (no corrosion allowance)",
+    "About 3.86 mm",
+    "About 15.4 mm"
+   ],
+   "explain": "t = 10 × 219.1 / (2 × (138 + 4)) = 7.7 mm; plus 3 mm corrosion: 10.7 mm. With a 12.5% mill tolerance, the nominal thickness must be at least 12.2 mm, i.e. schedule 80 (12.7 mm). 7.7 mm forgets corrosion; 15.4 mm forgets the factor 2."
+  }
+ }
+}

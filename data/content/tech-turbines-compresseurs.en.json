@@ -1,0 +1,526 @@
+{
+ "themes": {
+  "Cycle et composants d'une turbine à gaz": "Gas turbine cycle and components",
+  "Compresseurs alternatifs et gas lift": "Reciprocating compressors and gas lift",
+  "Vibrations et surveillance": "Vibration and monitoring",
+  "Lubrification et étanchéités": "Lubrication and seals",
+  "Démarrage, protections et déclenchements": "Start-up, protections and trips"
+ },
+ "modules": {
+  "m1": {
+   "title": "The gas turbine: cycle, architecture and components",
+   "body": "A **gas turbine** converts the chemical energy of a fuel into mechanical power following the **Brayton cycle**: the **axial compressor** compresses the air (compression ratio of about 10 to 20 on industrial machines), the **combustion chamber** burns the fuel in it at substantially constant pressure, and the hot gases then expand in the **turbine**. Roughly one-half to two-thirds of the turbine work is used to drive the air compressor; the remainder is the useful power.\n\nThere are two architectures. The **single-shaft** turbine drives the air compressor and the load on the same shaft, for example a constant-speed generator. The **two-shaft** turbine separates a **gas generator** (compressor, combustor, high-pressure turbine) from a **free power turbine** that drives the load: it suits variable-speed compressors and pumps, because the load can slow down without the gas generator stalling.\n\nThe components to know: **inlet filters and ductwork** (dirty air fouls and erodes the compressor), **variable inlet guide vanes** (IGV) that adjust the airflow, **bleed valves** that protect against surge during start-up, the **combustion chamber** (can-type or annular, with low-NOx burners), air-cooled **turbine blades**, the **exhaust**, the **starter** (electric, hydraulic or air motor) and the **fuel, oil and control systems**.\n\nThe operator monitors the **exhaust gas temperature** (EGT) on several thermocouples: an **abnormal spread** between them signals a combustion problem (clogged injector, burner fault). The operator also tracks speed, compressor discharge pressure, oil pressure and temperature, vibration and fuel flow.\n\nThe hotter the air, the less dense it is: **available power drops in the hot season**. Compressor **fouling** reduces airflow, discharge pressure and efficiency: for the same power, the exhaust temperature rises. It is treated by **washing**, online or offline, with the manufacturer's products and durations. The **thermal efficiency** of a simple-cycle gas turbine is around 30 to 40%; in combined cycle, it exceeds 50%.",
+   "keyPoints": [
+    "Cycle: compression, combustion, expansion; one-half to two-thirds of the work drives the air compressor.",
+    "Two shafts: gas generator + free power turbine, suited to variable speed.",
+    "Spread between exhaust thermocouples: combustion problem; fouling: rising EGT.",
+    "Hot air = less power; compressor washing according to the manufacturer."
+   ],
+   "imgAlt": "Photo of a gas turbo-compressor unit"
+  },
+  "m2": {
+   "title": "Reciprocating compressors and gas lift",
+   "body": "The **reciprocating compressor** compresses gas by the movement of pistons in cylinders. A crankshaft drives the piston rods through connecting rods and **crossheads**; the gas enters and leaves through **suction and discharge valves** that open according to the pressure difference. A rod **packing** provides sealing where the rod passes through. **Pulsation dampeners** and inter-stage **coolers** complete the train.\n\nThe compression ratio per stage is limited (generally around **3 to 4**) to control the **discharge temperature** and the loads on the rod. For an overall ratio R in n equal stages, the ratio per stage is R^(1/n). Example: from 5 to 125 bar absolute (R = 25) in three stages, each stage has a ratio of about 2.9. The pressures in these calculations are **bar absolute**. **Suction scrubbers** retain liquid: liquid carryover into a cylinder can break a rod or a connecting rod, because liquid is incompressible.\n\nThe **valves** are the most fragile element. A leaking valve reduces the stage flow and raises the discharge temperature. **Abnormal noises**, a temperature rise in a cylinder, a drop in flow or a fall in inter-stage pressure are signs to report. The **rod load** and piping vibrations are monitored to prevent fatigue and failure.\n\n**Gas lift** uses compressed gas injected into the annulus (the space between casing and production tubing) of a well, then admitted into the tubing through a **gas lift valve** placed at a chosen depth. The gas lightens the fluid column: the bottomhole pressure drops and the well produces more. The **gas lift compressor** feeds a distribution network to several wells; its shutdown affects all the wells that depend on it at the same time.\n\nNitrogen-charged gas lift valves open under the effect of pressure and close again at their closing pressure; the **operating valve** remains the main injection point, the upper valves having been used to unload the well in stages. The injection gas is **dehydrated** before injection to prevent hydrates and corrosion. Injecting more does not always produce more: the performance curve has an optimum, beyond which the surplus gas increases friction and reduces production.",
+   "keyPoints": [
+    "Compression ratio per stage limited to about 3-4; per stage = R^(1/n), in bar absolute.",
+    "Suction scrubber: prevent liquid carryover, which breaks rods and connecting rods.",
+    "Gas lift: gas injected into the annulus, admitted through the valve; it lightens the fluid column.",
+    "Dehydrated gas; excessive injection = falling production."
+   ],
+   "imgAlt": "Diagram of a gas lift valve"
+  },
+  "m3": {
+   "title": "Vibration and machinery monitoring",
+   "body": "Vibration is the best indicator of the health of a rotating machine. Three types of sensors are common: **proximity probes** (non-contact) measure the relative movement of the shaft with respect to the bearing, in micrometers peak-to-peak, and are mounted in pairs at 90° on oil-film bearings; **accelerometers** measure casing acceleration, useful for rolling bearings and gears; **velocity transducers** give velocity in mm/s. A phase sensor (**Keyphasor**) provides one pulse per revolution that serves as the phase reference. The **API 670** standard defines machinery protection systems.\n\nThe shaft **orbit**, plotted with the two probes, shows its trajectory. During start-up, **Bode** plots (amplitude and phase as a function of speed) reveal the **critical speeds**: the amplitude goes through a peak and the phase changes by about 180°. The shaft **axial position**, measured by probes, signals thrust bearing wear.\n\nThe classic signatures: **unbalance** produces vibration at **1×** the rotational frequency, mainly radial; **misalignment** increases the **2×** component and the axial component; excessive clearance or rubbing produces harmonics; **oil whirl** appears at about **0.40 to 0.48×** the rotational speed, a sub-synchronous frequency, and can lock onto a critical speed (oil whip) with dangerous amplitudes; defective rolling bearings emit high, non-synchronous frequencies.\n\n**Bearing** temperatures (thermocouples in the babbitt metal) complete the monitoring: a slow rise suggests fouling, lack of oil or a misadjustment; a rapid rise suggests contact. The **alarm and trip thresholds** are set by the manufacturer and by site standards; **bypassing** a vibration protection follows a procedure and requires authorization.\n\nFor a centrifugal compressor, **surge** shows up as fluctuations in flow and pressure, strong axial vibrations and a characteristic noise; the **anti-surge** valve opens to recycle gas and bring the machine back into its stable range. The surge limit is plotted on the machine map with a **safety margin**.\n\nTrends are as important as values: a slow drift in vibration or temperature over a few weeks is dealt with at the scheduled shutdown rather than at the trip.",
+   "keyPoints": [
+    "Proximity probes (shaft), accelerometers and velocity transducers (casing); Keyphasor = phase reference.",
+    "Unbalance = 1×; misalignment = 2× and axial; oil whirl ≈ 0.4-0.48×.",
+    "Critical speed: amplitude peak and phase jump of about 180° during start-up.",
+    "Surge: fluctuations, axial vibrations; open the anti-surge recycle."
+   ],
+   "imgAlt": "Diagram of a 4-20 mA loop for a vibration sensor"
+  },
+  "m4": {
+   "title": "Lubrication and seals",
+   "body": "**Lube oil** reduces friction, removes heat and protects against corrosion. On a turbine or compressor, the **oil system** comprises a reservoir, pumps (the main pump, often shaft-driven or electric, and an **auxiliary pump** that starts automatically on a pressure drop), **coolers**, dual **filters** that can be switched over while running, pressure control valves and, often, an elevated **rundown tank** that feeds the bearings by gravity during coastdown in the event of an oil loss.\n\nA **drop in oil pressure** first triggers the alarm, then the start of the auxiliary pump, then the shutdown of the machine if it persists: without oil, a bearing is destroyed within seconds. A **clogged filter** is spotted by the rise in differential pressure; the operator switches over to the clean filter before changing the cartridge. Oil that is too hot loses viscosity, and oil that is too cold circulates poorly: the temperature is regulated by a three-way valve on the cooler.\n\n**Oil analysis** detects water, wear particles (iron, copper, tin), degradation and acidity. Samples are taken at a fixed frequency, at the same point, in a clean bottle. The oil must be **clean and dry** before any start-up after a prolonged shutdown.\n\n**Sealing** of centrifugal compressors is provided by **dry gas seals**: a rotating face and a stationary face, separated by a gas film a few micrometers thick. A **clean, dry seal gas** (often taken from the discharge and filtered) is injected between the faces; the gas that leaks is vented through the **primary vent**, whose flow is monitored. A rise in this flow indicates seal wear. A **secondary seal** and a **separation gas** (nitrogen) prevent bearing oil from contaminating the seal. **Labyrinth seals** limit internal leakage between stages.\n\nOn a reciprocating compressor, the **rod packing** is made of rings of a soft material; the gas leakage it lets through is collected in the distance piece and sent to a vent or the flare.\n\nFor all these seals, **cleanliness** is vital: a clogged seal gas filter or wet gas destroys the seal in a short time.",
+   "keyPoints": [
+    "Auxiliary oil pump: starts on a pressure drop; rundown tank for coastdown.",
+    "Clogged filter: differential pressure rising, switch over to the clean filter.",
+    "Dry gas seal: clean, dry gas, primary vent flow monitored.",
+    "Separation gas (nitrogen): protects the seal from bearing oil."
+   ],
+   "imgAlt": "Characteristic curve of a centrifugal pump"
+  },
+  "m5": {
+   "title": "Start-up, protections and trips",
+   "body": "The **start-up of a gas turbine** is sequential and automatic, but the technician knows each phase. After the checks (oil, fuel, instruments, no faults), the **starter** turns the machine to **purge** it: the air sweeps the volume of the combustor and exhaust several times to remove any fuel. **Ignition** takes place at a given speed, then the flame is detected. The machine accelerates, assisted by the starter up to a speed at which it becomes **self-sustaining**; the bleed valves close, then load is taken up gradually.\n\nStart-up incidents have names: **false start** (no ignition), **hot start** (exhaust temperature too high), **hung start** (speed stagnates below idle). After an ignition failure, the machine is **purged again** before any new attempt: accumulated fuel can ignite with dangerous violence. The machine is never restarted several times in a row without analysis.\n\nThe **protections** trip the machine: **overspeed** (centrifugal force increases as the square of the speed), **very high exhaust temperature**, **very high vibration**, **very low oil pressure**, **flame loss**, **fuel pressure or temperature** out of limits, plant **emergency shutdown**, a trip linked to the driven equipment (high level in a compressor suction scrubber). Each trip is recorded with its **first cause** (first-out). Protections are tested periodically; they are never inhibited without written authorization.\n\nAfter shutdown, **cooling** matters: a hot, stationary rotor can **bend** (thermal bow). A **turning gear** rotates it slowly and the oil pump stays in service until the bearings have cooled.\n\nFor a **centrifugal compressor**, start-up requires the recycle valve open, the suction ready, the scrubber free of liquid, and oil pressure and seal gas in service. For a **reciprocating compressor**, the cylinder lubrication is checked, liquids are drained, the machine is started unloaded (unloader valves) and then loaded in steps.\n\nThe common rule: **never restart without understanding the cause** of the trip.",
+   "keyPoints": [
+    "Purge before ignition; after an ignition failure, purge again.",
+    "Overspeed: centrifugal force ∝ speed² (+10% speed = +21% force).",
+    "Trip: read the first-out, never restart without understanding the cause.",
+    "After shutdown: turning gear and oil in service to prevent thermal bow."
+   ],
+   "imgAlt": "Photo of a gas turbo-compressor unit"
+  }
+ },
+ "questions": {
+  "tech-turbines-compresseurs-001": {
+   "q": "In what order do the phases of the gas turbine cycle follow one another?",
+   "choices": [
+    "Combustion of the gas, compression of the air, then expansion of the gases",
+    "Expansion of the gases, compression of the air, then combustion of the gas",
+    "Compression of the air, combustion of the gas, then expansion in the turbine",
+    "Compression of the air, expansion of the gases, then combustion of the gas"
+   ],
+   "explain": "The air is compressed first, the fuel then burns at roughly constant pressure, and the hot gases expand in the turbine to produce work."
+  },
+  "tech-turbines-compresseurs-002": {
+   "q": "In a two-shaft turbine driving a variable-speed gas compressor, what is the free power turbine?",
+   "choices": [
+    "A turbine separate from the gas generator, which drives the load",
+    "A turbine placed ahead of the air compressor of the gas generator",
+    "A second air compressor mounted in series behind the first",
+    "A turbine that operates with no fuel at all in the combustor"
+   ],
+   "explain": "The free power turbine is connected only to the load. It can slow down or speed up without the gas generator stalling, hence its value for variable-speed compressors.",
+   "imgAlt": "Photo of a gas turbo-compressor unit"
+  },
+  "tech-turbines-compresseurs-003": {
+   "q": "What are the air inlet filters of a gas turbine for?",
+   "choices": [
+    "To heat the air before it is compressed in the machine",
+    "To measure the fuel flow entering the combustor",
+    "To increase the oil pressure at the gas turbine bearings",
+    "To retain dust and salts that foul the compressor"
+   ],
+   "explain": "A turbine draws in thousands of cubic meters of air per minute: dust, salts and sand foul or erode the blades. The filters limit the loss of power."
+  },
+  "tech-turbines-compresseurs-004": {
+   "q": "A gas turbine is running at constant power. Its air compressor discharge pressure drops and the exhaust temperature rises. What is the most likely cause?",
+   "choices": [
+    "A clogged fuel injector on a single burner",
+    "Fouling of the air compressor",
+    "A drop in the starter supply voltage",
+    "Excess oil in the exhaust-end bearing"
+   ],
+   "explain": "Fouling reduces airflow and discharge pressure: for the same power, the machine burns more fuel and the EGT rises. A clogged injector would instead create a spread between thermocouples.",
+   "imgAlt": "Photo of a gas turbo-compressor unit"
+  },
+  "tech-turbines-compresseurs-005": {
+   "q": "What does an abnormal spread between the exhaust gas temperature (EGT) thermocouples of a gas turbine signal?",
+   "choices": [
+    "A combustion fault: faulty injector or burner",
+    "Uniform fouling of the compressor air inlet filter",
+    "An overload of the main bearing oil pump",
+    "A vibration of the fuel gas piping upstream"
+   ],
+   "explain": "Each thermocouple sees the gases from one zone of the combustor. A marked spread reflects uneven combustion (clogged injector, faulty burner). Fouling would be more uniform."
+  },
+  "tech-turbines-compresseurs-006": {
+   "q": "Why does the available power of a gas turbine drop when the ambient temperature rises?",
+   "choices": [
+    "The fuel burns less well in the hot season, at equal flow",
+    "The generator efficiency drops with ambient heat",
+    "The rotational speed decreases with the outside temperature",
+    "Hot air is less dense: the mass flow of air drawn in decreases"
+   ],
+   "explain": "For the same volume drawn in, hot air contains less mass. Less air means less fuel burned and less available power."
+  },
+  "tech-turbines-compresseurs-007": {
+   "q": "A turbine with 25 MW of useful power consumes 1.6 kg/s of gas with an LHV of 50 MJ/kg. What is its thermal efficiency?",
+   "choices": [
+    "About 50% (25 ÷ 50)",
+    "About 31% (25 ÷ 80)",
+    "About 16% (25 ÷ 160)",
+    "About 62% (50 ÷ 80)"
+   ],
+   "explain": "Fuel energy = 1.6 × 50 = 80 MW. Efficiency = 25 ÷ 80 ≈ 31%. This is consistent with a simple-cycle gas turbine (30 to 40%)."
+  },
+  "tech-turbines-compresseurs-008": {
+   "q": "What are the variable inlet guide vanes (IGV) of the air compressor for?",
+   "choices": [
+    "To adjust the oil pressure at the machine bearings",
+    "To measure the rotational speed of the gas generator",
+    "To adjust the airflow and the surge margin",
+    "To filter the salt present in the intake air"
+   ],
+   "explain": "The IGVs change the angle at which the air meets the first compressor stages. They adapt the airflow and protect against surge at low speeds."
+  },
+  "tech-turbines-compresseurs-009": {
+   "q": "A single-shaft turbine driving a constant-speed generator suddenly loses all of its electrical load. What main risk arises?",
+   "choices": [
+    "Surge of the fuel gas supply compressor",
+    "A sudden drop in oil pressure at all bearings",
+    "Fuel freezing in the combustor injectors",
+    "Overspeed: the power produced is no longer absorbed by the generator"
+   ],
+   "explain": "With no load, the turbine power accelerates the rotor. The overspeed protection and the rapid fuel cutoff are decisive.",
+   "imgAlt": "Photo of a gas turbine-generator unit"
+  },
+  "tech-turbines-compresseurs-010": {
+   "q": "What is the function of a suction scrubber upstream of a reciprocating compressor?",
+   "choices": [
+    "To increase the suction pressure of the reciprocating compressor",
+    "To retain liquid that would cause liquid carryover into the cylinder",
+    "To cool the compressed gas between two successive compression stages",
+    "To store a gas reserve for starting the machine unloaded"
+   ],
+   "explain": "Liquid is incompressible: liquid carryover into a cylinder can break a rod or a connecting rod. The suction scrubber separates the liquid from the gas before it enters.",
+   "imgAlt": "Pressure vessel with a safety valve, like a suction scrubber"
+  },
+  "tech-turbines-compresseurs-011": {
+   "q": "On a nitrogen-charged gas lift valve, what does a rise in injection pressure acting on the bellows cause?",
+   "choices": [
+    "It crushes the bellows against its seat, closing the valve immediately",
+    "It has no effect, because the valve is controlled from the surface",
+    "It pushes the bellows: the valve opens at its opening pressure",
+    "It increases the nitrogen charge trapped in the valve dome"
+   ],
+   "explain": "The gas pressure acts on the bellows against the nitrogen charge: at the opening pressure, the valve opens and lets gas pass into the production tubing.",
+   "imgAlt": "Diagram of a gas lift valve with a nitrogen-charged bellows, showing the injection pressure acting on the bellows"
+  },
+  "tech-turbines-compresseurs-012": {
+   "q": "What is the role of the gas injected in gas lift?",
+   "choices": [
+    "To lighten the fluid column and lower the bottomhole pressure",
+    "To heat the well column to make the crude oil more fluid",
+    "To clean the reservoir around the well by dissolving deposits",
+    "To replace the downhole pump by pushing the fluid to the surface"
+   ],
+   "explain": "The injected gas lowers the average density of the column. The bottomhole pressure drops, which allows the reservoir to produce more.",
+   "imgAlt": "Diagram of a gas lift well with a valve in the production tubing"
+  },
+  "tech-turbines-compresseurs-013": {
+   "q": "A compressor must take gas from 5 to 125 bar absolute in three stages of equal ratios. What is the compression ratio of each stage?",
+   "choices": [
+    "About 8.3",
+    "About 2.9",
+    "About 5.0",
+    "About 12.5"
+   ],
+   "explain": "The overall ratio is 25. Each stage has 25^(1/3) ≈ 2.9. Dividing 25 by 3 (8.3) is a classic mistake: the ratios multiply."
+  },
+  "tech-turbines-compresseurs-014": {
+   "q": "A gas lift compressor sees its flow drop by 15% while the speed and the suction and discharge pressures are unchanged. What is the first hypothesis?",
+   "choices": [
+    "Excess pressure at the discharge of the gas lift network",
+    "Fouling of the air filter of the driving turbine",
+    "Leaking valves or rings on a compression stage",
+    "A drop in the viscosity index of the lube oil"
+   ],
+   "explain": "At constant speed and pressures, a drop in flow suggests a loss of volumetric efficiency: leaking valves or rings, hence gas recompression within a stage.",
+   "imgAlt": "Diagram of the gas lift circuit with compressor and well valve"
+  },
+  "tech-turbines-compresseurs-015": {
+   "q": "Why is gas lift gas dehydrated?",
+   "choices": [
+    "To prevent hydrates and corrosion",
+    "To increase its heating value",
+    "To reduce its density in the annulus",
+    "To limit its odor at the wellheads"
+   ],
+   "explain": "Wet gas can form hydrates that plug lines and valves, and corrode steel in the presence of CO2. It is therefore dried before compression and injection."
+  },
+  "tech-turbines-compresseurs-016": {
+   "q": "On the performance curve of a gas lift well (oil rate as a function of injected gas rate), the oil rate goes through a maximum and then falls. Why?",
+   "choices": [
+    "The valve is plugged by hydrates at high injection rates",
+    "The reservoir empties faster with more injected gas",
+    "The gas dissolves in the oil and makes it heavier in the column",
+    "Beyond the optimum, too much gas increases friction"
+   ],
+   "explain": "Too much gas increases frictional pressure losses in the tubing: the bottomhole pressure rises back and the oil rate decreases. Hence the value of allocating gas among wells.",
+   "imgAlt": "Curve of oil rate as a function of injected gas rate, with a maximum"
+  },
+  "tech-turbines-compresseurs-017": {
+   "q": "The gas lift compressor has just tripped and then restarted. How are the dependent wells brought back on?",
+   "choices": [
+    "By reopening all the wells at once to make up for lost production",
+    "By letting the network depressurize completely before any restart",
+    "By waiting for the network to stabilize, then restarting the wells in stages",
+    "By raising the relief valve setting to hold the network pressure"
+   ],
+   "explain": "An abrupt return to service collapses the network pressure and risks another trip. The network is stabilized, then the wells are restarted one by one.",
+   "imgAlt": "Diagram of gas lift distribution to several wells"
+  },
+  "tech-turbines-compresseurs-018": {
+   "q": "A reciprocating compressor draws liquid into a cylinder. What is the typical consequence?",
+   "choices": [
+    "A slight drop in flow, with no consequence for the mechanics",
+    "A temporary heating of the discharged gas, with no lasting damage",
+    "A drop in the crosshead lube oil pressure",
+    "A broken rod or connecting rod: liquid is incompressible"
+   ],
+   "explain": "The piston cannot compress the liquid: the pressure rises suddenly and the loads break the rod, connecting rod or cylinder. Hence the importance of the suction scrubber.",
+   "imgAlt": "Photo of a gas compressor unit"
+  },
+  "tech-turbines-compresseurs-019": {
+   "q": "Which sensor measures, without contact, the relative movement of the shaft with respect to the bearing?",
+   "choices": [
+    "The accelerometer placed on the casing",
+    "The velocity transducer placed on the casing",
+    "The bearing thermocouple",
+    "The proximity probe"
+   ],
+   "explain": "A proximity probe measures the distance to the shaft in micrometers. The accelerometer and the velocity transducer measure the movement of the casing."
+  },
+  "tech-turbines-compresseurs-020": {
+   "q": "What is the phase sensor (Keyphasor) used for?",
+   "choices": [
+    "To measure the temperature of the machine bearings",
+    "To provide one pulse per revolution (phase reference)",
+    "To measure the axial position of the shaft at the thrust bearing",
+    "To count the number of machine starts"
+   ],
+   "explain": "The Keyphasor gives one pulse per revolution. It serves as the reference mark for measuring the phase of the vibrations and plotting Bode diagrams."
+  },
+  "tech-turbines-compresseurs-021": {
+   "q": "A vibration transmitter is calibrated 0 to 25 mm/s over 4-20 mA and outputs 12 mA. What vibration velocity does it indicate?",
+   "choices": [
+    "12.5 mm/s, because zero is at 4 mA",
+    "15 mm/s, taking zero at 0 mA",
+    "7.5 mm/s, taking 12 mA as 30%",
+    "25 mm/s, i.e. full scale"
+   ],
+   "explain": "Velocity = (12 − 4) ÷ 16 × 25 = 12.5 mm/s. Dividing 12 by 20 gives 15 mm/s: zero is at 4 mA.",
+   "imgAlt": "4-20 mA loop: vibration transmitter 0 to 25 mm/s, current read 12 mA"
+  },
+  "tech-turbines-compresseurs-022": {
+   "q": "On a compressor with plain bearings running at 5,000 rpm (83.3 Hz), the spectrum shows a peak at 40 Hz. What is it probably?",
+   "choices": [
+    "A residual unbalance, which appears at 1× the speed",
+    "A shaft misalignment, visible mainly at 2× the speed",
+    "A ball bearing defect, with non-synchronous peaks",
+    "An oil whirl, a sub-synchronous component around 0.5×"
+   ],
+   "explain": "40 ÷ 83.3 ≈ 0.48×: a sub-synchronous frequency typical of oil whirl. Unbalance would be at 1× and misalignment at 2×."
+  },
+  "tech-turbines-compresseurs-023": {
+   "q": "During a speed ramp-up, the vibration amplitude goes through a peak at 3,200 rpm and the phase changes by about 180°. What is it?",
+   "choices": [
+    "A ball bearing defect",
+    "The passage through a critical speed",
+    "Surge of the centrifugal compressor",
+    "An oil filter in the process of clogging"
+   ],
+   "explain": "An amplitude peak accompanied by a phase jump of about 180° is the signature of a critical speed. The machine is taken through it without dwelling there."
+  },
+  "tech-turbines-compresseurs-024": {
+   "q": "The axial position of a compressor shaft drifts slowly over several weeks. What does this drift signal?",
+   "choices": [
+    "Fouling of the oil filter",
+    "A progressive unbalance of the rotor",
+    "Wear of the thrust bearing",
+    "A seal gas that has become too hot"
+   ],
+   "explain": "The axial position probes measure the displacement of the shaft along its axis. A drift shows wear of the thrust bearing, which takes up the axial thrust.",
+   "imgAlt": "Photo of a gas compressor unit"
+  },
+  "tech-turbines-compresseurs-025": {
+   "q": "A compressor's vibrations have increased by 30% over three weeks, with no alarm. What is the best course of action?",
+   "choices": [
+    "Wait for the alarm threshold before acting, since the machine is still running",
+    "Raise the alarm threshold to avoid future false alerts",
+    "Temporarily disconnect the sensor to avoid a nuisance alarm",
+    "Report the trend, analyze the vibration spectrum and plan the shutdown"
+   ],
+   "explain": "A rising trend is an early signal: it is better to act at the scheduled shutdown than at the trip. Changing a threshold or removing a sensor hides the fault.",
+   "imgAlt": "Photo of a gas compressor unit"
+  },
+  "tech-turbines-compresseurs-026": {
+   "q": "A centrifugal compressor shows rapid fluctuations in discharge pressure and flow, strong axial vibrations and a banging noise. What is happening and what should be done?",
+   "choices": [
+    "Cavitation: increase the suction pressure by closing the recycle",
+    "Surge: open the anti-surge recycle or reduce the load according to the procedure",
+    "Misalignment: stop the machine immediately to realign the shaft",
+    "Clogging: clean the suction filter without stopping the machine"
+   ],
+   "explain": "Flow and pressure oscillations with noise and axial vibrations are typical of surge. The recycle brings the machine back into its stable range.",
+   "imgAlt": "Photo of a centrifugal gas compressor"
+  },
+  "tech-turbines-compresseurs-027": {
+   "q": "A turbine trips on very high vibration and the supervisor asks to bypass the protection to keep production going. What do you do?",
+   "choices": [
+    "Accept for one hour, long enough to restart and stabilize",
+    "Double the trip threshold in the system configuration",
+    "Refuse without written authorization and compensating measures",
+    "Accept and monitor the machine visually while it runs"
+   ],
+   "explain": "A vibration protection exists to prevent the destruction of the machine. It can be bypassed only through the inhibit procedure, with written authorization and compensating measures."
+  },
+  "tech-turbines-compresseurs-028": {
+   "q": "What is the role of the auxiliary oil pump of a turbine or compressor?",
+   "choices": [
+    "To maintain oil pressure at the bearings at low speed",
+    "To increase the shaft speed when the turbine slows down",
+    "To inject fuel into the combustor during start-up",
+    "To clean the air compressor while running with oil"
+   ],
+   "explain": "The main pump is often driven by the shaft: at low speed it is not sufficient. The auxiliary pump starts to maintain the oil pressure."
+  },
+  "tech-turbines-compresseurs-029": {
+   "q": "Why is an elevated emergency oil tank (rundown tank) installed?",
+   "choices": [
+    "To store used oil before it is sent to the treatment site",
+    "To feed the bearings by gravity during coastdown",
+    "To cool the oil by exchange with ambient air in normal operation",
+    "To supply the seal gas to the compressor seal"
+   ],
+   "explain": "If the oil supply is interrupted, the rotor takes time to stop. The elevated tank feeds the bearings by gravity during this coastdown."
+  },
+  "tech-turbines-compresseurs-030": {
+   "q": "An oil pump curve shows a pressure that falls as the flow increases. When the oil filter clogs, what happens to the circuit?",
+   "choices": [
+    "The flow increases because the filter deforms",
+    "The pump suction pressure rises sharply",
+    "The circuit resistance increases: the flow drops",
+    "The oil temperature drops immediately"
+   ],
+   "explain": "A clogged filter increases the pressure drop: with the same pump, the operating point shifts toward a lower flow, and the filter differential pressure rises.",
+   "imgAlt": "Characteristic curve of a pump with the circuit resistance curve and the operating point"
+  },
+  "tech-turbines-compresseurs-031": {
+   "q": "The lube oil filter differential pressure reaches its threshold. What is the right first action?",
+   "choices": [
+    "Switch over to the clean filter while running, then change the fouled cartridge",
+    "Shut the machine down at once, then change the fouled cartridge",
+    "Remove the fouled cartridge without switching over, with the machine running",
+    "Raise the oil pressure to the regulator's maximum setting"
+   ],
+   "explain": "Dual filters can be switched over while running. The cartridge is changed on the isolated filter without interrupting lubrication."
+  },
+  "tech-turbines-compresseurs-032": {
+   "q": "What does a lube oil analysis measure?",
+   "choices": [
+    "The rotational speed of the shaft under load",
+    "The combustion temperature in the combustor",
+    "The compression ratio of the compressor",
+    "Water, wear and degradation of the oil"
+   ],
+   "explain": "Oil analysis detects contamination, wear (iron, copper, tin) and aging. It is used for condition-based maintenance."
+  },
+  "tech-turbines-compresseurs-033": {
+   "q": "On a dry gas seal, the gas flow at the primary vent increases steadily. What does this indicate?",
+   "choices": [
+    "Fouling of the gas turbine air inlet filter",
+    "Excess oil in the coupling-end bearing",
+    "Wear of the seal faces or of the primary seal",
+    "A drop in the temperature of the buffer gas at the inlet"
+   ],
+   "explain": "The gas that passes between the faces is vented through the primary vent. A rising flow indicates a degradation of the sealing. A replacement is planned."
+  },
+  "tech-turbines-compresseurs-034": {
+   "q": "Why is nitrogen injected as a separation gas between the dry gas seal and the bearing?",
+   "choices": [
+    "To prevent oil from contaminating the seal",
+    "To cool the bearing with a gas colder than the oil",
+    "To sweep the seal gas filter",
+    "To increase the rotor speed"
+   ],
+   "explain": "Oil reaching the dry gas seal would destroy it. The separation gas (nitrogen) creates a barrier between the two zones."
+  },
+  "tech-turbines-compresseurs-035": {
+   "q": "The seal gas of a dry gas seal becomes wet. What is the risk?",
+   "choices": [
+    "No risk: the seal tolerates any wet seal gas",
+    "An increase in the efficiency of the seal and of the compressor",
+    "A drop in the bearing oil pressure",
+    "Liquid between the faces and rapid destruction of the seal"
+   ],
+   "explain": "A liquid film or a deposit between the faces causes friction and wear. The gas must be clean, dry and filtered, sometimes heated."
+  },
+  "tech-turbines-compresseurs-036": {
+   "q": "The oil pressure at the bearings drops, the auxiliary pump starts and the pressure is restored. What follow-up is correct?",
+   "choices": [
+    "Consider the incident closed since the pressure is back to its normal value",
+    "Look for the cause (pump, leak, filter) before any return to load",
+    "Stop the auxiliary pump as soon as normal pressure returns",
+    "Raise the oil pressure setting to prevent a recurrence"
+   ],
+   "explain": "The start of the auxiliary pump is only a backup. The cause (main pump, leak, clogging) must be found before continuing.",
+   "imgAlt": "Characteristic curve of an oil pump"
+  },
+  "tech-turbines-compresseurs-037": {
+   "q": "Why is a gas turbine purged before ignition?",
+   "choices": [
+    "To remove the gas accumulated in the combustor and exhaust before ignition",
+    "To heat the oil of the lubrication system before start-up",
+    "To test the stroke of the anti-surge valves before ignition",
+    "To calibrate the vibration sensors before the speed ramp-up"
+   ],
+   "explain": "Gas accumulated in the combustor and exhaust can ignite violently at ignition. Purging with the starter air removes it."
+  },
+  "tech-turbines-compresseurs-038": {
+   "q": "After an ignition failure on a gas turbine, what must be done?",
+   "choices": [
+    "Restart immediately, since the igniter is already hot",
+    "Increase the fuel flow to ensure the next ignition",
+    "Inhibit the flame protection to complete the sequence",
+    "Purge again, then look for the cause of the failure before trying"
+   ],
+   "explain": "Unburned fuel may have accumulated. The machine is purged, and the cause (igniter, flame detection, fuel) is sought before trying again."
+  },
+  "tech-turbines-compresseurs-039": {
+   "q": "What does a hot start of a gas turbine mean?",
+   "choices": [
+    "A start made less than an hour after a shutdown",
+    "An exceedance of the EGT during start-up",
+    "A start with high-temperature oil",
+    "A start directly at rated power"
+   ],
+   "explain": "A hot start is an exhaust temperature spike during acceleration, often due to too much fuel or a fouled compressor. It wears the blades."
+  },
+  "tech-turbines-compresseurs-040": {
+   "q": "Why is overspeed so dangerous for a rotating machine?",
+   "choices": [
+    "The loads increase in proportion to the speed, with no threshold effect",
+    "Bearing heating is the only consequence, with no effect on parts",
+    "Centrifugal force increases with the square of the speed: +10% speed gives +21%",
+    "It blocks the main oil pump and cuts off bearing lubrication"
+   ],
+   "explain": "Centrifugal force varies with the speed squared: 1.1² = 1.21. A small overspeed can exceed the strength of the blades and the rotor."
+  },
+  "tech-turbines-compresseurs-041": {
+   "q": "After a gas turbine shutdown, why does the rotor continue to be turned slowly and the oil kept in service?",
+   "choices": [
+    "To recharge the starter battery and maintain its voltage",
+    "To clean the air compressor at low speed with a liquid",
+    "To measure the critical speed of the rotor during its slow coastdown",
+    "To prevent distortion of the hot rotor and cool the bearings"
+   ],
+   "explain": "A hot, stationary rotor bends under its own weight. The turning gear and the oil in service ensure even cooling.",
+   "imgAlt": "Photo of a gas turbo-compressor unit"
+  },
+  "tech-turbines-compresseurs-042": {
+   "q": "What condition is required before starting a centrifugal gas compressor?",
+   "choices": [
+    "Recycle closed, scrubber free of liquid, oil and seal gas in service",
+    "Recycle open, scrubber free of liquid, oil and seal gas in service",
+    "Recycle open, scrubber free of liquid, oil in service without seal gas",
+    "Recycle open, scrubber full of condensate, oil and seal gas"
+   ],
+   "explain": "An open recycle protects against surge; a scrubber free of liquid protects the blades; oil and seal gas protect the bearings and seals."
+  },
+  "tech-turbines-compresseurs-043": {
+   "q": "A turbine trips on flame loss and the supervisor asks to restart it right away. What do you do?",
+   "choices": [
+    "Restart without waiting, since the start-up sequence is automatic",
+    "Inhibit the flame detection to avoid another trip",
+    "Read the first-out, check the fuel, purge, then restart",
+    "Raise the gas pressure to the maximum to make ignition easier"
+   ],
+   "explain": "Restarting without understanding the cause may repeat the incident, or even cause an explosion. The first-out is read, the fuel is checked, the machine is purged, and the procedure is followed.",
+   "imgAlt": "Photo of a gas turbo-compressor unit"
+  },
+  "tech-turbines-compresseurs-044": {
+   "q": "Which sequence is correct for starting a reciprocating compressor?",
+   "choices": [
+    "Check lubrication, drain liquids, start unloaded, then load",
+    "Check lubrication, start at full load, then drain liquids",
+    "Check lubrication, close the suction valves, start unloaded",
+    "Drain liquids, start loaded, then check lubrication while running"
+   ],
+   "explain": "Starting unloaded limits the loads on the rod and valves. Lubrication and draining of liquids prevent wear and liquid carryover."
+  }
+ }
+}

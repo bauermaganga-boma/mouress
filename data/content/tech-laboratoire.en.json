@@ -1,0 +1,544 @@
+{
+ "themes": {
+  "Échantillonnage et préparation": "Sampling and preparation",
+  "Analyses courantes": "Routine analyses",
+  "QA/QC : étalons, blancs, doublons": "QA/QC: standards, blanks, duplicates",
+  "Sécurité du laboratoire et étiquetage SGH": "Laboratory safety and GHS labelling",
+  "Métrologie, traçabilité et calculs de teneur": "Metrology, traceability and grade calculations"
+ },
+ "modules": {
+  "m1": {
+   "title": "Collecting and preparing a representative sample",
+   "body": "A laboratory never measures “all the ore”: it analyses a few grams that must represent tonnes. The quality of the result therefore depends entirely on the **representativeness** of the sample, from collection through to the test portion.\n\n**Sampling.** On a conveyor stream, the **entire cross-section** of the stream is cut at regular intervals: sampling only the surface or one side gives a biased sample, because fine, dense particles concentrate at depth. On a stockpile, samples are taken at many points, not only at the top.\n\n**Sampling theory.** Ore is heterogeneous: even with perfectly correct sampling, a **fundamental error** remains, which decreases as the mass collected increases and as the fragments get finer. The representative **minimum mass** increases very quickly with the maximum particle size (roughly with the cube of the diameter): a coarse sample is therefore never divided without first being reduced. Conversely, delimitation, extraction or preparation errors are the result of poorly conducted sampling: they can and must be avoided.\n\n**Typical preparation chain.**\n- **Drying** in an oven (around 105 °C for most ores, with precautions for sensitive products).\n- **Crushing** (jaw crusher, then roll crusher) to reduce fragment size.\n- **Splitting**: riffle splitter, rotary divider or coning and quartering. With a riffle splitter, the sample is poured evenly across the full width; each pass halves the mass.\n- **Pulverising** (ring mill or disc mill) to a very fine pulp, for example 85 to 95% passing 75 µm depending on the laboratory protocol.\n- **Test portion** of a few tens of grams for analysis, after homogenisation.\n\n**Cross-contamination.** After a very rich sample, a trace left in the crusher or pulveriser can distort the next sample. Equipment is cleaned with compressed air and a brush, a cleaning material (quartz, pure sand) is run through, and a **blank** is inserted after rich samples. Preparation areas for rich and low-grade samples are kept separate, and samples are prepared in an order that limits the risks.\n\nMinimum masses, fineness and cleaning frequencies are set in the laboratory protocol and are not changed without validation.",
+   "keyPoints": [
+    "Representativeness: cut the entire cross-section of the stream, never just the surface.",
+    "The minimum mass increases very quickly with fragment size: reduce first, then split.",
+    "Drying, crushing, splitting, pulverising, test portion.",
+    "Clean between samples and insert a blank after a rich sample."
+   ],
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment."
+  },
+  "m2": {
+   "title": "Routine analyses: moisture, particle size, X-ray fluorescence, fire assay",
+   "body": "**Moisture.** The wet sample is weighed, dried in an oven at around 105 °C until it reaches **constant mass**, then weighed again. Moisture (%) = (wet mass − dry mass) / wet mass × 100. For example, 500 g that weigh 450 g once dry contain 10% moisture. Grades are reported on a **dry basis** or a wet basis: this is always stated in the report.\n\n**Loss on ignition (LOI).** The material is calcined at around 1,000 °C; the mass loss corresponds to water of constitution, CO2 from carbonates, carbon, sulphur, and so on. Grades on calcined product are higher than on raw product: with 40% Mn and 10% LOI, you get 40 / 0.90, or about 44.4% Mn on a calcined basis (if the manganese has not volatilised).\n\n**Particle size analysis.** **Sieving** sorts particles by size. The fraction retained by the sieve is the **oversize** (retained fraction), and the fraction that passes through is the **undersize** (passing fraction). For 200 g of which 30 g are retained at 75 µm, the passing fraction is (200 − 30) / 200 = 85%. A particle size curve links sieve openings to cumulative percentages passing.\n\n**X-ray fluorescence (XRF).** The sample, irradiated with X-rays, re-emits X-rays at wavelengths characteristic of each element; the intensity gives the concentration, through calibration on standards. Either a **pressed pellet** or a **fused bead** is analysed: fusion with lithium borate eliminates particle size and mineralogical effects, at the cost of longer preparation. XRF is commonly used for manganese, iron, silica, alumina and phosphorus.\n\n**Gold determination.** The reference method is **fire assay**: fusion at about 1,000-1,100 °C with a flux containing **litharge (PbO)**, which releases collector lead; the lead captures the gold (and silver) and settles at the bottom as a button (lead regulus). **Cupellation** oxidises the lead, which is absorbed by the cupel, and leaves a gold-silver bead; **parting** with nitric acid dissolves the silver and leaves the gold, which is weighed. Grade = mass of gold / mass of the test portion.\n\nOther techniques exist: atomic absorption, ICP, titration. The choice depends on the element, the grade range and the protocol.",
+   "keyPoints": [
+    "Moisture = (wet − dry) / wet × 100, drying to constant mass at around 105 °C.",
+    "Oversize = retained by the sieve; undersize = passes through the sieve.",
+    "XRF: lithium borate fused bead to remove particle size effects.",
+    "Fire assay: litharge, lead collection, cupellation, parting, weighing the bead."
+   ],
+   "imgAlt": "Diagram of an ore processing circuit with feed, concentrate and tailings"
+  },
+  "m3": {
+   "title": "QA/QC: controlling the quality of results",
+   "body": "Quality control (QA/QC) checks that results are **accurate** (trueness) and **precise** (precision), and that no **contamination** has distorted the batch. Three families of controls are inserted among the samples.\n\n**Standards (certified reference materials, CRMs).** Their grade is known and certified with its uncertainty. By analysing them together with the samples, the laboratory's **trueness** is checked: if the standard at 2.00 g/t gives 2.50 g/t, the laboratory is overestimating. Standards are chosen with grades close to those of the deposit (low, medium, high).\n\n**Blanks.** Material with no detectable grade (pure quartz, sand). A **preparation blank** goes through crushing and pulverising; a **laboratory blank** (reagents, crucibles) checks the analysis. A blank result clearly above the detection limit signals contamination. A blank is placed after rich samples.\n\n**Duplicates.** Two portions of the same material, at various stages (field duplicate, coarse reject duplicate, pulp duplicate), measure **repeatability** (precision). The relative difference between two results is calculated as |a − b| / ((a + b)/2).\n\n**Precision and trueness are not the same thing.** Four tightly clustered results (2.52; 2.50; 2.51; 2.49) for a standard certified at 2.00 g/t are precise but biased.\n\n**Control charts.** The results for a standard are plotted on a chart with its mean and limits at ± 2 σ (warning) and ± 3 σ (rejection). A point outside ± 3 σ leads to rejection of the batch and a search for the cause. A **trend** (for example, four consecutive points above + 1 σ) reveals a systematic drift to be corrected, even if no limit is exceeded.\n\n**Insertion.** Controls are inserted under ordinary sample numbers, spread throughout the batch, so that the analyst cannot recognise them. Insertion rates (for example, around one control sample in twenty) are set by the laboratory's or the client's protocol.\n\nAny batch whose controls fail is not released: the cause is investigated (calibration, reagents, preparation), corrected, the batch is re-analysed and the action is recorded.",
+   "keyPoints": [
+    "Certified standard = trueness; duplicate = repeatability; blank = contamination.",
+    "Outside ± 3 σ on the control chart: batch rejected, cause investigated, re-analysis.",
+    "Four consecutive points above + 1 σ: systematic drift to be addressed.",
+    "Controls are inserted anonymously in the batch."
+   ],
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment."
+  },
+  "m4": {
+   "title": "Laboratory safety: GHS, acids, dust, furnaces",
+   "body": "A mining laboratory concentrates chemical, thermal and mechanical hazards, as well as dust exposure. The technician must know them and keep them under control.\n\n**GHS labelling.** The Globally Harmonized System uses **pictograms** in a red-bordered diamond: flame (flammable), flame over a circle (oxidiser), gas cylinder (gas under pressure), corrosion (corrosive to metals and skin), skull and crossbones (acute toxicity), exclamation mark (irritant, harmful), health hazard (carcinogen, mutagen, etc.), environment. Each label carries a **signal word** (“Danger” or “Warning”), **hazard statements (H)** and **precautionary statements (P)**. A decanted bottle receives a secondary label with at least the product name, the pictograms and the date.\n\n**Safety data sheet (SDS).** It describes properties, hazards, first aid, storage, and what to do in the event of a leak or fire. It is consulted **before** using a new product.\n\n**Basic PPE.** Lab coat, goggles or face shield, gloves suited to the product, closed shoes, and work in a **fume hood** for vapours. To handle crucibles coming out of a furnace at 1,000 °C: tongs, heat-resistant gloves, apron and face shield.\n\n**Acids.** Always add **acid to water**, slowly, never the reverse. **Hydrofluoric acid (HF)** is particularly dangerous: it passes through the skin and attacks the bones; in case of a splash, rinse immediately and abundantly, then apply calcium gluconate gel and seek urgent medical advice. A safety shower and eyewash must be accessible within seconds.\n\n**Storage.** Incompatible products are kept apart: oxidisers (nitric acid) away from flammable solvents, acids away from bases, toxic products under lock and key.\n\n**Dust.** Crushers and pulverisers release silica dust, a cause of silicosis: **capture at source** (extraction) is preferred, supplemented by a suitable mask and hearing protection.\n\n**Spills.** Alert, protect, contain, and neutralise or absorb with the kit provided according to the SDS, then dispose of as chemical waste. Never down the sink or in the ordinary bin.\n\nFor exposure limit values and emergency procedures, follow the site procedures.",
+   "keyPoints": [
+    "GHS pictograms: flame, oxidiser, corrosion, skull and crossbones, exclamation mark, health, environment.",
+    "Consult the SDS before handling a new product.",
+    "Acid goes into water; HF: rinse, then calcium gluconate gel.",
+    "Silica dust: capture at source first."
+   ],
+   "imgAlt": "Personal protective equipment pictograms"
+  },
+  "m5": {
+   "title": "Calibration, traceability and grade calculations",
+   "body": "**Calibration.** Calibrating an instrument means comparing its readings with **reference standards** (certified masses for a balance, solutions of known concentration for a spectrometer) and documenting or correcting the deviation. A daily **verification** checks that the instrument remains within its tolerances. Each instrument has its logbook: date, standards used, result, operator, date of the next operation.\n\n**Calibration curve.** For an absorption or spectrometry determination, the signal of solutions of known concentrations is measured and the line signal = k × concentration is plotted. With A = 0.10 × C (C in mg/L), an absorbance of 0.25 corresponds to 2.5 mg/L. The measurement of a sample must fall within the calibrated range.\n\n**Traceability.** Each sample receives a **unique identifier** at collection; the **chain of custody** documents who handled it, when, and under which submission form. A LIMS (laboratory information management system) can manage this tracking. Reagents, standard lots and method changes are also traced. Without traceability, a result can be challenged.\n\n**Units and conversions.** 1 ppm (by mass) = 1 g/t = 1 mg/kg. 1% = 10,000 ppm = 10,000 g/t. So 0.05% = 500 g/t.\n\n**Grade calculations.**\n- Gold bead: 1.5 mg of gold in a 30 g test portion gives 1.5 / 30 = 0.05 mg/g, or 50 g/t.\n- Dilution: C1 × V1 = C2 × V2. Taking 10 mL at 100 mg/L and making up to 50 mL gives 20 mg/L.\n- **Dry basis**: a grade of 36.0% Mn on a product with 12% moisture becomes 36.0 / 0.88 ≈ 40.9% on a dry basis.\n- **Weighted average**: 30 t at 40% and 20 t at 46% give (30 × 40 + 20 × 46) / 50 = 42.4%.\n- **Recovery**: from the feed (f), concentrate (c) and tailings (t), R = c (f − t) / [f (c − t)]. With f = 2.0; c = 20; t = 0.2 g/t, R ≈ 90.9%.\n\n**Uncertainty.** Every result carries an uncertainty (sampling, preparation, measurement). No more significant figures are reported than the method allows.\n\nFor calibration tolerances and frequencies, apply the laboratory's procedures and the requirements of the quality standard in force.",
+   "keyPoints": [
+    "Calibrating = comparing with certified standards and recording the deviation.",
+    "1 ppm = 1 g/t; 1% = 10,000 g/t.",
+    "Unique identifier and chain of custody: a result without traceability can be challenged.",
+    "Dry basis, weighted average, recovery: know how to redo the calculations."
+   ],
+   "imgAlt": "Diagram of a processing circuit with sampling points: feed, concentrate, tailings"
+  }
+ },
+ "questions": {
+  "tech-laboratoire-001": {
+   "q": "What is the logical order for preparing an ore sample in the laboratory?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "Pulverising, crushing, drying, splitting, test portion",
+    "Drying, crushing, splitting, pulverising, test portion",
+    "Test portion, drying, pulverising, crushing, splitting",
+    "Drying, splitting, crushing, test portion, then pulverising"
+   ],
+   "explain": "The sample is dried first, then reduced in size (crushing), split to lighten it, the retained fraction is pulverised, and then the test portion of a few tens of grams is taken."
+  },
+  "tech-laboratoire-002": {
+   "q": "Why are the crusher and the pulveriser carefully cleaned between two samples?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "To increase the fineness of the next sample's pulp",
+    "To cool the machines and extend their service life",
+    "To remove residual moisture from the previous sample",
+    "To avoid cross-contamination between two successive samples"
+   ],
+   "explain": "Residues from the previous sample can distort the next one, especially after a rich sample. Thorough cleaning prevents this contamination."
+  },
+  "tech-laboratoire-003": {
+   "q": "To sample an ore stream on a conveyor, what is the correct practice?",
+   "imgAlt": "Photo of an ore processing plant with conveyors and crushing facilities.",
+   "choices": [
+    "Cut the entire cross-section of the stream at regular intervals",
+    "Take a shovelful from the surface at the edge of the belt",
+    "Take the fine fraction on each pass, leaving out the large lumps",
+    "Take one large fragment chosen at random from the load"
+   ],
+   "explain": "Fine, dense particles concentrate in the lower layer: only cutting the complete cross-section avoids a sampling bias."
+  },
+  "tech-laboratoire-004": {
+   "q": "How is a riffle splitter used correctly?",
+   "choices": [
+    "Pour everything in at once into the centre of the chutes so the halves stay equal",
+    "Remove the largest fragments by hand and split the remainder",
+    "Pour evenly across the full width and keep one half according to the protocol",
+    "Pour the fine part first, then the coarse fragments, keeping the left half"
+   ],
+   "explain": "Pouring evenly across all the chutes ensures that each half is representative of the whole; pouring into the centre or sorting the fragments creates a bias."
+  },
+  "tech-laboratoire-005": {
+   "q": "An 8 kg sample is passed three times in succession through a riffle splitter, keeping only one half at each pass. What mass remains?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "2 kg",
+    "0.5 kg",
+    "1 kg",
+    "4 kg"
+   ],
+   "explain": "Each division by 2: 8 kg gives 4, then 2, then 1 kg. After three passes, 8 / 2³ = 1 kg is retained."
+  },
+  "tech-laboratoire-006": {
+   "q": "When the maximum fragment size of a sample increases, what happens to the minimum mass required to remain representative?",
+   "choices": [
+    "It increases sharply, roughly as the cube of the maximum size",
+    "It decreases, because large fragments are easier to mix",
+    "It stays constant, since representativeness depends on the number of fragments",
+    "It increases, but in proportion to the maximum fragment diameter"
+   ],
+   "explain": "The larger the fragments, the greater the minimum mass required (roughly the cube of the diameter): crush before splitting."
+  },
+  "tech-laboratoire-007": {
+   "q": "Why is the sample pulverised before analysis?",
+   "choices": [
+    "To increase the sample's grade by concentrating the useful minerals",
+    "To homogenise and refine the pulp so that the test portion is representative",
+    "To finish drying the sample before weighing the test portion",
+    "To reduce the storage volume of the pulps in labelled bags"
+   ],
+   "explain": "A test portion of a few tens of grams is representative only if the pulp is very fine and homogeneous."
+  },
+  "tech-laboratoire-008": {
+   "q": "You have just prepared a sample at 150 g/t gold, and the next one should assay about 0.2 g/t. What do you do between the two?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "I prepare the next sample straight away, because the expected grade is very low",
+    "I blow a burst of compressed air over the tray and resume preparation",
+    "I wipe the tray with a damp cloth and follow with an assay blank",
+    "I clean thoroughly, run a cleaning material through, then a preparation blank"
+   ],
+   "explain": "After a very rich sample, the slightest trace can multiply the apparent grade of a low-grade sample. Careful cleaning and a control blank are the remedy."
+  },
+  "tech-laboratoire-009": {
+   "q": "Which sampling error remains even with perfectly correct sampling, because the ore is heterogeneous?",
+   "choices": [
+    "The delimitation error",
+    "The extraction error",
+    "The preparation error",
+    "The fundamental error"
+   ],
+   "explain": "In sampling theory, the fundamental error cannot be eliminated: it is reduced by increasing the mass or refining the fragments. The others result from poorly conducted sampling and are avoidable."
+  },
+  "tech-laboratoire-010": {
+   "q": "How is the moisture content of an ore sample measured?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "By heating the sample at 1,000 °C for ten minutes in a muffle furnace",
+    "By drying in an oven at around 105 °C to constant mass, then weighing the loss",
+    "By measuring its density with a hydrometer in a water bath",
+    "By air-drying it for one hour without temperature control"
+   ],
+   "explain": "Moisture corresponds to the water evaporated at about 105 °C: (wet mass − dry mass) / wet mass."
+  },
+  "tech-laboratoire-011": {
+   "q": "Which reference method is used to determine gold in an ore?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "Fractional distillation of the pulp in an acid medium",
+    "Direct acid-base titration of the pulp in solution",
+    "Fire assay with cupellation on a 30 g test portion",
+    "Hydrostatic weighing of the pulp in water"
+   ],
+   "explain": "Fire assay concentrates the gold into a bead after fusion and cupellation; it remains the reference method for gold grades."
+  },
+  "tech-laboratoire-012": {
+   "q": "A wet sample of 500 g weighs 450 g after drying at 105 °C. What is its moisture content (wet basis)?",
+   "choices": [
+    "10%",
+    "11.1%",
+    "9%",
+    "50%"
+   ],
+   "explain": "(500 − 450) / 500 = 0.10, or 10% of the wet mass."
+  },
+  "tech-laboratoire-013": {
+   "q": "Out of 200 g of pulp, 30 g remain on the 75 µm sieve. What is the percentage passing?",
+   "choices": [
+    "85%",
+    "15% (oversize rate)",
+    "30% (oversize mass)",
+    "70%"
+   ],
+   "explain": "The passing fraction is the fraction that goes through: (200 − 30) / 200 = 85%. The oversize is 15%."
+  },
+  "tech-laboratoire-014": {
+   "q": "What does X-ray fluorescence (XRF) measure when applied to an ore?",
+   "choices": [
+    "The colour of the pulp in visible light, converted to grade by colorimetry",
+    "The light emissions of an argon plasma that excites the elements in solution",
+    "The characteristic X-rays re-emitted by each element, and hence its grade",
+    "The bulk density of the pulp, related to grade by an in-house chart"
+   ],
+   "explain": "Each element re-emits X-rays at its own wavelengths; the intensity makes it possible to deduce the concentration after calibration."
+  },
+  "tech-laboratoire-015": {
+   "q": "Why is the sample fused with lithium borate to make a bead before XRF?",
+   "choices": [
+    "To concentrate the manganese in the bead and raise the detector's sensitivity",
+    "To reduce the mass to be weighed and speed up the sample preparation cycle",
+    "To dispense with calibration using matrix-matched certified standards",
+    "To remove particle size and mineralogical effects with a homogeneous glass"
+   ],
+   "explain": "The fused bead is homogeneous: the differences in size and mineralogy, which disturb the analysis of a pressed pellet, disappear."
+  },
+  "tech-laboratoire-016": {
+   "q": "A manganese ore assays 40% Mn on a dry basis and has a loss on ignition of 10%. What is its Mn grade on a calcined basis (the Mn does not volatilise)?",
+   "choices": [
+    "36% (40 × 0.9)",
+    "44.4%",
+    "50%",
+    "40% (no correction)"
+   ],
+   "explain": "After calcination, 100 g becomes 90 g, but the mass of Mn (40 g) is unchanged: 40 / 90 ≈ 44.4%."
+  },
+  "tech-laboratoire-017": {
+   "q": "In gold fire assay, what is the role of litharge (PbO) in the fusion flux?",
+   "choices": [
+    "It neutralises the ore's moisture before furnace fusion",
+    "It releases the collector lead that captures the gold during fusion",
+    "It acts as an acid flux that dissolves the silica in the ore",
+    "It colours the button so the lead bead can be spotted after pouring"
+   ],
+   "explain": "The lead produced from the litharge collects the gold and silver; cupellation then removes the lead, leaving the bead."
+  },
+  "tech-laboratoire-018": {
+   "q": "What is the purpose of a blank sample inserted into an analytical batch?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "To calibrate the weighing balance before the analytical batch",
+    "To measure the laboratory's precision across the entire batch",
+    "To replace a missing duplicate in the analytical batch",
+    "To check for the absence of contamination throughout the batch"
+   ],
+   "explain": "A blank does not contain the element being determined: a result above the detection limit reveals contamination (in preparation or analysis)."
+  },
+  "tech-laboratoire-019": {
+   "q": "What does the analysis of a certified reference material (standard) in the batch check?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "The trueness (accuracy) of the laboratory's results across the batch",
+    "The cleanliness of the glassware used for the final dilutions",
+    "The mass of the test portion weighed on the balance",
+    "The set-point temperature of the drying oven"
+   ],
+   "explain": "The grade of the standard is known: the difference between the result and the certified value measures the laboratory's bias."
+  },
+  "tech-laboratoire-020": {
+   "q": "A sample duplicate is mainly used to:",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "Detect contamination of the reagents used",
+    "Correct a sample's grade in case of a discrepancy",
+    "Measure the repeatability (precision) of the results",
+    "Replace the certified standard if it is missing"
+   ],
+   "explain": "Two portions of the same material should give close results; the difference measures the precision of the preparation and analysis."
+  },
+  "tech-laboratoire-021": {
+   "q": "A standard certified at 2.00 g/t gives 2.52, 2.50, 2.51 and 2.49 g/t. What is the diagnosis?",
+   "choices": [
+    "Results that are true and precise, the deviation from 2.00 g/t being small",
+    "Results that are true but poorly precise, the scatter being large",
+    "Results that are precise but biased: trueness is poor",
+    "Results that are imprecise and unbiased, the mean being correct"
+   ],
+   "explain": "The values are tightly grouped (good precision) but about 25% too high: there is a systematic bias to be investigated."
+  },
+  "tech-laboratoire-022": {
+   "q": "After a sample at 120 g/t gold, the blank gives 0.45 g/t while the detection limit is 0.01 g/t. What do you conclude?",
+   "choices": [
+    "Probable contamination during preparation, to be investigated before releasing the batch",
+    "An acceptable result for a blank placed after such a rich sample",
+    "A simple weighing error by the analyst, with no consequence for the rest of the batch",
+    "Drift of the measuring instrument, unrelated to sample preparation"
+   ],
+   "explain": "A blank should remain close to the detection limit; 45 times higher indicates carry-over from the previous rich sample or another type of contamination."
+  },
+  "tech-laboratoire-023": {
+   "q": "On the control chart for a standard (mean 2.00 g/t, standard deviation 0.05 g/t), one result falls at 2.18 g/t. Which decision is correct?",
+   "choices": [
+    "Accept the batch, because 2.18 g/t is still close to the certified value of 2.00",
+    "Out of limits (more than 3 σ): reject the batch, find the cause and re-analyse",
+    "Correct all the results in the batch by subtracting 0.18 g/t from each",
+    "Accept the batch and re-analyse only the standard to confirm its result"
+   ],
+   "explain": "2.18 − 2.00 = 0.18, or 3.6 σ: beyond the rejection limit. No arbitrary correction is applied; the cause is investigated and the batch is re-analysed."
+  },
+  "tech-laboratoire-024": {
+   "q": "Why are standards and blanks inserted under ordinary sample numbers?",
+   "choices": [
+    "To save labels and simplify the batch numbering plan",
+    "To avoid having to invoice them to the client with the other samples in the batch",
+    "So that they escape the statistical control of the batch results",
+    "So that the analyst does not recognise them and treats them like the others"
+   ],
+   "explain": "An identifiable control might be analysed with extra care: the results would no longer reflect the laboratory's routine."
+  },
+  "tech-laboratoire-025": {
+   "q": "Two duplicate results are 2.00 g/t and 2.20 g/t. What is their relative difference (difference / mean)?",
+   "choices": [
+    "About 4.8% (0.2 / 4.2, the sum of the two results)",
+    "About 20% (0.2 / 1.0)",
+    "About 0.2% (raw difference in g/t)",
+    "About 9.5%"
+   ],
+   "explain": "Difference 0.20; mean (2.00 + 2.20) / 2 = 2.10; 0.20 / 2.10 ≈ 9.5%."
+  },
+  "tech-laboratoire-026": {
+   "q": "Four consecutive standards each give a result between + 1 σ and + 2 σ, and therefore within the ± 3 σ limits. What is the conclusion?",
+   "choices": [
+    "All is well, since no point exceeds the ± 3 σ control limit",
+    "A drift or systematic bias is likely: investigate without waiting for 3 σ",
+    "The batch must be split into two lots and the first half re-analysed",
+    "The control limits must be widened to ± 4 σ to include these results"
+   ],
+   "explain": "A run of points on the same side of the mean is statistically unlikely to occur by chance: it reveals a drift (calibration, reagent, instrument)."
+  },
+  "tech-laboratoire-027": {
+   "q": "Which control specifically detects contamination introduced by crushing and pulverising?",
+   "choices": [
+    "A certified standard inserted before crushing and analysed twice in a row",
+    "A pulp duplicate taken after pulverising and assayed twice separately",
+    "A preparation blank, a barren material passed through the whole preparation chain",
+    "A duplicate assay of the same solution, re-run on the measuring instrument"
+   ],
+   "explain": "The preparation blank goes through the same machines as the samples: if it is contaminated, the contamination comes from preparation and not only from analysis."
+  },
+  "tech-laboratoire-028": {
+   "q": "The GHS pictogram in a red-bordered diamond showing a flame means:",
+   "choices": [
+    "Flammable product",
+    "Oxidising product",
+    "Corrosive product",
+    "Product toxic if swallowed"
+   ],
+   "explain": "The flame alone indicates a flammable product; the flame over a circle designates an oxidiser."
+  },
+  "tech-laboratoire-029": {
+   "q": "The GHS pictogram “skull and crossbones” indicates:",
+   "choices": [
+    "Acute toxicity: product fatal or highly toxic if inhaled or swallowed",
+    "A product that is merely irritating to the skin and eyes",
+    "A hazard to the aquatic environment and the environment in general",
+    "A product that is flammable on contact with a heat source"
+   ],
+   "explain": "The skull and crossbones signals potentially fatal acute toxicity; the exclamation mark concerns less severe effects."
+  },
+  "tech-laboratoire-030": {
+   "q": "What is the basic PPE for handling chemicals in the laboratory?",
+   "imgAlt": "Personal protective equipment pictograms: helmet, goggles, gloves, shoes.",
+   "choices": [
+    "Lab coat, disposable gloves and street shoes, with no eye protection",
+    "Safety glasses and gloves, with no lab coat if the handling is brief",
+    "Lab coat, goggles or face shield, gloves suited to the product and closed shoes",
+    "Open lab coat, latex gloves and sunglasses for splashes"
+   ],
+   "explain": "Basic protection covers body, eyes, hands and feet; gloves are chosen according to the product handled."
+  },
+  "tech-laboratoire-031": {
+   "q": "Where can the hazards, first aid and storage conditions of a chemical be found?",
+   "choices": [
+    "On the supplier's invoice",
+    "On the packaging carton label only",
+    "In the balance's calibration logbook",
+    "In its safety data sheet (SDS)"
+   ],
+   "explain": "The SDS gathers this information in 16 sections; it is consulted before a product is first used."
+  },
+  "tech-laboratoire-032": {
+   "q": "You need to dilute a concentrated acid. How do you proceed?",
+   "choices": [
+    "I quickly pour the water into the acid, in the fume hood, wearing my PPE",
+    "I slowly pour the acid into the water, in the fume hood, wearing my PPE",
+    "I mix the two in a closed bottle that I shake in the fume hood",
+    "I pour the acid into a dry beaker and then add the water all at once"
+   ],
+   "explain": "Diluting a strong acid releases heat: by pouring the acid into the water, splashing is avoided."
+  },
+  "tech-laboratoire-033": {
+   "q": "Which storage arrangement is correct?",
+   "choices": [
+    "Acids and bases placed on the same low shelf",
+    "Oxidisers (nitric acid) kept separate from flammable solvents",
+    "Flammable solvents stored near the muffle furnace",
+    "Products arranged alphabetically, regardless of their hazard"
+   ],
+   "explain": "Incompatible products are kept apart: an oxidiser in contact with flammable materials increases the fire risk."
+  },
+  "tech-laboratoire-034": {
+   "q": "The pulveriser releases dust containing silica. Which measure is the priority?",
+   "imgAlt": "PPE pictograms including respirator, goggles, helmet, hearing protection.",
+   "choices": [
+    "Open the room's windows to continuously renew the ambient air",
+    "Work faster to reduce the time of exposure to the pulveriser",
+    "Dampen a scarf and wear it over the mouth during pulverising",
+    "Capture the dust at source by extraction, with a suitable mask"
+   ],
+   "explain": "Prevention starts with reduction at source (capture), then personal protection. Crystalline silica causes silicosis."
+  },
+  "tech-laboratoire-035": {
+   "q": "You are taking a crucible out of a fire assay furnace at about 1,000 °C. Which equipment do you use?",
+   "imgAlt": "PPE pictograms including gloves, face shield and protective gear.",
+   "choices": [
+    "Heat-resistant tongs, gloves and apron, face shield",
+    "Disposable latex gloves and a cotton lab coat to handle the crucible",
+    "Nitrile laboratory gloves and standard safety goggles",
+    "Tongs and nitrile gloves, with no apron or face shield"
+   ],
+   "explain": "At these temperatures, thermal PPE and tongs are required; a damp cloth can produce scalding steam."
+  },
+  "tech-laboratoire-036": {
+   "q": "A 2.5 L bottle of concentrated hydrochloric acid breaks on the floor. What is the correct sequence?",
+   "choices": [
+    "Quickly mop up with paper towels and throw them in the lab's ordinary bin",
+    "Pour large quantities of water over the puddle and rinse it down the nearest sink",
+    "Alert, put on protective equipment, contain and absorb with the kit according to the SDS, dispose of as chemical waste",
+    "Ventilate the room, mop up with a dry cloth, then wash the floor with bleach"
+   ],
+   "explain": "People are protected first, then the spill is dealt with using the designated equipment and the waste is disposed of through the chemical waste stream."
+  },
+  "tech-laboratoire-037": {
+   "q": "In case of a hydrofluoric acid (HF) splash on the skin, which specific treatment is recommended after rinsing?",
+   "choices": [
+    "Applying a paste of sodium bicarbonate to the affected area",
+    "Dry rubbing with a towel followed by washing with mild soap",
+    "Applying calcium gluconate gel, with urgent medical advice",
+    "Monitoring the area for twenty-four hours with a soothing cream"
+   ],
+   "explain": "The fluoride ion from HF penetrates the skin and binds the calcium in tissues: calcium gluconate neutralises the fluoride ion; even without immediate pain, medical advice is essential."
+  },
+  "tech-laboratoire-038": {
+   "q": "1 ppm by mass is equivalent to:",
+   "choices": [
+    "1 g/t, or 1 mg/kg",
+    "1 kg/t, or 1 g/kg",
+    "10 g/t, or 10 mg/kg",
+    "0.1 g/t, or 0.1 mg/kg"
+   ],
+   "explain": "1 ppm = one millionth of the mass = 1 g per tonne = 1 mg per kilogram."
+  },
+  "tech-laboratoire-039": {
+   "q": "Why is each sample given a unique identifier and a tracking form kept?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "To reduce the number of quality controls to be performed on each analytical batch",
+    "To trace the sample from collection to result and avoid mix-ups",
+    "To be able to combine two neighbouring samples into the same test portion",
+    "To simplify archiving by removing rejected samples from the form"
+   ],
+   "explain": "Traceability guarantees that the result belongs to the sample collected and makes the result defensible in the event of a dispute."
+  },
+  "tech-laboratoire-040": {
+   "q": "Convert a grade of 0.05% to g/t.",
+   "choices": [
+    "50 g/t",
+    "5 g/t",
+    "5,000 g/t",
+    "500 g/t"
+   ],
+   "explain": "1% = 10,000 g/t; 0.05% × 10,000 = 500 g/t."
+  },
+  "tech-laboratoire-041": {
+   "q": "A gold bead of 1.5 mg is obtained from a 30 g test portion. What is the grade of the ore?",
+   "imgAlt": "Photo of an ore analysis laboratory: samples, scales and preparation equipment.",
+   "choices": [
+    "5 g/t",
+    "45 g/t",
+    "500 g/t",
+    "50 g/t"
+   ],
+   "explain": "1.5 mg / 30 g = 0.05 mg/g = 50 g/t (1 mg/g corresponds to 1,000 g/t)."
+  },
+  "tech-laboratoire-042": {
+   "q": "10 mL of a 100 mg/L solution is taken and made up to 50 mL with water. What is the final concentration?",
+   "choices": [
+    "500 mg/L",
+    "20 mg/L",
+    "10 mg/L",
+    "200 mg/L"
+   ],
+   "explain": "C2 = C1 × V1 / V2 = 100 × 10 / 50 = 20 mg/L."
+  },
+  "tech-laboratoire-043": {
+   "q": "The calibration line is A = 0.10 × C (C in mg/L). An absorbance of 0.25 corresponds to which concentration?",
+   "choices": [
+    "0.025 mg/L",
+    "25 mg/L",
+    "2.5 mg/L",
+    "0.25 mg/L"
+   ],
+   "explain": "C = A / 0.10 = 0.25 / 0.10 = 2.5 mg/L."
+  },
+  "tech-laboratoire-044": {
+   "q": "An ore with 12% moisture assays 36.0% Mn on a wet basis. What is its grade on a dry basis?",
+   "choices": [
+    "About 40.9% (36 / 0.88)",
+    "About 31.7% (36 × 0.88)",
+    "About 40.3% (36 × 1.12)",
+    "About 36.0% (unchanged value)"
+   ],
+   "explain": "In 100 g of wet material, there are 88 g dry and 36 g of Mn: 36 / 88 = 40.9%."
+  },
+  "tech-laboratoire-045": {
+   "q": "One lot of 30 t assays 40% Mn and another of 20 t assays 46% Mn. What is the weighted average grade of the blend?",
+   "choices": [
+    "42.4%",
+    "43% (simple average)",
+    "46%",
+    "40.0% (grade of the larger lot)"
+   ],
+   "explain": "(30 × 40 + 20 × 46) / 50 = (1,200 + 920) / 50 = 42.4%. The simple average (43%) ignores the tonnages."
+  },
+  "tech-laboratoire-046": {
+   "q": "In a processing circuit, the gold grade is 2.0 g/t in the feed, 20 g/t in the concentrate and 0.2 g/t in the tailings. What is the gold recovery (R = c(f − t) / [f(c − t)])?",
+   "imgAlt": "Diagram of a processing circuit with feed (2.0 g/t), concentrate (20 g/t) and tailings (0.2 g/t).",
+   "choices": [
+    "About 90% (1 − t/f)",
+    "About 81.8% (inverted formula)",
+    "About 90.9%",
+    "About 99% (1 − t/c)"
+   ],
+   "explain": "R = 20 × (2.0 − 0.2) / [2.0 × (20 − 0.2)] = 36 / 39.6 ≈ 0.909, or 90.9%."
+  }
+ }
+}

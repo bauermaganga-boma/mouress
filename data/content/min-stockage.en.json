@@ -1,0 +1,952 @@
+{
+ "themes": {
+  "Réservoirs et dépôts": "Tanks and depots",
+  "Pipelines : conception, surveillance et fuites": "Pipelines: design, monitoring and leaks",
+  "Transport maritime et cabotage": "Maritime transport and coastal shipping",
+  "Terminaux et bouées de chargement": "Terminals and loading buoys",
+  "Stocks de sécurité et SGEPP": "Safety stocks and SGEPP",
+  "Mesure, jaugeage, pertes et écarts": "Measurement, gauging, losses and discrepancies",
+  "Sécurité, pollution, autorisation et contrôle": "Safety, pollution, authorization and inspection"
+ },
+ "modules": {
+  "m1": {
+   "title": "Types of Storage Tanks and Petroleum Depots",
+   "body": "A **petroleum depot** brings together storage tanks, pumps, piping, loading and unloading bays, firefighting equipment and a containment bund. The rules for siting and operating depots and warehouses are set by regulation (Article 145 of Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector, the Hydrocarbons Law).\n\n**The main families of tanks**\n- **Fixed roof** (often conical): the simplest and cheapest type. Above the liquid there remains a vapor space, which 'breathes' as the level and temperature change. It suits low-volatility products such as diesel or fuel oil; a pressure/vacuum relief valve protects the shell and the roof.\n- **External floating roof**: the roof rests on the liquid and follows its level, which almost eliminates the vapor space. It is the classic solution for crude oil and gasoline, because it limits evaporation losses and the risk of a flammable atmosphere. The peripheral seal of the roof is a sensitive point (rim fire, losses) and the drainage of rainwater must remain unobstructed.\n- **Internal floating roof**: a floating screen under a fixed roof, which protects against rain and further reduces emissions.\n- **Pressurized spheres and bullets**: for propane and butane (LPG) stored as liquids at ambient temperature; refrigerated gases (LNG) require cryogenic tanks.\n\n**Reference standards.** The design of welded atmospheric-pressure tanks follows API 650 in practice; their inspection and repair follow API 653. These standards are not Gabonese texts: they apply through the authorization order, the specifications or the requirement of the Ministry.\n\n**Containment and distances.** The **containment bund** must hold the product in the event of a leak or the failure of a tank. Common rule: a capacity at least equal to that of the largest tank in the bund, with safety distances between tanks; the applicable text specifies these values and must be confirmed before any inspection. The floor of the bund is leak-proof, and the stormwater drain is closed by a normally closed valve, opened only after checking that no hydrocarbons are present.\n\n**Classification of products by hazard.** The **flash point** is the minimum temperature at which vapors ignite on contact with a flame. Gasoline has a flash point far below 0 °C: in a tropical climate, its vapor space is permanently flammable. Diesel (usual minimum flash point of 55 °C) and Jet A-1 kerosene (38 °C minimum) are less dangerous at rest, but vapors appear if they are heated or sprayed.\n\n**Corrosion and inspection.** The tank bottom is the most critical area: free water that accumulates at the bottom causes corrosion and degrades product quality. Hence the **regular draining of water**, cathodic protection or coatings, and periodic internal inspection. *Worked example (hypothetical):* bottom thickness 4 mm, minimum allowable 2.5 mm, corrosion 0.2 mm per year: (4 − 2.5)/0.2 = 7.5 years remain, and inspection takes place well before that.\n\n**In the field.** A Ministry officer visiting a depot checks: the condition of the bund (drain valves, vegetation, cracks), water drains, inspection records, earthing, relief valves, signage and the validity of the authorization. Any extension (new tank) requires an update of the hazard study, which is carried out only by approved firms (Article 172).",
+   "keyPoints": [
+    "Fixed roof for low-volatility products; floating roof for crude oil and gasoline to limit losses and the flammable vapor space.",
+    "LPG: pressurized spheres or bullets; LNG: refrigerated storage.",
+    "The containment bund must hold at least the largest tank (usual rule, applicable text to be confirmed).",
+    "API 650 (design) and API 653 (inspection) are reference standards, made applicable by the authorization.",
+    "Draining bottom water and inspecting the tank floor: preventing corrosion, the leading cause of failure."
+   ],
+   "imgAlt": "Two storage tanks in a containment bund enclosed by walls. On the left, a fixed-roof tank with a pressure/vacuum relief valve at the top, a vapor space above the product and a layer of bottom water. On the right, a floating-roof tank resting on the product, with a sealing ring. Product inlet and outlet on the side, water drain valve at the bottom."
+  },
+  "m2": {
+   "title": "Pipelines: Design, Monitoring and Leaks",
+   "body": "A **pipeline** (transmission line) connects a field, a terminal, a refinery or a depot. For liquids (crude oil, refined products), design follows ASME B31.4 in practice, with pipes complying with API 5L; for gas, ASME B31.8. The operator of transport infrastructure guarantees third parties freedom of access, tariff transparency, equal treatment and non-discrimination (Article 143 of Law No. 002/2019).\n\n**Design.** The **maximum operating pressure** (MOP) is defined from the diameter, thickness, steel grade and location class. Before commissioning, a **hydrostatic test** subjects the water-filled line to a pressure above the MOP (at least 1.25 times under ASME B31.4) for a set duration, to verify strength and tightness. **Block valves** divide the line into isolable sections.\n\n**Corrosion and protection.** The external wall is protected by a **coating** supplemented by **cathodic protection** (impressed current or sacrificial anodes). Internal corrosion is limited by controlling water, acid gases and bacteria, and by inhibitors. **Pigs** are run regularly: cleaning pigs remove deposits, while instrumented pigs detect wall thinning, cracks and deformations from the inside without stopping the flow.\n\n**Monitoring.** A supervisory control and data acquisition (SCADA) system tracks pressure, flow rate, temperature and valve status. **Leak detection** combines: volume balance between inlet and outlet, analysis of negative pressure waves, pressure monitoring, patrols and aerial surveillance. A small leak (for example 0.3% of the flow rate) is hard to distinguish from meter uncertainty and variations in line pack; monitoring therefore relies on several methods.\n\n**Water hammer.** The rapid closing of a valve or the sudden stopping of a pump causes a transient overpressure that can rupture a pipeline. Minimum closing times and protective devices (relief valves) are specified.\n\n**Right-of-way and third parties.** The leading cause of accidents is third-party damage: earthmoving equipment, illegal tapping. The **easement** (right-of-way) prohibits construction and deep works, and the route is marked and patrolled.\n\n**Action to take in the event of a suspected leak.** Stop pumping, isolate the section with the valves, trigger the emergency plan, alert the authorities (information without delay, Article 241) and contain the pollution. *Example (hypothetical):* a line loses 40 bar within a few minutes while the outlet flow is 8% lower than the inlet flow: stop and isolate first, then investigate.\n\n**Integrity.** When an inspection shows significant wall loss, the operating pressure is reduced while the defect is assessed, then repair is carried out (sleeve, section replacement) according to the criteria of the standard. The Ministry may request inspection reports, repair records and pressure test results.",
+   "keyPoints": [
+    "ASME B31.4 (liquids) and ASME B31.8 (gas) govern design; pipes per API 5L.",
+    "Coating and cathodic protection against external corrosion; instrumented pigs for wall condition.",
+    "Detecting a leak: volume balance, pressure waves, SCADA, patrols: no single method is enough.",
+    "Water hammer: set minimum valve closing times.",
+    "Article 143: third-party access, tariff transparency and non-discrimination."
+   ],
+   "imgAlt": "Photograph of welders joining pipeline sections on a pipeline construction site."
+  },
+  "m3": {
+   "title": "Maritime Transport and Coastal Shipping",
+   "body": "In Gabon, most crude oil is exported by sea, and refined or imported products are distributed along the coast. The maritime transport of hydrocarbons is governed by maritime law, international conventions and Law No. 002/2019, which classes transport among the downstream activities subject to authorization (Articles 130 and 135).\n\n**Vocabulary.** **Cabotage** (coastal shipping) is transport between two ports of the same country. The **bill of lading** is the transport document: a receipt for the goods, evidence of the contract and a document of title to the cargo. The **charter party** is the chartering contract. **Laytime** is the time allowed for loading or discharging; beyond it, the charterer pays **demurrage**. The rules specific to national cabotage (flag, reservation) are to be confirmed in the Gabonese maritime texts.\n\n**Vessels.** In order of increasing size: coastal tankers and small product tankers (a few thousand m³), medium-range product tankers (MR), Aframax, Suezmax and VLCCs (very large crude carriers). The choice of vessel depends on the **draft** of the ports, the size of the parcels accepted by the destination depots and the freight cost.\n\n**Safety and pollution.** The SOLAS convention deals with the safety of navigation; the **MARPOL Convention, Annex I**, deals with the prevention of oil pollution: double hulls for new tankers, segregated ballast, and a ban on discharging oily water beyond strict limits. Large tankers have an inert gas system that keeps the tank atmosphere below 8% oxygen, which rules out explosion. The 1990 OPRC Convention requires emergency plans, and the shipowner's civil liability is governed by the CLC Convention. It must be checked which of these the Gabonese State has ratified.\n\n**Vessel acceptance.** Before berthing, the terminal or the charterer carries out a **vessel vetting inspection** (condition, crew, certificates, history) using industry questionnaires.\n\n**Quantity control.** On arrival, the bill of lading quantity is compared with the quantity measured ashore, at 15 °C and net of water. *Example (hypothetical):* 11,950 m³ on the bill of lading, 11,880 m³ received: a 70 m³ difference, or about 0.6%. The discrepancy is not settled by altering stocks: the measurements are established jointly, reservations are issued (letter of protest) and the result is compared with the **vessel experience factor**, the ratio of the quantities measured ashore and on board over many operations.\n\n**Planning.** *Example (hypothetical):* a depot with 30,000 m³ of usable capacity holding 18,000 m³, consumption of 600 m³ per day, and a 15,000 m³ cargo expected in 4 days. Stock will be 18,000 − 2,400 = 15,600 m³ and the free space 14,400 m³, which is less than the cargo: an overflow of 600 m³, so the arrival must be delayed, split or redirected.\n\n**Accidental pollution.** A discharge near a terminal triggers the alert, the emergency plan, the collection of evidence (photos, samples) and the application of the polluter-pays principle. The operator informs the administration without delay (Article 241).",
+   "keyPoints": [
+    "Cabotage: transport between ports of the same country; specific rules to be confirmed in the maritime texts.",
+    "Bill of lading: receipt, evidence of the contract and document of title to the cargo; demurrage after laytime is exceeded.",
+    "MARPOL Annex I: prevention of oil pollution; inert gas against tank explosions.",
+    "Vetting inspection of vessels before berthing; quantity discrepancies settled by joint measurements.",
+    "Match parcel size to port draft and to the free space in depots."
+   ],
+   "imgAlt": "Photograph of a tanker alongside a jetty: a tugboat is pressed against its hull on the left, loading manifolds are visible on the foredeck and the pier extends to the right, over a calm sea."
+  },
+  "m4": {
+   "title": "Terminals and Loading Buoys",
+   "body": "An **oil terminal** is the point where hydrocarbons pass from shore to ship (or the reverse). It consists of tanks, pumps, a metering system, transfer lines and one or more berths. In Gabon, the Cap Lopez terminal, near Port-Gentil, is the main crude oil export terminal; other coastal and offshore facilities complete the system.\n\n**Types of loading facilities.**\n- **Quayside berth or jetty**: the ship berths and connects through articulated **loading arms** fitted with an emergency disconnect system.\n- **Single-point mooring buoy** (SPM, or CALM for buoys with chains): the tanker moors at sea and swings around the buoy according to wind and current; the crude arrives through subsea hoses and then floating hoses. It avoids the need to build a jetty in deep water.\n- **Floating storage and offloading unit (FSO)**: a permanently anchored vessel that stores crude oil before transferring it to shuttle tankers.\n\n**Before the transfer.** The **ship/shore safety checklist** is completed and signed by both parties: communications, firefighting equipment, emergency shutdown, spill plans, no-smoking rule, condition of moorings and hoses. **Weather and swell** conditions are compared with the set limits.\n\n**During the transfer.** Loading starts at a **reduced rate** to check tightness, limit static electricity and avoid overpressure before the lines are full; the rate then rises to the nominal value. Continuous monitoring compares the volume loaded on the shore side and on the ship side. An **emergency shutdown** closes the valves with a closing time calculated to avoid water hammer.\n\n**Leak or deterioration.** A pressure drop with a volume discrepancy between shore and ship signals a possible hose leak: stop loading, raise the alert, activate the emergency plan, locate the leak (divers, underwater vehicle, aerial surveillance). If the swell exceeds the pre-established criteria, the transfer is suspended and, if necessary, the ship disconnects.\n\n**Metering and control.** The measurement and metering of production is an exclusive prerogative of the State, which may delegate it (Article 246 of Law No. 002/2019); dynamic metering is used for fiscal production (Article 252). Ministry officers are therefore interested in meter calibration, seals and the procedures for reconciling shore and shipboard quantities.\n\n**In the field.** *Example (hypothetical):* the ship arrives without its vetting inspection having been completed. The operator invokes demurrage. The answer is clear: safety takes precedence over the commercial schedule, and the health, hygiene, safety and environment requirements (Article 171) apply; berthing waits until the ship has been accepted.",
+   "keyPoints": [
+    "Three main facilities: jetty with loading arms, single-point mooring buoy (SPM/CALM), FSO.",
+    "Ship/shore checklist signed before any transfer; pre-established weather and swell limits.",
+    "Start at a reduced rate: tightness, static electricity, overpressure.",
+    "Emergency shutdown with a calculated closing time against water hammer.",
+    "Article 246: measurement and metering of production, an exclusive prerogative of the State."
+   ],
+   "imgAlt": "Three levels of response to an oil spill: tier 1 the operator's local resources, tier 2 regional or pooled resources, tier 3 international assistance; five response priorities and the slick drift rule."
+  },
+  "m5": {
+   "title": "SGEPP and Safety Stocks",
+   "body": "A country that imports or refines petroleum products must protect itself against supply disruption: a delayed ship, a refinery breakdown, tension on the world market. This is the role of **stocks**, which Law No. 002/2019 organizes on two levels.\n\n**Legal framework.** Article 147 allows the State to require the building up of a **strategic or safety stock**. Article 149 obliges the distributor to hold at all times a **minimum commercial stock**, set by regulation. Article 148 requires compliance with the specifications in force.\n\n**SGEPP.** The Société Gabonaise d'Entreposage des Produits Pétroliers (SGEPP, the Gabonese Petroleum Products Storage Company) is among the companies under the supervision of the Ministry of Hydrocarbons. It is linked to the storage and management of petroleum product depots. The details of its missions, status and depots are to be confirmed with the Ministry before any precise citation.\n\n**Three notions to distinguish.**\n- The **operating stock** (or buffer) absorbs the rhythm of receipts and deliveries.\n- The **minimum commercial stock** is the level below which the distributor never falls.\n- The **safety stock** (strategic) is a reserve that can be mobilized on the authority's decision in a crisis.\n\n**Days of cover.** It is calculated by dividing the **usable stock** by the average daily consumption. The usable stock is lower than the physical stock: the non-pumpable **tank bottom** must be subtracted. *Example (hypothetical):* 24,000 m³ of diesel in tanks, a non-pumpable bottom of 2,000 m³, consumption of 800 m³ per day: (24,000 − 2,000)/800 = 27.5 days, not 30. International organizations often use 90 days of net imports as a benchmark; a country's target depends on its own texts.\n\n*Another example (hypothetical):* consumption of 2,000 m³ per day, a target of 30 days of safety stock in addition to 10 days of commercial stock, usable depot capacity of 45,000 m³. You need 40 × 2,000 = 80,000 m³; capacity falls short by 35,000 m³.\n\n**Quality and rotation.** A dormant stock ages: gasoline oxidizes (gums) and loses its light fractions, kerosene can pick up water. **Rotation** is therefore practiced: the oldest products go out first and are replaced, to remain compliant (Article 148).\n\n**Mobilization in a crisis.** Faced with a delayed cargo, the decision to release part of the safety stock rests with the competent authority, for a limited period, with a **replenishment plan**. The safety stock is not used for current sales.\n\n**Control.** Sworn officers (Articles 19 and 20) draw up reports. A **joint inventory** (simultaneous gauging, tanks out of service, signatures of the parties) is the basis for establishing a shortfall. A distributor below the minimum receives a formal notice, then is sanctioned according to the texts, never without a written basis.",
+   "keyPoints": [
+    "Article 147: strategic or safety stock required by the State; Article 149: distributor's minimum commercial stock.",
+    "Days of cover = usable stock (excluding tank bottom) / daily consumption.",
+    "Operating stock, commercial stock and safety stock are three distinct notions.",
+    "Stock rotation to keep specifications; replenishment after any mobilization.",
+    "SGEPP: supervised company linked to storage; precise missions to be confirmed."
+   ],
+   "imgAlt": "Photograph of a tank farm of large cylindrical tanks for storing petroleum products."
+  },
+  "m6": {
+   "title": "Measurement, Gauging, Losses and Discrepancies",
+   "body": "In the hydrocarbon trade, **a few tenths of a percent** of volume represent considerable sums. Rigorous measurement is therefore a matter of public finance as much as of technology: the measurement and metering of production is a prerogative of the State (Article 246 of Law No. 002/2019), and technical control is part of the administration's controls (Article 243).\n\n**Gauging a tank.** The **level** of liquid is measured (weighted tape or manual dip, or an automatic radar or servo gauge), then converted into volume using the tank's **gauging table** (calibration table). The **temperature** (multi-level thermometer) and the **density** (hydrometer) are also measured. For a floating-roof tank, the weight of the roof is corrected for. Free water at the bottom is detected with indicator paste.\n\n**From observed volume to net volume.**\n- **Gross observed volume**: read at the tank, at the actual temperature.\n- **Gross standard volume**: corrected to the reference temperature of 15 °C by an expansion coefficient (standardized tables of the API MPMS).\n- **Net standard volume**: the gross standard volume minus water and sediment.\n*Simplified example (hypothetical):* 10,000 m³ of diesel at 35 °C, average coefficient of 0.0008 per °C: at 15 °C, the volume is 10,000 × (1 − 0.0008 × 20) = 9,840 m³. An uncorrected volume overstates the quantity.\n\n**Inline metering.** Flow meters (turbine, positive displacement, Coriolis) are used and must be periodically **calibrated** with a reference standard (prover); the results are reconciled with tank gauging.\n\n**Balance and discrepancies.** Theoretical stock = opening stock + receipts − deliveries. *Example (hypothetical):* 12,000 + 8,000 − 7,900 = 12,100 m³; if the measured closing stock is 12,050 m³, the apparent loss is 50 m³ (about 0.6% of deliveries).\n\n**Origins of discrepancies.** A distinction is made between:\n- **real losses**: evaporation ('breathing' of fixed-roof tanks, reduced by reflective paint, a floating roof and relief valves in good condition), leaks, theft, runoff;\n- **measurement errors**: incorrect tables, uncalibrated instruments, poorly recorded temperature, water not deducted;\n- **accounting errors**: unrecorded movements, wrong units.\n\n**Bias or random loss?** A discrepancy that stays on the same side for months (for example 0.5% less ashore than on board, consistently) signals a **systematic bias**: calibration, tables or temperature method. The **vessel experience factor** helps bring it to light. The cause is corrected before looking for a culprit.\n\n**In the field.** The inspector never signs a balance without the raw readings (levels, temperatures, densities) and requires calibration certificates. No intervention on fiscal meters is possible without the administration's oversight.",
+   "keyPoints": [
+    "Gauging: level, temperature, density, tank table, floating-roof correction.",
+    "Gross observed volume, gross standard at 15 °C, net standard excluding water and sediment.",
+    "Balance: opening stock + receipts − deliveries = theoretical stock; compare with measured stock.",
+    "Real losses, measurement errors, accounting errors: three origins to distinguish.",
+    "A discrepancy always on the same side reveals a systematic bias, not chance."
+   ],
+   "imgAlt": "A storage tank with a weighted tape lowered to the bottom, the product level, the bottom water and a temperature of 35 °C; four steps of a reading; fictitious example of 10,000 m³ observed at 35 °C that equal 9,840 m³ at 15 °C."
+  },
+  "m7": {
+   "title": "Safety, Pollution, Authorization and Inspection of Facilities",
+   "body": "**Authorization.** Downstream activities, including transport, warehousing, storage, export and distribution (list in Article 135), require an operating authorization issued by the competent authority; processing (refining) requires a decree. These authorizations are granted only to natural or legal persons governed by Gabonese law who demonstrate technical competence and financial capacity (Article 131). The authorization is **non-assignable and non-transferable** (Article 134) and an authorization issued in violation of the law is **null and void** (Article 136). At the end of operations, the holder restores the site (Article 137).\n\n**Requirements and hazard studies.** Any person carrying out a hydrocarbon activity complies with the health, hygiene, safety, security and environmental requirements set by regulation (Article 171). Only approved firms carry out **hazard studies**, which are validated by the competent services and periodically revised (Article 172). The general framework for the environment is Law No. 007/2014 of 1 August 2014 on environmental protection.\n\n**Fire.** A liquid hydrocarbon fire is a **Class B** fire: it is extinguished with **foam** (which smothers the fire and prevents vapors from returning) or powder; a full water jet is unsuitable because it spreads the burning liquid. Usual scenarios: bund fire, rim fire on a floating roof, tank fire. The tactic relies on **cooling the neighboring tanks** and applying foam to the pool. Resources to check: fire water network, water reserve, foam concentrate reserve, backup pumps, gas and flame detectors, periodic drills, internal operations plan. Areas where an explosive atmosphere may arise are classified (zones 0, 1 and 2) and electrical equipment there is adapted accordingly.\n\n**Pollution.** Response means: floating booms, skimmers, absorbents, dispersants (used only with authorization). Emergency plans are organized into three **tiers**: tier 1 corresponds to a minor spill handled with the operator's own resources; tiers 2 and 3 mobilize regional or national assistance, then international assistance. The holder is liable for all damage caused by its activity (Article 179), takes out insurance (Article 180) and informs the administration **without delay** of any disruption, incident or accident (Article 241), even if the event appears minor or contained in the bund.\n\n**Inspection and sanctions.** Ministry officers carry out inspections (Article 18); those who have taken an oath are special judicial police officers and draw up reports (Articles 19 and 20). Carrying out a downstream activity without authorization exposes the operator, after formal notice, to a penalty of 1,000,000 to 30,000,000 FCFA (Article 284). In the event of a repeat offense, the penalties are doubled and the authorization may be withdrawn (Article 265).\n\n**In the field.** *Example (hypothetical):* an inspector finds a depot operating without authorization: report, formal notice, then penalty. The inspector does not close it on their own initiative without a procedure.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Downstream authorization: Gabonese law, competence and financial capacity (Art. 131), non-assignable (Art. 134), void if unlawful (Art. 136).",
+    "Hazard studies: approved firms only (Art. 172); HSSE requirements (Art. 171).",
+    "Hydrocarbon fire: Class B, foam and cooling of neighboring tanks.",
+    "Information without delay of any incident (Art. 241); liability for all damage (Art. 179).",
+    "Without authorization: report, formal notice, then 1 to 30 million FCFA (Art. 284); repeat offense: doubling (Art. 265)."
+   ],
+   "imgAlt": "Barrier model (Swiss cheese) for a hydrocarbon tank: patrol round, high-level alarm, containment bund and water deluge; one trajectory stopped by a barrier with no hole and one trajectory passing through four aligned holes to the accident."
+  }
+ },
+ "questions": {
+  "min-stockage-001": {
+   "q": "In the figure, both tanks contain the same volatile product. Which one best limits evaporation losses, and why?",
+   "choices": [
+    "The fixed-roof tank, because its vapor space is vented to open air",
+    "The fixed-roof tank, because its valve eliminates any vapor exchange",
+    "Neither, because they are in the same containment bund",
+    "The floating-roof tank, because its roof rests on the liquid and almost eliminates the vapor space"
+   ],
+   "explain": "In the figure, the floating roof follows the level and leaves almost no vapor space: evaporation and the flammable atmosphere are reduced. The fixed roof keeps a vapor space that breathes with every change in level or temperature; the valve protects the structure but does not eliminate exchanges; the bund serves for containment, not for evaporation.",
+   "imgAlt": "Two storage tanks in a containment bund enclosed by walls. On the left, a fixed-roof tank with a pressure/vacuum relief valve at the top, a vapor space above the product and a layer of bottom water. On the right, a floating-roof tank resting on the product, with a sealing ring. Product inlet and outlet on the side, water drain valve at the bottom."
+  },
+  "min-stockage-002": {
+   "q": "Which type of storage is suitable for propane or butane (LPG) kept liquefied at ambient temperature?",
+   "choices": [
+    "Pressurized spheres or bullets",
+    "External floating-roof tanks at atmospheric pressure",
+    "Fixed-roof tanks fitted with a vacuum relief valve",
+    "Underground open-bottom concrete pits"
+   ],
+   "explain": "LPG is liquid at ambient temperature only under pressure: it is stored in pressurized spheres or bullets. Atmospheric tanks, floating or fixed, cannot withstand pressure, and an open pit would let the gas escape."
+  },
+  "min-stockage-003": {
+   "q": "In the figure, a wall surrounds the two tanks and forms the containment bund. What is its main purpose?",
+   "choices": [
+    "To hold the product in the event of a tank leak",
+    "To increase the usable storage capacity of the depot",
+    "To reduce evaporation of the product in neighboring tanks",
+    "To serve as a water reserve for firefighting"
+   ],
+   "explain": "The bund limits the spread of the product and protects the ground, watercourses and neighboring facilities. It does not increase the depot's capacity, does not reduce tank evaporation and must not be used as a water reserve (mixing water and hydrocarbons is a hazard).",
+   "imgAlt": "Two storage tanks in a containment bund enclosed by walls. On the left, a fixed-roof tank with a pressure/vacuum relief valve at the top, a vapor space above the product and a layer of bottom water. On the right, a floating-roof tank resting on the product, with a sealing ring. Product inlet and outlet on the side, water drain valve at the bottom."
+  },
+  "min-stockage-004": {
+   "q": "Which standard is commonly used as a reference for the design of welded atmospheric-pressure storage tanks?",
+   "choices": [
+    "ASME B31.4, which covers liquid pipelines",
+    "API 5L, which defines steel line pipe",
+    "API 650, whose inspection falls under API 653",
+    "The MARPOL Convention, Annex I, for ships"
+   ],
+   "explain": "API 650 covers tank design; API 653 covers their inspection and repair. ASME B31.4 applies to pipelines, API 5L to pipes and MARPOL to ships."
+  },
+  "min-stockage-005": {
+   "q": "In the figure, a layer of bottom water lies under the product, with a drain valve. What is the risk if this water is never drained from a diesel tank?",
+   "choices": [
+    "A rise in vapor pressure that would blow the tank's safety valves",
+    "A risk of the product freezing in the delivery lines during the cool season",
+    "Corrosion of the bottom and contamination of the delivered product",
+    "Expansion of the roof that would jam the access ladder at the top of the tank"
+   ],
+   "explain": "Free water that accumulates at the bottom corrodes the plate and ends up in the delivered products (contamination, bacteria): hence the drain valve in the figure. Vapor pressure, freezing or roof expansion have no link with bottom water in an equatorial climate.",
+   "imgAlt": "Two storage tanks in a containment bund enclosed by walls. On the left, a fixed-roof tank with a pressure/vacuum relief valve at the top, a vapor space above the product and a layer of bottom water. On the right, a floating-roof tank resting on the product, with a sealing ring. Product inlet and outlet on the side, water drain valve at the bottom."
+  },
+  "min-stockage-006": {
+   "q": "The bund in the figure houses a 10,000 m³ tank and a 6,000 m³ tank (fictitious values). Under the common rule, what is the minimum containment capacity expected?",
+   "choices": [
+    "About 1,600 m³, i.e. 10% of the total volume of the two tanks",
+    "At least 10,000 m³, the capacity of the largest tank",
+    "About 5,000 m³, half of the largest tank",
+    "At least 16,000 m³, the sum of the two tanks"
+   ],
+   "explain": "The usual rule is to contain at least the volume of the largest tank in the bund: 10,000 m³ here (the applicable text specifies the exact coefficient and must be confirmed). 10% of the total or half a tank is insufficient; requiring the sum of the tanks goes beyond the usual rule, since only one tank is assumed to leak at a time.",
+   "imgAlt": "Two storage tanks in a containment bund enclosed by walls. On the left, a fixed-roof tank with a pressure/vacuum relief valve at the top, a vapor space above the product and a layer of bottom water. On the right, a floating-roof tank resting on the product, with a sealing ring. Product inlet and outlet on the side, water drain valve at the bottom."
+  },
+  "min-stockage-007": {
+   "q": "In the figure, the fixed-roof tank has a pressure/vacuum relief valve at the top. What is its role for a diesel tank?",
+   "choices": [
+    "To let the tank breathe without deforming the shell or the roof",
+    "To maintain permanent overpressure that prevents air from entering the vapor space",
+    "To speed up evaporation and prevent sediment from forming at the bottom of the tank",
+    "To replace the water drain in the event of heavy rain on the roof"
+   ],
+   "explain": "During filling, emptying or a change in temperature, the volume of the vapor space varies: the valve protects the structure against overpressure and against collapse under vacuum. Permanent overpressure would fatigue the welds, evaporation is to be limited and the valve never replaces the drain (valve at the bottom of the figure).",
+   "imgAlt": "Two storage tanks in a containment bund enclosed by walls. On the left, a fixed-roof tank with a pressure/vacuum relief valve at the top, a vapor space above the product and a layer of bottom water. On the right, a floating-roof tank resting on the product, with a sealing ring. Product inlet and outlet on the side, water drain valve at the bottom."
+  },
+  "min-stockage-008": {
+   "q": "In the fire triangle, vapors play the role of fuel and a spark can supply the activation energy. Why are ignition precautions stricter for gasoline than for diesel in a 30 °C climate?",
+   "choices": [
+    "Because gasoline is denser than water and sinks to the bottom of containment bunds",
+    "Because diesel is never flammable, whatever its temperature or state",
+    "Because the flash point of diesel is lower than that of the gasoline used",
+    "Because its very low flash point makes its vapor space permanently flammable"
+   ],
+   "explain": "Gasoline has a flash point far below 0 °C: at 30 °C, its vapors always form a flammable mixture, and only the activation energy is missing. Diesel (usual minimum flash point of 55 °C) gives off no flammable vapors at ambient temperature, but it burns if heated or sprayed. Gasoline is lighter than water.",
+   "imgAlt": "Fire triangle: activation energy (heat, spark, flame), fuel (wood, gas, petroleum) and oxidizer (oxygen in the air, 21%). Fire requires all three elements together. To extinguish it, one side is removed: cut off the fuel supply, smother to remove the oxidizer, or cool to remove the heat."
+  },
+  "min-stockage-009": {
+   "q": "Assumption: a tank bottom measures 4 mm, the minimum allowable thickness is 2.5 mm and corrosion is 0.2 mm per year. How many years of theoretical margin remain, at a constant rate?",
+   "choices": [
+    "20 years",
+    "7.5 years",
+    "12.5 years",
+    "32.5 years"
+   ],
+   "explain": "Margin = (current thickness − minimum)/rate = (4 − 2.5)/0.2 = 7.5 years. Dividing 4 by 0.2 gives 20 years (forgetting the minimum); 2.5/0.2 gives 12.5 years (using the minimum instead of the margin); (4 + 2.5)/0.2 gives 32.5 years (sign error). In practice, inspection takes place well before this limit is reached."
+  },
+  "min-stockage-010": {
+   "q": "An operator wants to add two tanks in the existing bund of an authorized depot and proposes to start work immediately. What should the head of department require?",
+   "choices": [
+    "An updated hazard study and an amended authorization before the work",
+    "A simple information letter to the administration, sent at the end of the project",
+    "No formality, since the existing bund already guarantees the necessary containment",
+    "Refusal of any extension, whatever the exact content of the file submitted"
+   ],
+   "explain": "Adding tanks changes the risks (containment, distances, fire): the hazard study, carried out only by an approved firm (Art. 172), must be updated, and the siting of depots is governed by regulation (Art. 145). Informing afterwards is too late; assuming containment is sufficient is wrong with more volume; a blanket refusal has no basis in any text.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 145"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 172"
+    }
+   ]
+  },
+  "min-stockage-011": {
+   "q": "Which standard is commonly used as a reference for the design of onshore pipelines transporting liquids (crude oil, products)?",
+   "choices": [
+    "API 650",
+    "ASME B31.8, which covers gas",
+    "ASME B31.4",
+    "The SOLAS Convention"
+   ],
+   "explain": "ASME B31.4 covers liquid pipeline transportation systems. API 650 applies to tanks, ASME B31.8 to gas pipelines, and SOLAS to ship safety."
+  },
+  "min-stockage-012": {
+   "q": "In the figure, an anode is connected to the buried pipeline. What is the function of cathodic protection on a buried pipeline?",
+   "choices": [
+    "To limit external corrosion of the steel",
+    "To heat the product to make pumping easier",
+    "To measure flow continuously along the whole length",
+    "To detect illegal taps by radio waves"
+   ],
+   "explain": "An impressed current or sacrificial anodes make the steel the cathode of a circuit, which prevents it from dissolving. It does not heat the product, does not measure flow and does not detect taps.",
+   "imgAlt": "Pipeline between a departure station and a terminal: inlet flow of 500 m³/h and outlet flow of 460 m³/h, pressure profile with a sudden drop at the leak point, block valves, pig launcher and cathodic protection anode."
+  },
+  "min-stockage-013": {
+   "q": "In the figure, a pig leaves the launcher located at the departure station. What can an instrumented pig run through an operating pipeline detect?",
+   "choices": [
+    "The price of the crude oil transported and its sulfur content",
+    "The exact position of closed block valves",
+    "Reading errors on the meters at the arrival station",
+    "The condition of the wall: thinning, cracks, deformations"
+   ],
+   "explain": "The instrumented pig measures the condition of the wall without stopping the flow. It provides no information on the commercial quality of the product, nor on valve positions, nor on meters.",
+   "imgAlt": "Pipeline between a departure station and a terminal: inlet flow of 500 m³/h and outlet flow of 460 m³/h, pressure profile with a sudden drop at the leak point, block valves, pig launcher and cathodic protection anode."
+  },
+  "min-stockage-014": {
+   "q": "What is the purpose of the hydrostatic test before commissioning a new pipeline?",
+   "choices": [
+    "To clean the line by removing crude residues left from construction",
+    "To verify strength and tightness under a pressure above the maximum operating pressure",
+    "To calibrate the meters at the departure station before the first shipment",
+    "To measure the internal corrosion rate of the new line by sampling"
+   ],
+   "explain": "The line is filled with water and brought to a pressure above the maximum operating pressure (at least 1.25 times under ASME B31.4) to verify that it withstands the pressure and does not leak. Cleaning, calibration and corrosion measurement are separate operations."
+  },
+  "min-stockage-015": {
+   "q": "In the figure of a pipeline, the pressure drops suddenly and the outlet flow is lower than the inlet flow. What is the first action?",
+   "choices": [
+    "Increase the pumping pressure to compensate for the observed drop in flow",
+    "Wait 24 hours for additional measurements to confirm the trend",
+    "Immediately launch a pig to precisely locate the leak",
+    "Stop pumping, isolate the section and trigger the emergency plan"
+   ],
+   "explain": "A pressure drop with a flow discrepancy signals a probable leak: stop, isolate and activate the emergency plan before locating it. Pumping more worsens the spill, waiting lets the pollution spread, and a pig stuck or damaged at the leak would complicate matters.",
+   "imgAlt": "Pipeline between a departure station and a terminal: inlet flow of 500 m³/h and outlet flow of 460 m³/h, pressure profile with a sudden drop at the leak point, block valves, pig launcher and cathodic protection anode."
+  },
+  "min-stockage-016": {
+   "q": "Why can closing a line valve too quickly damage a pipeline?",
+   "choices": [
+    "It immediately causes all the station's pumps to cavitate",
+    "It causes water hammer, a transient overpressure",
+    "It promotes internal corrosion of the pipe by water",
+    "It expands the steel and opens the welds through heat"
+   ],
+   "explain": "The sudden stopping of a moving column of liquid converts its kinetic energy into an overpressure that propagates through the line. Minimum closing times are therefore set. The other explanations do not correspond to this phenomenon."
+  },
+  "min-stockage-017": {
+   "q": "Why is a leak of 0.3% of the flow rate hard to detect by simply comparing inlet and outlet?",
+   "choices": [
+    "Because measurement uncertainty is of the same order as the leak",
+    "Because meters do not measure the flow of liquids in a line",
+    "Because small leaks always evaporate before being measured",
+    "Because the balance can only be done with pumping completely stopped"
+   ],
+   "explain": "Meters and temperatures have an uncertainty of the order of a few tenths of a percent, and the line pack varies with pressure and temperature: a small leak is lost in this noise. Hence the combination of methods (pressure waves, patrols, supervision)."
+  },
+  "min-stockage-018": {
+   "q": "Why are construction and deep works prohibited on the right-of-way (easement) of a pipeline?",
+   "choices": [
+    "Because compacted soil increases the pressure in the line",
+    "Because the transported product contaminates crops by diffusion",
+    "Because third-party damage is frequent",
+    "Because the right-of-way is used to house the pumping stations"
+   ],
+   "explain": "Earthmoving equipment and illegal taps are among the leading causes of leaks: the easement, marked and patrolled, protects the line. The other reasons given have no technical basis."
+  },
+  "min-stockage-019": {
+   "q": "An instrumented pig inspection reveals a 60% wall loss over 3 meters, while the line operates at 90% of the maximum operating pressure. Which decision is appropriate?",
+   "choices": [
+    "Maintain the pressure and visually monitor the section every week",
+    "Reduce the pressure, assess the defect, then repair",
+    "Wait for the next inspection campaign scheduled in three years",
+    "Only strengthen cathodic protection by increasing the injected current"
+   ],
+   "explain": "Such a defect may fail: the pressure is reduced, its criticality is assessed according to the standard, then it is repaired. Visual monitoring of a buried line is illusory, waiting is dangerous and cathodic protection does not restore the lost thickness."
+  },
+  "min-stockage-020": {
+   "q": "A third party asks to transport its crude oil through a pipeline that has available capacity. The operator refuses without any technical reason. What is the well-founded position?",
+   "choices": [
+    "The refusal is valid, because the operator owns the line and alone decides its use",
+    "The refusal is valid if the applicant is a direct competitor of the operator",
+    "The first applicant must always obtain the capacity, without any technical condition",
+    "The refusal is contrary to freedom of access, transparency and non-discrimination (Art. 143)"
+   ],
+   "explain": "Article 143 requires every operator of transport infrastructure and networks to guarantee third parties freedom of access, tariff transparency, equal treatment and non-discrimination. A refusal must rest on an objective reason (capacity, safety). Ownership or competition are not enough, and the first applicant has no absolute right.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 143"
+    }
+   ]
+  },
+  "min-stockage-021": {
+   "q": "What is meant by cabotage?",
+   "choices": [
+    "Transport on the high seas between two continents",
+    "Maritime transport between two ports of the same country",
+    "Barge transport on rivers and lakes only",
+    "The towing of platforms between two fields"
+   ],
+   "explain": "Cabotage consists of sailing along the coast between ports of the same country. Intercontinental transport, river transport or the towing of platforms are different things. The rules specific to Gabonese cabotage are to be confirmed in the maritime texts."
+  },
+  "min-stockage-022": {
+   "q": "What does the bill of lading represent in a maritime transport of petroleum products?",
+   "choices": [
+    "The gauging certificate of the product's departure tank",
+    "The export authorization issued by the administration to the shipper",
+    "The tank loading plan drawn up by the chief officer",
+    "A receipt, evidence of the contract and the document of title to the cargo"
+   ],
+   "explain": "The bill of lading has three functions: receipt, evidence of the contract, document of title to the cargo. It is neither a gauging certificate, nor an export authorization, nor a loading plan."
+  },
+  "min-stockage-023": {
+   "q": "What is demurrage?",
+   "choices": [
+    "The tax collected by the port on every ship entering",
+    "The compensation owed by the charterer if laytime is exceeded",
+    "The insurance premium paid each year by the shipowner",
+    "The pilotage and towing fees charged when the ship berths"
+   ],
+   "explain": "If loading or discharging exceeds the laytime provided for in the charter party, the charterer pays demurrage to the shipowner. Port tax, insurance and pilotage are separate costs."
+  },
+  "min-stockage-024": {
+   "q": "Which international convention deals with the prevention of oil pollution from ships?",
+   "choices": [
+    "MARPOL, Annex I",
+    "SOLAS, chapter on the safety of navigation",
+    "The law of the sea convention, for the economic zone only",
+    "The OPRC Convention, which sets the freight price"
+   ],
+   "explain": "MARPOL Annex I addresses oil pollution (double hull, segregated ballast, discharge limits). SOLAS deals with safety at sea; OPRC organizes preparedness and response to pollution, and sets no freight price."
+  },
+  "min-stockage-025": {
+   "q": "A small country receives diesel by cabotage between two ports on its coast. Why not systematically use the largest possible tanker?",
+   "choices": [
+    "Because large ships cannot carry refined products",
+    "Because small ships are always less polluting than large ones",
+    "Because the parcel must suit the draft and the depots",
+    "Because the bill of lading is prohibited for large oil tankers"
+   ],
+   "explain": "The draft of the ports and the receiving capacity of the depots limit the useful size of the parcel: a very large ship could neither berth nor be discharged in one go. The other statements are inaccurate."
+  },
+  "min-stockage-026": {
+   "q": "The bill of lading shows 11,950 m³ at 15 °C; ashore, you measure 11,880 m³. What do you do?",
+   "choices": [
+    "Reject the cargo and send the ship back to the port of departure",
+    "Joint measurements, written reservations and comparison with the experience factor",
+    "Accept without reservation, since the difference is under 1% of the volume",
+    "Adjust the depot stocks so that the figures match exactly"
+   ],
+   "explain": "The difference is 70 m³ (about 0.6%): it is handled through joint measurements (gauging, temperature, water), written reservations and comparison with the vessel's history. Rejection is disproportionate, accepting without a record removes any recourse, and altering the stocks falsifies the accounts."
+  },
+  "min-stockage-027": {
+   "q": "In the photo, a tanker is alongside. Which device protects the cargo tanks of a large ship of this type against explosion?",
+   "choices": [
+    "The double hull, which prevents vapors from igniting in the tanks",
+    "Ventilation that continuously renews the air in the tanks during the voyage",
+    "A reflective coating on the ship's decks to limit heating",
+    "An inert gas that keeps the oxygen in the tanks very low"
+   ],
+   "explain": "Inert gas reduces oxygen (below 8% by volume): the mixture can no longer burn. The double hull limits leaks to the sea, not explosion; renewing the air would bring in oxygen; a reflective coating does not address the risk.",
+   "imgAlt": "Photograph of a tanker alongside a jetty: a tugboat is pressed against its hull on the left, loading manifolds are visible on the foredeck and the pier extends to the right, over a calm sea."
+  },
+  "min-stockage-028": {
+   "q": "What is the purpose of the vetting inspection of a ship before it is accepted by a terminal?",
+   "choices": [
+    "To verify the compliance of the ship and its crew",
+    "To calculate freight and demurrage in advance with the shipowner",
+    "To measure the density of the cargo on board before berthing",
+    "To obtain fishing authorization in the area of the oil terminal"
+   ],
+   "explain": "The vetting inspection (questionnaire, visit) assesses the safety of the ship and its crew before any transfer. It does not serve to calculate freight, density, or fishing authorizations."
+  },
+  "min-stockage-029": {
+   "q": "A coastal tanker discharges oily ballast water five miles from a terminal. Which response is most appropriate?",
+   "choices": [
+    "Let the slick disperse naturally without intervening",
+    "Immediately use dispersants without requesting authorization",
+    "Raise the alert, activate the emergency plan and collect evidence of the discharge",
+    "Ask the ship to leave the area to settle the matter amicably"
+   ],
+   "explain": "The alert, the emergency plan, the evidence (photos, samples) and holding the responsible party accountable are the standard response. Dispersants require authorization, and sending the ship away makes the responsible party and the evidence disappear. The obligation to inform the administration immediately (Art. 241) applies to operators.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 241"
+    }
+   ]
+  },
+  "min-stockage-030": {
+   "q": "A depot with 30,000 m³ of usable capacity holds 18,000 m³, with consumption of 600 m³ per day. A 15,000 m³ cargo arrives in 4 days. Can it be discharged in full?",
+   "choices": [
+    "Yes: the space will be 15,600 m³, more than the cargo",
+    "No: there would be a 3,000 m³ shortfall, because consumption does not count",
+    "No: only 14,400 m³ of space, i.e. 600 m³ short; delay or split",
+    "Yes: 4 days of consumption equal 6,000 m³ and free up enough space"
+   ],
+   "explain": "Stock on day 4: 18,000 − 4 × 600 = 15,600 m³; free space: 30,000 − 15,600 = 14,400 m³; shortfall of 600 m³. The figure of 15,600 is the stock, not the space; 3,000 ignores consumption; 4 × 600 = 2,400, not 6,000."
+  },
+  "min-stockage-031": {
+   "q": "What is a single-point mooring buoy (SPM/CALM)?",
+   "choices": [
+    "A buoy where the tanker moors and swings with the wind",
+    "A fixed concrete platform built on piles offshore",
+    "A permanently anchored ship used as floating storage",
+    "An articulated loading arm installed on a port quay"
+   ],
+   "explain": "The single-point mooring buoy allows loading offshore, with the ship turning around it; subsea hoses connect it to shore. A platform, an FSO or a quayside arm are other installations."
+  },
+  "min-stockage-032": {
+   "q": "What does the acronym FSO stand for?",
+   "choices": [
+    "Floating separation and drilling unit",
+    "Offshore support and rescue vessel",
+    "Floating storage and offloading unit",
+    "Fixed offshore pipeline system"
+   ],
+   "explain": "FSO stands for floating storage and offloading unit: an anchored vessel that receives crude oil, stores it and transfers it to shuttle tankers. The other definitions do not match the acronym."
+  },
+  "min-stockage-033": {
+   "q": "What is the role of a marine loading arm?",
+   "choices": [
+    "To measure the liquid level in the tanks of the ship alongside",
+    "To connect the ship's manifold to the quay, with emergency disconnect",
+    "To moor the ship in place of ropes and tugboats",
+    "To pump the ship's ballast to the terminal's storage tanks"
+   ],
+   "explain": "The articulated arm follows the movement of the ship and can disconnect in an emergency. It does not gauge the tanks, does not moor the ship and does not pump ballast."
+  },
+  "min-stockage-034": {
+   "q": "What is the ship/shore safety checklist?",
+   "choices": [
+    "A detailed invoice for the loading operations",
+    "An evacuation plan for terminal personnel only",
+    "A classification certificate valid for five years",
+    "A document signed by both parties before the transfer"
+   ],
+   "explain": "It checks together the communications, firefighting equipment, emergency shutdown, moorings and hoses before the transfer. It is neither an invoice, nor an evacuation plan, nor a classification certificate."
+  },
+  "min-stockage-035": {
+   "q": "Why is loading started at a reduced rate?",
+   "choices": [
+    "To check tightness, limit static electricity and avoid overpressure",
+    "To save pump energy during the first hour of loading",
+    "To give the teams time to check market prices",
+    "To lower the temperature of the product on board before full rate"
+   ],
+   "explain": "A low flow rate makes it possible to detect a leak, limit the build-up of static charges and avoid overpressure at the tank inlets. Market prices and product temperature play no role here."
+  },
+  "min-stockage-036": {
+   "q": "During loading at a buoy, the swell exceeds the pre-established limits. What should be done?",
+   "choices": [
+    "Increase the rate to finish before the storm arrives",
+    "Continue if the ship's master agrees",
+    "Suspend the transfer, disconnect if necessary",
+    "Tighten the moorings to the maximum and carry on"
+   ],
+   "explain": "Swell limits protect moorings and hoses: exceeding them requires stopping and, if necessary, disconnecting. Speeding up, relying solely on the master's opinion or tightening the moorings to the maximum increases the stress and the risk of failure."
+  },
+  "min-stockage-037": {
+   "q": "Why is a minimum closing time set for a terminal's emergency shutdown valves?",
+   "choices": [
+    "To give the ship time to finish its invoicing",
+    "To avoid evaporation of the product on opening",
+    "To limit water hammer in lines and hoses",
+    "So that the meters can recalculate the volume loaded"
+   ],
+   "explain": "Closing too abruptly creates water hammer that can rupture a line or a hose; the closing time is calculated according to length and flow rate. The other reasons have no link with emergency shutdown."
+  },
+  "min-stockage-038": {
+   "q": "At the export terminal, who holds the prerogative of measuring and metering production?",
+   "choices": [
+    "The State, which may delegate it (Art. 246)",
+    "The contractor alone, according to its contract with the buyer",
+    "The shipowner, since the cargo is on board",
+    "The crude buyer, who sets its own tables"
+   ],
+   "explain": "Under Article 246, the measurement and metering of production is an exclusive prerogative of the State, capable of delegation. The contractor, the shipowner or the buyer do not hold it as of right.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 246"
+    }
+   ]
+  },
+  "min-stockage-039": {
+   "q": "During loading at the buoy, the pressure at the ship's manifold rises, the shore-side flow drops and a volume discrepancy appears between shore and ship. What do you do?",
+   "choices": [
+    "Halve the rate and continue loading while monitoring the pressure",
+    "Wait until the end of loading to compare shore and ship volumes",
+    "Switch to another buoy without stopping the terminal's pumps",
+    "Emergency shutdown, alert, emergency plan, then locate the leak"
+   ],
+   "explain": "The signals are consistent with a blockage or a hose leak: stop first, raise the alert, activate the emergency plan, then locate it (divers, underwater vehicle, aerial surveillance). Continuing, even at a low rate, or waiting worsens the pollution; switching without stopping is dangerous."
+  },
+  "min-stockage-040": {
+   "q": "A ship arrives to berth without its vetting inspection having been completed, and the operator invokes demurrage to demand loading. How does the inspector respond?",
+   "choices": [
+    "Loading begins, the inspection will be completed later",
+    "Berthing waits for the ship's acceptance: safety takes precedence (Art. 171)",
+    "The inspection is optional for ships that have already called here",
+    "Demurrage lifts the safety obligation if the shipowner accepts it"
+   ],
+   "explain": "Article 171 requires compliance with the health, hygiene, safety, security and environmental requirements. A commercial cost (demurrage) does not replace the verification of the ship, and the inspection cannot be postponed until after loading.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 171"
+    }
+   ]
+  },
+  "min-stockage-041": {
+   "q": "What does the acronym SGEPP stand for?",
+   "choices": [
+    "Gabonese Company for the Exploitation of Deep Wells",
+    "General Union of Pipeline and Port Operators",
+    "Gabonese Service for the Study of Petrochemical Products",
+    "Gabonese Petroleum Products Storage Company"
+   ],
+   "explain": "SGEPP stands for Société Gabonaise d'Entreposage des Produits Pétroliers (the Gabonese Petroleum Products Storage Company), a company under the supervision of the Ministry of Hydrocarbons. Its precise missions are to be confirmed with the Ministry."
+  },
+  "min-stockage-042": {
+   "q": "What does Article 147 of Law No. 002/2019 provide?",
+   "choices": [
+    "The State may require a strategic or safety stock",
+    "Each distributor must store 90 days of consumption",
+    "Depots are managed exclusively by the State",
+    "The safety stock is free of any specification"
+   ],
+   "explain": "Article 147 allows the State to require a strategic or safety stock. It does not set a precise number of days; the minimum commercial stock falls under Article 149 and the specifications under Article 148.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 147"
+    }
+   ]
+  },
+  "min-stockage-043": {
+   "q": "What does Article 149 provide for the distributor?",
+   "choices": [
+    "A ban on holding more than 10 days of stock",
+    "Mandatory delivery of the entire stock to the State every year",
+    "The permanent holding of a minimum commercial stock set by regulation",
+    "An obligation to store only gasoline"
+   ],
+   "explain": "Article 149 requires the distributor to hold a permanent minimum commercial stock, the level of which is specified by regulation. Nothing prohibits a higher stock and nothing limits the product to gasoline.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 149"
+    }
+   ]
+  },
+  "min-stockage-044": {
+   "q": "What is the difference between minimum commercial stock and safety stock?",
+   "choices": [
+    "The former belongs to the State, the latter to the distributor",
+    "The two are synonymous in the law and in practice",
+    "Day-to-day operations for the former; crisis reserve for the latter",
+    "The former concerns imported products, the latter locally refined ones"
+   ],
+   "explain": "The commercial stock is the floor that the distributor never falls below; the safety stock (Article 147) is a reserve that the authority may release. They are neither synonymous nor distinguished by the origin of the products or by their owner.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 147"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 149"
+    }
+   ]
+  },
+  "min-stockage-045": {
+   "q": "Assumption: 24,000 m³ of diesel in tanks, a non-pumpable bottom of 2,000 m³, consumption of 800 m³ per day. What is the actual cover?",
+   "choices": [
+    "27.5 days",
+    "30 days",
+    "25 days",
+    "22 days"
+   ],
+   "explain": "Usable stock = 24,000 − 2,000 = 22,000 m³; 22,000/800 = 27.5 days. 30 days forgets the tank bottom; 25 days subtracts 2,000/800 twice; 22 days confuses the usable stock in thousands with days."
+  },
+  "min-stockage-046": {
+   "q": "Why should a gasoline safety stock be periodically renewed?",
+   "choices": [
+    "Gasoline loses density when kept for a long time away from light",
+    "The law prohibits any storage of more than three months in a depot",
+    "Renewal increases the storage capacity of the depot",
+    "A dormant stock ages and falls out of specification (Art. 148)"
+   ],
+   "explain": "Gasoline oxidizes (gums) and loses its light fractions; it must be rotated to remain compliant with the specifications in force (Article 148). No legal three-month limit is cited, and rotation does not increase capacity.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 148"
+    }
+   ]
+  },
+  "min-stockage-047": {
+   "q": "In the figure, the stock falls below the safety threshold before the ship arrives. If a ship is delayed in this way and the country risks a diesel shortage, what do you propose?",
+   "choices": [
+    "Let each distributor freely draw on the safety stock",
+    "Partial release of the safety stock by the authority, then replenishment",
+    "Close all service stations until the ship arrives at port",
+    "Use the safety stock to cover current sales for the month"
+   ],
+   "explain": "The safety stock is mobilized on the authority's decision, for a limited period and with a replenishment plan. Opening it freely or using it for current sales will empty it, and closing the stations worsens the crisis.",
+   "imgAlt": "Fictitious stock curve for a depot: 12,000 m³ at the start, a decrease of 2,000 m³ per day, safety threshold of 4,000 m³ reached on day 4, stock of 2,000 m³ on day 5, then arrival of a 10,000 m³ ship; formula: days of cover equal stock divided by daily consumption."
+  },
+  "min-stockage-048": {
+   "q": "Which method is the basis for establishing a shortfall during an inventory of the safety stock?",
+   "choices": [
+    "A written declaration by the operator, without any on-site check",
+    "An estimate based on the previous year's sales",
+    "A single gauging carried out on the largest tank of the depot",
+    "A joint inventory signed by the parties, with tanks out of service"
+   ],
+   "explain": "For a discrepancy to be enforceable, the measurements are made in the presence of the parties, at the same time, with tanks out of service, and signed. A mere declaration, an estimate or a single tank prove nothing."
+  },
+  "min-stockage-049": {
+   "q": "Assumption: consumption of 2,000 m³ per day, a target of 30 days of safety stock in addition to 10 days of commercial stock, usable depot capacity of 45,000 m³. How much capacity is missing?",
+   "choices": [
+    "15,000 m³",
+    "35,000 m³",
+    "20,000 m³",
+    "80,000 m³"
+   ],
+   "explain": "Requirement = (30 + 10) × 2,000 = 80,000 m³; shortfall = 80,000 − 45,000 = 35,000 m³. 15,000 forgets the commercial stock (60,000 − 45,000); 20,000 confuses it with 80,000 − 60,000; 80,000 is the requirement, not the shortfall."
+  },
+  "min-stockage-050": {
+   "q": "A distributor has remained below its minimum commercial stock for a month. Which procedure complies with the law?",
+   "choices": [
+    "Finding by sworn officers, formal notice, then the sanctions provided for",
+    "Immediately close the depot without any prior formality",
+    "Do nothing, since commercial stock is a private matter",
+    "Impose on one's own initiative a stock above the set minimum"
+   ],
+   "explain": "Sworn officers (special judicial police officers) record offenses by report (Art. 19 and 20), then formal notice precedes the sanction. Closing without formality, tolerating the breach or increasing the obligation on one's own initiative are all irregular.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 19"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 20"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 149"
+    }
+   ]
+  },
+  "min-stockage-051": {
+   "q": "In the figure, a weighted tape is lowered into the tank. How is manual gauging of a tank carried out?",
+   "choices": [
+    "Weighing the whole tank on a scale suited to heavy loads",
+    "Reading only the shell temperature, with no other measurement",
+    "Measuring the level with the weighted tape, then converting using the tank's table",
+    "Deducing the volume from the previous day's delivery to the depot"
+   ],
+   "explain": "Gauging gives a level, converted into volume using the tank's gauging table. Weighing a whole tank is unrealistic, temperature alone gives no volume, and deducing from an earlier delivery is not a measurement.",
+   "imgAlt": "A storage tank with a weighted tape lowered to the bottom, the product level, the bottom water and a temperature of 35 °C; four steps of a reading; fictitious example of 10,000 m³ observed at 35 °C that equal 9,840 m³ at 15 °C."
+  },
+  "min-stockage-052": {
+   "q": "Why are volumes corrected to 15 °C?",
+   "choices": [
+    "Products expand with temperature; a common reference is needed",
+    "The law prohibits measuring at any temperature other than 15 °C",
+    "Tanks are always at 15 °C in practice in this climate",
+    "Temperature has no influence on the mass of the product"
+   ],
+   "explain": "The volume of a product varies with temperature while its mass remains constant; correction to 15 °C makes it possible to compare and invoice fairly. Tanks are rarely at 15 °C in a tropical climate, and mass remains constant."
+  },
+  "min-stockage-053": {
+   "q": "In the figure, the last step of a reading gives the net standard volume. What does this volume represent?",
+   "choices": [
+    "The volume read directly at the tank, at the actual temperature",
+    "The maximum volume that the tank can hold",
+    "The volume of product delivered each day",
+    "The volume at 15 °C excluding water and sediment"
+   ],
+   "explain": "The gross observed volume is that of the tank; the gross standard volume is corrected to 15 °C; the net standard volume additionally subtracts water and sediment. Tank capacity and daily flow are other notions.",
+   "imgAlt": "A storage tank with a weighted tape lowered to the bottom, the product level, the bottom water and a temperature of 35 °C; four steps of a reading; fictitious example of 10,000 m³ observed at 35 °C that equal 9,840 m³ at 15 °C."
+  },
+  "min-stockage-054": {
+   "q": "What is the purpose of calibrating a flow meter with a prover?",
+   "choices": [
+    "To increase the flow speed of the product",
+    "To verify the accuracy of the measurement",
+    "To measure the density of the transported product",
+    "To avoid any maintenance of the meter"
+   ],
+   "explain": "The prover compares the volume measured by the meter with a reference volume, which makes it possible to correct its drift. It changes neither the speed nor the density, and does not exempt the meter from maintenance."
+  },
+  "min-stockage-055": {
+   "q": "Simplified assumption: 10,000 m³ of diesel observed at 35 °C, average coefficient of 0.0008 per °C. What is the volume at 15 °C?",
+   "choices": [
+    "10,160 m³",
+    "9,200 m³",
+    "9,984 m³",
+    "9,840 m³"
+   ],
+   "explain": "The product is cooled by 20 °C: 10,000 × (1 − 0.0008 × 20) = 9,840 m³. 10,160 is a volume corrected in the wrong direction; 9,200 uses a coefficient ten times too large; 9,984 corrects for only 2 °C."
+  },
+  "min-stockage-056": {
+   "q": "Balance: opening stock 12,000 m³, receipts 8,000 m³, deliveries 7,900 m³, measured closing stock 12,050 m³. What is the discrepancy?",
+   "choices": [
+    "An apparent gain of 50 m³",
+    "An apparent loss of 50 m³",
+    "An apparent loss of 150 m³",
+    "An apparent gain of 100 m³"
+   ],
+   "explain": "Theoretical stock = 12,000 + 8,000 − 7,900 = 12,100 m³; measured = 12,050 m³; the discrepancy of −50 m³ is an apparent loss (about 0.6% of deliveries). The other results come from a sign or addition error."
+  },
+  "min-stockage-057": {
+   "q": "According to the figure, which measure reduces breathing losses from a fixed-roof tank containing a volatile product?",
+   "choices": [
+    "Black paint, so that the product heats up faster during the day",
+    "Removing the valve to avoid any overpressure",
+    "Keeping the fill level at 10% of capacity at all times",
+    "White reflective paint and relief valves in good condition, or switching to a floating roof that eliminates the vapor space"
+   ],
+   "explain": "Breathing comes from temperature and filling cycles: reducing heating, maintaining the valves or eliminating the vapor space (floating roof in the figure) reduces losses. Black paint increases heating, removing the valve is dangerous, and a nearly empty tank increases the vapor space.",
+   "imgAlt": "Two storage tanks in a containment bund enclosed by walls. On the left, a fixed-roof tank with a pressure/vacuum relief valve at the top, a vapor space above the product and a layer of bottom water. On the right, a floating-roof tank resting on the product, with a sealing ring. Product inlet and outlet on the side, water drain valve at the bottom."
+  },
+  "min-stockage-058": {
+   "q": "What is the vessel experience factor used for?",
+   "choices": [
+    "Setting the freight price of the next cargo carried",
+    "Determining the maximum speed of the loaded ship",
+    "Detecting a systematic bias between shore and ship",
+    "Calculating the laytime allowed at the discharge port"
+   ],
+   "explain": "The cumulative ratio of the quantities measured ashore and on board brings to light a constant discrepancy due to the method or the instruments. It sets neither freight, nor speed, nor laytime."
+  },
+  "min-stockage-059": {
+   "q": "For six months, the quantities received at the depot have always been 0.5 to 0.6% lower than those on the bill of lading. What is the best analysis?",
+   "choices": [
+    "A series of random losses unrelated to measurement or tables",
+    "A probable systematic bias: joint audit of instruments and tables",
+    "A daily theft carried out on the ship, to be reported to the maritime police",
+    "A normal phenomenon that can simply be ignored for the annual accounts"
+   ],
+   "explain": "A discrepancy always on the same side and of the same order is typical of a measurement bias rather than chance; tables, meters and the temperature method are checked with the parties. Blaming theft or closing the matter without checking is unfounded."
+  },
+  "min-stockage-060": {
+   "q": "An operator wants to replace its fiscal production meters itself without notifying the administration, after internal calibration. What is the well-founded position?",
+   "choices": [
+    "Accept, provided the internal calibration is correct and documented",
+    "Accept, on condition that the administration is informed afterwards",
+    "Allow it, since it is a matter of the private contract with the buyer",
+    "Refuse: prerogative of the State (Art. 246), intervention under its oversight"
+   ],
+   "explain": "Under Article 246, the measurement and metering of production is an exclusive prerogative of the State, and Article 252 refers to dynamic metering for fiscal production. Internal calibration or late information does not replace the administration's oversight.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 246"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 252"
+    }
+   ]
+  },
+  "min-stockage-061": {
+   "q": "To whom may the authorization for a downstream activity be granted (Art. 131)?",
+   "choices": [
+    "Any foreign company, even without an establishment under Gabonese law",
+    "Persons governed by Gabonese law who demonstrate competence and financial capacity",
+    "Only public enterprises under the supervision of the Ministry",
+    "Anyone who applies, without any particular supporting documents"
+   ],
+   "explain": "Article 131 reserves these authorizations for natural or legal persons governed by Gabonese law who demonstrate technical competence and financial capacity. Foreigners without a company under Gabonese law, public enterprises alone or the first comer are not covered.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 131"
+    }
+   ]
+  },
+  "min-stockage-062": {
+   "q": "Can a depot authorization be freely assigned to a successor?",
+   "choices": [
+    "Yes, by a simple deed between the two companies concerned",
+    "Yes, if the successor pays a fee to the State",
+    "Yes, but only to a subsidiary of the same group",
+    "No: non-assignable and non-transferable (Art. 134)"
+   ],
+   "explain": "Article 134 makes the authorization non-assignable and non-transferable: the successor must apply for its own. A deed, a fee or a subsidiary relationship change nothing.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 134"
+    }
+   ]
+  },
+  "min-stockage-063": {
+   "q": "Who carries out the hazard studies of a depot (Art. 172)?",
+   "choices": [
+    "Only the Ministry's services",
+    "Approved firms",
+    "The operator alone, without validation",
+    "Any foreign consulting firm"
+   ],
+   "explain": "Article 172 reserves the carrying out of hazard studies for approved firms; they are validated by the competent technical services and periodically revised. The operator alone or a non-approved firm is not sufficient.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 172"
+    }
+   ]
+  },
+  "min-stockage-064": {
+   "q": "In the fire triangle, the fuel of a tank fire is a liquid hydrocarbon. Which class does this fire belong to, and which agent is suitable?",
+   "choices": [
+    "Class A; full water jet",
+    "Class B; foam or powder",
+    "Class C; damp sand",
+    "Class D; water spray"
+   ],
+   "explain": "Flammable liquids fall under Class B: foam smothers the pool (removal of the oxidizer, one side of the triangle), powder also acts on the flame. A full water jet spreads the burning liquid. Classes C and D concern gases and metals.",
+   "imgAlt": "Fire triangle: activation energy (heat, spark, flame), fuel (wood, gas, petroleum) and oxidizer (oxygen in the air, 21%). Fire requires all three elements together. To extinguish it, one side is removed: cut off the fuel supply, smother to remove the oxidizer, or cool to remove the heat."
+  },
+  "min-stockage-065": {
+   "q": "A fire breaks out in a tank bund. Drawing on the sides of the fire triangle, which tactic is most suitable?",
+   "choices": [
+    "Flood the bund with water until it overflows completely",
+    "Evacuate the site without cooling the neighboring tanks",
+    "Cool the neighboring tanks (heat) and foam the pool (oxidizer)",
+    "Immediately empty all the tanks in the burning bund"
+   ],
+   "explain": "The neighboring tanks must be protected from radiation (removing heat) and the pool smothered with foam (removing the oxidizer). Flooding the bund makes the burning product overflow, evacuating without cooling lets the fire spread, and emptying tanks in the area is dangerous and too slow.",
+   "imgAlt": "Fire triangle: activation energy (heat, spark, flame), fuel (wood, gas, petroleum) and oxidizer (oxygen in the air, 21%). Fire requires all three elements together. To extinguish it, one side is removed: cut off the fuel supply, smother to remove the oxidizer, or cool to remove the heat."
+  },
+  "min-stockage-066": {
+   "q": "A 5 m³ leak is contained in the bund; the operator believes there is no pollution and does not inform the administration. What do you say?",
+   "choices": [
+    "It is required to do so only if the product reaches a watercourse or the neighboring ground",
+    "It must inform without delay, even for a contained incident (Art. 241)",
+    "It may bundle the incident report with its month-end report",
+    "Only the presence of a seriously injured person makes informing the administration mandatory"
+   ],
+   "explain": "Article 241 requires informing the administration without delay of any disruption, incident or accident, with no condition of severity or pollution. Delaying the report or limiting it to serious injuries is irregular.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 241"
+    }
+   ]
+  },
+  "min-stockage-067": {
+   "q": "The response-tier diagram distinguishes three tiers. In a three-tier emergency plan, what is a tier 1 spill?",
+   "choices": [
+    "A spill requiring immediate international assistance",
+    "A spill that occurred outside national waters",
+    "A spill impossible to contain on site",
+    "A minor spill handled by the operator alone"
+   ],
+   "explain": "Tier 1 corresponds to a minor spill managed locally by the operator; tiers 2 and 3 mobilize regional or national assistance, then international assistance.",
+   "imgAlt": "Three levels of response to an oil spill: tier 1 the operator's local resources, tier 2 regional or pooled resources, tier 3 international assistance; five response priorities and the slick drift rule."
+  },
+  "min-stockage-068": {
+   "q": "A depot permanently ceases operations. What obligation falls on the authorization holder (Art. 137)?",
+   "choices": [
+    "Restore the site at the end of operations",
+    "Abandon the facilities in place with no follow-up",
+    "Transfer the site to the State unconditionally",
+    "Refund the authorization fees to the previous holder"
+   ],
+   "explain": "Article 137 requires the holder to restore the site at the end of operations. Abandonment, unconditional transfer or a refund are not provided for.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 137"
+    }
+   ]
+  },
+  "min-stockage-069": {
+   "q": "During an inspection, you discover a depot operating without authorization. Which follow-up complies with the law?",
+   "choices": [
+    "Immediate closure without formality and seizure of the site's vehicles",
+    "Fine of 50 to 2,500 million FCFA, provided for flaring",
+    "Report, formal notice, then penalty of 1 to 30 million FCFA (Art. 284)",
+    "A mere verbal warning to the operator, with no written record"
+   ],
+   "explain": "Article 284 provides, after formal notice, for a penalty of 1,000,000 to 30,000,000 FCFA for a downstream activity without authorization; sworn officers draw up reports (Art. 19 and 20). The range of 50 to 2,500 million concerns flaring (Art. 269), and a verbal warning leaves no basis.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 284"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 19"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 20"
+    }
+   ]
+  },
+  "min-stockage-070": {
+   "q": "An operator already sanctioned for a safety breach commits a second one. What does Article 265 provide?",
+   "choices": [
+    "A simple written reminder of the sanction already imposed",
+    "Erasure of the first penalty in the event of late regularization",
+    "Doubling of penalties and possible withdrawal of the authorization",
+    "A halving of the penalty if the operator acted in good faith"
+   ],
+   "explain": "Article 265 provides that in the event of a repeat offense the penalties are doubled, and that the repeat offense may also be sanctioned by withdrawal of the authorization and a ban on operating. Reminder, erasure or reduction do not appear in this text.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 265"
+    }
+   ]
+  }
+ }
+}

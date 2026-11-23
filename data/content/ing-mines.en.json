@@ -1,0 +1,544 @@
+{
+ "themes": {
+  "Forage-tir et explosifs": "Drilling, Blasting and Explosives",
+  "Géotechnique et stabilité": "Geotechnics and Stability",
+  "Planification minière": "Mine Planning",
+  "Ventilation, sécurité et environnement": "Ventilation, Safety and Environment",
+  "Coûts et économie": "Costs and Economics"
+ },
+ "modules": {
+  "m1": {
+   "title": "Blast design: pattern, powder factor, vibrations",
+   "body": "A blast plan aims at fragmentation suited to loading and crushing, with a minimum of vibration, flyrock and air blast. The geometric parameters are the **burden** B, the **spacing** S, the **bench height** H, the **subdrill** U and the **stemming** T. Empirical rules of thumb: B of 25 to 40 times the hole diameter, T close to 0.7 B, U close to 0.3 B. The **pattern** (drilling area per hole) equals B × S (in m²); the volume broken per hole is approximately B × S × H.\n\nThe **powder factor** (specific consumption) is the mass of explosive per volume broken, in kg/m³; it is also expressed in g/t. The mass of explosive in a blast equals the powder factor multiplied by the volume broken. The linear mass of an explosive column equals π d²/4 × ρ: for a 165 mm hole filled with ANFO of density 0.85 g/cm³, this gives about 18 kg per metre.\n\nThe choice of explosive depends on water: **ANFO** in dry holes (bulk density about 0.8 to 0.85 g/cm³), **emulsion** or emulsion/ANFO blends (\"heavy ANFO\") in wet holes. A burden that is too large causes excessive confinement: coarse fragmentation, toes, strong vibrations and air blast. A burden that is too small causes flyrock and fines.\n\n**Sequencing**: delay detonators make it possible to limit the **maximum charge per delay** Q. **Electronic detonators**, programmable with millisecond-level accuracy, improve control of fragmentation and vibrations. Vibrations are characterised by the **peak particle velocity** (PPV, in mm/s); they follow an attenuation law as a function of the **scaled distance** D/√Q: when Q is divided by 4 at constant distance, the scaled distance doubles and the PPV decreases.\n\nThe engineer also analyses **fragmentation** (particle size distribution measured by image analysis), muckpile shape, **misfires** and flyrock, and optimises the total cost of drilling and blasting plus loading plus crushing, not only the cost of explosive.\n\n**In the field**\n- Before approving a blast plan, check in the field the actual burden of each hole in the first row: a burden larger than planned gives toes, oversize and vibrations.\n- Complaints from neighbouring residents: start with the maximum charge per delay and the scaled distance, then adjust the sequencing with the blaster before touching the pattern.\n- Think in terms of overall cost, drilling and blasting plus loading plus crushing, not only explosive cost: a more expensive blast that fragments better can save money.",
+   "keyPoints": [
+    "Pattern = B × S; volume per hole ≈ B × S × H.",
+    "Powder factor = kg of explosive / m³ broken.",
+    "Charge per delay Q: scaled distance D/√Q.",
+    "ANFO in dry holes, emulsion in wet holes."
+   ],
+   "imgAlt": "Bench geometry: burden, spacing, height, stemming, subdrill."
+  },
+  "m2": {
+   "title": "Geotechnics: rock mass, slopes, pillars",
+   "body": "The stability of an excavation depends on the **strength of the intact rock**, the **discontinuities** (joints, faults, schistosity), stresses and water.\n\n**Rock mass quality**: the **RQD** is the percentage of core length made up of pieces longer than 10 cm. A 2.0 m core run whose pieces longer than 10 cm total 1.5 m has an RQD of 75%. The **RMR** and **Q** classifications combine RQD, strength, joint spacing and condition, presence of water and orientation.\n\n**Shear strength** (Mohr-Coulomb criterion): τ = c + σ' tan φ, where c is cohesion, φ the friction angle and σ' the effective normal stress (total stress minus water pressure). Water reduces σ' and therefore strength. Example: c = 20 kPa, σ' = 100 kPa, φ = 45° give τ = 20 + 100 = 120 kPa.\n\n**Factor of safety**: FS = resisting forces / driving forces; FS = 1 corresponds to limit equilibrium. With 1,800 kN of resisting forces and 1,500 kN of driving forces, FS = 1.2. Acceptance criteria depend on the consequence of failure (bench slope, inter-ramp slope, overall slope).\n\n**Failure modes**: planar, wedge, toppling and circular. **Planar** failure kinematically requires a discontinuity dipping towards the excavation, with a dip **smaller than the slope angle** (it daylights in the face) and **greater than the friction angle**. **Circular** failure concerns soils, highly weathered rocks (laterites, saprolites) and heavily fractured rock masses.\n\n**In situ stresses**: the vertical stress equals ρ g H, i.e. about 0.027 MPa per metre of depth (2.7 MPa at 100 m). For room-and-pillar pillars, the average stress in the pillar equals σv / (1 − e), where e is the extraction ratio. At 200 m (5.4 MPa) with e = 0.6, the stress reaches 13.5 MPa.\n\n**Drainage and monitoring**: sub-horizontal drains, crest ditches, pumping; prisms, slope stability radar, extensometers, piezometers. Graduated alert criteria (TARP, trigger action response plans) link measurements to actions.\n\n**In the field**\n- After heavy rain, check piezometers and radar before re-authorising access to the toe of a slope: water makes the factor of safety drop.\n- Before concluding there is a risk of planar failure, measure the dip of the discontinuities and compare it with the slope angle and the friction angle.\n- In laterites and saprolites, think circular failure and drainage, not only structural discontinuities.",
+   "keyPoints": [
+    "RQD: core in pieces longer than 10 cm.",
+    "τ = c + σ' tan φ; water reduces σ'.",
+    "Planar failure: dip between the friction angle and the slope angle.",
+    "Pillar: σp = σv / (1 − e)."
+   ],
+   "imgAlt": "Diagram of an underground mine with stopes and pillars."
+  },
+  "m3": {
+   "title": "Mine planning: resources, reserves, cut-off grade, pit",
+   "body": "The mine plan turns a deposit into an economically mineable flow of ore.\n\n**Resources and reserves** (CRIRSCO, JORC and NI 43-101 codes): a **resource** is a mineralisation with reasonable prospects for eventual economic extraction; it is classified as **measured, indicated or inferred** according to geological confidence. A **reserve** is the part of the measured and indicated resources that is economically mineable after applying the **modifying factors** (mining, metallurgical, economic, legal, environmental). It is classified as proved or probable.\n\n**Cut-off grade**: the grade at which a block covers its costs. Cut-off grade = costs (mining, processing, overheads) per tonne / (price × recovery). With $30/t, $60/g and 90% recovery: 30 / (60 × 0.9) ≈ 0.56 g/t. If the price rises, the cut-off grade falls and reserves increase.\n\n**Stripping ratio**: tonnes of waste per tonne of ore. The **break-even ratio** equals (margin on ore before stripping) / (cost of mining one tonne of waste): a margin of $45/t with waste at $3/t gives 15. A pit with 40 Mt of waste for 8 Mt of ore has a ratio of 5.\n\n**Pit optimisation**: the **Lerchs-Grossmann** algorithm (and its variants, implemented in block-model software) determines the **maximum-value pit shell**. Nested pits are produced by varying the price, then phases (pushbacks) and a schedule are defined.\n\n**Conversion factors**: **swell** increases volume (1,000 m³ in place with 30% swell gives 1,300 m³ loose); **dilution** lowers the grade and **losses** reduce the tonnage. 100,000 t at 4 g/t with 10% dilution at 0 g/t give 110,000 t at 3.64 g/t. **Metallurgical recovery** is then applied: 1,000,000 t at 2 g/t contain 2,000 kg, of which 1,800 kg are recovered at 90%.\n\nThe **production plan** balances the capacity of the pit, the crusher and the plant, and aims at a steady flow at a steady grade. A ratio of 3 for 6 Mt/year of ore means 18 Mt of waste, i.e. 24 Mt to move.\n\n**In the field**\n- Recalculate the cut-off grade whenever the price, a cost or the recovery changes: it changes the reserve tonnage.\n- Never confuse resource and reserve: a reserve goes through the modifying factors and is not a simple geological volume.\n- Apply dilution and losses before comparing the model grade with the grade that reaches the crusher.",
+   "keyPoints": [
+    "Reserve = measured and indicated resources that are mineable after modifying factors.",
+    "Cut-off grade = costs / (price × recovery).",
+    "Lerchs-Grossmann: maximum-value pit shell.",
+    "Dilution and losses change grade and tonnage."
+   ],
+   "imgAlt": "Ore processing circuit: crushing, grinding, concentration."
+  },
+  "m4": {
+   "title": "Ventilation, safety and environment",
+   "body": "The **ventilation network** is sized to supply the airflow needed at each workplace (dilution of blast fumes, diesel exhaust gases and dust, heat control) while keeping the pressure drop under control. Airflow is calculated as Q = V × A. Pressure losses are roughly proportional to the square of the flow (Atkinson's law, turbulent regime): doubling the flow multiplies the pressure loss by 4, and therefore the fan power by about 8. Two fans in **series** add their pressures at equal flow; in **parallel**, they add their flows at equal pressure.\n\nA **re-entry time after blasting** is derived from the volume to be renewed: 60,000 m³ at 10 m³/s requires 6,000 s, i.e. 100 minutes (indicative value, ignoring mixing). The atmosphere is monitored: oxygen (about 20.9% in normal air), CO, CO2, NOx, methane (explosive from about 5 to 15%).\n\n**Rescue**: the **filter self-rescuer** converts CO into CO2 but does not produce oxygen: it is ineffective if the atmosphere is oxygen-depleted, hence the use of oxygen-supplying self-contained breathing apparatus in some cases. Refuge chambers, emergency exits, an evacuation plan and drills are mandatory.\n\n**Risk management**: HAZID/HAZOP methods for installations, a severity × likelihood matrix, and the **ALARP** principle (reduce risk as low as reasonably practicable). Safety indicators: the **frequency rate** = number of lost-time accidents × 1,000,000 / hours worked (3 accidents for 1,500,000 h give 2.0).\n\n**Environment**: **acid mine drainage** results from the oxidation of sulphides (for example pyrite) in contact with air and water; it acidifies water and mobilises metals. It is prevented by managing reactive waste rock, capping and water treatment. **Rehabilitation** and the closure plan are planned from the design stage, with financial assurance.\n\n**In the field**\n- Before adding a fan or doubling a flow, calculate the effect on pressure loss (×4) and power (×8): the network and the motor must be able to cope.\n- A filter self-rescuer does not protect against a lack of oxygen: in an oxygen-depleted atmosphere, a self-contained breathing apparatus is needed.\n- For pyritic waste rock, anticipate acid mine drainage from the waste dump plan onwards: sorting, capping, water treatment.",
+   "keyPoints": [
+    "Pressure loss is proportional to Q²: flow ×2 gives ΔP ×4.",
+    "Series: pressures add; parallel: flows add.",
+    "Frequency rate = accidents × 10⁶ / hours.",
+    "AMD: oxidation of sulphides."
+   ],
+   "imgAlt": "Ventilation diagram of an underground mine."
+  },
+  "m5": {
+   "title": "Operating costs and project economics",
+   "body": "The mining engineer links every technical decision to its effect on costs and value.\n\n**CAPEX and OPEX**: capital expenditure (CAPEX) covers the purchase of equipment, construction and initial stripping; operating expenditure (OPEX) covers running costs: labour, fuel, explosives, tyres, maintenance, energy. A haul truck that is purchased is CAPEX; its fuel is OPEX.\n\n**Unit cost** = total cost / tonnes. $12M for 3 Mt makes $4/t. A distinction is made between the cost per tonne mined (mine), per tonne processed (plant) and per ounce or kg of metal produced.\n\n**Fixed and variable costs**: the **break-even point** equals fixed costs / (unit price − unit variable cost). With $6M of fixed costs per year, a price of $100/t and a variable cost of $60/t, it reaches 6,000,000 / 40 = 150,000 t.\n\n**Net present value**: NPV = sum of discounted cash flows − investment. A cash flow of $110M in one year, discounted at 10%, is worth $100M today; with an investment of $90M, the NPV is +$10M. The **IRR** is the rate that brings the NPV to zero.\n\n**Drilling and blasting cost**: explosive + drilling + accessories, expressed per m³ or per tonne. At 0.45 kg/m³ of explosive at $1.2/kg, this gives $0.54/m³; with $0.30/m³ for drilling, $0.84/m³, or about $0.31/t for a density of 2.7 t/m³. A more expensive blast that improves fragmentation can reduce the overall cost by increasing shovel and crushing productivity.\n\n**Sensitivity**: if fuel accounts for 25% of haulage costs and rises by 20%, haulage costs rise by 5%. If the margin is 20% of revenue and the price falls by 10% at constant costs, the margin falls to 10% of the initial revenue, i.e. it is halved: the leverage effect of thin margins is strong.\n\nThe **all-in sustaining cost** (AISC) brings together operating costs, overheads, royalties, sustaining capital and rehabilitation.\n\n**In the field**\n- Always classify an expense as CAPEX or OPEX before putting it in the model: NPV and unit cost do not treat them in the same way.\n- When the margin is thin, a small change in price or cost has a strong leverage effect: test sensitivity before presenting a result.\n- Put the figures against their basis: cost per tonne mined, per tonne processed or per ounce cannot be compared.",
+   "keyPoints": [
+    "CAPEX = investment; OPEX = ongoing operations.",
+    "Break-even = fixed costs / (price − variable cost).",
+    "NPV = discounted cash flows − investment.",
+    "A more expensive blast can reduce overall cost."
+   ],
+   "imgAlt": "Bar chart of operating costs by item."
+  }
+ },
+ "questions": {
+  "ing-mines-001": {
+   "q": "The blast plan for bench 4 uses a burden of 3.5 m and a spacing of 4 m. The area to be blasted is 700 m². How many holes need to be drilled?",
+   "choices": [
+    "100 holes",
+    "25 holes",
+    "50 holes",
+    "175 holes"
+   ],
+   "explain": "Pattern = 3.5 × 4 = 14 m²; number of holes = 700/14 = 50."
+  },
+  "ing-mines-002": {
+   "q": "The blast plan gives a burden of 3 m and the toe of the bench blasted yesterday shows humps. What subdrill do you recommend using the rule of thumb U ≈ 0.3 B?",
+   "choices": [
+    "0.9 m, i.e. 0.3 × 3 m of burden (breaking the toe)",
+    "0.3 m, i.e. 0.1 × 3 m of burden (bench toe)",
+    "0.6 m, i.e. 0.2 × 3 m of burden (bench toe)",
+    "1.5 m, i.e. 0.5 × 3 m of burden in hard rock"
+   ],
+   "explain": "U ≈ 0.3 × 3 = 0.9 m: the subdrill ensures the bench toe is properly broken at floor level."
+  },
+  "ing-mines-003": {
+   "q": "On the bench in the figure (H = 10 m), the blast plan gives a burden of 3.5 m, a spacing of 4 m and 98 kg of explosive per hole, subdrill neglected. What is the powder factor?",
+   "imgAlt": "Cross-section of an open-pit mine bench: height H = 10 m, slope angle α = 70°, crest, toe, 15 m berm, safety berm, 24 m haul road.",
+   "choices": [
+    "0.98 kg/m³ (98 kg / 100 m³ of rock)",
+    "1.40 kg/m³ (140 m³ / 98 kg, inverted ratio)",
+    "7.0 kg/m³ (98 kg / 14 m³ of rock)",
+    "0.70 kg/m³ (98 kg / 140 m³)"
+   ],
+   "explain": "Volume per hole = 3.5 × 4 × 10 = 140 m³; powder factor = 98/140 = 0.70 kg/m³."
+  },
+  "ing-mines-004": {
+   "q": "The next blast breaks 20,000 m³ of rock with a powder factor of 0.45 kg/m³. The explosive stock is 8,000 kg. Is it sufficient?",
+   "choices": [
+    "Yes: 6,000 kg are needed",
+    "No: 9,000 kg are needed",
+    "Yes: 4,500 kg are needed",
+    "No: 12,000 kg are needed"
+   ],
+   "explain": "Mass of explosive = powder factor × volume = 0.45 × 20,000 = 9,000 kg, which is more than the 8,000 kg stock."
+  },
+  "ing-mines-005": {
+   "q": "You are preparing the loading of a 165 mm diameter hole with a 9 m column of ANFO of density 0.85 g/cm³. What mass of ANFO do you plan for?",
+   "choices": [
+    "About 82 kg, i.e. half the actual volume of the hole",
+    "About 164 kg, i.e. 0.19 m³ at a density of 0.85 t/m³",
+    "About 229 kg, i.e. a density of 1.19 g/cm³",
+    "About 113 kg, i.e. a hole loaded over 6.2 m"
+   ],
+   "explain": "Cross-section = π × 0.165²/4 = 0.0214 m²; linear mass = 0.0214 × 850 ≈ 18.2 kg/m; over 9 m, about 164 kg."
+  },
+  "ing-mines-006": {
+   "q": "Residents 600 m away are complaining about vibrations. You reduce the maximum charge per delay from 400 kg to 100 kg, with the distance unchanged. How does the scaled distance D/√Q change and what happens to the PPV?",
+   "choices": [
+    "The scaled distance is divided by 2 and the PPV increases",
+    "The scaled distance is multiplied by 4 and the PPV is unchanged",
+    "The scaled distance is unchanged",
+    "The scaled distance doubles and the PPV decreases"
+   ],
+   "explain": "Q is divided by 4, so √Q is divided by 2 and D/√Q is multiplied by 2: the PPV decreases."
+  },
+  "ing-mines-007": {
+   "q": "To better control vibrations and fragmentation, management proposes switching to programmable electronic detonators. What is their main benefit?",
+   "choices": [
+    "Millisecond-accurate delays, to better control fragmentation and vibrations",
+    "They replace bulk explosive and remove the need for column loading",
+    "They remove the burden by making delay sequencing between holes unnecessary",
+    "They remove the stemming by making fragmentation independent of confinement"
+   ],
+   "explain": "Electronic detonators are programmable with millisecond-level accuracy, hence better control of fragmentation and vibrations."
+  },
+  "ing-mines-008": {
+   "q": "After the blast, you observe large boulders, bench toes and strong vibrations. The laser survey gives an actual burden of 5 m against 3.5 m planned. What is the likely consequence of this discrepancy?",
+   "choices": [
+    "Very fine fragmentation and abundant flyrock, due to excess specific charge",
+    "No noticeable effect on the blast result as long as the charge stays the same",
+    "Excessive confinement: coarse fragmentation, bench toes and high vibrations",
+    "Lower loading cost, with no effect on fragmentation or vibrations"
+   ],
+   "explain": "A burden that is too large causes excessive confinement: coarse fragmentation, toes, strong vibrations and air blast. Too small, it gives flyrock and fines."
+  },
+  "ing-mines-009": {
+   "q": "To calculate the mass loaded into dry holes, what bulk ANFO density do you use?",
+   "choices": [
+    "About 0.2 g/cm³, i.e. that of a very light material",
+    "About 1.6 g/cm³, i.e. that of a dense pumped emulsion",
+    "About 2.4 g/cm³, i.e. that of the host rock",
+    "About 0.85 g/cm³, i.e. the density of unpumped bulk ANFO"
+   ],
+   "explain": "The density of bulk ANFO is about 0.8 to 0.85 g/cm³. Emulsions are denser and water-resistant."
+  },
+  "ing-mines-010": {
+   "q": "The geologist gives you an RQD of 45% for the 12 to 15 m run. What does it measure and what do you conclude about the rock mass?",
+   "choices": [
+    "The percentage of core in pieces longer than 1 cm: very good rock mass",
+    "The percentage of core in pieces longer than 10 cm: poor rock mass",
+    "The percentage of core in pieces longer than 50 cm: excellent rock mass",
+    "The compressive strength of the intact rock in MPa: fair rock mass"
+   ],
+   "explain": "RQD is the percentage of core length made up of pieces longer than 10 cm. 45% falls in the 25 to 50% class: poor."
+  },
+  "ing-mines-011": {
+   "q": "On a 2.0 m core run, the pieces longer than 10 cm total 1.5 m. What is the RQD?",
+   "choices": [
+    "25% (0.5 m / 2.0 m)",
+    "50% (1.0 m / 2.0 m)",
+    "75% (1.5 m / 2.0 m)",
+    "87% (1.75 m / 2.0 m run)"
+   ],
+   "explain": "RQD = 1.5/2.0 = 75%, i.e. a good quality rock mass (75 to 90%)."
+  },
+  "ing-mines-012": {
+   "q": "On a joint at the toe of the slope (c = 20 kPa, φ = 45°), the total normal stress is 100 kPa. After heavy rain, the water pressure reaches 40 kPa. What is the shear strength and what do you conclude?",
+   "choices": [
+    "80 kPa: water reduces the effective stress, and therefore the strength",
+    "120 kPa: water has no effect on the strength of this joint",
+    "100 kPa: water offsets the cohesion and leaves the strength stable",
+    "160 kPa: water increases the normal stress and the strength"
+   ],
+   "explain": "σ' = 100 − 40 = 60 kPa; τ = 20 + 60 × tan 45° = 80 kPa, compared with 120 kPa when dry: the strength decreases by one third."
+  },
+  "ing-mines-013": {
+   "q": "On the bench in the figure, whose slope is at 70°, a discontinuity dips at 55° towards the pit. The friction angle is 35°. Is planar failure kinematically possible?",
+   "imgAlt": "Cross-section of an open-pit mine bench: height H = 10 m, slope angle α = 70°, crest, toe, 15 m berm, safety berm, 24 m haul road.",
+   "choices": [
+    "Yes: the dip (55°) is smaller than the slope (70°) and greater than the friction (35°)",
+    "No: planar failure requires a dip greater than the 70° slope angle",
+    "No: a dip of 55° is too low to overcome the friction angle of 35°",
+    "No: planar failure only exists for a zero or horizontal dip"
+   ],
+   "explain": "Planar failure requires a plane dipping towards the excavation, with a dip smaller than the slope angle (it daylights) and greater than the friction angle (it slides)."
+  },
+  "ing-mines-014": {
+   "q": "For the east slope, the resisting forces are 1,800 kN and the driving forces 1,500 kN. What is the factor of safety and what do you say?",
+   "imgAlt": "Cross-section of an open-pit mine bench: height H = 10 m, slope angle α = 70°, crest, toe, 15 m berm, safety berm, 24 m haul road.",
+   "choices": [
+    "FS = 0.83: the slope has already failed and must be scaled urgently",
+    "FS = 1.5: comfortable margin, valid for all types of slope",
+    "FS = 1.2: low margin, to be compared with the slope's acceptance criterion",
+    "FS = 3,300: ultra-stable slope, with no need for follow-up or monitoring"
+   ],
+   "explain": "FS = 1,800/1,500 = 1.2. Greater than 1, but acceptability depends on the site criteria for this type of slope (bench, inter-ramp, overall)."
+  },
+  "ing-mines-015": {
+   "q": "The future pit passes through a thick laterite and highly weathered saprolites. Which failure mode do you fear first?",
+   "choices": [
+    "Planar failure on a single discontinuity",
+    "Circular failure",
+    "Toppling of rock columns",
+    "Wedge failure on two joints"
+   ],
+   "explain": "Circular failure concerns soils, highly weathered rocks (laterites, saprolites) and heavily fractured rock masses."
+  },
+  "ing-mines-016": {
+   "q": "At level 2 of the mine in the figure (−200 m), room-and-pillar mining is planned with an extraction ratio of 0.6 and a vertical stress of 5.4 MPa. What average stress do you expect in the pillars?",
+   "imgAlt": "Cross-section of an underground mine: headframe, hoisting shaft, ramp, ventilation raise, levels 1, 2 and 3 marked at −100, −200 and −300 m, orebody, stope, sump.",
+   "choices": [
+    "5.4 MPa, i.e. the initial vertical stress unchanged",
+    "8.1 MPa, i.e. 5.4 × 1.5 for a moderately loaded pillar",
+    "21.6 MPa, i.e. 5.4 × 4 for a heavily loaded pillar",
+    "13.5 MPa, i.e. 5.4 / (1 − 0.6) of average stress"
+   ],
+   "explain": "σ pillar = σv/(1 − e) = 5.4/0.4 = 13.5 MPa. This value will be compared with the pillar strength."
+  },
+  "ing-mines-017": {
+   "q": "To design the support for level 1 in the figure (−100 m), with rock of density 2,700 kg/m³, what order of magnitude of vertical stress do you use?",
+   "imgAlt": "Cross-section of an underground mine: headframe, hoisting shaft, ramp, ventilation raise, levels 1, 2 and 3 marked at −100, −200 and −300 m, orebody, stope, sump.",
+   "choices": [
+    "About 0.27 MPa",
+    "About 27 MPa",
+    "About 2.7 MPa",
+    "About 270 MPa"
+   ],
+   "explain": "σv = ρ g H = 2,700 × 9.81 × 100 ≈ 2.65 MPa, i.e. about 0.027 MPa per metre of depth."
+  },
+  "ing-mines-018": {
+   "q": "The piezometers on a slope show rising water pressure and seepage appears at the toe. Which measure is the most relevant?",
+   "imgAlt": "Cross-section of an open-pit mine bench: height H = 10 m, slope angle α = 70°, crest, toe, 15 m berm, safety berm, 24 m haul road.",
+   "choices": [
+    "Install sub-horizontal drains and crest ditches to lower the water table",
+    "Steepen the slope to reduce the infiltration area at the toe",
+    "Load the crest with waste rock to increase the stabilising weight",
+    "Increase the bench height to reduce the number of berms"
+   ],
+   "explain": "Water increases pore pressure and reduces strength: drain (sub-horizontal drains, crest ditches, pumping) and monitor."
+  },
+  "ing-mines-019": {
+   "q": "An investor report mentions \"reserves of 2 Moz\". What distinguishes a reserve from a resource under the codes (CRIRSCO, JORC, NI 43-101)?",
+   "choices": [
+    "A reserve is all the known mineralisation, including inferred resources",
+    "A reserve is ore that has already been broken and stockpiled in the mine's stockpile areas",
+    "A reserve contains only inferred resources validated by an in-house geologist",
+    "A reserve is the part of the measured and indicated resources that is economically mineable"
+   ],
+   "explain": "A reserve is the part of the measured and indicated resources that is economically mineable after applying the modifying factors (mining, metallurgical, economic, legal, environmental)."
+  },
+  "ing-mines-020": {
+   "q": "For the block model, total costs (mining, processing, overheads) are $30/t, the gold price is $60/g and recovery is 90%. What cut-off grade do you use?",
+   "choices": [
+    "About 0.33 g/t, i.e. 30 / 90, ignoring recovery",
+    "About 0.56 g/t, i.e. 30 / (60 × 0.9), recovery included",
+    "About 0.50 g/t, i.e. 30 / 60, ignoring recovery",
+    "About 0.90 g/t, i.e. recovery taken as the grade"
+   ],
+   "explain": "Cut-off grade = costs/(price × recovery) = 30/(60 × 0.9) ≈ 0.56 g/t."
+  },
+  "ing-mines-021": {
+   "q": "The margin on a tonne of ore before stripping is $45/t and mining a tonne of waste costs $3/t. The pit in the photo has an average ratio of 12. Is it profitable?",
+   "imgAlt": "Photo of an open pit: a haul truck loaded with ore climbs a switchback road lined with rock benches.",
+   "choices": [
+    "No: the break-even ratio is 9",
+    "Yes: the break-even ratio is 15, greater than 12",
+    "No: the break-even ratio is 3",
+    "Yes: the break-even ratio is 45, whatever the pit ratio"
+   ],
+   "explain": "Break-even ratio = 45/3 = 15. An average ratio of 12 remains below it: mining covers the cost of stripping."
+  },
+  "ing-mines-022": {
+   "q": "Studies give 40 Mt of waste for 8 Mt of ore for the pit in the photo. What is the stripping ratio?",
+   "imgAlt": "Photo of an open pit: a haul truck loaded with ore climbs a switchback road lined with rock benches.",
+   "choices": [
+    "0.2",
+    "8",
+    "48",
+    "5"
+   ],
+   "explain": "Ratio = 40/8 = 5 tonnes of waste per tonne of ore."
+  },
+  "ing-mines-023": {
+   "q": "A blast breaks 1,000 m³ of in-place rock with 30% swell. What volume will the haul trucks have to transport?",
+   "choices": [
+    "1,300 m³, i.e. 1,000 m³ × 1.30 swell (+30%)",
+    "770 m³, i.e. 1,000 m³ divided by the swell",
+    "1,000 m³, i.e. the in-place volume without swell",
+    "1,430 m³, i.e. 1,000 m³ × 1.43 swell"
+   ],
+   "explain": "Loose volume = 1,000 × 1.30 = 1,300 m³."
+  },
+  "ing-mines-024": {
+   "q": "The plant in the circuit in the figure processes 1,000,000 t at 2.0 g/t with 90% recovery. How much gold is recovered?",
+   "imgAlt": "Processing circuit: run-of-mine ore, primary crushing, screening, secondary crushing, grinding and hydrocyclone, flotation, thickening and filtration, final concentrate and tailings storage facility.",
+   "choices": [
+    "2,000 kg",
+    "200 kg",
+    "1,800 kg",
+    "18,000 kg"
+   ],
+   "explain": "Contained gold: 1,000,000 × 2 g = 2,000 kg; recovered at 90%: 1,800 kg."
+  },
+  "ing-mines-025": {
+   "q": "100,000 t of ore at 4 g/t are mined with 10,000 t of waste at 0 g/t added through dilution. What grade reaches the plant?",
+   "choices": [
+    "About 3.60 g/t, i.e. 4 g/t minus 10% dilution",
+    "4.00 g/t, dilution having no effect on grade",
+    "4.40 g/t, dilution concentrating the metal in the ore",
+    "About 3.64 g/t, i.e. 400,000 g of metal / 110,000 t of ore"
+   ],
+   "explain": "Gold: 400,000 g for 110,000 t, i.e. about 3.64 g/t. Without dilution, 4.00 g/t."
+  },
+  "ing-mines-026": {
+   "q": "The planning software produces a series of nested pits when you vary the gold price. What is the Lerchs-Grossmann algorithm behind these pits used for?",
+   "imgAlt": "Photo of an open pit: a haul truck loaded with ore climbs a switchback road lined with rock benches.",
+   "choices": [
+    "To maximise the number of mineable benches in the pit",
+    "To find the maximum-value pit shell",
+    "To reduce the overall slope angle to limit risks",
+    "To minimise the waste tonnage, regardless of revenue"
+   ],
+   "explain": "The Lerchs-Grossmann algorithm and its variants determine the maximum-value pit shell on the block model. Varying the price gives nested pits and then phases."
+  },
+  "ing-mines-027": {
+   "q": "You are aiming for 6 Mt of ore per year with a stripping ratio of 3. What total tonnage must the fleet move?",
+   "choices": [
+    "18 Mt per year, i.e. the waste tonnage to be mined alone",
+    "12 Mt per year, i.e. 6 Mt of ore multiplied by 2",
+    "24 Mt per year, i.e. 6 Mt of ore + 18 Mt of waste",
+    "6 Mt per year, i.e. only the ore tonnage to be processed"
+   ],
+   "explain": "Waste = 3 × 6 = 18 Mt; total = 18 + 6 = 24 Mt."
+  },
+  "ing-mines-028": {
+   "q": "The gold price rises by 20% while costs remain stable. What effect do you expect on the cut-off grade and reserves?",
+   "choices": [
+    "The cut-off grade falls and the reserve tonnage increases",
+    "The cut-off grade rises and the reserve tonnage decreases",
+    "No effect on reserves, because costs remain stable",
+    "The cut-off grade becomes zero and all the waste is processed"
+   ],
+   "explain": "Cut-off grade equals costs/(price × recovery): if the price rises, it falls and lower-grade blocks become economic, so reserves increase."
+  },
+  "ing-mines-029": {
+   "q": "The network of the mine in the figure is getting longer and lacks pressure. You add a second identical fan, installed in series with the first. What effect do you expect?",
+   "imgAlt": "Ventilation of an underground mine: fresh air through the intake shaft, intake and return airways, stope, exhaust shaft with main fan, dead end with duct and auxiliary fan.",
+   "choices": [
+    "Pressures add at equal flow",
+    "Flows add at equal pressure",
+    "Electricity consumption decreases",
+    "The network's pressure losses disappear"
+   ],
+   "explain": "Two fans in series add their pressures at equal flow; in parallel, they add their flows at equal pressure."
+  },
+  "ing-mines-030": {
+   "q": "For a development heading, the airflow of the network in the figure is to be doubled (turbulent regime). What is the effect on fan power?",
+   "imgAlt": "Ventilation of an underground mine: fresh air through the intake shaft, intake and return airways, stope, exhaust shaft with main fan, dead end with duct and auxiliary fan.",
+   "choices": [
+    "Multiplied by 2, power varying in proportion to flow",
+    "Multiplied by 4, power varying as the square of the flow",
+    "Multiplied by 8, power varying as the cube of the flow (Q³)",
+    "Unchanged, power depending only on the network pressure"
+   ],
+   "explain": "Pressure loss grows as the square of the flow (×4); power, the product of flow × pressure, is multiplied by about 8."
+  },
+  "ing-mines-031": {
+   "q": "After a blast, 60,000 m³ of foul air must be renewed with a flow of 10 m³/s. The shift supervisor wants to return to the face 20 minutes after the blast. What indicative renewal time do you calculate?",
+   "imgAlt": "Ventilation of an underground mine: fresh air through the intake shaft, intake and return airways, stope, exhaust shaft with main fan, dead end with duct and auxiliary fan.",
+   "choices": [
+    "About 10 min: the planned 20 min is more than enough",
+    "About 100 min (6,000 s): 20 min is insufficient",
+    "About 60 min: the time for one renewal per hour",
+    "About 600 min: a whole shift must be waited out"
+   ],
+   "explain": "t = V/Q = 60,000/10 = 6,000 s ≈ 100 min (indicative value, ignoring mixing). Re-entry also depends on the site procedure and gas monitoring."
+  },
+  "ing-mines-032": {
+   "q": "In a HAZID report, a residual risk is rated \"medium\". What does the ALARP principle mean for the decision?",
+   "choices": [
+    "Accept all medium risks with no further action",
+    "Eliminate every risk, whatever the cost of implementation",
+    "Transfer the risk to the insurer with no preventive measures",
+    "Reduce the risk as low as reasonably practicable (ALARP)"
+   ],
+   "explain": "ALARP means reducing risk as low as reasonably practicable: the effort of reduction is weighed against its benefit."
+  },
+  "ing-mines-033": {
+   "q": "Over the year, the mine records 3 lost-time accidents for 1,500,000 hours worked. What is the frequency rate?",
+   "choices": [
+    "0.5 (3 accidents per 6,000,000 hours)",
+    "3.0 (3 accidents per 1,000,000 hours)",
+    "2.0 (3 accidents × 1,000,000 / 1,500,000 hours)",
+    "4.5 (3 accidents multiplied by 1.5 million hours)"
+   ],
+   "explain": "FR = 3 × 1,000,000 / 1,500,000 = 2.0 lost-time accidents per million hours."
+  },
+  "ing-mines-034": {
+   "q": "A confined fire depletes the oxygen in the atmosphere. The team leader wants to hand out filter self-rescuers. Why is this unsuitable?",
+   "choices": [
+    "They convert CO into CO₂ but do not supply oxygen",
+    "They supply too much oxygen to the wearer and cause hyperoxia",
+    "They are very effective in this case because they filter all smoke",
+    "They protect against all gases, including an oxygen-free atmosphere"
+   ],
+   "explain": "A filter self-rescuer does not supply oxygen: it is ineffective if the atmosphere lacks it. In some cases, oxygen-supplying self-contained breathing apparatus is used."
+  },
+  "ing-mines-035": {
+   "q": "Water from a pyritic waste rock dump is at pH 3 in the rainy season. What is the most likely cause?",
+   "choices": [
+    "Water evaporation, which concentrates salts and acidifies the environment",
+    "Dissolution of quartz, which releases acid into the dump water",
+    "Cooling of the rocks, which changes the chemistry of the runoff water",
+    "Acid mine drainage, caused by the oxidation of sulphides by air and water"
+   ],
+   "explain": "Acid mine drainage results from the oxidation of sulphides (pyrite) in contact with air and water; it acidifies water and mobilises metals."
+  },
+  "ing-mines-036": {
+   "q": "The finance department asks how to classify the purchase of two new haul trucks and the fuel they will consume. What do you answer?",
+   "choices": [
+    "Trucks as OPEX (consumed), fuel as CAPEX (capitalised)",
+    "Trucks as CAPEX (capitalised), fuel as OPEX (consumed annually)",
+    "Everything as OPEX, because it is all spent during operations",
+    "Everything as CAPEX, because it all serves to produce over several years"
+   ],
+   "explain": "The purchase of equipment is an investment (CAPEX); fuel is a running expense (OPEX)."
+  },
+  "ing-mines-037": {
+   "q": "The quarterly report shows $12M of expenses for 3 Mt mined. What is the unit cost?",
+   "choices": [
+    "$0.25/t",
+    "$4/t",
+    "$2/t",
+    "$36/t"
+   ],
+   "explain": "Unit cost = 12/3 = $4/t."
+  },
+  "ing-mines-038": {
+   "q": "The project has $6M of fixed costs per year, a selling price of $100/t and a variable cost of $60/t. What is the break-even point?",
+   "choices": [
+    "60,000 t per year, i.e. $6M / $100/t gross selling price",
+    "100,000 t per year, i.e. $6M / $60/t variable cost",
+    "375,000 t per year, i.e. $6M / $16/t net margin",
+    "150,000 t per year, i.e. $6M / $40/t unit margin"
+   ],
+   "explain": "Break-even = fixed costs/(price − variable cost) = 6,000,000/40 = 150,000 t."
+  },
+  "ing-mines-039": {
+   "q": "A project requires $90M today and returns $110M in one year. The discount rate is 10%. What is the NPV?",
+   "choices": [
+    "+$10M (110 / 1.1 = $100M, minus $90M invested)",
+    "−$10M ($90M invested minus 110 / 1.1 of receipts)",
+    "$0M (discounted revenue equals the investment)",
+    "+$20M (110 − 90 without discounting the receipts)"
+   ],
+   "explain": "110/1.10 = $100M today; NPV = 100 − 90 = +$10M."
+  },
+  "ing-mines-040": {
+   "q": "The price of diesel rises by 20%; fuel accounts for 25% of haulage costs. By how much do haulage costs rise?",
+   "choices": [
+    "20%",
+    "25%",
+    "5%",
+    "45%"
+   ],
+   "explain": "Effect = 25% × 20% = 5% increase in haulage costs."
+  },
+  "ing-mines-041": {
+   "q": "Explosive at 0.45 kg/m³ and $1.2/kg, drilling at $0.30/m³, rock density 2.7 t/m³. What is the drilling and blasting cost per tonne?",
+   "choices": [
+    "About $0.16/t, i.e. $0.45/m³ divided by 2.7 t/m³",
+    "About $0.84/t, i.e. the cost per m³ without conversion to tonnes",
+    "About $2.27/t, i.e. $0.84/m³ multiplied by 2.7 t/m³",
+    "About $0.31/t, i.e. $0.84/m³ divided by the density of 2.7 t/m³"
+   ],
+   "explain": "Explosive: 0.45 × 1.2 = $0.54/m³; + drilling 0.30 = $0.84/m³; per tonne: 0.84/2.7 ≈ $0.31/t."
+  },
+  "ing-mines-042": {
+   "q": "A mine's margin represents 20% of revenue. The selling price falls by 10% at constant costs. By how much does the absolute margin decrease?",
+   "choices": [
+    "10% (the price drop passes through to the margin one for one)",
+    "50% (the margin goes from 20 to 10 per 100 of revenue)",
+    "20% (the price drop equals the initial margin)",
+    "25% (the price drop relative to a revenue of 40)"
+   ],
+   "explain": "Revenue of 100 becomes 90, costs of 80 unchanged: margin from 20 to 10, i.e. halved (−50%)."
+  },
+  "ing-mines-043": {
+   "q": "Pyritic waste rock must be placed in a dump. Which measure best prevents acid mine drainage?",
+   "choices": [
+    "Store it in the open air, letting rainwater run off freely",
+    "Water it more to speed up the removal of soluble sulphides",
+    "Sort the reactive waste rock, cap it, then treat the drainage water",
+    "Mix it with the ore so that the plant processes the sulphides continuously"
+   ],
+   "explain": "Acid mine drainage is prevented by managing reactive waste rock, capping and water treatment; rehabilitation and closure are planned from the design stage."
+  },
+  "ing-mines-044": {
+   "q": "According to the bar chart in the figure, 2024 revenue is FCFA 720 million and net income is FCFA 95 million. What is the 2024 net margin?",
+   "imgAlt": "Bar chart of revenue and net income from 2020 to 2024 in FCFA millions: revenue 420, 510, 480, 640, 720; net income 35, 52, 41, 78, 95.",
+   "choices": [
+    "About 13.2%, i.e. FCFA 95 million relative to FCFA 720 million of sales",
+    "About 7.6%, i.e. FCFA 95 million relative to 1,250 million of capital",
+    "About 95%, i.e. net income read directly as a percentage",
+    "About 24%, i.e. FCFA 95 million relative to 400 million of capital"
+   ],
+   "explain": "Net margin = 95/720 ≈ 13.2%."
+  },
+  "ing-mines-045": {
+   "q": "On the same figure, revenue goes from FCFA 640 million in 2023 to FCFA 720 million in 2024. What is the growth?",
+   "imgAlt": "Bar chart of revenue and net income from 2020 to 2024 in FCFA millions: revenue 420, 510, 480, 640, 720; net income 35, 52, 41, 78, 95.",
+   "choices": [
+    "12.5% (FCFA 80 million increase / FCFA 640 million in 2023)",
+    "8% (FCFA 80 million increase / 1,000 million base)",
+    "80% (the increase in FCFA millions read as a percentage)",
+    "11.1% (FCFA 80 million increase / FCFA 720 million in 2024)"
+   ],
+   "explain": "Growth = (720 − 640)/640 = 80/640 = 12.5%."
+  },
+  "ing-mines-046": {
+   "q": "At the HAZID, the scenario \"roof fall in the access drift\" is judged possible (likelihood 3) with a severity of 4. What level do you read on the matrix and what do you do?",
+   "imgAlt": "5 × 5 risk matrix: likelihood on the x-axis, severity on the y-axis, criticality = likelihood × severity; low 1-4, medium 5-9, high 10-14, critical 15 and above.",
+   "choices": [
+    "12: critical, immediate shutdown of all activities mandatory",
+    "7: medium, no further action is required on this scenario",
+    "12: high, to be reduced as low as reasonably practicable (ALARP)",
+    "15: critical, permanent abandonment of the mine for safety reasons"
+   ],
+   "explain": "Criticality = 3 × 4 = 12, high level (10 to 14). The ALARP principle is applied: additional measures, because the risk cannot stay as it is."
+  }
+ }
+}

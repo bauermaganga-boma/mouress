@@ -1,0 +1,596 @@
+{
+ "themes": {
+  "Architectures et équipements de complétion": "Completion architectures and equipment",
+  "Perforation et contrôle des sables": "Perforating and sand control",
+  "Stimulation": "Stimulation",
+  "Interventions : câble, coiled tubing, snubbing": "Interventions: wireline, coiled tubing, snubbing",
+  "Barrières de puits et sécurité": "Well barriers and safety",
+  "Workover, diagnostic et abandon": "Workover, diagnosis and abandonment"
+ },
+ "modules": {
+  "m1": {
+   "title": "Completion architectures and equipment",
+   "body": "The **completion** is the set of equipment that connects the reservoir to the surface in a safe, productive and durable way. Its functions are to carry fluids, control flow rate, isolate zones, protect the casing, allow interventions and guarantee well safety.\n\nBasic architecture: a cemented production casing, a **tubing** suspended from the **tubing hanger**, a **packer** that isolates the tubing-casing annulus above the productive zone and protects the casing from pressure and fluids, a **downhole safety valve (DHSV)**, mandrels (gas lift, chemical injection) and nipples for plugs. The DHSV is fail-safe: held open by the hydraulic pressure in its control line, it closes as soon as that pressure disappears. At surface, the **Christmas tree** (master valve, wing valves, swab valve at the top for wireline access) and the wellhead provide control and isolation.\n\nTypes of architecture: **single** completion (one tubing, one zone), **selective** completion (several zones isolated by packers and sliding sleeves), **dual** completion (two tubings and two packers to produce two reservoirs separately, at the price of complexity and reduced diameters). Depending on the interface with the reservoir: **cased hole** (cemented and perforated casing: selectivity and isolation by zone), **open hole** (no perforation, low skin, but no selectivity and a risk of hole collapse), **liner** (a string hung inside the previous casing by a liner hanger, solid or slotted).\n\nPackers are either **permanent** (withstanding high pressure and temperature, removed by milling) or **retrievable** (released by manipulation). The tubing lengthens with temperature (about 12×10⁻⁶ per °C for steel) and reacts to pressure (piston and ballooning effects): this is compensated by a sealed sliding joint in a polished bore receptacle, or by anchoring the tubing in tension.\n\nMaterials: carbon steel with inhibitor in mildly corrosive service; 13Cr in the presence of CO2 without significant H2S; more noble alloys for CO2 combined with chlorides and high temperature; in sour service, compliance with ISO 15156 (NACE MR0175). The choice results from a stress study (burst, collapse, tension) and a corrosion study.",
+   "keyPoints": [
+    "Packer: isolates the annulus; DHSV: fail-safe, closes when control pressure is lost.",
+    "Open hole: low skin but no selectivity; perforated cased hole: selective.",
+    "Tubing: ΔL = α·L·ΔT; compensation by sliding joint or anchoring.",
+    "13Cr for CO2 without significant H2S; sour service: ISO 15156."
+   ],
+   "imgAlt": "Christmas tree with master valve, production wing valve and swab valve"
+  },
+  "m2": {
+   "title": "Perforating and sand control",
+   "body": "**Perforating.** In cased and cemented wells, tunnels are created through the casing, the cement and the formation using shaped charges: an explosive compresses a conical metal liner that forms a very-high-velocity jet. The parameters that matter are the **shot density** (shots per foot or per meter), the **phasing**, the **entry hole diameter**, the **penetration** beyond the zone damaged by drilling, and the pressure state of the well at the time of firing. Under **underbalance** (wellbore pressure lower than reservoir pressure), the immediate inflow cleans the tunnels, but the well may kick as soon as the guns are fired; under **overbalance**, the tunnels may be plugged by completion fluids. Guns are run on e-line or on tubing (**TCP**, Tubing Conveyed Perforating), which allows long intervals in a single run and firing under underbalance.\n\n**Sand production.** When the stress around the wellbore exceeds the rock strength, or when drawdown, flow rate or water breakthrough increase, the formation releases grains. Consequences: erosion of chokes, valves and elbows, filling of separators and the bottom of the well, plugging of the productive interval. The risk is assessed (rock strength, history of neighboring wells), then a choice is made between management (rate limitation, acoustic detectors) and mechanical exclusion.\n\n**Exclusion techniques**:\n- stand-alone screen: clean, well-sorted sands;\n- **gravel pack**: a sized gravel is placed between the screen and the formation, in open hole or in perforated cased hole; Saucier's rule: gravel median about 5 to 6 times the formation sand median; suited to poorly sorted sands with a high fines content;\n- **frac-pack**: a short fracturing treatment followed by a gravel pack, to bypass damage and reduce skin.\n\nA gravel pack in cased hole requires large-diameter, high-density perforations (big-hole charges) to limit the pressure drop in the tunnels. The skin of a gravel pack increases over time through plugging by fines or scale deposits: the productivity index (PI) is tracked as an indicator, and its degradation is a warning signal. The choice between techniques balances cost, productivity, service life and the possibility of later intervention.",
+   "keyPoints": [
+    "Perforating: density, phasing, diameter, penetration; underbalance = clean tunnels but kick risk.",
+    "Produced sand: erosion, filling, plugging; water breakthrough makes it worse.",
+    "Saucier: gravel median ≈ 5 to 6 × formation sand median.",
+    "Stand-alone screen for clean, well-sorted sand; gravel pack for poorly sorted sand; frac-pack to bypass damage."
+   ],
+   "imgAlt": "Land drilling rig"
+  },
+  "m3": {
+   "title": "Stimulation: acidizing and fracturing",
+   "body": "**Stimulation** increases the productivity of a well by reducing damage (the skin) or by creating a more conductive flow path. Skin quantifies the additional pressure drop around the wellbore; a positive skin reflects damage (mud, cement, fines, scale, insufficient perforations). In pseudo-steady-state flow, the flow rate is proportional to 1 / (ln(re/rw) − 0.75 + S): with a base term close to 7, a skin of +8 almost halves the flow rate compared with S = 0.\n\n**Matrix acidizing**: an acid is injected at a pressure below the fracture pressure to dissolve the damaging material without creating a fracture. HCl for carbonates (dissolution of CaCO3, creation of \"wormholes\"); HCl-HF mixture (mud acid) for sandstones, with an HCl preflush. The program comprises a preflush, the main acid and an overflush displacement, with additives: corrosion inhibitor, iron control agent, anti-sludge agents. Risks: corrosion of the tubing and equipment, secondary precipitates, return of spent acid to be treated. Laboratory compatibility tests (acid, additives, oil, formation water) prevent emulsions and sludge.\n\n**Hydraulic fracturing**: a fluid is injected at a pressure above the fracture pressure to open a fracture, and a proppant (sand, ceramic) then holds it open. The fracture gradient (in psi/ft) gives the fracture pressure at a given depth; the surface pressure is obtained by subtracting the hydrostatic pressure of the fluid column and adding friction. Long fractures suit low-permeability reservoirs; short, high-conductivity fractures (frac-pack) suit highly permeable reservoirs, combined with sand control.\n\n**Selection criteria**: rock type, cause of the damage (diagnosed by well testing and skin analysis), cement integrity, proximity of an aquifer or a gas cap (a fracture may reach them), cost and economic return. Before any stimulation, the condition of the well (casing, cement, barriers) and the sizing of the surface equipment for the expected pressures are checked.",
+   "keyPoints": [
+    "Positive skin = damage; q ∝ 1/(ln(re/rw) − 0.75 + S).",
+    "Matrix acidizing: below fracture pressure; HCl for carbonates, HCl-HF for sandstones.",
+    "Fracturing: above fracture pressure, proppant to keep the fracture open.",
+    "Surface pressure ≈ fracture pressure − hydrostatic + friction."
+   ],
+   "imgAlt": "IPR curve before and after stimulation"
+  },
+  "m4": {
+   "title": "Interventions and well barriers",
+   "body": "A well is intervened on to measure, maintain, repair or stimulate it without pulling the completion. Four main techniques:\n\n- **Slickline** (smooth wire, no conductor): setting and retrieving plugs, gas lift valves and sleeves, tubing gauging, pressure and temperature measurements recorded in memory.\n- **E-line** (electric wireline): real-time transmission for production logging, corrosion logging, perforating and plug setting.\n- **Coiled tubing** (CT): continuous tube wound on a reel, which allows fluids to be circulated (sand cleanout, acidizing, nitrogen) while remaining on a live well.\n- **Snubbing**: a hydraulic unit that runs or pulls a string of jointed tubulars in a well under pressure; as long as the pressure force on the tubing cross-section exceeds its weight, the string must be pushed downward.\n\nIn all cases, the pressure control equipment (lubricator, stuffing box, injector, wireline or CT BOP) must be tested before the master valve is opened. The pressure force on a tubular is F = P × A, where A is its outer cross-sectional area.\n\n**Well barriers.** The two-barrier principle requires that at least two independent, verified and testable barrier envelopes be in place between the reservoir and the environment. A barrier element (DHSV, packer, tubing, casing, wellhead, cement plug, overbalanced fluid) must be qualified, tested and monitored. A test in the direction opposite to the actual loading is not always representative: for a DHSV, an inflow test is performed by bleeding off the pressure above the closed valve. Sustained annulus pressure (SCP) that returns after bleed-off reveals a loss of sealing.\n\nA degraded barrier triggers a deviation procedure: risk assessment, a compensatory measure approved at the required level of authority, or shutting in the well. The kill fluid must provide a hydrostatic pressure higher than the bottomhole pressure, with a reasonable margin: density (ppg) = P / (0.052 × true vertical depth in ft).",
+   "keyPoints": [
+    "Slickline: solid wire; e-line: electrical conductor; CT: fluid circulation; snubbing: jointed tubulars under pressure.",
+    "F = P × A: the pressure force on the tubular to be overcome in snubbing.",
+    "Two independent, tested barriers between reservoir and environment.",
+    "DHSV: inflow test; SCP that returns after bleed-off = loss of integrity; kill: ρ = P/(0.052 × TVD)."
+   ],
+   "imgAlt": "BOP stack with blind rams, pipe rams and annular BOP"
+  },
+  "m5": {
+   "title": "Workover, decision-making and abandonment",
+   "body": "A **workover** is a heavy intervention that generally requires pulling the completion with a workover rig, after the well has been killed. Reasons: tubing or packer leak, replacement of an ESP pump, change of zone (reperforating), water shut-off, repair of a gravel pack, producer-to-injector conversion, milling of a packer.\n\n**Decision.** A workover is justified by its value: production gain × net price − costs (rig, materials, deferred production). Payback time is a first indicator; NPV is the final criterion, weighted by the probability of success and by risk (loss of the well). Causes that a light wireline or CT intervention can treat are ruled out first. Before deciding, a diagnosis is made: production tests, production logs (PLT), annulus pressures, tubing and casing integrity tests, fluid analysis. For example, an annulus pressure that follows the wellhead pressure on a naturally flowing well signals tubing-annulus communication.\n\n**Killing and safety.** The kill fluid is sized from the bottomhole pressure and the true vertical depth; losses to the formation, which damage it, are avoided; a suitable, tested BOP and a procedure for handling an influx are provided. Plugs or downhole valves may isolate the zone before the tree is removed.\n\n**Abandonment.** Permanent abandonment aims to permanently isolate all permeable zones (hydrocarbons, water) to prevent flow between formations and to surface. It is done with **cement plugs** (opposite the reservoirs, at the casing shoe and at surface, depending on requirements), with verification of their position and integrity (pressure test or weight test). A permanent barrier must be sealed across the whole section (casing, cement, annulus), which sometimes requires milling or sectioning the casing when the original cement is insufficient. The final step is cutting the casings and wellhead below ground level or the seabed, then restoring the site.\n\nLocal regulations set the requirements; the engineer applies the standards of the country and recognized good practices (for example NORSOK D-010 or ISO 16530) and documents each step.",
+   "keyPoints": [
+    "Heavy workover: pulling the completion after killing the well.",
+    "Decision: net gain, probability of success, risk, NPV; diagnosis first.",
+    "Abandonment: permanent isolation of permeable zones by verified cement plugs.",
+    "Final step: cutting the casings and wellhead, restoring the site."
+   ],
+   "imgAlt": "Offshore oil platform"
+  }
+ },
+ "questions": {
+  "ing-completion-001": {
+   "q": "On a Christmas tree, which valve at the top is opened to run a wireline tool string into the well?",
+   "imgAlt": "Christmas tree: master valve at the bottom, production wing valve on the right, swab valve at the top",
+   "choices": [
+    "The swab valve, at the top of the tree, in line with the wellbore",
+    "The production wing valve, on the branch leading to the flowline",
+    "The chemical injection valve, on the port of the tree head",
+    "The annulus valve, located on the side outlet of the tubing head"
+   ],
+   "explain": "The swab valve closes off the vertical access at the top of the tree; it is opened, together with the master valve, to rig up the wireline lubricator. The wing valve opens the production line."
+  },
+  "ing-completion-002": {
+   "q": "What does a DHSV (downhole safety valve) do if the hydraulic pressure in its control line is lost?",
+   "imgAlt": "Christmas tree at surface; the downhole safety valve is located lower down in the tubing",
+   "choices": [
+    "It stays in its last position until the line is manually repressurized",
+    "It closes automatically (fail-safe) and isolates the well below the surface",
+    "It opens fully to depressurize the well to the emergency flare",
+    "It does not depend on the control line but only on the bottomhole temperature"
+   ],
+   "explain": "Control line pressure holds the valve open against a spring; when it is lost, the valve closes (fail-safe)."
+  },
+  "ing-completion-003": {
+   "q": "What is the main role of a production packer?",
+   "imgAlt": "Christmas tree at surface; the packer is located at the bottom of the well, above the productive zone",
+   "choices": [
+    "To isolate the tubing-casing annulus above the productive zone and protect the casing",
+    "To center the tubing in the casing while letting the annulus communicate with production",
+    "To measure bottomhole pressure continuously and transmit it to surface by cable",
+    "To retain formation sand upstream of the perforations to protect the tubing"
+   ],
+   "explain": "The packer seals the annulus: the effluent is channeled into the tubing and the casing is not exposed to production pressure or fluids."
+  },
+  "ing-completion-004": {
+   "q": "What is the major drawback of a dual completion (two tubings, two packers) compared with a single completion?",
+   "choices": [
+    "It prevents knowing the flow rate of each zone and makes allocation impossible",
+    "It requires artificial lift from the start, whatever the reservoir pressure",
+    "Complexity, reduced diameters and difficulty of interventions",
+    "It can only be installed in open hole, never in perforated cased hole"
+   ],
+   "explain": "A dual completion precisely allows two reservoirs to be produced separately; its cost is complexity, reduced flow diameters and heavier interventions."
+  },
+  "ing-completion-005": {
+   "q": "What are the main advantage and the limitation of an open hole completion?",
+   "choices": [
+    "Advantage: perfect isolation by zone; limitation: high cost of perforations and cement in place",
+    "Advantage: sand control built into the system; limitation: impossible in carbonates and hard sandstones",
+    "Advantage: higher test pressure; limitation: tubing diameter reduced by the liner",
+    "Advantage: no perforation, low skin; limitation: no zonal selectivity, possible hole collapse"
+   ],
+   "explain": "Without cemented casing or perforations, flow into the wellbore is direct (low skin), but a zone cannot be isolated and hole collapse cannot be prevented without equipment."
+  },
+  "ing-completion-006": {
+   "q": "What is a production liner?",
+   "choices": [
+    "A small-diameter tubing connecting the packer to the Christmas tree at the wellhead",
+    "A cement sheath placed in the annulus to isolate the permeable zones penetrated",
+    "A string not run back to surface, hung from the previous casing by a liner hanger",
+    "An internal tubing lining installed to protect it against CO2 corrosion"
+   ],
+   "explain": "The liner is hung inside the previous casing by a liner hanger: it saves steel and allows a string to be run in a reduced diameter."
+  },
+  "ing-completion-007": {
+   "q": "Practical case: pressure on a packer.\nStatic well, shut in at surface. Tubing filled with oil of density 0.85; wellhead pressure 120 bar. Annulus filled with brine of density 1.05; surface annulus pressure zero. Packer at 2,500 m TVD; 1 m of fluid of density 1 = 0.0981 bar.\nWhat is the differential pressure applied to the packer from below (pressure below the packer minus annulus pressure above)?",
+   "choices": [
+    "About 71 bar (pressure below the packer 328 bar minus annulus 257 bar)",
+    "About 329 bar (pressure below the packer alone, annulus forgotten)",
+    "About 257 bar (annulus hydrostatic pressure alone)",
+    "About 137 bar (difference of the densities alone over 2,500 m)"
+   ],
+   "explain": "Below the packer, the pressure is that of the tubing at 2,500 m: 120 + 0.0981 × 0.85 × 2,500 = 328.5 bar. Above it, in the annulus: 0.0981 × 1.05 × 2,500 = 257.5 bar. Difference ≈ 71 bar."
+  },
+  "ing-completion-008": {
+   "q": "A gas well contains CO2 and water, with no significant H2S. Which tubing material is commonly selected?",
+   "choices": [
+    "A 13% chromium stainless steel (13Cr), commonly selected against CO2",
+    "Bare carbon steel, with no inhibitor or protection, to limit purchase cost",
+    "Very high-hardness carbon steel (over 40 HRC) against corrosion",
+    "A lightweight aluminum alloy, immune to corrosion by wet CO2"
+   ],
+   "explain": "13Cr resists CO2 corrosion well. In the presence of H2S, the limits of ISO 15156 (NACE MR0175) must be checked; bare carbon steel would corrode quickly in wet CO2."
+  },
+  "ing-completion-009": {
+   "q": "The tubing of a gas lift well is emptied of its fluid (internal pressure almost zero) while the annulus is full of brine under pressure. Which loading of the tubing becomes the design driver?",
+   "choices": [
+    "Collapse under the external pressure of the annulus",
+    "Burst, the internal pressure being almost zero in the tubing",
+    "Tension alone, due to the weight of the empty tubing in the well",
+    "Thermal fatigue, due to gas lift temperature cycles"
+   ],
+   "explain": "The external pressure exceeds the internal pressure: the risk is collapse. Burst dominates when the internal pressure is the higher one."
+  },
+  "ing-completion-010": {
+   "q": "Practical case: thermal expansion.\nA 3,000 m steel tubing, free to slide in the polished bore receptacle of the packer. When production starts, its average temperature rises from 40 to 100 °C. Expansion coefficient of steel: 12×10⁻⁶ per °C.\nWhat is the approximate thermal elongation?",
+   "choices": [
+    "About 0.22 m: temperature difference divided by ten",
+    "About 21.6 m: coefficient overestimated by a factor of ten",
+    "About 0.6 m: length conversion error",
+    "About 2.2 m: 3,000 m × 12×10⁻⁶ per °C × 60 °C"
+   ],
+   "explain": "ΔL = α × L × ΔT = 12×10⁻⁶ × 3,000 × 60 = 2.16 m. Pressure effects (piston, ballooning) add to it: hence the sliding joint or an anchoring arrangement."
+  },
+  "ing-completion-011": {
+   "q": "What is the purpose of perforating in a cased and cemented well?",
+   "choices": [
+    "To strengthen the casing against reservoir pressure by adding steel in place in the well",
+    "To create tunnels through the casing and cement to put the formation in communication",
+    "To replace degraded annulus cement with a gravel pack placed in situ",
+    "To measure formation permeability by local fluid injection into the well"
+   ],
+   "explain": "Without perforations, the cemented casing isolates the reservoir. Shaped charges open tunnels that connect the formation to the wellbore."
+  },
+  "ing-completion-012": {
+   "q": "In underbalanced perforating (wellbore pressure lower than reservoir pressure), what are the advantage and the trade-off?",
+   "imgAlt": "Land drilling rig",
+   "choices": [
+    "Advantage: no kick risk when firing; trade-off: tunnels plugged by firing debris",
+    "Advantage: doubled charge penetration; trade-off: firing cannot be stopped after initiation",
+    "Advantage: inflow cleans the tunnels; trade-off: kick as soon as firing occurs, barriers and control required",
+    "Advantage: no more need for a surface BOP; trade-off: cost of the lightened completion fluid"
+   ],
+   "explain": "Underbalance remains a compromise: inflow clears the debris, but the well may flow immediately. Pressure control equipment must be in place and tested."
+  },
+  "ing-completion-013": {
+   "q": "To prepare a gravel pack in cased hole, which type of perforation is preferred?",
+   "choices": [
+    "Maximum-penetration charges and low shot density, to reach the undamaged zone",
+    "No perforation: the gravel alone provides the link between the formation and the screen",
+    "Big-hole charges at high shot density, to limit the pressure drop in the tunnels",
+    "Shots oriented only toward the top of the well, to avoid sand influx"
+   ],
+   "explain": "The tunnels fill with gravel: for the pressure drop to stay low, tunnels must be wide and numerous."
+  },
+  "ing-completion-014": {
+   "q": "What is a direct effect of sand production?",
+   "choices": [
+    "An increase in the calorific value of the produced gas, through concentration of hydrocarbons",
+    "A decrease in the salinity of the produced water, through dilution by the grains",
+    "Erosion of chokes, valves and elbows and filling of separators",
+    "Cooling of the effluent at the wellhead, through expansion across the choke"
+   ],
+   "explain": "Abrasive sand wears out equipment, settles in vessels and can plug the well or the productive interval."
+  },
+  "ing-completion-015": {
+   "q": "Practical case: gravel selection.\nThe median diameter of the formation sand (D50) is 150 µm. Applying Saucier's rule (gravel median equal to 5 to 6 times the sand median), which gravel range should be selected?",
+   "imgAlt": "Log with grain size distribution of the formation sand",
+   "choices": [
+    "Median of 150 to 300 µm: 1 to 2 times the median",
+    "Median of 1,500 to 1,800 µm: 10 to 12 times 150 µm",
+    "Median of 25 to 30 µm: 150 µm divided by 5 or 6",
+    "Median of 750 to 900 µm: 5 to 6 times 150 µm"
+   ],
+   "explain": "5 × 150 = 750 µm and 6 × 150 = 900 µm. A gravel that is too fine plugs; a gravel that is too coarse lets formation sand through."
+  },
+  "ing-completion-016": {
+   "q": "Which type of sand is best suited to a stand-alone screen rather than a gravel pack?",
+   "choices": [
+    "A very clayey sand, rich in fines, because the screen retains clays",
+    "A poorly sorted sand with a high proportion of very fine grains, filtered by the screen",
+    "A clean, well-sorted sand (uniform grain size), with a low fines content",
+    "A sand of any sorting, the screen alone being sufficient in all cases"
+   ],
+   "explain": "With a uniform, clean sand, the grains form a stable bridge on the screen; the fines of a poorly sorted sand would plug it, hence the gravel pack."
+  },
+  "ing-completion-017": {
+   "q": "What is a frac-pack?",
+   "choices": [
+    "A gravel pack done without a screen, with gravel consolidated by resin in the well",
+    "Fracturing without proppant, followed by a long acidizing of the treated zone",
+    "Acidizing followed by chemical consolidation of the matrix around the well",
+    "A short hydraulic fracturing treatment followed by a gravel pack, against damage and sand"
+   ],
+   "explain": "The frac-pack goes beyond the damaged zone with a short, conductive fracture, while retaining sand through the gravel pack."
+  },
+  "ing-completion-018": {
+   "q": "Practical case: monitoring a gravel pack.\nWell with gravel pack, reservoir pressure Pr = 3,000 psi. Test at Pwf = 2,200 psi: one year ago 800 STB/d, today 520 STB/d at the same Pwf. IPR assumed linear (PI = q / (Pr − Pwf)).\nWhat are the PI before and after, and what cause should be suspected?",
+   "imgAlt": "IPR curve of the well with two test points, before and after degradation",
+   "choices": [
+    "0.36 then 0.24 STB/d/psi (division by Pwf): normal well behavior",
+    "1.0 then 1.54 STB/d/psi: improved flow near the wellbore",
+    "0.8 then 0.52 STB/d/psi: packer or tubing leak at the bottom of the well",
+    "1.0 then 0.65 STB/d/psi: gravel pack damage (skin increasing)"
+   ],
+   "explain": "Pr − Pwf = 800 psi: PI = 800/800 = 1.0, then 520/800 = 0.65, i.e. −35% at constant reservoir pressure. An increasing skin points to plugging by fines or scale deposits."
+  },
+  "ing-completion-019": {
+   "q": "What advantage does TCP (Tubing Conveyed Perforating) have over guns run on e-line?",
+   "choices": [
+    "It eliminates the need for pressure control equipment at the wellhead",
+    "It perforates long intervals in a single run, with firing under underbalance",
+    "It gives double the penetration of any other firing method",
+    "It is done with no fluid in the well, the tubing being emptied"
+   ],
+   "explain": "Guns hung from the tubing can carry very long lengths of charges and be fired after the well has been put under underbalance."
+  },
+  "ing-completion-020": {
+   "q": "Why does sand production often increase after water breakthrough in a well?",
+   "choices": [
+    "Water increases rock strength by lubricating the contacts between grains",
+    "Water cools the rock and makes it more brittle near the wellbore",
+    "Water makes the fluid column heavier and crushes the formation at the perforations",
+    "Water eliminates the capillary cohesion between grains, weakening a poorly consolidated rock"
+   ],
+   "explain": "In a poorly consolidated rock, part of the strength comes from the capillary tension of the connate water; water breakthrough reduces it, and grains detach more easily."
+  },
+  "ing-completion-021": {
+   "q": "A matrix acidizing treatment is injected:",
+   "choices": [
+    "At a pressure below the formation fracture pressure",
+    "At a pressure above the fracture pressure, to create a long fracture",
+    "By filling the annulus only, without pumping into the tubing",
+    "By simple gravity from surface, with no pumping or wellhead pressure"
+   ],
+   "explain": "Matrix stimulation dissolves damage in the matrix without fracturing: the pressure must stay below the fracture pressure."
+  },
+  "ing-completion-022": {
+   "q": "To treat damage by clays and fines in a sandstone, which acid is classically used?",
+   "choices": [
+    "An HCl-HF mixture (mud acid), preceded by an HCl preflush",
+    "HCl alone at high concentration, which dissolves the clays and silica of the sandstone",
+    "Concentrated sulfuric acid, which dissolves clays and fines without precipitates",
+    "Caustic soda alone, which dissolves silica and disperses clays"
+   ],
+   "explain": "HF dissolves silicates (clays, feldspars); the HCl preflush prevents the precipitation of calcium salts with HF. HCl alone does not dissolve clays."
+  },
+  "ing-completion-023": {
+   "q": "What is the role of the proppant in hydraulic fracturing?",
+   "choices": [
+    "To dissolve the rock around the fracture to widen its walls",
+    "To reduce the viscosity of the fracturing fluid during pumping",
+    "To keep the fracture open and conductive after pumping stops",
+    "To detect the orientation of the fracture through its radioactive properties"
+   ],
+   "explain": "Without proppant, the fracture would close at the end of pumping; sand or ceramic keeps a permeable channel."
+  },
+  "ing-completion-024": {
+   "q": "Practical case: fracturing pressure.\nFracturing at 8,000 ft TVD. Fracture gradient 0.75 psi/ft; fluid hydrostatic gradient 0.45 psi/ft; friction pressure losses in the tubing: 300 psi.\nWhat minimum surface pumping pressure is needed to initiate the fracture?",
+   "choices": [
+    "2,400 psi: 6,000 − 3,600, friction forgotten",
+    "2,100 psi: 6,000 − 3,600 − 300 friction",
+    "6,300 psi: 6,000 + 300, hydrostatic forgotten",
+    "2,700 psi: 6,000 − 3,600 + 300 friction"
+   ],
+   "explain": "Bottomhole fracture pressure = 0.75 × 8,000 = 6,000 psi. Hydrostatic = 0.45 × 8,000 = 3,600 psi. Surface = 6,000 − 3,600 + 300 = 2,700 psi. 2,400 forgets the friction; 2,100 subtracts it instead of adding it."
+  },
+  "ing-completion-025": {
+   "q": "Practical case: effect of acidizing on flow rate.\nIn pseudo-steady-state flow, the flow rate is proportional to 1 / (ln(re/rw) − 0.75 + S). Before treatment: S = +8, and ln(re/rw) − 0.75 = 7.0. The acidizing brings S down to 0. At the same pressure drawdown, by how much is the flow rate multiplied?",
+   "imgAlt": "IPR curves before and after removal of a positive skin",
+   "choices": [
+    "About 1.1: 8 ÷ 7, skin misused",
+    "About 2.1: (7 + 8) ÷ 7, i.e. 15 ÷ 7",
+    "About 8: skin mistaken for the factor",
+    "About 15: denominator mistaken for the factor"
+   ],
+   "explain": "Before: denominator 7 + 8 = 15; after: 7. The ratio is 15/7 ≈ 2.1. The gain depends on the base term: the larger it is, the less the skin weighs."
+  },
+  "ing-completion-026": {
+   "q": "In a carbonate, injecting HCl at a sufficient rate mainly creates:",
+   "choices": [
+    "Branched dissolution channels (wormholes) that bypass the damaged zone",
+    "A uniform, homogeneous dissolution of the entire matrix around the well",
+    "A swelling of clays that plugs the near-wellbore zone",
+    "Plugging by silica precipitation in the pores of the carbonate"
+   ],
+   "explain": "Dissolution concentrates in the most permeable paths and forms wormholes: a few channels are enough to get past the damage."
+  },
+  "ing-completion-027": {
+   "q": "Before an acidizing job, why are laboratory compatibility tests run between the acid, its additives and the formation oil or water?",
+   "choices": [
+    "To increase tubing corrosion and speed up the attack on the treated zone",
+    "To avoid emulsions, sludge or precipitates that would further damage the formation",
+    "To set the maximum allowable surface pumping pressure before the acid treatment",
+    "To measure cement density and validate its setting time before the operation"
+   ],
+   "explain": "Some oils form sludge with acid, and secondary precipitates can plug the pores: these tests reduce the risk."
+  },
+  "ing-completion-028": {
+   "q": "What is the essential difference between slickline and e-line?",
+   "imgAlt": "Land wellhead ready for a wireline intervention",
+   "choices": [
+    "Slickline allows fluids to be pumped through its hollow core into the tubing, e-line does not",
+    "Slickline is a continuous tube wound on a large-diameter reel at surface",
+    "Slickline is a solid wire with no conductor; e-line transmits power and data",
+    "E-line is used only to set cement plugs in the well tubing"
+   ],
+   "explain": "Slickline is mechanical (memory measurements); e-line allows real-time data, perforating and logging. The continuous tube is coiled tubing."
+  },
+  "ing-completion-029": {
+   "q": "Which of these operations is NOT a common slickline operation?",
+   "choices": [
+    "Setting or retrieving a plug in a tubing nipple on slickline",
+    "Continuously pumping a large volume of acid through the wire",
+    "Replacing a gas lift valve in its side-pocket mandrel",
+    "Gauging the tubing with a drift to check its free passage"
+   ],
+   "explain": "A solid wire allows no fluid circulation. Acidizing is done by direct pumping or by coiled tubing."
+  },
+  "ing-completion-030": {
+   "q": "What is the main advantage of coiled tubing over slickline?",
+   "choices": [
+    "It circulates fluids (cleanout, acid, nitrogen) while intervening on a live well",
+    "It is cheaper than slickline in all live or dead well interventions",
+    "It transmits real-time measurements with no conductor or fiber built into the tube",
+    "It avoids any pressure control equipment at the wellhead thanks to its small diameter"
+   ],
+   "explain": "The hollow tube serves as a conduit: fluids are pumped to the bottom under pressure. Like wireline, it requires pressure control equipment."
+  },
+  "ing-completion-031": {
+   "q": "What is snubbing?",
+   "choices": [
+    "A wireline perforating operation carried out under the pressure of the producing well",
+    "Cleaning the well by circulating fluid through a small-diameter coiled tubing",
+    "An under-pressure intervention where jointed tubulars are handled by hydraulic jacks, without killing the well",
+    "Pulling the string after the well has been killed with a dense kill fluid"
+   ],
+   "explain": "The snubbing unit forces tubulars into a well under pressure, as long as the pressure thrust exceeds the weight of the string."
+  },
+  "ing-completion-032": {
+   "q": "Practical case: snubbing force.\nWellhead pressure 4,000 psi. Tubing of 2 3/8 in outside diameter (outer cross-sectional area 4.43 in²), linear weight 4.7 lb/ft, 500 ft already run. Buoyancy ignored.\nWhat minimum snubbing force is needed to run the tubing in?",
+   "imgAlt": "Workover rig on a land well",
+   "choices": [
+    "About 15.4 klbf: 4,000 × 4.43 − 500 × 4.7",
+    "About 17.7 klbf: 4,000 × 4.43, tubing weight forgotten",
+    "About 2.35 klbf: 500 × 4.7, pressure effect forgotten",
+    "About 20.1 klbf: 4,000 × 4.43 + 500 × 4.7, weight added"
+   ],
+   "explain": "Pressure force = 4,000 × 4.43 = 17,720 lbf, upward. String weight = 4.7 × 500 = 2,350 lbf. Force to apply downward = 17,720 − 2,350 ≈ 15,370 lbf. 17.7 forgets the weight; 20.1 adds it."
+  },
+  "ing-completion-033": {
+   "q": "Before opening the master valve to run e-line tools with a lubricator rigged up, what must be done?",
+   "imgAlt": "Land wellhead with lubricator",
+   "choices": [
+    "Close the downhole safety valve to isolate the well below the tools",
+    "Empty the tubing of all fluid to reduce the pressure on the lubricator",
+    "Test the lubricator and pressure control equipment at the required pressure",
+    "Fully depressurize the reservoir by flaring off before running in"
+   ],
+   "explain": "The lubricator becomes an extension of the well: its sealing must be proven before it is exposed to well pressure."
+  },
+  "ing-completion-034": {
+   "q": "Practical case: sand cleanout with coiled tubing.\n1.75 in outside diameter CT in a 2 7/8 in tubing with an inside diameter of 2.441 in. Return flow rate in the annular space: 1.0 bbl/min (1 bbl = 5.615 ft³).\nWhat is the approximate velocity in the annular space?",
+   "choices": [
+    "About 175 ft/min, with the flow rate halved",
+    "About 355 ft/min (nearly 108 m/min)",
+    "About 710 ft/min, with the flow rate doubled",
+    "About 36 ft/min, with the annular area multiplied by ten"
+   ],
+   "explain": "Annular area = π/4 × (2.441² − 1.75²) = 2.275 in² = 0.0158 ft². Velocity = 5.615 / 0.0158 ≈ 355 ft/min. 175 ft/min forgets the area occupied by the CT."
+  },
+  "ing-completion-035": {
+   "q": "What is the purpose of injecting nitrogen through coiled tubing into a well that will not restart?",
+   "choices": [
+    "To increase the fluid density in order to kill the well before a heavy intervention",
+    "To dissolve carbonate scale present in the perforations of the well",
+    "To lighten the fluid column and reduce the hydrostatic pressure",
+    "To cool the reservoir in order to reduce the viscosity of the produced effluent"
+   ],
+   "explain": "Nitrogen gas reduces the average density of the column; the bottomhole pressure falls below the reservoir pressure."
+  },
+  "ing-completion-036": {
+   "q": "In which case is snubbing preferable to coiled tubing?",
+   "choices": [
+    "When the well is dead at zero pressure, with no risk of a kick at the wellhead",
+    "To handle large-diameter or heavy-load jointed tubulars under pressure",
+    "When it is enough to run a small diameter in open hole with no wellhead pressure",
+    "When the main aim is a real-time bottomhole pressure measurement"
+   ],
+   "explain": "Snubbing uses conventional tubulars, rigid and rotatable, suited to milling and high loads under pressure."
+  },
+  "ing-completion-037": {
+   "q": "What does the two-well-barrier principle state?",
+   "imgAlt": "Christmas tree and wellhead, barrier elements at surface",
+   "choices": [
+    "One barrier is enough if an operator is permanently present near the well",
+    "Two identical barriers from the same manufacturer are required to guarantee reliability",
+    "Barriers are tested at installation and then deemed valid for the life of the well",
+    "At least two independent, verified barriers must isolate the reservoir from the environment"
+   ],
+   "explain": "The principle requires redundancy, independence and verification: barriers are tested and monitored throughout the life of the well."
+  },
+  "ing-completion-038": {
+   "q": "Which of these items can constitute a barrier element in a producing well?",
+   "choices": [
+    "The production choke, which regulates the flow rate at the wellhead",
+    "The DHSV with its hydraulic control line",
+    "The test separator, which separates the phases at surface",
+    "The flare line, which carries gas to the flare"
+   ],
+   "explain": "A barrier element is a component that prevents uncontrolled flow: DHSV, packer, tubing, casing, wellhead, plugs. The choke regulates flow, it does not isolate."
+  },
+  "ing-completion-039": {
+   "q": "How is an inflow test of a DHSV carried out?",
+   "choices": [
+    "Pressure is applied above the closed valve and the pressure drop is observed over time",
+    "The valve is opened and the production flow rate obtained at the wellhead is measured",
+    "The tubing fluid is replaced with cement and the cement is left to set fully",
+    "The valve is closed, pressure is bled off above it and it is checked that the pressure does not build back up"
+   ],
+   "explain": "The DHSV is loaded by pressure coming from the reservoir, from below: the inflow test reproduces that direction, which a test from above does not."
+  },
+  "ing-completion-040": {
+   "q": "Practical case: kill fluid.\nStatic bottomhole pressure 4,160 psi at 8,000 ft TVD. An overbalance margin of 200 psi is wanted. P (psi) = 0.052 × ρ (ppg) × TVD (ft).\nWhat kill fluid density is required?",
+   "choices": [
+    "About 10.0 ppg: 4,160 ÷ (0.052 × 8,000), margin forgotten",
+    "About 9.5 ppg: (4,160 − 200) ÷ (0.052 × 8,000), margin subtracted",
+    "About 10.5 ppg: (4,160 + 200) ÷ (0.052 × 8,000)",
+    "About 11.5 ppg: (4,160 + 600) ÷ (0.052 × 8,000), margin tripled"
+   ],
+   "explain": "(4,160 + 200) / (0.052 × 8,000) = 4,360 / 416 ≈ 10.5 ppg. 10.0 ppg only balances the pressure, with no margin."
+  },
+  "ing-completion-041": {
+   "q": "The A-annulus pressure of a well builds back up after every bleed-off, with no gas lift injection and independently of temperature variations. What does it mean?",
+   "imgAlt": "Wellhead with tubing and A-annulus pressure gauges",
+   "choices": [
+    "A loss of integrity of a barrier (communication with the tubing or the reservoir) to be investigated",
+    "Normal expansion behavior of the annulus fluid under the effect of heat",
+    "A gauge fault only, to be replaced at the next round",
+    "Excess pressure in the flare line transmitted through the annulus vent"
+   ],
+   "explain": "A sustained pressure that returns after bleed-off indicates a continuous supply: the barrier is degraded. Thermal expansion follows the temperature and does not rebuild indefinitely."
+  },
+  "ing-completion-042": {
+   "q": "Why is a positive-pressure leak test not always sufficient to qualify a barrier element?",
+   "choices": [
+    "Positive pressure damages the barrier element with each repeated test, whatever its nature or type",
+    "The test pressure exceeds the reservoir pressure and therefore distorts the result of the surface test",
+    "Only visual workshop inspections are recognized for qualifying a barrier element in service",
+    "A barrier may hold in one direction but not the other: the test must reproduce the real direction (inflow)"
+   ],
+   "explain": "A check valve, a valve or a plug may seal under pressure from one side and leak from the other. Hence the inflow test for elements loaded from below."
+  },
+  "ing-completion-043": {
+   "q": "A cement bond log (CBL) shows a high signal amplitude over the whole interval, with a clear free-pipe signal. What is the interpretation?",
+   "choices": [
+    "Excellent cement-to-casing bond over the whole logged interval",
+    "Casing in perfect condition, with no corrosion or wall thickness loss",
+    "Very hard formation only, unrelated to the cement",
+    "Poor bond or no cement behind the casing: it vibrates freely"
+   ],
+   "explain": "Free casing rings strongly (high amplitude); good cement absorbs the energy and the amplitude is low."
+  },
+  "ing-completion-044": {
+   "q": "On a BOP stack, which equipment closes the well when no tubular is in place?",
+   "imgAlt": "BOP stack: blind rams, pipe rams and annular BOP at the top",
+   "choices": [
+    "The pipe rams, which close on the diameter of the tubular",
+    "The blind rams, which close the well with no tubular",
+    "The master valve of the Christmas tree, which isolates the tubing in production",
+    "The tubing hanger, which suspends the string in the wellhead"
+   ],
+   "explain": "Blind rams meet at the center and close the open well. Pipe rams close around a tubular."
+  },
+  "ing-completion-045": {
+   "q": "What does the maximum allowable annulus surface pressure (MAASP) define?",
+   "choices": [
+    "The initial reservoir pressure, measured before the well is put on production",
+    "The lowest of the annulus limits: degraded casing, equipment, formation at the shoe",
+    "The working pressure of the test separator located downstream of the wellhead",
+    "The tubing test pressure only, without considering the casing or the shoe"
+   ],
+   "explain": "The MAASP is set by the most limiting element of the annulus envelope, including formation strength at the shoe."
+  },
+  "ing-completion-046": {
+   "q": "What characterizes a heavy workover intervention?",
+   "imgAlt": "Workover rig on a land well",
+   "choices": [
+    "It generally requires a workover rig and pulling the completion",
+    "It is done on wireline, with the well producing, without a rig or killing the well",
+    "It concerns only the wellhead and the Christmas tree at the surface of the well",
+    "It consists of drilling a new well from the platform already in place"
+   ],
+   "explain": "Replacing the tubing, packer or pump requires killing the well and handling the string with a rig. Wireline and CT fall under light intervention."
+  },
+  "ing-completion-047": {
+   "q": "Practical case: diagnosis.\nNaturally flowing well with no gas lift. Wellhead pressure 40 bar. The A-annulus pressure, which was at 5 bar, rises to 38 bar in two days and follows the variations of the wellhead pressure.\nWhat is the most likely hypothesis?",
+   "imgAlt": "Wellhead with a wellhead pressure of 40 bar and an A-annulus pressure of 38 bar",
+   "choices": [
+    "Tubing-annulus communication (leak in the tubing, a joint or the packer)",
+    "Thermal expansion of the annulus fluid caused by production",
+    "Plugging of the choke, which would transfer pressure to the annulus",
+    "A fault in the flare line that would backpressure the annulus"
+   ],
+   "explain": "An annulus pressure that follows the wellhead pressure indicates that the effluent is passing into the annulus. A workover is likely after confirmation by an integrity test."
+  },
+  "ing-completion-048": {
+   "q": "Practical case: workover economics.\nWorkover: $4M (rig and materials). Expected production gain: 600 bbl/d; net revenue $55/bbl after royalties; no additional operating cost; decline ignored.\nWhat is the undiscounted payback time?",
+   "choices": [
+    "About 61 days: gain doubled to 1,200 bbl/d",
+    "About 121 days: $4M ÷ (600 × $55/d)",
+    "About 242 days: gain halved",
+    "About 12 days: gain multiplied by ten"
+   ],
+   "explain": "Daily gain = 600 × 55 = $33,000/d; 4,000,000 / 33,000 ≈ 121 days. Decline, risks and discounting would lengthen this time; NPV remains the final criterion."
+  },
+  "ing-completion-049": {
+   "q": "What is the principle of permanent well abandonment?",
+   "imgAlt": "Offshore platform whose wells will be abandoned at the end of life",
+   "choices": [
+    "Leave the well open under annual monitoring of the wellhead pressure",
+    "Fill the tubing with fresh water and close the Christmas tree before leaving the drilling site",
+    "Permanently isolate the permeable zones with cement plugs and barriers",
+    "Remove the Christmas tree and close the site with no other operation at the bottom of the well"
+   ],
+   "explain": "Abandonment aims at permanent, verified isolation of all permeable zones, not a simple shut-in."
+  },
+  "ing-completion-050": {
+   "q": "In the abandonment sequence of an onshore well, which operation comes last?",
+   "choices": [
+    "Setting the cement plug opposite the reservoir after killing the well",
+    "Pressure testing the cement plug before setting the next plug",
+    "Killing the well with kill fluid before removing the Christmas tree",
+    "Cutting the casings and wellhead below ground level, then restoring the site"
+   ],
+   "explain": "Killing, setting and testing the plugs come before cutting the tubulars and restoring the site."
+  },
+  "ing-completion-051": {
+   "q": "A producing well fails two successive leak tests (inflow tests) of its DHSV. Which decision is consistent with the two-barrier principle?",
+   "imgAlt": "Christmas tree of a producing well whose DHSV is failing",
+   "choices": [
+    "Continue producing normally, the master valve being sufficient as the second barrier of the well",
+    "Open a controlled temporary deviation (risk analysis, compensatory measure) or shut in the well",
+    "Replace the test with a less demanding test to obtain a result compliant with the procedure",
+    "Remove the DHSV from the monitoring program with no other compensatory measure or analysis"
+   ],
+   "explain": "A failed barrier is a deviation: the risk is assessed, a compensatory measure is put in place at the required level of authority, and the barrier is repaired; otherwise the well is shut in."
+  }
+ }
+}

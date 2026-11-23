@@ -1,0 +1,459 @@
+{
+ "themes": {
+  "Plan de parc": "Yard plan",
+  "Escales et planning de quai": "Port calls and berth planning",
+  "Pointage et contrôle": "Tally and inspection",
+  "Plan d'arrimage et indicateurs": "Stowage plan and indicators"
+ },
+ "modules": {
+  "m1": {
+   "title": "The container yard plan",
+   "body": "The **container yard** is the buffer storage area between the vessel and the outside of the terminal (trucks, trains, customers). The **yard plan** describes where each container is located and where to place the next ones. A good plan saves time for all equipment; a poor plan creates **rehandling**, meaning unnecessary container moves to reach the one being sought.\n\nA slot is identified by **coordinates**: **block**, **bay**, **row** and **tier**. The record in the terminal operating system (TOS) must always match the physical reality.\n\nThe general planning rules:\n- **separate by category**: import, export, transshipment, empties, full containers;\n- **group by size** (20 and 40 feet) and by type;\n- **refrigerated** containers (reefers) go in an area equipped with **power sockets**, with regular temperature checks;\n- **dangerous goods** are placed in a dedicated area, in line with the **segregation** rules of the IMDG Code and the terminal's safety instructions;\n- **out-of-gauge** cargo and special packages have designated locations;\n- for exports, containers are grouped by **vessel, destination port and weight**, to make loading in the right order easier.\n\nThe **stack height** is limited by equipment capacity and by safety instructions. A container that leaves first must not sit under those that leave later. For imports, account is taken of **planned release dates**, priority containers and containers held by customs or because of unpaid charges.\n\nThe **yard density** matters: at high occupancy, rehandling increases and productivity falls. The operations agent raises the alarm early when the yard approaches its limits.\n\n**In the field**\n- Every container moved is recorded at the time of the move, not at the end of the shift.\n- No refrigerated container is left without a power socket or temperature monitoring.\n- Check for holds (customs, shipping line) before stacking on top of a container.",
+   "keyPoints": [
+    "A container is located by block, bay, row and tier; the TOS must reflect reality",
+    "Separate import, export, empties and full containers; dedicated areas for reefers and dangerous goods",
+    "A good plan limits rehandling, which costs time and productivity"
+   ],
+   "imgAlt": "Container yard with container stacks organized in blocks"
+  },
+  "m2": {
+   "title": "Port calls, berth planning and relations with shipping lines",
+   "body": "A **port call** is a vessel's stay in port, from its arrival to its departure. The operations agent works with the **shipping agent** (who represents the shipowner), the **shipping line**, the harbour master's office and the terminal teams.\n\nThe time references:\n- **ETA**: estimated time of arrival at the port;\n- **ETB**: estimated time of berthing at the berth;\n- **ETD**: estimated time of departure.\nThese times are updated until the vessel is berthed; the berth plan follows them closely.\n\nThe **berth plan** assigns a **berth** and a **time window** to each vessel, taking into account draft, vessel length, available cranes, crews and, depending on the port, tide and pilotage. A vessel arriving late or early forces the plan to be reorganized.\n\nBefore the call, the line sends information: the list of containers to be discharged (**COPRAR**), the loading and discharge plan, and the status of reefer and dangerous containers. The terminal prepares crews, equipment and yard space.\n\nFor exports, the **cut-off** sets the last moment at which a container can enter the terminal to be loaded. A container arriving after that deadline risks missing the vessel, unless the line agrees otherwise.\n\nAfter the call, the **end-of-operations report** is drawn up: actual times, number of moves, interruptions and their causes (weather, breakdown, waiting for documents). It is used for invoicing and for improving the plan.\n\n**Constant dialogue with the line** is essential: rotation changes, delays, priority containers, damage. Every change is confirmed in writing.\n\n**In the field**\n- Update ETA and ETB as soon as reliable information arrives, and notify the teams concerned.\n- Log each interruption with its time and cause.\n- A verbal agreement on a rotation change is confirmed by written message.",
+   "keyPoints": [
+    "ETA = estimated arrival, ETB = estimated berthing, ETD = estimated departure; continuously updated",
+    "The berth plan assigns berth and window according to vessel size, cranes and crews",
+    "The cut-off sets the last receipt of export containers; every change is confirmed in writing"
+   ]
+  },
+  "m3": {
+   "title": "Tally, container inspection and handover documents",
+   "body": "**Tally** consists of recording and checking every container or package movement: gate-in, gate-out, loading, discharge. It proves **what passed, when and in what condition**.\n\nAt the **terminal entry or exit** (gate), the agent checks:\n- the **container number** (ISO code: four letters, six digits and a check digit);\n- the **match** with the booking document or the delivery order;\n- the container's **external condition** (deformations, holes, doors, gaskets);\n- the **seal**: presence, integrity and **number** matching the document;\n- the **driver and the truck** according to the terminal's access rules.\n\nThese findings are recorded on an **equipment interchange receipt** (EIR), signed jointly by both parties. Damage must be **noted at the time of inspection**, before the container leaves the premises, otherwise liability becomes hard to establish.\n\nA **broken or different seal** from the one shown on the document is an incident: stop, take photographs, inform the supervisor and the line, and draw up a report. A seal is never replaced without instructions.\n\nFor **vessel movements**, the tally establishes the list actually loaded or discharged, with discrepancies: missing container, extra container, damaged container, container whose number differs. The report is compared with the line's lists (COARRI, and CODECO for gate movements).\n\n**In the field**\n- Read the container number letter by letter, then check the check digit.\n- Write any visible damage on the receipt before the truck leaves.\n- Any seal difference is reported, photographed and recorded.",
+   "keyPoints": [
+    "Tally proves which container passed, when and in what condition",
+    "At the gate: number, document, external condition and seal; EIR signed jointly by both parties",
+    "Damage or a different seal: stop, photograph, notify and draw up a report"
+   ],
+   "imgAlt": "Warehouse and cargo area where packages are tallied and inspected"
+  },
+  "m4": {
+   "title": "Stowage plan, loading safety and indicators",
+   "body": "The **stowage plan** (bay plan) shows the **position of each container on board** the vessel. A position is written with three numbers: **bay**, **row** and **tier**. Odd-numbered bays are generally those for 20-foot containers; even-numbered bays are used for 40-foot containers.\n\nThe **BAPLIE** message describes the vessel's occupancy, with full and empty containers and their positions. The plan is drawn up by the line or its planner, then checked by the terminal, which adapts it to its equipment.\n\nThe principles of loading planning:\n- **port sequence**: containers destined for the first port of call are placed so that they can be reached without rehandling;\n- **stability**: weights are distributed in a balanced way, and heavy containers are placed at the bottom;\n- **refrigerated containers**: close to the vessel's power sockets;\n- **dangerous goods**: positions and distances required by the **IMDG** Code;\n- **verified gross mass**: the verified weight (VGM) of the full container must be provided before loading, in accordance with maritime safety rules. A container without a VGM is not loaded.\n\nIf a container is not ready, or if information is missing, the planner proposes an alternative with the line: replacement, rollover to the next vessel (\"roll over\"), change of position.\n\n**Performance indicators** used to steer the terminal:\n- **moves per hour per crane** (quay productivity);\n- **dwell time** of containers in the yard;\n- yard **occupancy rate**;\n- truck **gate turnaround time**;\n- **rehandling rate**, vessel **punctuality**, number of incidents.\nAn indicator is used to understand a problem, not to punish: the cause is sought before correcting.\n\n**In the field**\n- Check VGM, seal and customs status before sending a container to the quay.\n- Report any impossible position early: a correction on the plan avoids unloading on the quay.\n- Monitor dwell time: a filling yard gives warning before gridlock.",
+   "keyPoints": [
+    "Position on board = bay, row, tier; BAPLIE describes the vessel's occupancy",
+    "Loading: port sequence, stability, heavy weights at the bottom, IMDG, reefers near sockets, VGM before loading",
+    "Indicators: moves per hour per crane, dwell time, yard occupancy, gate turnaround"
+   ],
+   "imgAlt": "Crane lifting a load during a loading operation"
+  }
+ },
+ "questions": {
+  "port-agent-operations-001": {
+   "q": "What does rehandling mean in a container yard?",
+   "choices": [
+    "A health inspection of containers",
+    "A seal inspection at the gate",
+    "A container move with no added value to gain access to another one",
+    "The loading of a container on board the vessel"
+   ],
+   "explain": "Rehandling moves containers that obstruct access to the one being sought. It costs time and reduces productivity.",
+   "imgAlt": "Photograph of a container terminal with container stacks and quay cranes"
+  },
+  "port-agent-operations-002": {
+   "q": "Which coordinates identify a container's location in the yard?",
+   "choices": [
+    "Vessel name, date and driver",
+    "Block, bay, row and tier",
+    "Seal number and colour",
+    "Port of departure and invoicing currency"
+   ],
+   "explain": "Block, bay, row and tier form the container's address. The system must always reflect it accurately."
+  },
+  "port-agent-operations-003": {
+   "q": "Why are refrigerated containers placed in a specific area?",
+   "choices": [
+    "To protect them from rain only",
+    "To make them easier to paint",
+    "To plug them into power sockets and monitor their temperature",
+    "Because they are always empty"
+   ],
+   "explain": "A reefer needs a continuous power supply. A power cut or a temperature fault can destroy the cargo."
+  },
+  "port-agent-operations-004": {
+   "q": "When stacking an import container, you notice it is held by customs. How do you proceed?",
+   "choices": [
+    "I place it in an accessible area or not under other stacks, taking the hold into account",
+    "I stack it under a whole stack, it's simpler",
+    "I record it under a false number",
+    "I ignore it and leave it on the quay"
+   ],
+   "explain": "A held container stays for a long time; we avoid letting it immobilize other containers that are ready for release."
+  },
+  "port-agent-operations-005": {
+   "q": "The yard reaches a very high occupancy level. What consequence is likely?",
+   "choices": [
+    "Less rehandling",
+    "More rehandling and a drop in productivity",
+    "Automatically shorter dwell time",
+    "A lower risk of congestion"
+   ],
+   "explain": "When space runs short, stacks grow taller and equipment moves more containers. The risk of congestion increases."
+  },
+  "port-agent-operations-006": {
+   "q": "For exports, how is it preferable to group containers in the yard?",
+   "choices": [
+    "By container colour",
+    "By truck arrival time",
+    "At random",
+    "By vessel, destination port and weight"
+   ],
+   "explain": "Logical grouping makes loading in the right order easier and limits rehandling at the quay."
+  },
+  "port-agent-operations-007": {
+   "q": "You notice that the TOS shows a container in bay 12 while it is physically in bay 18. What is the right course of action?",
+   "choices": [
+    "I correct the system according to the verified reality and analyse the origin of the discrepancy",
+    "I leave the discrepancy, the container will eventually be found",
+    "I move the container without informing anyone",
+    "I delete the record"
+   ],
+   "explain": "A mismatch between system and field leads to costly searches. We correct, record and look for the cause."
+  },
+  "port-agent-operations-008": {
+   "q": "A dangerous goods container arrives at the yard. Which rule applies to its location?",
+   "choices": [
+    "It can go anywhere in the yard",
+    "It is placed against the reefers to save space",
+    "It goes in a dedicated area with the segregation required by the IMDG Code and the terminal's instructions",
+    "It is placed under another container without distinction"
+   ],
+   "explain": "Dangerous goods are stored according to segregation rules to limit risks in the event of an incident."
+  },
+  "port-agent-operations-009": {
+   "q": "When must a container movement be recorded in the system?",
+   "choices": [
+    "At the end of the month",
+    "When someone asks for it",
+    "Never, if the container is empty",
+    "At the moment it takes place"
+   ],
+   "explain": "Real-time recording guarantees a reliable yard plan for all equipment and teams.",
+   "imgAlt": "Photograph of a container terminal with container stacks and quay cranes"
+  },
+  "port-agent-operations-010": {
+   "q": "Why are planned import release dates taken into account when placing containers?",
+   "choices": [
+    "To avoid a container due out early being under a container due out later",
+    "To choose the colour of the stack",
+    "To reduce the number of cranes",
+    "To change the container number"
+   ],
+   "explain": "Containers leaving first must remain accessible: this is the principle for limiting rehandling."
+  },
+  "port-agent-operations-011": {
+   "q": "What does ETA mean in port call vocabulary?",
+   "choices": [
+    "The time cargo is loaded on board",
+    "The vessel's actual departure time",
+    "The vessel's estimated time of arrival",
+    "The shipowner's technical status"
+   ],
+   "explain": "ETA is the estimated time of arrival. ETB refers to berthing and ETD to departure."
+  },
+  "port-agent-operations-012": {
+   "q": "What is the export cut-off?",
+   "choices": [
+    "The driver's departure date",
+    "The deadline date and time for receiving containers bound for a vessel",
+    "The ocean freight rate",
+    "The berth number"
+   ],
+   "explain": "After the cut-off, a container risks not being loaded, unless the line agrees otherwise."
+  },
+  "port-agent-operations-013": {
+   "q": "A vessel announces a delay of several hours on its ETA. What is the right action?",
+   "choices": [
+    "Keep the original plan without changing anything",
+    "Cancel all the week's vessels",
+    "Update the plan, notify the teams and adjust the berths",
+    "Update only after berthing"
+   ],
+   "explain": "A delay changes berth occupancy and crew planning. You must inform and reorganize without waiting."
+  },
+  "port-agent-operations-014": {
+   "q": "A shipping line representative verbally asks to change a vessel's rotation. What do you do?",
+   "choices": [
+    "I ask for written confirmation before changing the plan",
+    "I change everything without a trace",
+    "I ignore the request",
+    "I move the vessel without warning the supervisor"
+   ],
+   "explain": "A rotation change has operational and financial consequences. A written record protects all parties."
+  },
+  "port-agent-operations-015": {
+   "q": "Two vessels request the same berth over overlapping windows. How do you arbitrate?",
+   "choices": [
+    "Choose the one that calls the loudest",
+    "Apply the terminal's priority rules, in consultation with the lines and the harbour master's office",
+    "Let both berth at the same time in the same place",
+    "Delay the smaller one without warning it"
+   ],
+   "explain": "Arbitration relies on known rules, communication with the parties and navigational safety."
+  },
+  "port-agent-operations-016": {
+   "q": "Which report is drawn up after the port call?",
+   "choices": [
+    "A holiday schedule for dockers",
+    "A canteen menu",
+    "A map of the empty container yard",
+    "An end-of-operations report with times, moves and interruptions"
+   ],
+   "explain": "The end-of-operations report is used for invoicing, performance monitoring and improving the plan."
+  },
+  "port-agent-operations-017": {
+   "q": "An export container arrives after the cut-off. What do you do?",
+   "choices": [
+    "I notify the line and set out the options: exceptional agreement or next vessel",
+    "I load it without saying anything",
+    "I send it back to the driver without explanation",
+    "I change the arrival time in the system"
+   ],
+   "explain": "The decision belongs to the line under its rules. Falsifying the arrival time is a serious offence."
+  },
+  "port-agent-operations-018": {
+   "q": "A two-hour handling interruption is due to missing documents from the line. What do you log?",
+   "choices": [
+    "Nothing, because the stoppage is normal",
+    "An invented cause to avoid disputes",
+    "The start and end times, the precise cause and the party concerned",
+    "Only the entry \"other\""
+   ],
+   "explain": "A precisely documented interruption can justify an invoice or a claim. It helps improve the service."
+  },
+  "port-agent-operations-019": {
+   "q": "Which preparatory message does the line send to indicate the containers to be discharged or loaded?",
+   "choices": [
+    "The empty BAPLIE",
+    "The certificate of origin",
+    "The proforma invoice",
+    "The COPRAR"
+   ],
+   "explain": "COPRAR is the discharge and loading order. The terminal prepares its crews from this list.",
+   "imgAlt": "Photograph of a container terminal with container stacks and quay cranes"
+  },
+  "port-agent-operations-020": {
+   "q": "Who represents the shipowner to the port and local authorities?",
+   "choices": [
+    "The shipping agent",
+    "The truck driver",
+    "The customer's freight forwarder",
+    "The terminal guard"
+   ],
+   "explain": "The shipping agent manages the port call on behalf of the shipowner: formalities, relations with the port and information to the line."
+  },
+  "port-agent-operations-021": {
+   "q": "What is container tally used for?",
+   "choices": [
+    "To paint containers",
+    "To determine the freight rate",
+    "To record and prove which container passed, when and in what condition",
+    "To choose the vessel's berth"
+   ],
+   "explain": "Tally establishes joint evidence of movements. It protects the terminal, the line and the customer.",
+   "imgAlt": "Photograph of a warehouse with goods stored on racking"
+  },
+  "port-agent-operations-022": {
+   "q": "Which document is jointly signed at the gate to record the container's condition?",
+   "choices": [
+    "The commercial invoice",
+    "The equipment interchange receipt (EIR)",
+    "The stowage plan",
+    "The insurance certificate"
+   ],
+   "explain": "The EIR records the container's external condition and seal at handover or return."
+  },
+  "port-agent-operations-023": {
+   "q": "A container has a visible hole in its wall on arrival at the gate. When do you note this damage?",
+   "choices": [
+    "After a few days, if someone complains",
+    "Never, it is not my role",
+    "Immediately, on the receipt, before the container leaves the gate",
+    "At the end of the month"
+   ],
+   "explain": "Damage not noted at the time is very difficult to attribute to a responsible party. The finding is made on site."
+  },
+  "port-agent-operations-024": {
+   "q": "A container's seal number differs from the one on the document. What do you do?",
+   "choices": [
+    "I stop, take photographs, notify the supervisor and the line, and draw up a report",
+    "I replace the seal with another one",
+    "I let the truck through",
+    "I correct the document without saying anything"
+   ],
+   "explain": "A different seal is a security incident. We record it, raise the alert and leave the decision to management."
+  },
+  "port-agent-operations-025": {
+   "q": "What structure does a standardized container number have?",
+   "choices": [
+    "Two letters and three digits",
+    "Four letters, six digits and a check digit",
+    "Ten letters only",
+    "An eight-digit number only"
+   ],
+   "explain": "The ISO code allows the reading to be verified thanks to the check digit. We always read letter by letter."
+  },
+  "port-agent-operations-026": {
+   "q": "You read a container number and the check digit does not match. What do you do?",
+   "choices": [
+    "I record the number as is",
+    "I make up the check digit so the system accepts it",
+    "I leave the container without a number",
+    "I carefully reread the number and report the discrepancy if doubt remains"
+   ],
+   "explain": "An inconsistent check digit often reveals a reading error. We verify before recording to keep data reliable."
+  },
+  "port-agent-operations-027": {
+   "q": "During discharge, a container on the list is missing and an unexpected container is present. What is the right approach?",
+   "choices": [
+    "Record the discrepancies, check the numbers and inform the supervisor and the line",
+    "Make the numbers match so the list is correct",
+    "Say nothing because the list will be corrected later",
+    "Discharge without recording"
+   ],
+   "explain": "Discrepancies must be recorded and shared so they can be dealt with before the container leaves or is delivered."
+  },
+  "port-agent-operations-028": {
+   "q": "A driver asks you not to note minor damage because it is \"unimportant\" and he is in a hurry. What do you do?",
+   "choices": [
+    "I note it only if the damage is large",
+    "I note it after he leaves",
+    "I note the damage, because the inspection is done for everyone, whatever the pressure",
+    "I write nothing to save time"
+   ],
+   "explain": "The joint inspection protects all parties. Time pressure does not justify omitting it."
+  },
+  "port-agent-operations-029": {
+   "q": "At the terminal gate, what is checked on a container in addition to the number?",
+   "choices": [
+    "The colour of the driver",
+    "The weather of the day",
+    "The make of the truck only",
+    "The external condition and the seal"
+   ],
+   "explain": "The number, external condition and seal are the basic checks of a gate tally."
+  },
+  "port-agent-operations-030": {
+   "q": "Why do we photograph damage or an abnormal seal?",
+   "choices": [
+    "To have dated evidence in case of a claim",
+    "To decorate the report",
+    "To replace the equipment interchange receipt",
+    "To save paper"
+   ],
+   "explain": "A dated photo supports the written report. It does not replace it.",
+   "imgAlt": "Photograph of a warehouse with goods stored on racking"
+  },
+  "port-agent-operations-031": {
+   "q": "Which three elements make up a container's position on board the vessel?",
+   "choices": [
+    "Port, date and freight",
+    "Weight, colour and seal",
+    "Bay, row and tier",
+    "Vessel, driver and truck"
+   ],
+   "explain": "The bay plan indicates the bay, the row and the tier of each container."
+  },
+  "port-agent-operations-032": {
+   "q": "What does the BAPLIE message describe?",
+   "choices": [
+    "The line's invoice",
+    "The vessel's occupancy with the containers and their positions",
+    "The truck schedule",
+    "The port regulations"
+   ],
+   "explain": "The BAPLIE gives the vessel's loading status, position by position, including full and empty containers.",
+   "imgAlt": "Photograph of a crane lifting a load"
+  },
+  "port-agent-operations-033": {
+   "q": "Why are heavy containers placed at the bottom in the vessel?",
+   "choices": [
+    "So that they are more visible",
+    "To shorten the port call",
+    "For stability and a low centre of gravity",
+    "To save power sockets"
+   ],
+   "explain": "A low centre of gravity increases the vessel's stability. Weight distribution is a safety requirement.",
+   "imgAlt": "Photograph of a container terminal with container stacks and quay cranes"
+  },
+  "port-agent-operations-034": {
+   "q": "What does VGM stand for?",
+   "choices": [
+    "The verified gross mass of the full container, required before loading",
+    "The vessel's average global volume",
+    "The general value of the goods",
+    "The mobile crane's visa"
+   ],
+   "explain": "The VGM is a maritime safety requirement. Without it, the full container is not loaded."
+  },
+  "port-agent-operations-035": {
+   "q": "Which indicator measures quay productivity?",
+   "choices": [
+    "The number of floors in the office",
+    "Moves per hour per crane",
+    "The yard temperature",
+    "The storage charge rate"
+   ],
+   "explain": "Moves per hour per crane measure the handling rate. They guide crew planning."
+  },
+  "port-agent-operations-036": {
+   "q": "A full container is ready to be sent to the quay but has no VGM recorded. What do you do?",
+   "choices": [
+    "I send it and hope the line will accept it",
+    "I make up an average weight",
+    "I send it at the last minute without warning",
+    "I hold it and request the VGM be provided before any loading on board"
+   ],
+   "explain": "Loading a container without a VGM breaches maritime safety rules. We resolve it before sending it to the quay."
+  },
+  "port-agent-operations-037": {
+   "q": "What does a container's dwell time measure?",
+   "choices": [
+    "The length of time it stays in the terminal",
+    "The vessel's mooring time",
+    "The duration of the truck's journey",
+    "The crane's service life"
+   ],
+   "explain": "A high dwell time indicates a risk of saturation. It helps in following up with customers and lines."
+  },
+  "port-agent-operations-038": {
+   "q": "The loading plan places a dangerous goods container too close to another incompatible product. What do you do?",
+   "choices": [
+    "I load according to the plan without reacting",
+    "I shift it only to gain space",
+    "I report the anomaly to the line and the supervisor to obtain an IMDG-compliant position",
+    "I remove the hazard label"
+   ],
+   "explain": "Segregation protects the vessel and the crew. A non-compliance in the plan must be corrected before loading."
+  },
+  "port-agent-operations-039": {
+   "q": "Which containers preferably go near the power sockets on board?",
+   "choices": [
+    "Empty containers",
+    "Cement containers only",
+    "Containers shorter than 20 feet",
+    "Refrigerated containers"
+   ],
+   "explain": "Reefers must be powered continuously during transport, hence their placement near the sockets.",
+   "imgAlt": "Photograph of a container terminal with container stacks and quay cranes"
+  },
+  "port-agent-operations-040": {
+   "q": "The rehandling rate has been rising for several weeks. What is the best approach?",
+   "choices": [
+    "Look for the causes (yard plan, delays, releases) before acting",
+    "Punish the night team",
+    "Ignore the indicator",
+    "Drop the monitoring to avoid tension"
+   ],
+   "explain": "An indicator is used to understand. We identify the organizational causes in order to correct lastingly."
+  }
+ }
+}

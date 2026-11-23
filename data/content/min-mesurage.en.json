@@ -1,0 +1,1032 @@
+{
+ "themes": {
+  "Grandeurs et unités": "Quantities and units",
+  "Conditions standards et corrections": "Standard conditions and corrections",
+  "Débitmètres et comptage fiscal": "Flow meters and fiscal metering",
+  "Jaugeage de bacs": "Tank gauging",
+  "Prélèvement et analyse": "Sampling and analysis",
+  "Étalonnage et traçabilité": "Calibration and traceability",
+  "Écarts et incertitudes": "Discrepancies and uncertainties",
+  "Cadre légal, contrôle et fraude": "Legal framework, control and fraud"
+ },
+ "modules": {
+  "m1": {
+   "title": "Quantities and units in petroleum metering",
+   "body": "To measure is to compare a **quantity** (volume, mass, temperature, pressure, flow rate) with a **unit**. In hydrocarbon metering, the same amount can be expressed in several ways, and a large share of disputes arise from a simple confusion of units or measurement conditions.\n\n**The International System of Units (SI).** Volume is expressed in cubic metres (m³), mass in kilograms or tonnes (1 t = 1,000 kg), density in kg/m³, pressure in pascals (kPa, MPa) or bar (1 bar = 100 kPa), flow rate in m³/h or kg/h, and temperature in kelvin or degrees Celsius. The energy content of a gas is given in gigajoules (GJ), sometimes in million BTU (1 MMBtu is approximately 1.055 GJ).\n\n**The barrel, the industry unit.** The petroleum barrel equals 42 US gallons, or **158.987 litres**; conversely, 1 m³ = 6.2898 barrels. Fictitious example: a cargo of 1,000,000 barrels represents about 158,987 m³. Operators often report in barrels or barrels per day, whereas a ministry officer may think in m³ or tonnes: every conversion must be written down with its factor.\n\n**Density, relative density, API gravity.** Density (ρ) is the mass of a unit volume at a given temperature. Relative density is the dimensionless ratio between that density and the density of water. **API gravity** is derived from it: API gravity = 141.5 / relative density − 131.5. The higher the API gravity, the lighter the crude. Fictitious example: a 35 °API crude has a relative density of 141.5 / 166.5 ≈ 0.850, or about 850 kg/m³.\n\n**From volume to mass.** The basic relationship is m = ρ × V. For 20,000 m³ of crude at 850 kg/m³, the mass is 17,000 t. Volume depends on temperature, mass does not: this is one of the arguments in favour of mass meters. Beware also of the distinction between mass “in air” and mass “in vacuum”: air buoyancy accounts for about 0.14% for a crude of 850 kg/m³.\n\n**Gross observed volume, gross standard volume, net standard volume.** The *gross observed volume* is the volume read at the conditions of the moment (actual temperature and pressure). The *gross standard volume* is the same volume brought back to reference conditions. The *net standard volume* deducts water and sediment from it; it is generally the basis for fiscal and commercial calculations. When a report speaks of “production”, always ask which volume is meant.\n\n**Gas.** A gas volume only has meaning together with its pressure and temperature conditions. A distinction is made between the actual cubic metre and the standard cubic metre (Sm³), brought back to reference conditions; the Nm³ often refers to 0 °C and is therefore not equivalent to the Sm³ at 15 °C.\n\n**Significant figures.** A display showing 1,234,567.89 m³ does not prove precision: if the uncertainty is ± 0.2%, the last digits are meaningless. The reported result is rounded consistently with the uncertainty, while the raw values are kept for audit.\n\n**In the field**\n- Always read the unit and the reference condition before the number.\n- Write the conversion factor used in the calculation sheet.\n- Systematically ask whether a volume is gross observed, gross standard or net standard.",
+   "keyPoints": [
+    "1 barrel = 158.987 litres; 1 m³ = 6.2898 barrels.",
+    "API gravity = 141.5 / relative density − 131.5; the higher it is, the lighter the crude.",
+    "Mass does not depend on temperature, volume does: m = ρ × V.",
+    "Distinguish gross observed volume, gross standard volume and net standard volume.",
+    "A gas volume only has meaning together with its pressure and temperature conditions."
+   ],
+   "imgAlt": "Diagram of the products obtained from 100 barrels of crude (indicative yields given as an example): LPG and gas 3, gasolines 28, kerosene 8, diesel 30, heavy fuel oil and residues 28, own consumption and losses 3."
+  },
+  "m2": {
+   "title": "Standard conditions and volume corrections",
+   "body": "The volume of a liquid changes with temperature and, to a lesser extent, with pressure. To compare quantities measured under different conditions, they are brought back to **standard conditions**. For liquid petroleum products, the usual reference is **15 °C** and normal atmospheric pressure of **101.325 kPa** (US practice uses 60 °F, i.e. 15.56 °C). For natural gas, the usual reference is 15 °C (288.15 K) and 101.325 kPa. Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) provides that the units, methods and standard conditions for measuring volumes are set by regulation (Article 251, paragraph 2): the implementing text remains to be confirmed.\n\n**Temperature correction.** The liquid temperature correction factor (commonly called CTL) brings the observed volume back to the volume at 15 °C. It is read from petroleum measurement tables (ISO 91, API MPMS Chapter 11.1, ASTM D1250) on the basis of density and temperature. Teaching approximation: for a crude, the expansion coefficient is about 0.0008 per °C; V15 ≈ V × (1 − 0.0008 × (T − 15)). Fictitious example: 10,000 m³ read at 45 °C gives 10,000 × (1 − 0.024) = 9,760 m³ at 15 °C. The lighter the product, the more it expands: gasoline expands more than diesel, and diesel more than heavy fuel oil.\n\n**Temperature sensitivity.** A 1 °C error in the temperature of a crude represents about 0.08% on the volume: on 1,000,000 barrels, that is nearly 800 barrels. Temperature must therefore be measured carefully: in-line with a calibrated probe on metering lines, and at several points in tanks.\n\n**Pressure correction.** A liquid is slightly compressible. At atmospheric pressure, the correction is zero; in a metering line under several hundred kilopascals, a compressibility correction factor (commonly CPL) must be applied in addition to the temperature correction.\n\n**Water and sediment.** The gross standard volume still includes the entrained water and sediment. The net standard volume is obtained as follows: net volume = gross standard volume × (1 − water and sediment content / 100). Fictitious example: 9,760 m³ with 0.4% water and sediment gives 9,760 × 0.996 ≈ 9,721 m³.\n\n**Gas.** To bring a gas volume back to standard conditions: Vs = V × (P / 101.325) × (288.15 / T) / Z, with P in kPa absolute, T in kelvin and Z the gas compressibility factor. Fictitious example with Z close to 1: 100 m³ at 303.15 K and 202.65 kPa absolute gives 100 × 2 × 0.9505 ≈ 190 Sm³.\n\n**Calculation sequence**: observed volume, temperature correction (and pressure correction), gross standard volume, deduction of water and sediment, net standard volume, then, if needed, mass (density × volume).\n\n**In the field**\n- A poorly recorded temperature contaminates the whole calculation: check the probe and the date of its calibration.\n- An operator who expresses volumes at 20 °C instead of 15 °C gives you a higher figure (about 0.4% more for a crude): demand the specified reference temperature.\n- Never use a table or a formula without noting its source and version.",
+   "keyPoints": [
+    "Usual reference for petroleum liquids: 15 °C and 101.325 kPa.",
+    "The temperature correction factor is read from the ISO 91 / API 11.1 / ASTM D1250 tables.",
+    "A 1 °C error on a crude is worth about 0.08% on the volume.",
+    "Net standard volume = gross standard volume × (1 − water and sediment / 100).",
+    "Gas: correction for pressure, for temperature and by the compressibility factor."
+   ],
+   "imgAlt": "Three-step diagram: a gross observed volume of 10,000 m³ read at 45 °C is multiplied by a temperature factor of 0.976 to give a gross standard volume of 9,760 m³ at 15 °C, then reduced by 0.4% water and sediment to give a net standard volume of 9,721 m³. Three boxes explain temperature, pressure, and water and sediment."
+  },
+  "m3": {
+   "title": "Flow meters and fiscal metering",
+   "body": "**Dynamic metering** measures the quantity while it flows, as opposed to **static metering** (tank gauging). It is the method that Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) requires the contractor to use to determine fiscal production (Article 252).\n\n**Meter technologies.**\n- *Turbine*: a rotor turns in proportion to the fluid velocity; accurate, but sensitive to viscosity and wear.\n- *Positive displacement*: the liquid fills and empties chambers of known volume; good accuracy for viscous products.\n- *Ultrasonic*: the transit time of waves through the fluid gives the velocity; no moving parts, used for crude and gas.\n- *Coriolis effect*: directly measures the **mass flow rate** and the density, with no temperature correction needed for the mass.\n- *Orifice plate* (gas): the flow rate is proportional to the **square root of the differential pressure**: if the latter is multiplied by 4, the flow rate is multiplied by 2.\n\n**The fiscal metering unit.** It generally comprises a filter, a gas eliminator, a flow straightener and straight lengths of pipe (for a stable velocity profile), one or more meters in parallel with a standby line, temperature and pressure probes, an in-line densitometer, an automatic sampler, a **flow computer** and a connection to a reference standard (calibration loop, also called a prover). Bypass valves must be double block-and-bleed and sealed.\n\n**The meter factor.** It corrects the meter reading: meter factor = volume of the reference standard / volume indicated by the meter. Fictitious example: the prover delivers 5.000 m³ and the meter indicates 4.985 m³, giving a factor of 1.0030; a totalizer reading of 200,000 m³ then corresponds to 200,600 m³. The factor is only valid for the product, flow rate and viscosity with which it was determined; it is tracked on a control chart, and a deviation of the order of 0.25% between two successive calibrations (fictitious threshold, set in practice by the contract) triggers an investigation.\n\n**Gas metering** relies on the volume at standard conditions and on the composition (chromatography) to obtain the energy.\n\n**Legal definition.** Article 9 of the Law defines the **fiscal metering point** as all the dynamic metering and measurement equipment used to determine the gross and net quantities of hydrocarbons produced or exported. It is placed under the control and supervision of the competent departments of the Ministry (Article 247).\n\n**Metering security.** The flow computer parameters (K-factor, meter factor, density constants) are protected by seals and an event log: any change must be justified (calibration certificate) and recorded.\n\n**In the field**\n- Ask for the latest calibration report and compare the meter factor with those of previous months.\n- Look for any bypass of the metering line and check that it is closed and sealed.\n- After a change of crude (more viscous, for example), ask for a new calibration before accepting the volumes.",
+   "keyPoints": [
+    "Dynamic metering: measurement in flow; static metering: tank gauging.",
+    "Coriolis: mass flow rate; orifice plate: flow rate proportional to the square root of the differential pressure.",
+    "Meter factor = volume of the reference standard / indicated volume.",
+    "The fiscal metering point is defined in Article 9 and supervised by the Ministry (Article 247).",
+    "Flow computer parameters: seals, event log and supporting documentation for any change."
+   ],
+   "imgAlt": "Photograph of an open Coriolis meter resting on a light surface: a U-shaped metal tube mounted on a support can be seen, connected to the meter body fitted with two connections and a label."
+  },
+  "m4": {
+   "title": "Gauging of storage tanks",
+   "body": "**Gauging** determines the quantity of product contained in a tank from the height of the liquid. It is static metering: it is used to check receipts, shipments and inventories, but it does not replace dynamic metering for fiscal production (Article 252 of Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector, the Hydrocarbons Law).\n\n**Principle.** The level is measured from a fixed reference point. A distinction is made between the product height (“innage” measurement) and the **ullage** (the distance between the reference point and the surface, or “outage”). The level is converted into volume using the **tank capacity table**, a height-volume table established during tank calibration.\n\n**Tank calibration.** The table is established by strapping (measuring the circumferences of the shell courses, ISO 7507 series), by optical reference line or electro-optical distance ranging, or by filling with a known volume. A tank deforms over time (settlement, expansion): common practice is to recalibrate it after any major repair or modification and periodically, often every ten years.\n\n**Manual and automatic measurement.** Manually: a graduated weighted tape, coated with water-finding paste to mark the level of **free water** at the bottom. Automatically: radar or servo gauges, assessed under OIML R85. Automatic values are checked by comparison with the manual measurement.\n\n**Temperatures.** A tank heated by the sun is stratified: the temperature is measured at several heights (top, middle and bottom) and averaged. Fictitious example: 38 °C, 36 °C and 33 °C give 35.7 °C.\n\n**Corrections.** The typical list is as follows:\n- deduct the **free water** (for example, 35 m³ out of 12,480 m³ gives 12,445 m³);\n- account for the **expansion of the steel shell** (about 3.5 × 10⁻⁵ per °C for volume);\n- for a **floating roof**, correct for the displaced volume: volume = roof mass / product density (for example, 50 t at 800 kg/m³ gives 62.5 m³);\n- bring the volume back to 15 °C, then deduct water and sediment.\n\n**Quantity transferred.** It is the difference between the net standard volumes before and after the transfer. Fictitious example: 3,200 m³ before, 11,150 m³ after: 7,950 m³ received. If the meter indicates 7,960 m³, the difference is 10 m³, or 0.13%. The contents of the piping (full or empty) before and after must also be taken into account.\n\n**Measurement conditions.** Gauge with the tank isolated (valves closed, no transfer), after a rest period so that the level stabilizes and bubbles disappear. Before manual measurement of a tank loaded with crude, observe the electrostatic relaxation time required by the safety instructions.\n\n**In the field**\n- Always gauge before and after, in the presence of the parties, using the same references.\n- Compare the automatic measurement with a manual check measurement.\n- Check the date of the latest tank capacity table and its signature by a recognized body.",
+   "keyPoints": [
+    "Gauging = static metering: level, capacity table, temperature corrections, free water and floating roof.",
+    "The capacity table is established by tank calibration and must be redone after a repair or periodically.",
+    "Temperature: at least three heights, then average.",
+    "Quantity transferred = net standard volume after − net standard volume before.",
+    "Gauge only an isolated tank, with the level stabilized and the parties present."
+   ],
+   "imgAlt": "Cross-section of a storage tank: a graduated tape runs from the reference point at the top down to the datum plate at the bottom. The ullage (5.50 m) runs from the reference point to the liquid surface, the liquid height (10.50 m) from the surface to the bottom, with 0.35 m of free water at the bottom and three temperature probes (top, middle, bottom). On the right, an extract of a tank capacity table (liquid height and gross volume) and the five steps of the method."
+  },
+  "m5": {
+   "title": "Sampling and analysis",
+   "body": "An analysis result is only as good as the sample: if it is not **representative** of the quantity measured, even the best laboratory analysis will be useless. Sampling is therefore a full step of the measurement chain in its own right.\n\n**Sampling.** There are two main methods. **Automatic in-line sampling** (flow-proportional sampler, ISO 3171 and API MPMS 8.2 standards) draws small grabs at constant volume intervals and builds up a composite sample representative of the whole transfer. **Manual sampling** from a tank (ISO 3170, API MPMS 8.1, ASTM D4057) is done at several levels (top, middle, bottom); it is trickier when the tank is stratified. Fictitious example: a sampler takes 1 mL every 10 m³; for 40,000 m³ transferred, the composite sample is 4,000 mL (4 litres).\n\n**Handling.** Clean, labelled containers, filled to no more than 80% to leave room for expansion; tightly closed, because light fractions evaporate; homogeneous mixing before analysis; seals applied in the presence of the parties. Retained samples are kept for a possible re-analysis for the period set by the contract or the procedure.\n\n**Density.** It is measured with a hydrometer (ISO 3675, ASTM D1298) or an oscillating U-tube (ISO 12185, ASTM D4052). The reading is taken at the test temperature, then brought back to 15 °C using the tables. Fictitious example: 849.0 versus 853.0 kg/m³ for 150,000 m³ represents 4 kg/m³ × 150,000 m³ = 600 t of difference in mass.\n\n**Water and sediment.** Water alone is determined by the Karl Fischer method (ASTM D4377 or D4928) or by distillation (ASTM D4006). Water and sediment together are estimated by centrifuge (ASTM D4007); sediment alone by extraction (ASTM D473). A content of 0.5% on 800,000 barrels of gross standard volume represents 4,000 barrels, which must not be paid for as crude.\n\n**Other characteristics.** Depending on the case: viscosity, sulphur content, pour point, vapour pressure, gas composition by chromatography. Article 244 of Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) makes technical control cover compliance with the specifications of hydrocarbons and petroleum products intended for the domestic market.\n\n**Conflicting results.** When two laboratories find widely different values, the average is not imposed: representativeness and the compliance of the method are checked first, then the analysis is repeated on the retained sample, if necessary by an accredited third-party laboratory.\n\n**In the field**\n- Attend the sampling, check the label, the seals and the date.\n- Require the method used, with its standard number, on the analysis certificate.\n- Never compare two water contents obtained by different methods without taking this into account.",
+   "keyPoints": [
+    "An unrepresentative sample makes any analysis useless, even a perfect one.",
+    "Automatic flow-proportional sampling for fiscal metering; manual multi-level sampling in tanks.",
+    "Container filled to no more than 80%, sealed and labelled; retained samples kept.",
+    "Density by hydrometer or oscillating U-tube, brought back to 15 °C.",
+    "Water: Karl Fischer or distillation; water and sediment: centrifuge; conflicting results: investigation and retained sample."
+   ],
+   "imgAlt": "Schematic of a fiscal metering point: separator, filter, straight length and straightener, meter with temperature and pressure probes, densitometer, automatic sampler, prover on a calibration loop, sealed bypass and flow computer."
+  },
+  "m6": {
+   "title": "Calibration and metrological traceability",
+   "body": "A measuring instrument drifts over time: wear, deposits, ageing of the electronics. **Calibration** consists of comparing its readings with those of a known standard, under defined conditions, and establishing their relationship. It must not be confused with **adjustment**, which is a modification of the instrument's setting to reduce a deviation. Calibration comes before adjustment and is repeated after it.\n\n**Metrological traceability.** This is the property of a measurement result that can be related to a reference through an unbroken and documented chain of calibrations, each of which contributes to the uncertainty. The typical chain runs, from top to bottom: the national standard, linked to the International System of Units; the reference standard of an accredited laboratory; the working standard (calibration loop or reference meter); then the meter of the metering unit. If a single link is missing, the result is no longer traceable.\n\n**Laboratory competence.** The ISO/IEC 17025 standard sets the competence requirements for calibration and testing laboratories. Liquid measuring systems are governed by OIML Recommendation R117; tank gauges by OIML R85.\n\n**Calibration of meters in service.** They are verified using a calibration loop (prover), whose base volume has itself been calibrated by water draw with reference measures, or using a reference meter. The frequency depends on the contract and on what is at stake (often every batch or every week for a fiscal meter). Temperature probes, pressure transmitters and densitometers have their own interval (often one year).\n\n**Calibration certificate.** It must include the identification of the instrument, the date, the conditions, the results, the associated **uncertainty** and the traceability to the standards. It keeps the “before adjustment” (*as found*) and “after adjustment” (*as left*) measurements: the former are essential to assess the effect of drift on quantities already metered.\n\n**Retroactive correction.** If a meter is found out of tolerance, past quantities are corrected according to the rule set in the contract (for example, correction over the second half of the period since the last satisfactory calibration). Fictitious example: 900,000 m³ transferred since the last calibration, under-registration of 0.40%; half is corrected: 450,000 m³ × 0.40% = 1,800 m³.\n\n**Legal framework.** Article 249 of Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) provides that calibration operations are carried out by the competent departments of the ministry in charge of hydrocarbons and that they may be delegated. Article 251 provides for technical audits of the operation of measuring and metering devices.\n\n**In the field**\n- Ask for the certificates, check their date and traceability before starting an inspection.\n- Always keep the “as found” values: they are the evidence of a drift.\n- A calibration not carried out when due must be recorded as a non-conformity.",
+   "keyPoints": [
+    "Calibration (comparison with a standard) and adjustment (modification of the setting) are two distinct operations.",
+    "Traceability: an unbroken, documented chain up to the reference standard.",
+    "ISO/IEC 17025 for laboratories; OIML R117 for liquids and R85 for tank gauges.",
+    "The certificate states the uncertainty and the “as found” and “as left” values.",
+    "Article 249: calibration by the Ministry's departments, delegation possible."
+   ],
+   "imgAlt": "Meter calibration diagram: the meter in service indicates 4.985 m³ while the prover, the standard, delivers 5.000 m³; meter factor equal to the standard volume divided by the indicated volume, i.e. 5.000 ÷ 4.985, about 1.0030. Four steps: 1 “as found” measurements, 2 comparison with the standard, 3 adjustment if the meter is out of tolerance, 4 calibration certificate. Traceability chain: national standard, reference standard (accredited laboratory), working standard (prover), meter in service."
+  },
+  "m7": {
+   "title": "Discrepancies, uncertainties and losses",
+   "body": "No measurement is perfect: knowing whether a discrepancy is normal or suspect requires an understanding of **uncertainty**. The figures in this lesson are fictitious.\n\n**Vocabulary.** *Trueness* measures how close the mean is to the true value (absence of bias); *precision* measures the scatter of results. An instrument can be precise (clustered measurements) but wrong (biased). *Repeatability* is precision under identical conditions (same operator, same instrument, short period); *reproducibility*, under different conditions (laboratories, operators). **Error** is the difference from the true value, which is unknown; **uncertainty** quantifies the doubt about the result.\n\n**Calculating uncertainty.** Each source of uncertainty is expressed as a standard uncertainty: Type A (statistical, by repetition) or Type B (certificate, specification, expert judgement). For independent sources, they are combined **by the root sum of squares**. Example: meter 0.10%, standard 0.05%, temperature 0.03%, density 0.04%: u = √(0.10² + 0.05² + 0.03² + 0.04²) = √0.0150 ≈ 0.12%. The expanded uncertainty is U = k × u; with k = 2 (confidence level of about 95%), U ≈ 0.25%. Averaging n independent measurements reduces the repeatability uncertainty by a factor of √n: 4 readings divide it by 2.\n\n**Financial stakes.** On 1,000,000 barrels at 80 dollars per barrel (fictitious figures), an expanded uncertainty of 0.25% represents 2,500 barrels, or 200,000 dollars: rigour on the fourth decimal place is not a luxury.\n\n**Comparing two results.** The **normalized error** is En = (x1 − x2) / √(U1² + U2²). If |En| ≤ 1, the results are compatible. Example: 1,000.0 ± 0.3 and 1,000.6 ± 0.4 give En = 0.6 / 0.5 = 1.2: the results are incompatible, and the cause must be sought.\n\n**Balances and losses.** A balance compares quantities in, out and in stock: discrepancy = (opening stock + receipts − deliveries − closing stock) / quantity transferred. For a cargo, the *ship-to-shore difference* compares the vessel's figure with the terminal's (example: 1,003,000 versus 1,000,000 barrels: 0.30%, to be compared with the tolerance set by the contract, for example 0.5%).\n\n**Chance or bias?** Random discrepancies, with alternating signs, stay within the uncertainty range. A series of discrepancies all of the same sign over twelve months reveals a **systematic bias** (calibration, parameters, gauging table, diversion). Cumulative discrepancies are therefore tracked, not only each one individually.\n\n**In the field**\n- Always ask for the uncertainty with the result and its calculation method.\n- A discrepancy within tolerance but always on the same side deserves an investigation.\n- Never conclude fraud from a single discrepancy: look for a metrological cause first.",
+   "keyPoints": [
+    "Trueness (bias) and precision (scatter) are two different qualities.",
+    "Independent uncertainties: combination by the root sum of squares; U = k × u, with k = 2 about 95%.",
+    "Normalized error En = (x1 − x2) / √(U1² + U2²); |En| ≤ 1: results compatible.",
+    "Ship-to-shore difference and balances: to be compared with the contract tolerance.",
+    "Discrepancies always of the same sign: systematic bias, hence an investigation."
+   ],
+   "imgAlt": "Four shooting targets: accurate and precise (points clustered at the centre), precise but not accurate (points clustered but off-centre), accurate but not precise (points scattered around the centre), neither accurate nor precise (points scattered and off-centre). Two boxes define trueness and precision."
+  },
+  "m8": {
+   "title": "Metering points, administrative control and fraud",
+   "body": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law) devotes a chapter to metering control (Title XI, Articles 240 to 253).\n\n**Principles.** The measurement and metering of the production of hydrocarbons and finished products is an **exclusive prerogative of the State**, which may be delegated (**Article 246**). The administration regularly checks, in the presence of the operator, the compliance of the devices. The contractor determines fiscal production by **dynamic metering**, any other method being prohibited for total available production (**Article 252**). The latter is defined in Article 9 by means of a fiscal metering point located at the separator outlet, before storage. Tank gauging therefore does not replace it.\n\n**Other useful provisions.**\n- Article 245: measurement during a transaction is done by an approved meter; any other form is not enforceable against the State.\n- Article 247: the fiscal metering point is under the control and supervision of the Ministry.\n- Article 248: the choice, location, installation, modification and addition of any measuring equipment must be approved by the competent departments.\n- Article 249: calibration by the Ministry's departments (delegable).\n- Article 250: liftings take place under the joint control of the ministries in charge of hydrocarbons and of the economy.\n- Article 251: technical audits of the devices; units, methods and standard conditions set by regulation.\n\n**Officers and procedure.** Ministry officers who have been sworn in are special judicial police officers: they record offences and draw up reports that are authoritative until proven otherwise (Articles 19 and 20); they are bound by professional secrecy (Article 22). The administration has a right to settle by transaction (Article 23): the power to settle belongs to the competent Director General at first instance.\n\n**Penalties.** Breach of the provisions on measuring, metering and calibration systems exposes the offender, after formal notice, to a penalty of **FCFA 1,000,000,000 to 2,500,000,000** (Article 280); obstruction of inspections, FCFA 10,000,000 to 100,000,000 (Article 278); abnormal discrepancies in **equipment** stocks, FCFA 50,000,000 to 500,000,000 (Article 281). Penalties are not included in petroleum costs (Article 262) and are doubled in case of repeat offences (Article 265).\n\n**Types of fraud.** Undeclared bypass upstream of the meter; broken or replaced seals; modification of flow computer parameters (K-factor, meter factor, density) without supporting documents; unrepresentative samples or added water; falsified gauging table; draw-off from a line that is not metered.\n\n**Detection.** Flow computer event log, seal register, comparison of supervisory system data with paper reports, stock balances, cross-checking with the vessel and customs, unannounced counter-verification.\n\n**Conduct of an officer.** Record findings with evidence (photos, readings, seal numbers); negotiate nothing orally; draw up the report; follow the formal notice, then the penalty or the settlement.\n\n**In the field**\n- Keep the evidence for each finding: date, place, witnesses, seal references.\n- Quantify the discrepancy before characterizing it: an unintentional drift and a manipulation do not call for the same follow-up.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Article 246: measurement and metering = exclusive prerogative of the State, delegable.",
+    "Article 252: dynamic metering mandatory for fiscal production; fiscal metering point at the separator outlet, before storage.",
+    "Article 248: any measuring equipment or modification must be approved.",
+    "Article 280: penalty of FCFA 1 to 2.5 billion after formal notice; Article 281 targets equipment stocks.",
+    "Sworn officers draw up reports; record, prove, negotiate nothing orally."
+   ],
+   "imgAlt": "Diagram of a fiscal metering point, from left to right: separator, filter, straight section with flow straightener, meter, temperature (T) and pressure (P) probes, densitometer, automatic sampler, then storage and lifting. A dotted bypass, with a closed and sealed valve, goes around the meter; a calibration loop with the prover is mounted in parallel below the meter; a flow computer is placed at the top."
+  }
+ },
+ "questions": {
+  "min-mesurage-001": {
+   "q": "An operator reports its production in barrels. What is the volume of a petroleum barrel?",
+   "choices": [
+    "About 205 litres, i.e. a 55-US-gallon drum",
+    "About 159 litres, i.e. 42 US gallons",
+    "About 120 litres, i.e. 30 US gallons",
+    "About 100 litres, i.e. one tenth of a cubic metre"
+   ],
+   "explain": "The petroleum barrel equals 42 US gallons, or 158.987 litres (1 m³ = 6.2898 barrels). The 205-litre drum is a separate packaging unit, often confused with the barrel. The other two values do not correspond to any petroleum unit."
+  },
+  "min-mesurage-002": {
+   "q": "In a closed tank, the temperature of a crude rises from 30 °C to 50 °C with no loss through evaporation. Which of these quantities remains unchanged?",
+   "choices": [
+    "The volume occupied by the crude in the tank",
+    "The density of the crude at the tank temperature",
+    "The API gravity read at the tank temperature",
+    "The mass of crude contained in the tank"
+   ],
+   "explain": "Mass is conserved when nothing enters or leaves. Volume increases with thermal expansion; density therefore decreases, since the same mass occupies more volume; API gravity, calculated from relative density, also varies if it is read at the temperature of the moment. This is what makes mass meters attractive."
+  },
+  "min-mesurage-003": {
+   "q": "A 38 °API crude is compared with a 28 °API crude. What can be said?",
+   "choices": [
+    "The first is lighter, its relative density is lower",
+    "The first is heavier, because its relative density is lower than that of the second",
+    "The first is lighter, because its relative density is higher than that of the second",
+    "The first necessarily contains less water than the second"
+   ],
+   "explain": "API gravity = 141.5 / relative density − 131.5: the higher the API gravity, the lower the relative density, and therefore the lighter the crude. The two crossed statements wrongly associate API gravity and density. API gravity says nothing about water content, which is a different characteristic."
+  },
+  "min-mesurage-004": {
+   "q": "You are checking a loading of 12,000 m³ of diesel with a density of 840 kg/m³. What is the mass loaded?",
+   "choices": [
+    "14,286 tonnes",
+    "10,080,000 tonnes",
+    "10,080 tonnes",
+    "1,008 tonnes"
+   ],
+   "explain": "m = ρ × V = 840 kg/m³ × 12,000 m³ = 10,080,000 kg, i.e. 10,080 t. 14,286 t results from the division 12,000 / 0.84 (operation error); 10,080,000 t forgets to convert from kilograms to tonnes; 1,008 t is off by a factor of ten."
+  },
+  "min-mesurage-005": {
+   "q": "A cargo is declared at 500,000 barrels. What volume does this represent, in cubic metres?",
+   "choices": [
+    "About 3,144,900 m³",
+    "About 794,935 m³",
+    "About 79,494 m³",
+    "About 7,949 m³"
+   ],
+   "explain": "500,000 × 0.158987 ≈ 79,494 m³. 3,144,900 comes from multiplying by 6.2898 (conversion in the wrong direction); the other two values shift the decimal point by one place."
+  },
+  "min-mesurage-006": {
+   "q": "A crude is given as 30 °API. What is its approximate relative density?",
+   "choices": [
+    "About 0.876",
+    "About 0.934",
+    "About 0.825",
+    "1.000, the density of water"
+   ],
+   "explain": "Relative density = 141.5 / (131.5 + 30) = 141.5 / 161.5 ≈ 0.876. The value 0.934 corresponds to about 20 °API, 0.825 to about 40 °API and 1.000 to 10 °API, which is the density of water."
+  },
+  "min-mesurage-007": {
+   "q": "In the figure, three volumes follow one another from left to right. Which one generally serves as the basis for the fiscal and commercial calculations of a crude cargo?",
+   "choices": [
+    "The gross observed volume, read at the temperature of the moment",
+    "The nominal capacity of the loading tank",
+    "The volume read on the totalizer without a meter factor",
+    "The net standard volume, excluding water and sediment, at 15 °C"
+   ],
+   "explain": "The net standard volume is brought back to reference conditions and stripped of water and sediment. The gross observed volume depends on the conditions of the moment; the nominal capacity of a tank is not a measured quantity; the raw totalizer reading must be corrected by the meter factor.",
+   "imgAlt": "Three-step diagram: a gross observed volume of 10,000 m³ read at 45 °C is multiplied by a temperature factor of 0.976 to give a gross standard volume of 9,760 m³ at 15 °C, then reduced by 0.4% water and sediment to give a net standard volume of 9,721 m³. Three boxes explain temperature, pressure, and water and sediment."
+  },
+  "min-mesurage-008": {
+   "q": "A gas operator hands you a report stating “2 million m³” with no further detail. What do you ask for first?",
+   "choices": [
+    "The diameter of the gas export pipeline",
+    "The reference pressure and temperature conditions of this volume",
+    "The energy value alone, with no volume or temperature conditions at all",
+    "The installation date of the latest meter"
+   ],
+   "explain": "A gas volume varies strongly with pressure and temperature: without reference conditions, it cannot be interpreted (actual m³, Sm³ at 15 °C, Nm³ at 0 °C…). The other pieces of information may be useful, but they do not replace the definition of the volume conditions."
+  },
+  "min-mesurage-009": {
+   "q": "An operator's report announces 1,200,000 barrels of 35 °API crude (relative density about 0.850). You want to express it in tonnes. Which order of magnitude is correct?",
+   "choices": [
+    "About 1,020,000 tonnes",
+    "About 162,000 tonnes",
+    "About 190,800 tonnes",
+    "About 224,000 tonnes"
+   ],
+   "explain": "1,200,000 bbl × 0.158987 = 190,784 m³; 190,784 × 0.850 ≈ 162,166 t. 1,020,000 t multiplies the barrels by the density without converting them to m³; 190,800 takes m³ for tonnes; 224,000 divides the barrels by 6.2898 then by 0.85, instead of multiplying by the density."
+  },
+  "min-mesurage-010": {
+   "q": "A meter with an uncertainty of ± 0.2% displays 1,234,567.89 m³. A colleague wants to report all the digits in the report. What do you answer?",
+   "choices": [
+    "All the digits are significant, because the display is digital",
+    "All the digits are useful, since precision is given by the number of decimals",
+    "The decimals must appear, because they guarantee traceability",
+    "The last digits are meaningless: the uncertainty is about 2,500 m³"
+   ],
+   "explain": "0.2% of 1,234,568 m³ is about 2,469 m³: beyond the thousands, the digits are not significant. The reported result is rounded consistently with the uncertainty, while keeping the raw values in the records for audit. The number of decimals on the display gives the resolution, not the accuracy."
+  },
+  "min-mesurage-011": {
+   "q": "What is the correct conversion of a pressure of 10 bar into kilopascals?",
+   "choices": [
+    "1,000 kPa",
+    "100 kPa",
+    "10 kPa",
+    "10,000 kPa"
+   ],
+   "explain": "1 bar = 100 kPa, so 10 bar = 1,000 kPa. 100 kPa corresponds to 1 bar; 10 kPa to 0.1 bar; 10,000 kPa to 100 bar. Take care to distinguish gauge pressure from absolute pressure in gas calculations."
+  },
+  "min-mesurage-012": {
+   "q": "What is the usual reference temperature for expressing the volume of a liquid petroleum product in metric units?",
+   "choices": [
+    "20 °C, the temperature of some laboratories",
+    "0 °C, the melting point of ice",
+    "15 °C",
+    "25 °C, average ambient temperature"
+   ],
+   "explain": "The usual reference is 15 °C (60 °F, i.e. 15.56 °C, in US practice). 20 °C is the reference temperature of some laboratory instruments, 0 °C is the reference for the gas Nm³, and 25 °C is a thermal comfort value."
+  },
+  "min-mesurage-013": {
+   "q": "What reference pressure is used for the standard conditions of petroleum liquids and gases?",
+   "choices": [
+    "202.65 kPa, i.e. about two standard atmospheres",
+    "1,013.25 kPa, i.e. about ten standard atmospheres",
+    "101.325 kPa, i.e. normal atmospheric pressure at sea level",
+    "10.1325 kPa, i.e. one tenth of a standard atmosphere"
+   ],
+   "explain": "The reference is normal atmospheric pressure, i.e. 101.325 kPa (absolute). The other values are multiples or fractions of this pressure with no use as a reference."
+  },
+  "min-mesurage-014": {
+   "q": "In the figure, the gross observed volume is multiplied by a temperature factor to give the gross standard volume. What is this temperature correction factor used for?",
+   "choices": [
+    "To bring the observed volume back to the volume at 15 °C",
+    "To correct the meter drift relative to the standard",
+    "To remove water and sediment from the measured volume",
+    "To convert a volume into barrels"
+   ],
+   "explain": "The temperature correction factor (ISO 91, API MPMS 11.1, ASTM D1250 tables) brings the volume back to the reference temperature. Meter drift is corrected by the meter factor; water and sediment by the content measured in the laboratory; conversion into barrels by the factor 6.2898.",
+   "imgAlt": "Three-step diagram: a gross observed volume of 10,000 m³ read at 45 °C is multiplied by a temperature factor of 0.976 to give a gross standard volume of 9,760 m³ at 15 °C, then reduced by 0.4% water and sediment to give a net standard volume of 9,721 m³. Three boxes explain temperature, pressure, and water and sediment."
+  },
+  "min-mesurage-015": {
+   "q": "10,000 m³ of crude is read at 45 °C. With an expansion coefficient of about 0.0008 per °C (teaching approximation), what is the volume at 15 °C?",
+   "choices": [
+    "About 10,240 m³",
+    "About 9,992 m³",
+    "About 9,600 m³",
+    "About 9,760 m³"
+   ],
+   "explain": "V15 ≈ 10,000 × (1 − 0.0008 × 30) = 10,000 × 0.976 = 9,760 m³. A volume at 15 °C is smaller than the one read at 45 °C. 10,240 reverses the direction of the correction; 9,992 forgets to multiply the coefficient by the 30 °C difference; 9,600 corresponds to a higher coefficient with no justification."
+  },
+  "min-mesurage-016": {
+   "q": "During a check of a loading of 1,000,000 barrels of crude, the temperature probe reads 1 °C higher than the actual temperature (coefficient of about 0.0008 per °C). What is the effect on the volume at 15 °C?",
+   "choices": [
+    "It is overestimated by about 800 barrels",
+    "It is underestimated by about 800 barrels",
+    "It is underestimated by about 8,000 barrels",
+    "It is unchanged: 1 °C is negligible"
+   ],
+   "explain": "A temperature read too high gives a correction factor that is too low: the volume at 15 °C is underestimated by 0.08%, i.e. about 800 barrels out of 1,000,000. The opposite direction (overestimated) is wrong; 8,000 barrels would correspond to a 10 °C error; 1 °C is never negligible in fiscal metering."
+  },
+  "min-mesurage-017": {
+   "q": "A gas volume of 100 m³ is measured at 30 °C (303.15 K) and 202.65 kPa absolute; the compressibility factor is assumed to be 1. What is the volume at standard conditions (15 °C, 101.325 kPa)?",
+   "choices": [
+    "About 210.5 Sm³",
+    "About 190 Sm³",
+    "About 200.0 Sm³",
+    "About 47.5 Sm³"
+   ],
+   "explain": "Vs = 100 × (202.65 / 101.325) × (288.15 / 303.15) = 100 × 2 × 0.9505 ≈ 190 Sm³. 210 Sm³ inverts the temperature ratio; 200 Sm³ ignores the temperature; 48 Sm³ divides by two instead of multiplying (pressure wrongly applied) and corrects the temperature."
+  },
+  "min-mesurage-018": {
+   "q": "Following the last step of the figure, a gross standard volume of 20,000 m³ of crude contains 0.5% water and sediment. What is the net standard volume?",
+   "choices": [
+    "About 20,100 m³",
+    "About 20,000 m³",
+    "About 19,000 m³",
+    "About 19,900 m³"
+   ],
+   "explain": "Net volume = 20,000 × (1 − 0.5 / 100) = 19,900 m³. 20,100 m³ adds the water instead of removing it; 20,000 m³ amounts to not deducting the water; 19,000 m³ comes from a decimal point error (5% instead of 0.5%).",
+   "imgAlt": "Three-step diagram: a gross observed volume of 10,000 m³ read at 45 °C is multiplied by a temperature factor of 0.976 to give a gross standard volume of 9,760 m³ at 15 °C, then reduced by 0.4% water and sediment to give a net standard volume of 9,721 m³. Three boxes explain temperature, pressure, and water and sediment."
+  },
+  "min-mesurage-019": {
+   "q": "For the same temperature rise, which of these products sees its volume increase the most?",
+   "choices": [
+    "Motor gasoline",
+    "Diesel",
+    "Heavy fuel oil",
+    "Bitumen"
+   ],
+   "explain": "The lighter a product, the greater its expansion coefficient: gasoline expands more than diesel, which expands more than heavy fuel oil, itself ahead of bitumen. This is why the temperature correction depends on density."
+  },
+  "min-mesurage-020": {
+   "q": "The loading pump raises the pressure in the metering line from atmospheric pressure to 1,000 kPa (gauge). What must you require in the volume calculation?",
+   "choices": [
+    "None: a liquid is assumed to be incompressible",
+    "A pressure correction replacing the temperature one, which is now unnecessary",
+    "A compressibility correction in addition to the temperature one",
+    "A pressure correction reserved for natural gases only"
+   ],
+   "explain": "A petroleum liquid is slightly compressible: under several hundred kilopascals, a compressibility correction factor must be applied in addition to the temperature factor. Perfect incompressibility does not exist; the two corrections add up rather than replace each other; the pressure correction also exists for liquids."
+  },
+  "min-mesurage-021": {
+   "q": "Your meter gives 100,000 m³ at 15 °C for a crude cargo; the operator declares 100,400 m³ for the same cargo (coefficient of 0.0008 per °C). Which explanation is the most plausible?",
+   "choices": [
+    "He deducted water and sediment, which increases the volume by about 0.4%",
+    "He brought the volume back to 10 °C, which increases it by about 0.4% relative to 15 °C",
+    "He expressed the volume at 20 °C instead of 15 °C, hence about 0.4% more",
+    "There is no cause to look for: a 0.4% difference is just random measurement variation"
+   ],
+   "explain": "At 20 °C, the volume is V15 × (1 + 0.0008 × 5) = 100,400 m³, i.e. 0.4% more: the temperature reference is not neutral. Deducting water and sediment decreases the volume instead of increasing it; a volume brought back to 10 °C would be smaller (99,600 m³); a 0.4% difference that is exactly explained by a change in reference temperature is not mere chance. The reference temperature specified in the contract (15 °C) must be demanded."
+  },
+  "min-mesurage-022": {
+   "q": "The photo shows an open liquid meter, with a U-shaped metal tube mounted on a support. What type of meter is it, and what does it measure directly?",
+   "choices": [
+    "A Coriolis meter: it directly measures the mass flow rate",
+    "A propeller turbine: it measures volume through the velocity of the liquid",
+    "An ultrasonic meter: it measures the velocity of the liquid in the pipe",
+    "An orifice plate: it measures a differential pressure"
+   ],
+   "explain": "The Coriolis meter makes tubes vibrate, here a U-shaped tube: mass and density are derived from this vibration, hence a direct measurement of the mass flow rate. The turbine and ultrasonic meters measure a velocity or a volume; the orifice plate measures a differential pressure related to the volumetric flow rate.",
+   "imgAlt": "Photograph of an open Coriolis meter resting on a light surface: a U-shaped metal tube mounted on a support can be seen, connected to the meter body fitted with two connections and a label."
+  },
+  "min-mesurage-023": {
+   "q": "Applying the formula in the figure, a prover delivers 5.000 m³ while the meter indicates 5.020 m³ during another calibration. What is the meter factor?",
+   "choices": [
+    "1.0040 (meter over standard ratio)",
+    "1.0200 (2% difference)",
+    "0.9980 (0.2% difference)",
+    "0.9960"
+   ],
+   "explain": "Meter factor = volume of the standard ÷ indicated volume = 5.000 ÷ 5.020 ≈ 0.9960: the meter over-registers here, so the factor is below 1. The value 1.0040 is the inverse (5.020 ÷ 5.000); the other two values correspond to no calculation from these data. Fictitious example.",
+   "imgAlt": "Meter calibration diagram: the meter in service indicates 4.985 m³ while the prover, the standard, delivers 5.000 m³; meter factor equal to the standard volume divided by the indicated volume, i.e. 5.000 ÷ 4.985, about 1.0030. Four steps: 1 “as found” measurements, 2 comparison with the standard, 3 adjustment if the meter is out of tolerance, 4 calibration certificate. Traceability chain: national standard, reference standard (accredited laboratory), working standard (prover), meter in service."
+  },
+  "min-mesurage-024": {
+   "q": "In the figure, the prover is mounted on a calibration loop in parallel with the meter. What is its function in a fiscal metering unit?",
+   "choices": [
+    "To regulate the speed of the shipping pump to the terminal",
+    "To verify the meter in service against a standard of known volume",
+    "To take the representative composite sample of the transfer",
+    "To continuously measure the water content of the crude"
+   ],
+   "explain": "The prover is a volume standard connected to the metering line; it is used to determine the meter factor under actual operating conditions. Pump speed is an operating matter, sampling is the job of the automatic sampler, and water is measured by a probe or the laboratory.",
+   "imgAlt": "Schematic of a fiscal metering point, from left to right: separator, filter, straight section with flow straightener, meter, temperature (T) and pressure (P) probes, densitometer, automatic sampler, then storage and lifting. A dotted bypass, with a closed and sealed valve, goes around the meter; a calibration loop with the prover is mounted in parallel below the meter; a flow computer is placed at the top."
+  },
+  "min-mesurage-025": {
+   "q": "In the calibration diagram, the meter factor is that of the example (5.000 ÷ 4.985, i.e. about 1.0030). The meter totalizer indicates 200,000 m³ over the period. Which volume should be used?",
+   "choices": [
+    "199,400 m³, by dividing by the factor",
+    "200,600 m³, by multiplying by the factor",
+    "200,030 m³, by adding 0.0030 m³ to the totalizer",
+    "203,000 m³, by adding 3% to the totalizer"
+   ],
+   "explain": "Corrected volume = reading × factor = 200,000 × 1.0030 = 200,600 m³. 199,400 m³ applies the inverse of the factor; 200,030 m³ adds 0.0030 without multiplication; 203,000 m³ shifts the decimal point by one place.",
+   "imgAlt": "Meter calibration diagram: the meter in service indicates 4.985 m³ while the prover, the standard, delivers 5.000 m³; meter factor equal to the standard volume divided by the indicated volume, i.e. 5.000 ÷ 4.985, about 1.0030. Four steps: 1 “as found” measurements, 2 comparison with the standard, 3 adjustment if the meter is out of tolerance, 4 calibration certificate. Traceability chain: national standard, reference standard (accredited laboratory), working standard (prover), meter in service."
+  },
+  "min-mesurage-026": {
+   "q": "The factor of a fiscal meter goes from 1.0005 to 1.0045 between two calibrations, while the contract sets an investigation threshold at 0.25% (fictitious figures). What do you do?",
+   "choices": [
+    "You simply apply the new factor without further checks",
+    "You keep the old factor until the end of the year",
+    "You halve the difference between the two factors",
+    "You request an investigation into the cause before accepting the volumes"
+   ],
+   "explain": "A variation of 0.40% exceeds the 0.25% threshold: it may reveal wear, a deposit, a change of product or a measurement anomaly. The cause must be sought (check of the standard, density, temperature, new test). Applying or ignoring the factor without investigation, or taking an arbitrary average, is not compliant."
+  },
+  "min-mesurage-027": {
+   "q": "In the diagram of a fiscal metering point, the meter bypass is closed and sealed. During an inspection of an actual unit, which of these items is abnormal?",
+   "choices": [
+    "A meter bypass whose valve is neither sealed nor approved",
+    "A standby metering line mounted in parallel, valves sealed",
+    "A double block-and-bleed valve on the main meter line",
+    "A filter installed upstream of the meter to protect the turbine"
+   ],
+   "explain": "An unsealed bypass makes it possible to get around the meter: any measuring equipment or modification must be approved (Article 248). The standby line, the double valve with bleed and the filter are normal elements of a metering unit.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 248"
+    }
+   ],
+   "imgAlt": "Schematic of a fiscal metering point, from left to right: separator, filter, straight section with flow straightener, meter, temperature (T) and pressure (P) probes, densitometer, automatic sampler, then storage and lifting. A dotted bypass, with a closed and sealed valve, goes around the meter; a calibration loop with the prover is mounted in parallel below the meter; a flow computer is placed at the top."
+  },
+  "min-mesurage-028": {
+   "q": "In the diagram, the meter is preceded by a straight section with a flow straightener. Why are straight lengths and a straightener required upstream of a meter?",
+   "choices": [
+    "To cool the product before it passes through the meter",
+    "To slow down the flow and reduce pump wear",
+    "To stabilize the velocity profile and avoid a measurement error",
+    "To filter out sediment before the sample is taken"
+   ],
+   "explain": "Disturbances (bends, valves) distort the velocity profile and falsify the meter reading. Straight lengths and the flow straightener stabilize it. They serve neither to cool, nor to slow a pump, nor to filter; the filter is a separate piece of equipment.",
+   "imgAlt": "Schematic of a fiscal metering point, from left to right: separator, filter, straight section with flow straightener, meter, temperature (T) and pressure (P) probes, densitometer, automatic sampler, then storage and lifting. A dotted bypass, with a closed and sealed valve, goes around the meter; a calibration loop with the prover is mounted in parallel below the meter; a flow computer is placed at the top."
+  },
+  "min-mesurage-029": {
+   "q": "A turbine meter was calibrated with a light crude. The operator now receives a much more viscous crude. What do you request?",
+   "choices": [
+    "Keeping the current factor, since it belongs to the meter itself",
+    "Applying an average coefficient between the two products",
+    "A new calibration with this crude, the old factor no longer being valid for it",
+    "Suspending calibration until the next audit"
+   ],
+   "explain": "The meter factor depends on the product, the flow rate and the viscosity: a significant change in viscosity requires calibration to be redone. The factor does not belong to the meter alone, an arbitrary average has no basis, and postponing the calibration leaves doubt over the volumes metered."
+  },
+  "min-mesurage-030": {
+   "q": "On an orifice plate gas measurement, the differential pressure goes from 10 kPa to 40 kPa. By what factor is the flow rate multiplied?",
+   "choices": [
+    "2",
+    "4",
+    "1.41",
+    "16"
+   ],
+   "explain": "The flow rate is proportional to the square root of the differential pressure: √4 = 2. The factor 4 would assume a linear relationship; 1.41 would correspond to a doubling of the differential pressure; 16 to a square, which is wrong."
+  },
+  "min-mesurage-031": {
+   "q": "You notice that the meter factor of a fiscal unit changed from 1.0030 to 1.0000 three days ago, with no calibration certificate. The flow rate is 90,000 m³ per day (fictitious figures). What volume is at risk of being under-accounted?",
+   "choices": [
+    "About 8,100 m³",
+    "About 270 m³",
+    "About 2,700 m³",
+    "About 810 m³"
+   ],
+   "explain": "Difference of 0.30% × 3 days × 90,000 m³ = 0.003 × 270,000 = 810 m³. 8,100 m³ assumes 3%; 270 m³ takes only 0.10%; 2,700 m³ corresponds to 1%. The event log, the calibration and the justification for the change must then be requested."
+  },
+  "min-mesurage-032": {
+   "q": "In the tank diagram, locate the dimension that starts from the reference point at the top and stops at the liquid surface. What does this dimension measure?",
+   "choices": [
+    "The product height measured from the bottom up to the surface",
+    "The distance between the reference point and the liquid surface in the tank",
+    "The height of free water accumulated at the bottom of the tank, marked with paste",
+    "The dead volume located below the drain piping"
+   ],
+   "explain": "The ullage (or outage) is measured from the reference point to the product surface; the “innage” measurement is the product height from the bottom. Free water is located with the water-finding paste, and dead volume is a different concept related to piping.",
+   "imgAlt": "Cross-section of a storage tank: a graduated tape runs from the reference point at the top down to the datum plate at the bottom. The ullage (5.50 m) runs from the reference point to the liquid surface, the liquid height (10.50 m) from the surface to the bottom, with 0.35 m of free water at the bottom and three temperature probes (top, middle, bottom). On the right, an extract of a tank capacity table (liquid height and gross volume) and the five steps of the method."
+  },
+  "min-mesurage-033": {
+   "q": "What is the water-finding paste applied to the gauging tape used for?",
+   "choices": [
+    "To detect the presence of hydrocarbon vapours",
+    "To mark the level of free water at the bottom of the tank",
+    "To measure the temperature of the product near the bottom",
+    "To lubricate the tape as it is lowered"
+   ],
+   "explain": "The paste changes colour on contact with water: it shows the height of free water, which is deducted from the product volume. It does not detect vapours, does not measure temperature and has no lubricating function."
+  },
+  "min-mesurage-034": {
+   "q": "In the tank diagram, the table extract on the right associates a liquid height with a volume. Which document is it taken from?",
+   "choices": [
+    "The analysis certificate for the density of the product",
+    "The calibration report of the loading meter",
+    "The lifting report signed by the parties",
+    "The tank capacity table established by the calibration of the tank being gauged"
+   ],
+   "explain": "The tank capacity table is the height-volume table obtained from the calibration of the tank. The other documents deal with density, the meter or the lifting, but do not give the height-volume relationship of the tank.",
+   "imgAlt": "Cross-section of a storage tank: a graduated tape runs from the reference point at the top down to the datum plate at the bottom. The ullage (5.50 m) runs from the reference point to the liquid surface, the liquid height (10.50 m) from the surface to the bottom, with 0.35 m of free water at the bottom and three temperature probes (top, middle, bottom). On the right, an extract of a tank capacity table (liquid height and gross volume) and the five steps of the method."
+  },
+  "min-mesurage-035": {
+   "q": "A receiving tank contained 3,200 m³ net standard before the transfer and 11,150 m³ after. The line meter indicates 7,960 m³. What is the difference, as a percentage of the quantity received?",
+   "choices": [
+    "About 0.13%",
+    "About 1.26%",
+    "About 0.013%",
+    "About 0.63%"
+   ],
+   "explain": "Quantity received = 11,150 − 3,200 = 7,950 m³; difference = 10 / 7,950 ≈ 0.126%, i.e. 0.13%. 1.26% and 0.013% shift the decimal point; 0.63% divides by a factor of two without justification."
+  },
+  "min-mesurage-036": {
+   "q": "In the diagram of the two tanks, the tank on the right has a floating roof. It is gauged in the zone where this roof rests on the liquid. The roof weighs 50 tonnes and the product has a density of 800 kg/m³. What volume correction must be applied?",
+   "choices": [
+    "40 m³ (roof mass × density in t/m³)",
+    "6.25 m³ (one tenth of the exact volume)",
+    "62.5 m³ (roof mass divided by the density of the product)",
+    "625 m³ (ten times the exact volume)"
+   ],
+   "explain": "The roof displaces a volume equal to its mass divided by the density of the product: 50,000 kg / 800 kg/m³ = 62.5 m³. 40 m³ results from a multiplication instead of a division; 6.25 and 625 m³ are errors by a factor of ten.",
+   "imgAlt": "Cross-section of two tanks in a containment bund: on the left a fixed-roof tank with a vent valve and vapour space, on the right a floating-roof tank with a sealing ring, bottom water with a drain, and product inlet and outlet."
+  },
+  "min-mesurage-037": {
+   "q": "You are attending the closing of a transfer. The shift supervisor proposes gauging the tank ten minutes before the end of the transfer “to save time”. What do you answer?",
+   "choices": [
+    "Agreed, if the level appears stable and the shift supervisor guarantees the measurement",
+    "Agreed, provided the estimated remaining quantity is corrected for",
+    "Refused: only an isolated tank is gauged, with a stabilized level",
+    "Refused: only automatic gauging is acceptable at closing"
+   ],
+   "explain": "Only an isolated tank is gauged (valves closed, no transfer) after a rest period, so that the level is stable and bubbles disappear. An estimated correction or a level that “seems stable” are not admissible. Manual gauging remains acceptable, automatic gauging being verified by a manual measurement."
+  },
+  "min-mesurage-038": {
+   "q": "In the tank diagram, three temperature readings are taken (top, middle and bottom): 38 °C, 36 °C and 33 °C. Which average temperature do you use?",
+   "choices": [
+    "About 35.7 °C",
+    "38.0 °C, the temperature of the upper layer",
+    "33.0 °C, the temperature of the bottom",
+    "37.0 °C, the average of the two upper readings"
+   ],
+   "explain": "The three readings are averaged: (38 + 36 + 33) / 3 ≈ 35.7 °C. Using a single reading or ignoring part of the height biases the average temperature of the product, and therefore the volume correction.",
+   "imgAlt": "Cross-section of a storage tank: a graduated tape runs from the reference point at the top down to the datum plate at the bottom. The ullage (5.50 m) runs from the reference point to the liquid surface, the liquid height (10.50 m) from the surface to the bottom, with 0.35 m of free water at the bottom and three temperature probes (top, middle, bottom). On the right, an extract of a tank capacity table (liquid height and gross volume) and the five steps of the method."
+  },
+  "min-mesurage-039": {
+   "q": "The capacity table gives 12,480 m³ at the total height measured, including 35 m³ of free water located with water-finding paste. What is the product volume before temperature corrections?",
+   "choices": [
+    "12,515 m³, by adding 35 m³ of water",
+    "12,480 m³, ignoring the water",
+    "12,130 m³, by deducting 350 m³",
+    "12,445 m³, by deducting 35 m³"
+   ],
+   "explain": "Free water is deducted: 12,480 − 35 = 12,445 m³. 12,515 m³ adds the water instead of subtracting it; 12,480 m³ ignores it; 12,130 m³ deducts 350 m³ by a decimal point error."
+  },
+  "min-mesurage-040": {
+   "q": "A vessel is loaded from a tank: 25,000 m³ before, 8,400 m³ after (net standard volumes). The shipping meter indicates 16,650 m³. The contract sets an investigation threshold at 0.25% (fictitious figures). What is the appropriate conclusion?",
+   "choices": [
+    "The difference is 50 m³ (0.30%), below the threshold: nothing to check, the transfer is compliant",
+    "The difference is 50 m³ (0.30%), above the threshold: the cause must be sought",
+    "The difference is 250 m³ (1.5%), which proves fraud by the loader",
+    "The difference is 50 m³ (0.03%), negligible: no follow-up required"
+   ],
+   "explain": "Tank decrease = 25,000 − 8,400 = 16,600 m³; difference = 16,650 − 16,600 = 50 m³, i.e. 50 / 16,600 ≈ 0.30% > 0.25%. The line contents, temperatures, meter factor and capacity table must be examined, rather than concluding fraud straight away. The other figures are calculation errors."
+  },
+  "min-mesurage-041": {
+   "q": "A storage tank has been repaired after settlement of its foundation. What should you ask for regarding its capacity table?",
+   "choices": [
+    "Keeping the original table, established at construction",
+    "A new calibration of the tank and an updated table",
+    "The addition of an average coefficient decided by the operator",
+    "A check of the table at the next change of product"
+   ],
+   "explain": "After a major repair or deformation, the table is no longer representative: the tank must be recalibrated (strapping, optical or volumetric). Common practice is also periodic recalibration. The original table or an average coefficient leaves a systematic error in place."
+  },
+  "min-mesurage-042": {
+   "q": "What is the objective of taking a sample during a crude transfer?",
+   "choices": [
+    "To obtain the purest possible sample, free of water",
+    "To obtain a sample taken at the most accessible point",
+    "To obtain a sample of maximum volume per transfer",
+    "To obtain a sample that is representative of the quantity transferred"
+   ],
+   "explain": "Analysis is only valuable if the sample is representative of the whole quantity. Purity, accessibility and maximum volume do not guarantee this representativeness."
+  },
+  "min-mesurage-043": {
+   "q": "In the diagram, an automatic sampler is installed on the metering line. Why is it preferred over spot sampling for the fiscal metering of a crude?",
+   "choices": [
+    "It builds a flow-proportional composite, which is more representative",
+    "It avoids having to calibrate the densitometer on the fiscal metering line",
+    "It replaces laboratory analysis of the sample taken",
+    "It removes the need to seal containers and label samples"
+   ],
+   "explain": "The flow-proportional sampler draws small grabs at constant volume intervals: the composite represents the whole transfer. It does not exempt from calibrating the densitometer, from laboratory analysis, or from seals.",
+   "imgAlt": "Schematic of a fiscal metering point, from left to right: separator, filter, straight section with flow straightener, meter, temperature (T) and pressure (P) probes, densitometer, automatic sampler, then storage and lifting. A dotted bypass, with a closed and sealed valve, goes around the meter; a calibration loop with the prover is mounted in parallel below the meter; a flow computer is placed at the top."
+  },
+  "min-mesurage-044": {
+   "q": "Which laboratory instrument measures the density of a crude using a graduated float?",
+   "choices": [
+    "The viscometer",
+    "The gas chromatograph",
+    "The hydrometer",
+    "The refractometer"
+   ],
+   "explain": "The hydrometer (ISO 3675, ASTM D1298) floats in the sample and its graduation directly gives the density or relative density. The viscometer measures viscosity, the chromatograph composition, the refractometer the refractive index."
+  },
+  "min-mesurage-045": {
+   "q": "You want to determine only the water in a crude, with high precision for low contents. Which method do you choose?",
+   "choices": [
+    "Centrifuge, which separates water and sediment together",
+    "The hydrometer, which measures density",
+    "Karl Fischer titration",
+    "Closed-cup flash point measurement"
+   ],
+   "explain": "Karl Fischer titration (ASTM D4377 or D4928) specifically determines water, even at low content. The centrifuge gives water and sediment together, with lower precision; the hydrometer and the flash point measure other properties."
+  },
+  "min-mesurage-046": {
+   "q": "An automatic sampler takes 1 mL every 10 m³. What volume of composite sample is obtained for 40,000 m³ transferred?",
+   "choices": [
+    "4,000 mL, i.e. 4 litres",
+    "400 mL, i.e. 0.4 litre",
+    "40,000 mL, i.e. 40 litres",
+    "40 mL, i.e. 0.04 litre"
+   ],
+   "explain": "40,000 m³ / 10 m³ = 4,000 grabs, i.e. 4,000 mL, which is 4 litres. 400 mL and 40 mL are too small by a factor of ten and a thousand; 40,000 mL would correspond to 10 mL per grab."
+  },
+  "min-mesurage-047": {
+   "q": "A technician fills a crude sample bottle to the brim and leaves it in the sun before sending it to the laboratory. What do you do?",
+   "choices": [
+    "You accept it: a full bottle limits evaporation of the light fractions",
+    "You accept it, provided a seal and a dated label are added",
+    "You reject it, but only to have the bottle label changed",
+    "You reject it: about 20% of empty space must be left for expansion"
+   ],
+   "explain": "A container is filled to no more than 80%: the product expands with heat, with a risk of leakage or deformation, and the light fractions escape. A full bottle is no guarantee; the seal and label are necessary but do not fix the filling defect."
+  },
+  "min-mesurage-048": {
+   "q": "Why are sealed retained samples kept after a transfer?",
+   "choices": [
+    "To resell them to the laboratory once the analysis is finished",
+    "To allow a re-analysis in case of later dispute",
+    "To subsequently calibrate the line's automatic sampler",
+    "To reduce the cost of the next analysis"
+   ],
+   "explain": "Retained samples are kept for a period set by the contract or the procedure, in order to settle a disagreement over the results. They serve neither for resale, nor for calibrating a sampler, nor for saving on analyses."
+  },
+  "min-mesurage-049": {
+   "q": "The operator's laboratory finds 0.35% water on a sample, yours 0.60% on the same sample. What do you do?",
+   "choices": [
+    "You use the arithmetic mean of the two results, which is fairer",
+    "You check the method and the sample, then have the analysis repeated by an accredited third-party laboratory",
+    "You use the higher value, which is the most prudent for the State and for tax revenue",
+    "You use the lower value, that of the oldest laboratory in the file"
+   ],
+   "explain": "Two conflicting results do not cancel out through an average: the discrepancy must first be understood (method, calibration, representativeness), then, if necessary, recourse is made to the retained sample and an accredited third-party laboratory. Arbitrarily choosing the high or low value has no metrological basis."
+  },
+  "min-mesurage-050": {
+   "q": "A cargo of 800,000 barrels (gross standard volume) contains 0.5% water and sediment. How many barrels of water and sediment does this represent?",
+   "choices": [
+    "400 barrels",
+    "40,000 barrels",
+    "1,600 barrels",
+    "4,000 barrels"
+   ],
+   "explain": "800,000 × 0.5 / 100 = 4,000 barrels. This volume must not be valued as crude: it is deducted to obtain the net standard volume. The other values are decimal point or proportion errors."
+  },
+  "min-mesurage-051": {
+   "q": "For a cargo of 150,000 m³, the density at 15 °C is 849.0 kg/m³ according to the operator and 853.0 kg/m³ according to the ministry's laboratory (fictitious figures). What is the difference in mass?",
+   "choices": [
+    "About 600 tonnes",
+    "About 60 tonnes",
+    "About 6,000 tonnes",
+    "About 4 tonnes"
+   ],
+   "explain": "Density difference = 4 kg/m³; 4 × 150,000 = 600,000 kg, i.e. 600 t. The other values shift the decimal point or forget to multiply by the volume: 4 t corresponds to 4 kg/m³ without multiplying."
+  },
+  "min-mesurage-052": {
+   "q": "What is meant by the metrological traceability of a measurement result?",
+   "choices": [
+    "Its recording in a register archived by the operator and signed by the parties",
+    "Its verification by a second operator or by the counterparty operator during the transfer",
+    "Its relation to a reference through an unbroken chain of documented calibrations",
+    "Its signature by the parties at the end of the transfer"
+   ],
+   "explain": "Metrological traceability links the result to a reference standard through an unbroken chain of calibrations, each documented with its uncertainty. Archiving, double reading and signature by the parties do not replace this chain."
+  },
+  "min-mesurage-053": {
+   "q": "In the calibration diagram, the comparison with the standard (step 2) and the adjustment (step 3) are two distinct steps. What is the difference between calibration and adjustment of an instrument?",
+   "choices": [
+    "Calibration modifies the setting; adjustment establishes the relationship with a reference standard",
+    "Both terms designate the same periodic checking operation on the instrument",
+    "Calibration establishes the relationship with a standard; adjustment modifies the setting",
+    "Adjustment always precedes calibration and never follows it"
+   ],
+   "explain": "Calibration compares the instrument with a standard and documents the deviation; adjustment acts on the instrument. Calibration is done before, then after an adjustment, in order to keep the “as found” and “as left” values.",
+   "imgAlt": "Meter calibration diagram: the meter in service indicates 4.985 m³ while the prover, the standard, delivers 5.000 m³; meter factor equal to the standard volume divided by the indicated volume, i.e. 5.000 ÷ 4.985, about 1.0030. Four steps: 1 “as found” measurements, 2 comparison with the standard, 3 adjustment if the meter is out of tolerance, 4 calibration certificate. Traceability chain: national standard, reference standard (accredited laboratory), working standard (prover), meter in service."
+  },
+  "min-mesurage-054": {
+   "q": "Which standard sets the competence requirements for calibration and testing laboratories?",
+   "choices": [
+    "The ISO/IEC 17025 standard",
+    "The ISO 9001 standard, on quality management",
+    "The ISO 14001 standard, on environmental management",
+    "The ISO 45001 standard, on health and safety"
+   ],
+   "explain": "ISO/IEC 17025 defines the requirements for competence, impartiality and validity of results of laboratories. The other three standards are management system standards (quality, environment, health and safety)."
+  },
+  "min-mesurage-055": {
+   "q": "According to Law No. 002/2019, who carries out the calibration operations of measuring and metering systems?",
+   "choices": [
+    "The contractor alone, under its own responsibility and at its own expense",
+    "The ministry in charge of the economy alone, with no possibility of delegation to a third party",
+    "The buyer of the crude, at its exclusive expense",
+    "The competent departments of the ministry in charge of hydrocarbons, with the possibility of delegation"
+   ],
+   "explain": "Article 249: calibration operations are carried out by the competent departments of the ministry in charge of hydrocarbons and may be delegated. The contractor, the buyer or another ministry are not designated as responsible for these operations.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 249"
+    }
+   ]
+  },
+  "min-mesurage-056": {
+   "q": "You are handed a meter calibration certificate. Which entries are essential for it to be usable?",
+   "choices": [
+    "The cost of the calibration and the date the meter was ordered",
+    "The associated measurement uncertainty and the traceability to the standards used",
+    "The name of the laboratory director and the season",
+    "The colour of the seals applied and the price of the meter"
+   ],
+   "explain": "A usable certificate states the instrument, the date, the conditions, the results, the associated uncertainty and the traceability to the standards. Commercial or secondary information makes it possible neither to assess the quality of the calibration nor to trace back up the chain."
+  },
+  "min-mesurage-057": {
+   "q": "In the calibration diagram, step 1 records the “as found” measurements before the adjustment of step 3. Why keep these measurements when a meter is found out of tolerance?",
+   "choices": [
+    "They are used only to set the price of the next calibration by the laboratory",
+    "They make it possible to assess the effect of the drift on the quantities metered",
+    "They replace the “as left” measurements after the adjustment",
+    "They prove that the adjustment was carried out by the laboratory"
+   ],
+   "explain": "The “as found” values describe the state of the instrument before intervention: without them, it is impossible to correct past quantities. They do not replace the “as left” values, which verify the result of the adjustment.",
+   "imgAlt": "Meter calibration diagram: the meter in service indicates 4.985 m³ while the prover, the standard, delivers 5.000 m³; meter factor equal to the standard volume divided by the indicated volume, i.e. 5.000 ÷ 4.985, about 1.0030. Four steps: 1 “as found” measurements, 2 comparison with the standard, 3 adjustment if the meter is out of tolerance, 4 calibration certificate. Traceability chain: national standard, reference standard (accredited laboratory), working standard (prover), meter in service."
+  },
+  "min-mesurage-058": {
+   "q": "A fiscal meter is found to have under-registered by 0.40% since the last satisfactory calibration, during which 900,000 m³ were transferred. The contract provides for correction over the second half of the period (fictitious figures). What corrected volume results?",
+   "choices": [
+    "3,600 m³, by correcting the whole elapsed period",
+    "900 m³, by applying only 0.2%",
+    "360 m³, by applying only 0.04%",
+    "1,800 m³, by correcting the second half of the period"
+   ],
+   "explain": "Half of the volume is corrected: 450,000 m³ × 0.40% = 1,800 m³. 3,600 m³ corrects the whole period (900,000 × 0.4%); 900 m³ and 360 m³ are other errors (0.2% or 0.04% applied)."
+  },
+  "min-mesurage-059": {
+   "q": "How is the base volume of a prover calibrated?",
+   "choices": [
+    "By water draw, with reference measures traceable to national references",
+    "By comparison with the meter that it must itself verify afterwards",
+    "By reading the manufacturer's nameplate",
+    "By calculation from the dimensions of the piping"
+   ],
+   "explain": "The base volume of a prover is determined by water draw with reference measures traceable to the national reference system. Relying on the meter to be verified would be circular; the nameplate and a simple calculation of dimensions do not give a traceable volume."
+  },
+  "min-mesurage-060": {
+   "q": "The temperature probes of a metering point have not been calibrated for four years, whereas the specified interval is one year. What do you do?",
+   "choices": [
+    "You automatically invalidate all the volumes metered over four years by these probes",
+    "You do nothing, because the probes still work",
+    "You record the non-conformity, request the certificates and assess the impact",
+    "You only request replacement of the probes, with no other follow-up"
+   ],
+   "explain": "The exceeded interval is a non-conformity to be recorded. The certificates are requested and the impact is assessed: for example, a 0.5 °C error on a crude is worth about 0.04%. Invalidating all the volumes is excessive; doing nothing or only replacing the probes leaves doubt about the past."
+  },
+  "min-mesurage-061": {
+   "q": "In the diagram, which link of the traceability chain sits immediately above the working standard (the prover)?",
+   "choices": [
+    "The national standard, directly linked to the prover",
+    "The meter in service, which serves as the reference for the prover",
+    "The reference standard of an accredited laboratory",
+    "The calibration certificate of the meter"
+   ],
+   "explain": "The chain descends from the national standard (traceable to the SI) to the reference standard of an accredited laboratory, then to the working standard (prover, reference meter), and finally to the meter in service. No link is skipped, and the certificate is not a standard but the evidence of the result.",
+   "imgAlt": "Meter calibration diagram: the meter in service indicates 4.985 m³ while the prover, the standard, delivers 5.000 m³; meter factor equal to the standard volume divided by the indicated volume, i.e. 5.000 ÷ 4.985, about 1.0030. Four steps: 1 “as found” measurements, 2 comparison with the standard, 3 adjustment if the meter is out of tolerance, 4 calibration certificate. Traceability chain: national standard, reference standard (accredited laboratory), working standard (prover), meter in service."
+  },
+  "min-mesurage-062": {
+   "q": "In the diagram of the four targets, one shows points that are tightly clustered but all far from the centre, which represents the true value. What does this situation indicate?",
+   "choices": [
+    "Good precision but poor trueness: a bias",
+    "Good trueness but poor precision: scatter",
+    "Both good precision and good trueness",
+    "Both poor precision and poor trueness"
+   ],
+   "explain": "Clustered results indicate good precision (low scatter); their distance from the true value indicates a bias, that is, poor trueness. The other three readings invert or confuse the two notions.",
+   "imgAlt": "Four shooting targets: accurate and precise (points clustered at the centre), precise but not accurate (points clustered but off-centre), accurate but not precise (points scattered around the centre), neither accurate nor precise (points scattered and off-centre). Two boxes define trueness and precision."
+  },
+  "min-mesurage-063": {
+   "q": "What does an expanded uncertainty with a coverage factor k = 2 represent?",
+   "choices": [
+    "An interval of about 50% confidence around the measured result",
+    "The maximum permissible error set by the manufacturer",
+    "The arithmetic mean of several series of measurements",
+    "An interval of about 95% confidence around the measurement result"
+   ],
+   "explain": "U = k × u; for k = 2, the interval corresponds to a confidence level of about 95%. It is neither a 50% interval, nor the maximum permissible error (a specification), nor a mean."
+  },
+  "min-mesurage-064": {
+   "q": "What is the difference between error and uncertainty?",
+   "choices": [
+    "Error quantifies the doubt about the result; uncertainty is the difference from the true value",
+    "Error is the difference from the true value, which is unknown; uncertainty quantifies the doubt",
+    "The two notions designate the same interval around the result",
+    "Error is always positive; uncertainty is always negative"
+   ],
+   "explain": "Error is a difference from the true value, which is not known; uncertainty expresses the doubt, in the form of an interval. The two notions are neither the same nor interchangeable, and their sign follows no rule of this kind."
+  },
+  "min-mesurage-065": {
+   "q": "The standard uncertainty components of a metering point are: meter 0.10%, standard 0.05%, temperature 0.03%, density 0.04% (fictitious figures, independent sources). What is the expanded uncertainty (k = 2)?",
+   "choices": [
+    "About 0.44% (doubled linear sum)",
+    "About 0.25% (with k = 2)",
+    "About 0.12% (standard uncertainty)",
+    "About 0.22% (simple linear sum)"
+   ],
+   "explain": "u = √(0.10² + 0.05² + 0.03² + 0.04²) = √0.0150 ≈ 0.12%; U = 2 × 0.12 ≈ 0.25%. 0.44% comes from a doubled linear sum; 0.12% is the standard uncertainty (without k); 0.22% is the linear sum without expansion."
+  },
+  "min-mesurage-066": {
+   "q": "An operator reads a level with a standard deviation of 0.2 mm per reading. He takes four independent readings and averages them. What is the repeatability standard uncertainty of the mean?",
+   "choices": [
+    "0.05 mm",
+    "0.2 mm",
+    "0.8 mm",
+    "0.1 mm"
+   ],
+   "explain": "The standard uncertainty of the mean of n independent measurements is divided by √n: 0.2 / √4 = 0.1 mm. 0.05 mm divides by n instead of √n; 0.2 mm ignores the averaging; 0.8 mm multiplies by n."
+  },
+  "min-mesurage-067": {
+   "q": "For a cargo, the terminal reports 1,000,000 barrels and the vessel 1,003,000 barrels. The contract tolerates a 0.50% ship-to-shore difference (fictitious figures). What do you conclude?",
+   "choices": [
+    "The difference is 0.30%, within the contract tolerance",
+    "The difference is 3.0%, outside the contract tolerance",
+    "The difference is 0.03%, far below any tolerance",
+    "The difference is 0.30%, outside the contract tolerance"
+   ],
+   "explain": "Difference = 3,000 / 1,000,000 = 0.30%, below 0.50%: within tolerance. 3.0% and 0.03% are decimal point errors; saying 0.30% is “outside tolerance” contradicts the rule set at 0.50%. It should nonetheless be monitored if the difference is always of the same sign."
+  },
+  "min-mesurage-068": {
+   "q": "Your laboratory measures 1,000.0 with U = 0.3 and the operator's measures 1,000.6 with U = 0.4 (same units, fictitious figures). What does the normalized error say?",
+   "choices": [
+    "En = 0.6: the results are compatible, the difference being less than 1",
+    "En = 1.2: the results are compatible, because the difference is small",
+    "En = 1.2: results incompatible, the cause must be sought",
+    "En = 0.6: the results are not compatible"
+   ],
+   "explain": "En = 0.6 / √(0.3² + 0.4²) = 0.6 / 0.5 = 1.2; |En| > 1: the results are incompatible. 0.6 forgets to normalize by the root; saying they are compatible with 1.2 contradicts the criterion |En| ≤ 1."
+  },
+  "min-mesurage-069": {
+   "q": "Over twelve months, the differences between the metered volume and the volume received in tanks are always positive (from +0.3% to +0.5%). Which hypothesis is the most plausible?",
+   "choices": [
+    "Mere measurement chance, with no cause to look for",
+    "A seasonal temperature effect, which cancels out from one month to the next",
+    "A systematic bias (calibration, parameter, table) to be investigated",
+    "A normal uncertainty, since each difference stays below 0.5%"
+   ],
+   "explain": "Random differences alternate in sign; twelve months of the same sign reveal a systematic bias. Each value may stay within tolerance, but the series calls for an investigation of the calibration, parameters or table. A seasonal effect would change sign or level."
+  },
+  "min-mesurage-070": {
+   "q": "An expanded uncertainty of 0.25% applies to a cargo of 1,000,000 barrels valued at 80 dollars per barrel (fictitious figures). What is the corresponding financial stake?",
+   "choices": [
+    "About 200,000 dollars",
+    "About 20,000 dollars",
+    "About 2,000,000 dollars",
+    "About 80,000 dollars"
+   ],
+   "explain": "0.25% of 1,000,000 barrels = 2,500 barrels; 2,500 × 80 = 200,000 dollars. 20,000 and 2,000,000 are decimal point errors; 80,000 corresponds to 1,000 barrels, i.e. 0.1%."
+  },
+  "min-mesurage-071": {
+   "q": "The same operator, with the same instrument, quickly repeats a measurement under the same conditions. Which quality is being referred to when the results agree?",
+   "choices": [
+    "Reproducibility",
+    "Trueness",
+    "Resolution",
+    "Repeatability"
+   ],
+   "explain": "Repeatability characterizes the agreement between successive measurements under identical conditions. Reproducibility concerns different conditions (operators, laboratories); trueness the absence of bias; resolution the smallest variation displayed."
+  },
+  "min-mesurage-072": {
+   "q": "According to Law No. 002/2019, who holds the measurement and metering of the production of hydrocarbons and finished products?",
+   "choices": [
+    "It belongs to the contractor, who reports its readings to the State",
+    "It is an exclusive prerogative of the State, which may be delegated",
+    "It is shared equally between the State and the contractor",
+    "It belongs to the buyer, who delegates it to the operator"
+   ],
+   "explain": "Article 246: the measurement and metering of the production of hydrocarbons and finished products is an exclusive prerogative of the State, which may be delegated. The contractor does not hold it, equal sharing does not exist in the law, and the buyer is not mentioned.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 246"
+    }
+   ]
+  },
+  "min-mesurage-073": {
+   "q": "Which method does Article 252 require the contractor to use to determine fiscal production?",
+   "choices": [
+    "Gauging of storage tanks",
+    "Dynamic metering",
+    "Estimation by field material balance",
+    "The contractor's declaration, checked by sampling"
+   ],
+   "explain": "Article 252: the contractor is required to use dynamic metering to determine the fiscal production corresponding to total available production; any other form is prohibited. Static gauging, material balance and a mere declaration are not accepted for this determination.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 252"
+    }
+   ]
+  },
+  "min-mesurage-074": {
+   "q": "According to Law No. 002/2019, where is the fiscal metering point used to determine total available production located?",
+   "choices": [
+    "At the outlet of the terminal's export storage tank",
+    "At the loading point of the oil tanker",
+    "At the inlet of the Port-Gentil refinery",
+    "At the separator outlet, before storage, at the place of extraction"
+   ],
+   "explain": "Article 9 defines total available production by means of a fiscal metering point located at the place of extraction of the effluents, at the separator outlet, before storage. The other locations (export tank, loading, refinery) are downstream and are not used to determine this production.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 9"
+    }
+   ]
+  },
+  "min-mesurage-075": {
+   "q": "In the diagram, a contractor wants to move its fiscal meter and add a second densitometer. What does Law No. 002/2019 say?",
+   "choices": [
+    "The choice, location or modification must be approved by the competent departments of the Ministry",
+    "It is enough to notify the Ministry of the change by letter after carrying it out",
+    "It may decide alone if the meter remains of the same make",
+    "It must only inform the buyer of the crude before acting"
+   ],
+   "explain": "Article 248: the choice, location, installation, modification and addition of any measuring and metering equipment or system must be approved by the competent departments of the Ministry. Notification after the fact or the buyer's opinion are not sufficient.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 248"
+    }
+   ],
+   "imgAlt": "Schematic of a fiscal metering point, from left to right: separator, filter, straight section with flow straightener, meter, temperature (T) and pressure (P) probes, densitometer, automatic sampler, then storage and lifting. A dotted bypass, with a closed and sealed valve, goes around the meter; a calibration loop with the prover is mounted in parallel below the meter; a flow computer is placed at the top."
+  },
+  "min-mesurage-076": {
+   "q": "During a sale of finished products, the seller relies on the reading of its own non-approved meter against that of the ministry. What does the law provide?",
+   "choices": [
+    "Both readings are equivalent, the average of the two being used between the parties",
+    "The seller's reading prevails if it is more recent than the ministry's",
+    "Only an approved meter is authoritative; anything else is not enforceable against the State",
+    "The ministry's reading is valid only if the buyer accepts it in writing before the sale"
+   ],
+   "explain": "Article 245: the measurement of petroleum products during a transaction is done by a meter approved by the ministry; any other form of measurement is not enforceable against the State. The average, priority in time or the buyer's agreement are not among the rules of the law.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 245"
+    }
+   ]
+  },
+  "min-mesurage-077": {
+   "q": "Under the control of which authorities do hydrocarbon lifting operations take place, according to Article 250?",
+   "choices": [
+    "Under the exclusive control of the ministry in charge of the environment and forests",
+    "Under the control of the operator alone, with the buyer as a witness",
+    "Under the joint control of the ministries of hydrocarbons and of the economy",
+    "Under the joint control of customs and the carrier"
+   ],
+   "explain": "Article 250: lifting operations take place under the joint control of the competent departments of the ministries in charge of hydrocarbons and of the economy. The Ministry of the Environment, the operator or the carrier are not designated by this text.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 250"
+    }
+   ]
+  },
+  "min-mesurage-078": {
+   "q": "A contractor fails to comply with the provisions relating to measuring, metering and calibration systems. What penalty does it face, after formal notice?",
+   "choices": [
+    "From FCFA 1,000,000,000 to 2,500,000,000",
+    "From FCFA 50,000,000 to 500,000,000, without formal notice",
+    "From FCFA 10,000,000 to 100,000,000, depending on severity",
+    "From FCFA 500,000 to 5,000,000"
+   ],
+   "explain": "Article 280: penalty of FCFA 1,000,000,000 to 2,500,000,000 after formal notice. FCFA 50 to 500 million corresponds to Article 281 (discrepancies in equipment stocks); FCFA 10 to 100 million to Article 278 (obstruction of inspections); FCFA 500,000 to 5 million to Article 267 (failure to transmit data).",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 280"
+    }
+   ]
+  },
+  "min-mesurage-079": {
+   "q": "A contractor shows abnormal discrepancies in its equipment stocks. What penalty does Article 281 provide for, after formal notice?",
+   "choices": [
+    "From FCFA 1,000,000,000 to 2,500,000,000",
+    "From FCFA 10,000,000 to 100,000,000",
+    "From FCFA 500,000 to 5,000,000",
+    "From FCFA 50,000,000 to 500,000,000"
+   ],
+   "explain": "Article 281: abnormal discrepancies in equipment stocks, FCFA 50 to 500 million after formal notice. Article 281 targets equipment, not hydrocarbons; breach of the measurement rules falls under Article 280 (FCFA 1 to 2.5 billion). The other two ranges correspond to Articles 278 and 267.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 281"
+    }
+   ]
+  },
+  "min-mesurage-080": {
+   "q": "In the diagram of the metering point, you discover during an inspection that the bypass valve, which goes around the fiscal meter, is open without approval. Which follow-up is correct?",
+   "choices": [
+    "Have a verbal statement by the site manager recorded, with no report or witness",
+    "Have a sworn officer draw up a report, then issue a formal notice",
+    "Immediately apply the maximum penalty, without formal notice",
+    "Have the bypass closed in exchange for an oral agreement to restore compliance"
+   ],
+   "explain": "Sworn officers have the status of special judicial police officers and draw up reports that are authoritative until proven otherwise (Articles 19 and 20). Article 280 provides for the penalty after formal notice; Article 23 opens a right to settle by transaction. An oral agreement or a statement with no record has no evidentiary value.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Articles 19 and 20"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 23"
+    },
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 280"
+    }
+   ],
+   "imgAlt": "Schematic of a fiscal metering point, from left to right: separator, filter, straight section with flow straightener, meter, temperature (T) and pressure (P) probes, densitometer, automatic sampler, then storage and lifting. A dotted bypass, with a closed and sealed valve, goes around the meter; a calibration loop with the prover is mounted in parallel below the meter; a flow computer is placed at the top."
+  },
+  "min-mesurage-081": {
+   "q": "Which set of indicators most strongly suggests tampering with the metering?",
+   "choices": [
+    "A one-off 0.05% difference noted during a calibration in progress, then corrected immediately",
+    "Broken seals not recorded, parameters modified without a certificate, differences of the same sign",
+    "A change of technician on the site for a month, with training of the replacement",
+    "A one-hour power cut, noted in the log and with no impact on volumes"
+   ],
+   "explain": "Broken seals not recorded, parameters changed without supporting documents and persistent bias are consistent signs of tampering. A small one-off difference, a change of staff or a documented power cut may have mundane causes and do not, in isolation, constitute a serious indicator."
+  },
+  "min-mesurage-082": {
+   "q": "A contractor penalized under Article 280 wants to include the penalty in its recoverable petroleum costs. What do you answer?",
+   "choices": [
+    "Possible, if the penalty was paid before the close of the annual fiscal year",
+    "Possible for half of the amount, the other half being excluded",
+    "Possible, if the hydrocarbons contract expressly provides for it",
+    "Impossible: fines and penalties are excluded from petroleum costs"
+   ],
+   "explain": "Article 262: expenses for fines, penalties and late-payment interest of any kind, in the context of the repression of offences, are not included in petroleum costs. Neither the payment date, nor a split, nor a contractual clause allows them to be recovered.",
+   "refs": [
+    {
+     "doc": "Law No. 002/2019 of 16 July 2019 regulating the hydrocarbons sector (the Hydrocarbons Law)",
+     "art": "Article 262"
+    }
+   ]
+  }
+ }
+}

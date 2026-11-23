@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="ttl">
+<title id="ttl">Flowchart for shutting in the well while drilling: detect the indicator, stop rotation, pick up to clear the tool joint, stop the pumps, observe the flow; if the well flows, close the annular preventer and the HCR using a hard shut-in (choke closed) or a soft shut-in (choke open); then read and record SIDPP, SICP and gain, alert the supervisor and start the well control procedure</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0L10,5L0,10z" fill="#061F44"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0L10,5L0,10z" fill="#F28C28"/></marker>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#061F44}
+.h{font-size:20px;font-weight:bold;text-anchor:middle}
+.b{font-weight:bold}.c{text-anchor:middle}.e{text-anchor:end}.o{fill:#B85C0A;font-weight:bold}
+.s{fill:none;stroke:#061F44;stroke-width:2.5}
+.bl{fill:#DCE6F5;stroke:#061F44;stroke-width:2.5}
+.gr{fill:#E8EAEE;stroke:#061F44;stroke-width:2.5}
+.wh{fill:#FCFBF8;stroke:#061F44;stroke-width:2.5}
+.or{fill:none;stroke:#F28C28;stroke-width:3.5}
+.of{fill:#F28C28;stroke:#061F44;stroke-width:2}
+.ld{fill:none;stroke:#061F44;stroke-width:1.5}
+text.w{fill:#FCFBF8}
+</style>
+</defs>
+<rect width="800" height="500" fill="#FCFBF8"/>
+<text x="400" y="30" class="h">Shutting in the well while drilling</text>
+
+<!-- étapes 1 à 5 -->
+<g class="bl">
+<rect x="16" y="45" width="136" height="56"/><rect x="174" y="45" width="136" height="56"/><rect x="332" y="45" width="136" height="56"/><rect x="490" y="45" width="136" height="56"/>
+</g>
+<rect x="648" y="45" width="136" height="56" class="bl" style="stroke:#F28C28;stroke-width:4"/>
+<g class="c">
+<text x="84" y="70">1. Detect</text><text x="84" y="88">the kick indicator</text>
+<text x="242" y="70">2. Stop</text><text x="242" y="88">rotation</text>
+<text x="400" y="70">3. Pick up to</text><text x="400" y="88">clear the tool joint</text>
+<text x="558" y="70">4. Stop</text><text x="558" y="88">the pumps</text>
+<text x="716" y="70" class="b">5. Observe the flow</text><text x="716" y="88" class="b">Is the well flowing?</text>
+</g>
+<g class="s"><path d="M152,73H172" marker-end="url(#ar)"/><path d="M310,73H330" marker-end="url(#ar)"/><path d="M468,73H488" marker-end="url(#ar)"/><path d="M626,73H646" marker-end="url(#ar)"/></g>
+<path d="M716,101V130" class="or" marker-end="url(#ao)"/>
+<text x="726" y="122" class="o">Yes</text>
+<text x="700" y="122" class="e">No: resume drilling and monitor</text>
+
+<!-- étape 6 -->
+<rect x="16" y="132" width="768" height="26" fill="#061F44"/>
+<text x="400" y="150" class="c b w">6. Close the annular preventer (and the HCR): hard or soft shut-in</text>
+
+<!-- hard -->
+<rect x="16" y="168" width="380" height="132" class="bl"/>
+<rect x="16" y="168" width="380" height="24" fill="#061F44"/>
+<text x="26" y="185" class="b w">Hard shut-in</text>
+<text x="26" y="212">• Choke closed, HCR closed</text>
+<text x="26" y="232">• Close the annular</text>
+<text x="26" y="252">• Open the HCR to read pressures</text>
+<text x="26" y="272" class="b">+ Fast, minimal influx</text>
+<text x="26" y="292" class="b">− Water hammer</text>
+
+<!-- soft -->
+<rect x="404" y="168" width="380" height="132" class="bl"/>
+<rect x="404" y="168" width="380" height="24" fill="#061F44"/>
+<text x="414" y="185" class="b w">Soft shut-in</text>
+<text x="414" y="212">• Choke open, HCR open</text>
+<text x="414" y="232">• Close the annular</text>
+<text x="414" y="252">• Close the choke while monitoring pressure</text>
+<text x="414" y="272" class="b">+ No water hammer</text>
+<text x="414" y="292" class="b">− Slower, larger influx</text>
+
+<!-- étapes 7 et 8 -->
+<g class="s"><path d="M206,300V320" marker-end="url(#ar)"/><path d="M594,300V320" marker-end="url(#ar)"/><path d="M400,364V386" marker-end="url(#ar)"/></g>
+<rect x="16" y="322" width="768" height="42" class="gr"/>
+<text x="400" y="348" class="c b">7. Read and record SIDPP, SICP and pit gain (after stabilization)</text>
+<rect x="16" y="388" width="768" height="42" class="of"/>
+<text x="400" y="414" class="c b">8. Alert the supervisor and start the well control procedure</text>
+
+<text x="16" y="458">Every minute counts: record the pit gain as soon as the kick is detected.</text>
+<text x="16" y="478">Monitor the shut-in pressure: it must not exceed the MAASP.</text>
+</svg>

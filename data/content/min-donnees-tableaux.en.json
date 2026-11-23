@@ -1,0 +1,817 @@
+{
+ "themes": {
+  "Structurer et nettoyer les données": "Structuring and cleaning data",
+  "Somme, moyenne, médiane et dispersion": "Sum, mean, median and dispersion",
+  "Pourcentages, évolutions et ratios": "Percentages, changes and ratios",
+  "Tableaux croisés et agrégation": "Pivot tables and aggregation",
+  "Choisir le bon graphique": "Choosing the right chart",
+  "Construire et lire un tableau de bord": "Building and reading a dashboard",
+  "Qualité des données, biais et aide à la décision": "Data quality, bias and decision support"
+ },
+ "modules": {
+  "m1": {
+   "title": "Structuring and cleaning your data",
+   "body": "Any serious analysis starts with **well-structured** data. The basic rule for a spreadsheet or a simple database: **one row = one observation** (a case file, an inspection, a month of production), **one column = one variable** (region, date, volume, status), **one piece of information per cell**. Avoid merged cells, total rows in the middle of the data, repeated headings and colors that carry meaning (a color cannot be filtered or counted).\n\nEach column has a **type**: number, date, text, code. A number stored as text (for example \"12,5\" with an unrecognized comma) cannot be added up; a date written in two different ways produces wrong sorts. The **unit** should also be fixed in the header (\"Production (thousand barrels)\"): mixing barrels and thousands of barrels creates gaps of a factor of 1 to 1,000.\n\n**A seven-step cleaning process**:\n\n- keep the original intact and work on a copy;\n- build a small data dictionary (column name, definition, unit, source);\n- standardize spelling (\"Port-Gentil\", \"port gentil\" and \"PORT GENTIL\" must become a single value, preferably through a reference list);\n- remove **duplicates** (identical rows or the same identifier);\n- deal with **missing values**: an empty cell is not a zero; flag it, fill it in if the source allows, otherwise exclude it from the calculation and say so;\n- spot outliers (a volume ten times higher than the others) and check them at the source before correcting;\n- check: number of rows before and after, control totals, a sample reviewed by hand.\n\n**Worked example (fictitious data)**: a file has 1,200 rows. After removing 36 duplicates, 1,164 remain; 12 rows have no region and are sent back to the department for correction. These figures are recorded in a cleaning log, so that any colleague can redo the operation.\n\nFor **dates**, the international format YYYY-MM-DD (2026-04-03) avoids confusion between day and month; for **codes** (department, province), use a stable code column rather than a label that changes. When two files have to be merged, check that the columns have the same names and the same units, and that rows present in both are not counted twice.\n\nAs for **tools**, a spreadsheet (filters, sorting, duplicate removal, number or date formatting) is enough for a few thousand rows. Beyond that, or when several people feed the same data, a simple database (tables linked by a code) is more reliable. Open formats (CSV, ODS) make it possible to exchange data without depending on a particular vendor. What matters is being able to **reproduce** every step.",
+   "keyPoints": [
+    "One row = one observation, one column = one variable, one piece of information per cell.",
+    "Keep the original, work on a copy and maintain a cleaning log.",
+    "An empty cell is not a zero: flag and handle missing values.",
+    "Standardize units, dates (YYYY-MM-DD) and the spelling of labels.",
+    "Check after every step: number of rows and control totals."
+   ],
+   "imgAlt": "Fictitious data table: columns Date (date type), Province, Site (text), Volume in thousand barrels (number) and Compliant (yes or no), with four rows of observations (Provinces A and B, Sites 1 and 2, end of January and end of February 2026). One row is one observation, one column is one variable; to avoid: merged cells, interspersed totals."
+  },
+  "m2": {
+   "title": "Sum, mean, median: reading a series of figures",
+   "body": "Basic calculations summarize a series of values, but each one answers a different question.\n\n- **Sum**: the total (cumulative production, number of case files).\n- **Mean**: the sum divided by the number of values; it is the \"balance\" value.\n- **Median**: the value that splits the ordered series into two equal halves. For an odd number of values, it is the middle value; for an even number, it is the mean of the two central values.\n- **Mode**: the most frequent value.\n- **Minimum, maximum and range** (maximum minus minimum): the bounds of the series.\n\nThe **mean is sensitive to extreme values**, the median much less so. Fictitious example: the deposits of five stations in one day are 10, 12, 11, 13 and 54 thousand liters. The mean is (10 + 12 + 11 + 13 + 54) / 5 = 20, even though four stations out of five are close to 12; the median (ordered series: 10, 11, 12, 13, 54) is 12 and better describes the \"typical\" situation. When there is a large gap between the mean and the median, ask whether it is a genuinely high value or a data entry error, then say so in the report.\n\nThe **weighted mean** is needed when the values do not have the same weight. Fictitious example: 100 liters bought at FCFA 600 and 300 liters at FCFA 650 give an average price of (100 × 600 + 300 × 650) / 400 = FCFA 637.5, not (600 + 650) / 2 = 625. Likewise, the mean of two means is not the overall mean if the group sizes differ: start again from the totals.\n\nTo describe **dispersion**, the range gives a first idea; **quartiles** (values that cut the series into four parts) and the **standard deviation** show whether the values are clustered or scattered. Two departments can have the same average processing time (30 days) and very different realities if one handles everything within 28 to 32 days and the other within 5 to 90 days.\n\n**In the spreadsheet**, the usual functions are SUM, AVERAGE, MEDIAN, MIN, MAX, COUNT (counts numeric cells), COUNTA (counts non-empty cells), COUNTIF and SUMIF (conditional count or sum). Names may vary slightly depending on the software and the language, but the logic is the same.\n\nTwo precautions: round only **at the end** (rounding at every step accumulates errors) and always state the **sample size** (\"mean over 42 case files\"). A figure without a sample size or a unit cannot be interpreted.",
+   "keyPoints": [
+    "The median splits the series into two equal halves; it is resistant to extreme values.",
+    "The mean is sensitive to outliers: compare mean and median.",
+    "Use the weighted mean when group sizes differ; do not average averages.",
+    "Also measure dispersion (range, quartiles, standard deviation), not only the center.",
+    "Round only at the end and always state the sample size and the unit."
+   ],
+   "imgAlt": "Mean and median with an extreme value, fictitious example: deposits of five stations in thousand liters, 10, 12, 11, 13 and 54. Axis graduated from 0 to 60. The median of the ordered series 10, 11, 12, 13, 54 is 12; the mean, (10+12+11+13+54)/5, is 20. The value 54 pulls the mean upward, while the median stays at the center of the group."
+  },
+  "m3": {
+   "title": "Percentages, changes and ratios",
+   "body": "Percentages are everywhere in reports, and they are often misused. Three formulas are enough for most cases.\n\n- **Share** (or proportion) = part / total × 100. If 45 of the 60 planned inspections are carried out, the completion rate is 45 / 60 = 75%.\n- **Rate of change** = (final value − initial value) / initial value × 100. Production rising from 2,000 to 2,150 thousand barrels (fictitious figures) grows by 150 / 2,000 = **7.5%**.\n- **Ratio** = one quantity expressed relative to another (case files per officer, cost per inspection, production per day). It makes it possible to compare entities of different sizes.\n\n**Percentage point or percent?** If a rate goes from 20% to 25%, it increases by **5 percentage points**; in relative terms, it grows by 25%. Confusing the two is a classic communication error.\n\n**Changes do not add up.** A 20% increase followed by a 20% decrease does not bring you back to the starting value: 100 becomes 120, then 120 × 0.8 = 96, a total of −4%. You have to multiply the coefficients (1.20 × 0.80 = 0.96). To get back to a starting value after a 25% increase, **divide** by 1.25: 500 / 1.25 = 400, not 500 − 25% = 375.\n\nOver several years, use the **compound annual growth rate**: (final value / initial value)^(1/n) − 1. A value that goes from 100 to 121 in two years grows by 10% a year, because 1.10 × 1.10 = 1.21. Another method is to convert to an **index with base 100** (the first year equals 100) in order to compare several series on the same chart.\n\n**Small samples.** A 50% increase may cover a move from 4 to 6 inspections. To avoid misleading the reader, give the absolute values next to the percentage (\"6 versus 4, i.e. +50%\").\n\n**Good presentation practices**: specify the denominator (percentage of what?) and the reference period, and do not add up percentages that do not have the same base. Check that the shares of a whole add up to 100% (allowing for rounding).\n\n**Practical example**: a department head finds that the department's operating budget has been executed at FCFA 450 million out of 600 planned (fictitious figures). The execution rate is 75%; if three quarters of the year have elapsed, execution is in line with the pace. The same 75% at year-end would mean something entirely different: context and period matter as much as the figure.",
+   "keyPoints": [
+    "Share = part / total; change = (final − initial) / initial; ratio = one quantity relative to another.",
+    "Distinguish percentage points from relative percentages.",
+    "Successive changes multiply (coefficients); they do not add up.",
+    "To get back to the initial value after an increase of t%, divide by (1 + t).",
+    "Always state the denominator, the period and the absolute values, especially for small samples."
+   ],
+   "imgAlt": "Bar chart in FCFA millions from 2020 to 2024 (illustrative data). Revenue: 420, 510, 480, 640, 720. Net income: 35, 52, 41, 78, 95."
+  },
+  "m4": {
+   "title": "Pivot tables and aggregation",
+   "body": "A **pivot table** summarizes a long list of rows into a short table: you choose what goes in **rows** (for example the region), what goes in **columns** (the quarter), the **value** to aggregate (the volume) and, optionally, a **filter** (the year). The aggregation can be a sum, a row count, an average, a minimum or a maximum.\n\n**Prerequisite**: the source data must be a clean list (one row per observation, unique headers, no total row or merged cell). Otherwise the pivot table produces wrong results or refuses to build. This is why cleaning always comes before analysis.\n\n**Choosing the right aggregation.** To count case files, use **Count** on an identifier column; to total volumes, use **Sum**. Using \"Sum\" on a column of codes, or counting a column that contains blanks, gives a misleading result.\n\n**Worked example (fictitious data)**.\n\n- North: 120 in the first quarter, 140 in the second, i.e. 260.\n- South: 80 then 60, i.e. 140.\n\nThe grand total is 400. North's share is 260 / 400 = **65%**. A pivot table can directly display these **percentages of the grand total, of the row or of the column**: the choice changes the question being asked (each region's share of the total, or the weight of each quarter within the region).\n\n**Averages in a pivot table** require caution: the overall average is not the mean of the regional averages. With 10 case files for 500 units in region A (average 50) and 40 case files for 800 units in region B (average 20), the overall average is (500 + 800) / 50 = 26, not (50 + 20) / 2 = 35.\n\n**Grouping dates**: a column of daily dates can be grouped by month, quarter and year. You must group by **year and month**, otherwise January 2025 and January 2026 end up in the same row.\n\n**Related functions**: SUMIF and COUNTIF give a conditional total or count without a pivot table. To match two tables (a list of officers with a department code, a list of departments with their names), use a lookup function (VLOOKUP, XLOOKUP or equivalent) on the **common code**. In a database, the same operation is called a join.\n\n**Refreshing and checking.** A pivot table does not always update by itself when the data changes: you have to **refresh it**. After each build, compare the table's total with the source total: a gap reveals an active filter, rows with an empty region or misspelled labels.",
+   "keyPoints": [
+    "A pivot table aggregates a clean list: rows, columns, values, filters.",
+    "Choose the appropriate aggregation: Count to count, Sum to total.",
+    "Compare the pivot table total with the source total to detect an error.",
+    "The overall average is recalculated from the totals, not by averaging the averages.",
+    "Group dates by year and month, and refresh the table after every change in the data."
+   ],
+   "imgAlt": "Pivot table, fictitious values: on the left the source list of four rows (Region, Quarter, Volume: North Q1 120, North Q2 140, South Q1 80, South Q2 60); in the center the four areas of the pivot table (Filters: Year; Rows: Region; Columns: Quarter; Values: Sum of Volume); on the right the result: North 120 and 140, total 260; South 80 and 60, total 140; totals Q1 200, Q2 200, grand total 400. A Refresh arrow links the source to the table."
+  },
+  "m5": {
+   "title": "Choosing the right chart",
+   "body": "A chart is not decoration: its purpose is to **get a message across in a few seconds**. The right reflex is to start from the **question** the reader is asking, and then choose the form.\n\n**Matching question to chart**\n\n- Comparing categories (provinces, departments, operators): **bars**; for long labels or more than seven categories, sorted horizontal bars.\n- Tracking change over time: **line** (or vertical bars if there are few periods).\n- Showing each element's share of a whole: **pie** only with two to five slices; otherwise bars, or stacked bars to compare structures.\n- Showing the distribution of a variable (for example the processing times of 300 case files): **histogram**, which groups values into classes.\n- Showing the relationship between two numeric variables: **scatter plot**.\n- Locating values across the territory: **map**, if location is the message.\n\n**Rules that avoid misleading**\n\n- For bars, the vertical axis must **start at zero**, because the height represents the value. Example: with two bars of 98 and 100 and an axis that starts at 96, the visible heights are 2 and 4: the second looks **twice as large** while the real gap is 2%.\n- For a line, a truncated axis is tolerated if it is flagged, but beware of the dramatization effect.\n- Avoid 3D relief effects, which distort areas.\n- Limit the colors, keep the same color for the same series throughout the report, and check that the chart remains readable in black and white or for a color-blind person.\n- Avoid the **dual axis** with freely chosen scales: it can suggest a correlation that does not exist. Two charts aligned one below the other are better.\n\n**What every chart must carry**: a title that states the **message** (\"Average processing time falls from 41 to 34 days in one year\" is better than \"Chart 3\"), the units, the period, the source and, if needed, the sample size. Label the bars or lines directly rather than forcing a distant legend on the reader.\n\n**Decision example**: a department head has to show the director a ranking of ten provincial directorates by execution rate (fictitious figures). Horizontal bars sorted from highest to lowest, with a target line at 80%, immediately answer the question \"who is below target?\". A pie chart with ten slices would be unreadable.\n\nFinally, **less is often more**: one chart, one message. If a chart needs more than thirty seconds of explanation, it should be simplified or split into two.",
+   "keyPoints": [
+    "Start from the question: compare, track change, show a share, a distribution or a relationship.",
+    "Bars to compare, line for time, histogram for distribution, scatter plot for relationships.",
+    "The axis of bar charts starts at zero; avoid 3D and misleading dual axes.",
+    "Pie charts suit only a few slices (two to five).",
+    "A title that states the message, with unit, period and source."
+   ],
+   "imgAlt": "Five-row table matching a question to a chart: change over time, line; comparison of categories, bars; each element's share of a whole, pie (only two to five slices); distribution of a series' values, histogram; relationship between two variables, scatter plot."
+  },
+  "m6": {
+   "title": "Building and reading a dashboard",
+   "body": "A **dashboard** is a summary view, on one or two pages, of a small number of **indicators** chosen to **steer**: spot a gap, decide, correct. It is neither a full report nor a pile of charts.\n\n**Building process**\n\n- **Audience and decisions**: for whom, to decide what, how often? A director general and a department head do not need the same indicators.\n- **Choosing five to eight indicators**: beyond that, the reader retains nothing. Mix **input** indicators (budget consumed), **activity** indicators (number of inspections carried out) and **outcome** indicators (average processing time, compliance rate); steering relies mainly on outcomes.\n- **Indicator sheet**: definition, calculation formula, data source, frequency, owner, unit. Without a sheet, two departments calculate the same indicator in two different ways.\n- **Target and thresholds**: a figure without an objective cannot be interpreted. Define a target (30 days) and alert thresholds (green, amber, red) with a written rule.\n- **Comparison**: with the previous period, the same period last year, the target.\n- **Layout**: key figures at the top, trends next, detail at the bottom; the same presentation in every edition.\n\n**Worked example (fictitious)**: case-file processing time, target 30 days, actual 34 days. The gap is +4 days, i.e. 4 / 30 = 13.3% above target. Another example: 45 inspections carried out out of 60 scheduled give a completion rate of 75%; with green thresholds from 80%, amber from 60% to 79%, red below 60%, the indicator is **amber**.\n\n**The averaging trap**: an average processing time of 28 days (green, target 30) can hide the fact that 20% of case files wait more than 60 days. It is then supplemented with the median, or with the **share of overdue case files**.\n\n**Reading a dashboard**: first check the title, the period and the unit; compare with the target; look at the **trend** (three or four periods) rather than a single point; ask whether the figure is explained by a calendar effect or a change in method; go back to the source if in doubt.\n\n**Data feeding and reliability**: if three departments enter their figures every month in three different files, the risk of error is high. It is better to have a centralized **single source**, protected formulas, a displayed last-update date and an owner responsible for the quality of the figures. The tool (spreadsheet, simple database, dashboard software) matters less than these rules.",
+   "keyPoints": [
+    "A dashboard is for deciding: choose five to eight indicators according to the audience.",
+    "Document each indicator: formula, source, frequency, owner, unit.",
+    "Set targets and thresholds with a written alert rule.",
+    "Supplement the average with a measure of dispersion or the share of overdue items.",
+    "Single source, displayed update date and a data quality owner."
+   ],
+   "imgAlt": "Monthly dashboard of a department, fictitious values: case files processed on time 72% against a target of 90% (red); average processing time 11 days against a target of 10 days (amber); absenteeism rate 4% against a maximum of 5% (green); officers using the new tool 78% against a target of 80% (amber). Each row shows its green, amber and red thresholds."
+  },
+  "m7": {
+   "title": "Data quality, bias and presenting a decision",
+   "body": "Clean, correctly calculated figures can still lead to a bad decision if the data is of poor quality or poorly interpreted.\n\n**Dimensions of quality**: **accuracy** (the value is correct), **completeness** (fields are filled in; if 180 records out of 240 carry a date, completeness is 180 / 240 = 75%), **consistency** (same definitions, same units), **timeliness**, **uniqueness** (no duplicates) and **traceability** (you know where the figure comes from).\n\n**Main biases**\n\n- **Selection bias**: only an unrepresentative part is observed (a survey of voluntary respondents only, inspections limited to easily accessible sites).\n- **Self-reporting bias**: figures are supplied by those they concern, without checks; cross-check with another source (readings, invoices, visits).\n- **Confirmation bias**: you retain the figures that support the initial idea.\n- **Correlation and causation**: two series that move together do not prove that one causes the other; a third variable or chance may explain the link.\n\n**Outliers and small samples**: a strange value is **checked at the source** before being corrected or discarded, and the decision is recorded. A rate calculated on 4 cases (3 out of 4: 75%) is not as reliable as the same rate on 800 cases (600 out of 800): always display the sample size.\n\n**Presenting a decision based on figures**: a one-page note follows the **conclusion-first** order.\n\n- Recommendation in one sentence.\n- Two or three key figures, with comparison.\n- Options considered, with cost, advantages and risks.\n- Limits of the data, stated honestly.\n- Next step.\n\n**Worked example (fictitious)**: option A, cost of FCFA 120 million to gain 10 days of processing time, i.e. 12 million per day gained; option B, 80 million to gain 6 days, i.e. about 13.3 million per day gained. A is more efficient per day gained, but the choice also depends on the available budget and on the risks: the ratio informs the decision, it does not replace it.\n\n**Protection and security**: a file that contains officers' names, salaries or company data is not circulated as is. Share **aggregated or anonymized** data, with restricted access rights, in compliance with the regulations in force on personal data and internal confidentiality rules. Backups and version retention are part of quality.\n\nTraining content to be validated by the Ministry before distribution.",
+   "keyPoints": [
+    "Quality: accuracy, completeness, consistency, timeliness, uniqueness, traceability.",
+    "Spot biases: selection, self-reporting, confirmation; correlation is not causation.",
+    "Check outliers at the source and always display the sample size.",
+    "Decision note: conclusion first, key figures, options, limits, next step.",
+    "Share aggregated or anonymized data and protect access."
+   ],
+   "imgAlt": "Same fictitious data, two presentations: production goes from 500 to 520 million barrels (+4%). On the left, a misleading chart whose vertical axis starts at 490: the 2023 bar looks three times taller than the 2022 bar. On the right, a correct chart whose axis starts at 0: the two bars are almost the same height."
+  }
+ },
+ "questions": {
+  "min-donnees-tableaux-001": {
+   "q": "The table in the figure is a well-structured list. An officer wants to add the observation for Site 1 for the end of March 2026. What does he do?",
+   "choices": [
+    "He adds a new column \"March 2026\" to the right of the table",
+    "He adds a new row, with a value in each of the five columns",
+    "He writes the three dates for this site in a single cell of the Date column",
+    "He inserts a total row for each site between the blocks"
+   ],
+   "explain": "A row corresponds to one observation (a site at a date) and a column to a variable. A new observation is therefore added as a new row. One column per month, several pieces of information in one cell or interspersed totals make the file unusable with filters and formulas.",
+   "imgAlt": "Fictitious data table: columns Date (date type), Province, Site (text), Volume in thousand barrels (number) and Compliant (yes or no), with four rows of observations (Provinces A and B, Sites 1 and 2, end of January and end of February 2026). One row is one observation, one column is one variable; to avoid: merged cells, interspersed totals."
+  },
+  "min-donnees-tableaux-002": {
+   "q": "In the table in the figure, an officer merges the two \"2026-01-31\" cells of the first two rows to lighten the display. Why should this be avoided?",
+   "choices": [
+    "The date remains only on the first row: for a sort, a filter or a pivot table, the second row appears without a date",
+    "It increases the file size to the point of slowing down every calculation, even on a few rows",
+    "Open file formats such as CSV forbid merged cells",
+    "It automatically converts dates to text, which distorts all sorts"
+   ],
+   "explain": "A merged cell keeps the value only in the first cell: the second row appears empty to a filter or a pivot table, whereas the figure gives a date for each row. The problem is neither the file size nor a format prohibition.",
+   "imgAlt": "Fictitious data table: columns Date (date type), Province, Site (text), Volume in thousand barrels (number) and Compliant (yes or no), with four rows of observations (Provinces A and B, Sites 1 and 2, end of January and end of February 2026). One row is one observation, one column is one variable; to avoid: merged cells, interspersed totals."
+  },
+  "min-donnees-tableaux-003": {
+   "q": "A colleague sends you a production file to clean. What is the very first precaution?",
+   "choices": [
+    "Immediately delete the rows that look abnormal so as to start from a clean base",
+    "Replace all empty cells with a zero so that formulas no longer return errors",
+    "Save the original intact and work on a copy, keeping a record of every change",
+    "Convert the file to another format and then delete the old one to avoid multiple versions"
+   ],
+   "explain": "Keeping the original makes it possible to go back and to prove what was changed. Deleting rows without checking, putting zeros in place of blanks or destroying the old file are irreversible actions that ruin traceability."
+  },
+  "min-donnees-tableaux-004": {
+   "q": "In the table in the figure, the volume for Site 2 at the end of February 2026 was not reported. What do you do with the corresponding cell of the Volume column?",
+   "choices": [
+    "You enter 0, because no production was reported for the period",
+    "You put the column average in it, without mentioning it",
+    "You leave it empty and flag it, fill it in at the source if possible, otherwise exclude the row from the calculation and say so",
+    "You delete the Volume column as soon as it contains a single blank"
+   ],
+   "explain": "A blank means \"information missing\", whereas zero is a measured value: confusing them distorts averages and totals. You look for the value at the source, otherwise exclude the row from the calculation and say so. Silent imputation or deleting the column degrades the analysis.",
+   "imgAlt": "Fictitious data table: columns Date (date type), Province, Site (text), Volume in thousand barrels (number) and Compliant (yes or no), with four rows of observations (Provinces A and B, Sites 1 and 2, end of January and end of February 2026). One row is one observation, one column is one variable; to avoid: merged cells, interspersed totals."
+  },
+  "min-donnees-tableaux-005": {
+   "q": "A file has 1,250 rows. You remove 50 exact duplicates and 30 completely empty rows (fictitious figures). How many rows remain, and what should be recorded in the cleaning log?",
+   "choices": [
+    "1,170 rows; the log records the 50 duplicates and the 30 empty rows removed",
+    "1,200 rows; only the duplicates are recorded, because empty rows do not count as data",
+    "1,220 rows; the duplicates are recorded, as empty rows are removed automatically on opening",
+    "1,280 rows; the removed rows are added back to restore the size of the original file"
+   ],
+   "explain": "1,250 − 50 − 30 = 1,170. Both operations change the number of rows and must appear in the log: otherwise, a colleague could not trace the gap between the original file and the cleaned file."
+  },
+  "min-donnees-tableaux-006": {
+   "q": "The sum of a \"Volume\" column shows 0 although values such as 12,5 appear in the cells, left-aligned. What should you do?",
+   "choices": [
+    "Retype all the values one by one in a new column, because the SUM function is faulty",
+    "Convert the column to numbers, checking the decimal separator, then recalculate the sum",
+    "Replace the SUM function with the COUNTA function, which also adds text values",
+    "Ignore the display: the zero is correct as long as the cells are not protected"
+   ],
+   "explain": "Left-aligned values are often text (unrecognized comma, non-breaking space, apostrophe). SUM ignores text. You must convert to numbers. COUNTA counts non-empty cells; it adds nothing; the function is not faulty."
+  },
+  "min-donnees-tableaux-007": {
+   "q": "In a \"City\" column, you find \"Port-Gentil\", \"port gentil\" and \"PORT GENTIL\". What is the consequence, and what is the remedy?",
+   "choices": [
+    "Nothing: spreadsheets always ignore case and hyphens, so the three spellings will be grouped",
+    "The pivot table will show a single city but with a tripled total, which must then be divided by three",
+    "A pivot table will treat them as three cities; you must standardize, ideally through a reference list",
+    "The file will be rejected on opening, so it will have to be rebuilt entirely from scratch"
+   ],
+   "explain": "Depending on the software, case may be ignored, but hyphens and spaces remain differences: similar labels become separate categories. The lasting solution is a reference list (drop-down menu) or a stable code. There is no tripling and no rejection on opening."
+  },
+  "min-donnees-tableaux-008": {
+   "q": "Department A reports its volumes in barrels (4,500), department B in thousand barrels (4.5) for the same period. What do you do before adding them up?",
+   "choices": [
+    "Add the two values as they are, since the numbers are close once rounded",
+    "Delete the department whose figures look lowest in order to keep a single series",
+    "Multiply all values by one thousand, without checking each department's original unit",
+    "Convert the volumes to a common unit and state it in the column header"
+   ],
+   "explain": "4,500 barrels and 4.5 thousand barrels are the same quantity. Adding without conversion would give 4,504.5, an absurd result. You harmonize the unit, state it and check at the source. Multiplying everything by one thousand would distort the series already expressed in barrels."
+  },
+  "min-donnees-tableaux-009": {
+   "q": "You are combining two quarterly files: 800 rows and 600 rows. You find that 40 case files appear in both (fictitious figures). How many distinct case files do you get, and what do you check?",
+   "choices": [
+    "1,400 case files; the overlap is normal and has no effect on later counts",
+    "1,320 case files; you remove the 40 common case files from both files, because they are doubtful",
+    "1,360 case files; you check with the unique identifier that each case file appears only once",
+    "1,440 case files; each common case file must be counted twice to reflect its presence"
+   ],
+   "explain": "800 + 600 − 40 = 1,360 distinct case files: the 40 common case files must be kept only once (not removed from both files). Checking with the unique identifier guarantees there are no duplicates, otherwise counts and sums are inflated."
+  },
+  "min-donnees-tableaux-010": {
+   "q": "Two files use dates written \"03/04/2026\". One is in day/month format, the other in month/day. You have to merge them. Which approach is the safest?",
+   "choices": [
+    "Keep the text as is, because the spreadsheet will automatically recognize the right order of days and months",
+    "Identify the format of each source, convert to YYYY-MM-DD and check on a few known rows",
+    "Choose the most frequent format and apply it to both files without checking the ambiguous dates",
+    "Keep only the rows whose day exceeds 12, which alone are readable without ambiguity"
+   ],
+   "explain": "03/04/2026 is 3 April in one case and 4 March in the other: no automatic recognition removes the ambiguity. You must know the format of each source, convert to YYYY-MM-DD and then check against known dates. Eliminating ambiguous rows would lose useful data."
+  },
+  "min-donnees-tableaux-011": {
+   "q": "What does the median of a series of values represent?",
+   "choices": [
+    "The most frequent value of the series, whatever its rank in ascending order",
+    "The sum of all values divided by the number of values observed in the series",
+    "The gap between the largest and the smallest values observed in the series",
+    "The central value that splits the ordered series into two halves of equal size"
+   ],
+   "explain": "The median cuts the ordered series into two equal halves. The most frequent value is the mode, the sum divided by the sample size is the mean, and the gap between maximum and minimum is the range."
+  },
+  "min-donnees-tableaux-012": {
+   "q": "The figure shows the deposits of five stations (fictitious values), one of which is much higher than the others. Which measure of central tendency is the most robust against an extreme value of this kind?",
+   "choices": [
+    "The mean, because it takes every value into account and therefore gives the most faithful picture",
+    "The maximum, because it directly flags the delays that the department must correct as a priority",
+    "The median, because it depends on the rank of the values and not on their exact magnitude",
+    "The sum, because it does not change when case files are removed from or added to the series"
+   ],
+   "explain": "An extreme delay pulls the mean upward, whereas the median stays in the middle of the series. The maximum is useful for spotting cases, but does not describe the typical situation; the sum, on the contrary, changes with every case file added.",
+   "imgAlt": "Mean and median with an extreme value, fictitious example: deposits of five stations in thousand liters, 10, 12, 11, 13 and 54. Axis graduated from 0 to 60. The median of the ordered series 10, 11, 12, 13, 54 is 12; the mean, (10+12+11+13+54)/5, is 20. The value 54 pulls the mean upward, while the median stays at the center of the group."
+  },
+  "min-donnees-tableaux-013": {
+   "q": "In a spreadsheet, which function counts only the cells in a range that contain a number?",
+   "choices": [
+    "COUNTA, which counts all non-empty cells, including those containing text",
+    "COUNT, a function that counts only the cells containing numbers in the range",
+    "SUM, which returns the total of the numeric values without indicating how many there are",
+    "MEDIAN, which returns the central value of the range without counting the cells"
+   ],
+   "explain": "COUNT counts only numbers. COUNTA also counts text. SUM adds, MEDIAN gives the middle value. Knowing how to choose between COUNT and COUNTA avoids wrong sample sizes."
+  },
+  "min-donnees-tableaux-014": {
+   "q": "How do you calculate the range of a series of values?",
+   "choices": [
+    "By subtracting the smallest value from the largest value in the series",
+    "By dividing the sum of the values by the total number of values in the series",
+    "By picking out the value that appears most often in the whole series",
+    "By taking the value located exactly in the middle of the series once ordered"
+   ],
+   "explain": "Range = maximum − minimum: it is the simplest measure of dispersion. The other definitions correspond to the mean, the mode and the median."
+  },
+  "min-donnees-tableaux-015": {
+   "q": "Five officers processed 8, 3, 20, 9 and 5 case files respectively during the week (fictitious figures). What is the median?",
+   "choices": [
+    "8 case files, the value in the middle of the ordered series",
+    "9 case files, which corresponds to the rounded mean of the series",
+    "5 case files, which corresponds to the lowest value after the minimum",
+    "20 case files, which corresponds to the highest value of the series"
+   ],
+   "explain": "Ordered series: 3, 5, 8, 9, 20. The central value is 8. The mean is (8 + 3 + 20 + 9 + 5) / 5 = 9, which must not be confused with the median."
+  },
+  "min-donnees-tableaux-016": {
+   "q": "Six case files took 4, 7, 9, 12, 20 and 30 days to process (fictitious figures). What is the median?",
+   "choices": [
+    "12 days, that is, the fourth value of the ordered series",
+    "10.5 days, the mean of the two central values",
+    "13.7 days, that is, the rounded mean of the six processing times",
+    "9 days, that is, the third value of the ordered series"
+   ],
+   "explain": "With an even number of values, the median is the mean of the two central values: (9 + 12) / 2 = 10.5. The mean is 82 / 6 ≈ 13.7. Picking only one of the two central values is a frequent error."
+  },
+  "min-donnees-tableaux-017": {
+   "q": "Six case files were processed in 4, 6, 5, 9, 6 and 10 days (fictitious figures). What is the average duration, rounded to one decimal place?",
+   "choices": [
+    "6.0 days, which is both the median and the most frequent value",
+    "7.0 days, which is the midpoint between the smallest and the largest value",
+    "6.7 days, that is, the sum of 40 days divided by the six case files",
+    "40.0 days, which is the sum of the processing times of the six case files in the series"
+   ],
+   "explain": "Sum = 4 + 6 + 5 + 9 + 6 + 10 = 40; 40 / 6 = 6.67, i.e. 6.7. The median and the mode are 6, the midpoint of the range (4 and 10) is 7, and 40 is the sum, not the mean."
+  },
+  "min-donnees-tableaux-018": {
+   "q": "One directorate processed 200 case files in 5 days on average, another 800 case files in 10 days on average (fictitious figures). What is the average processing time across all 1,000 case files?",
+   "choices": [
+    "7.5 days, by taking the simple mean of the two average times",
+    "8 days, by taking the average time of the better-performing directorate plus 3",
+    "10 days, by simply taking the time of the busiest directorate",
+    "9 days, obtained by a weighted mean according to the number of case files processed"
+   ],
+   "explain": "(200 × 5 + 800 × 10) / 1,000 = (1,000 + 8,000) / 1,000 = 9 days. The simple mean (7.5) ignores the fact that the second directorate processes four times as many case files."
+  },
+  "min-donnees-tableaux-019": {
+   "q": "The figure shows the deposits of five stations in thousand liters (fictitious figures). Your director asks for a \"typical\" figure for his memo. What do you propose?",
+   "choices": [
+    "The mean (20), because it includes all the stations without excluding any",
+    "The maximum (54), because it shows the real capacity the network can reach",
+    "The sum (100), because it gives the order of magnitude without going through a central value",
+    "The median (12), pointing out that the value 54 must be checked before any conclusion"
+   ],
+   "explain": "The mean (20) is pulled upward by the value 54: no station comes close to it, except that one. The median (series 10, 11, 12, 13, 54) is 12 and describes the typical situation. The value 54 is flagged so it can be checked at the source.",
+   "imgAlt": "Mean and median with an extreme value, fictitious example: deposits of five stations in thousand liters, 10, 12, 11, 13 and 54. Axis graduated from 0 to 60. The median of the ordered series 10, 11, 12, 13, 54 is 12; the mean, (10+12+11+13+54)/5, is 20. The value 54 pulls the mean upward, while the median stays at the center of the group."
+  },
+  "min-donnees-tableaux-020": {
+   "q": "Directorate A trained 20 officers, with an average of 3 days of training; directorate B trained 80, with an average of 8 days (fictitious figures). What is the average number of days per trained officer overall?",
+   "choices": [
+    "7 days, by dividing the total number of days by the total number of officers trained",
+    "5.5 days, by taking the simple mean of the two directorate averages",
+    "6 days, by taking the median value between the two averages and the smaller one",
+    "8 days, by taking the average of the directorate that trained the most officers"
+   ],
+   "explain": "Total days = 20 × 3 + 80 × 8 = 60 + 640 = 700; total officers = 100; mean = 7 days. The mean of the means (5.5) ignores sample sizes: always start again from the totals."
+  },
+  "min-donnees-tableaux-021": {
+   "q": "Which formula gives the rate of change between an initial value and a final value?",
+   "choices": [
+    "(final value − initial value) / final value × 100",
+    "final value / initial value, with no further operation on the result",
+    "(final value + initial value) / 2, divided by the initial value",
+    "(final value − initial value) / initial value × 100"
+   ],
+   "explain": "The relative change is always calculated relative to the starting value. Dividing by the final value would give a different rate. The simple ratio final / initial is the multiplier coefficient, and the half-sum is an average."
+  },
+  "min-donnees-tableaux-022": {
+   "q": "A compliance rate goes from 20% to 25%. How is it correctly described?",
+   "choices": [
+    "An increase of 5 percentage points, i.e. 25% in relative change of the rate",
+    "An increase of 5%, which amounts to saying the same thing as percentage points",
+    "An increase of 20%, because the gap is expressed relative to the final value of the rate",
+    "An increase of 125%, because the final value is expressed relative to the initial value"
+   ],
+   "explain": "Absolute gap: 5 points. Relative gap: 5 / 20 = 25%. Saying \"5%\" confuses the two notions. Dividing by the final value (20%) or presenting the ratio 25 / 20 (125%) as an increase are methodological errors."
+  },
+  "min-donnees-tableaux-023": {
+   "q": "How do you calculate the share of an element in a total?",
+   "choices": [
+    "Total divided by the value of the element, multiplied by 100",
+    "Value of the element divided by the total, multiplied by 100",
+    "Value of the element minus the total, divided by the total",
+    "Value of the element multiplied by the number of elements, divided by 100"
+   ],
+   "explain": "Share = part / total × 100. If you invert it (total / element), you get a number above 100 that is not a share. The other formulas correspond to no notion of proportion."
+  },
+  "min-donnees-tableaux-024": {
+   "q": "Why is a ratio (for example case files per officer) used to compare directorates of different sizes?",
+   "choices": [
+    "It removes the need to check headcounts, since the gaps disappear by themselves",
+    "It always gives a number below 1, easier to read than raw values",
+    "It expresses volumes on a common base, which makes the comparison truly fair",
+    "It makes it possible to add up the results of several directorates without further precautions"
+   ],
+   "explain": "Comparing raw volumes favors large structures. By relating to a headcount, an area or a budget, you compare comparable situations. A ratio is not always below 1 and cannot be added without thinking about its base."
+  },
+  "min-donnees-tableaux-025": {
+   "q": "On the bar chart, what is the change in revenue between 2021 and 2022?",
+   "choices": [
+    "−6.3%, by expressing the gap relative to the final 2022 value",
+    "+5.9%, ignoring the sign of the gap",
+    "−30%, taking the raw gap as a percentage",
+    "−5.9%, i.e. a gap of −30 relative to the starting value of 510"
+   ],
+   "explain": "(480 − 510) / 510 ≈ −0.059, i.e. −5.9%. Expressing the gap relative to the final value gives −6.3% (base error), ignoring the sign turns a decrease into an increase, and −30 is a gap in FCFA millions, not a percentage.",
+   "imgAlt": "Bar chart in FCFA millions from 2020 to 2024 (illustrative data). Revenue: 420, 510, 480, 640, 720. Net income: 35, 52, 41, 78, 95."
+  },
+  "min-donnees-tableaux-026": {
+   "q": "On the bar chart, what is the net margin for 2022, that is, net income relative to revenue?",
+   "choices": [
+    "8.5%, i.e. 41 relative to 480",
+    "85.4%, by shifting the decimal point of the ratio",
+    "11.7%, obtained by dividing revenue by net income",
+    "41%, which corresponds to the value read on the orange bar"
+   ],
+   "explain": "Net margin = 41 / 480 ≈ 0.085, i.e. 8.5%. Inverting the ratio gives 11.7, which makes no sense here; 85.4% comes from a decimal shift, and 41 is an amount in FCFA millions, not a percentage.",
+   "imgAlt": "Bar chart in FCFA millions from 2020 to 2024 (illustrative data). Revenue: 420, 510, 480, 640, 720. Net income: 35, 52, 41, 78, 95."
+  },
+  "min-donnees-tableaux-027": {
+   "q": "A value increases by 20%, then decreases by 20% the following year. What is the overall change?",
+   "choices": [
+    "0%, because the increase and the decrease cancel out exactly",
+    "−2%, because the gap is spread over the two years",
+    "−4%, because the coefficients multiply: 1.20 × 0.80 = 0.96",
+    "+4%, because the increase applies to a smaller base than the decrease"
+   ],
+   "explain": "Changes compound by multiplication: 100 → 120 → 96, i.e. −4%. The 20% decrease applies to a larger base (120), so it removes more than the increase added."
+  },
+  "min-donnees-tableaux-028": {
+   "q": "After a 25% increase, an office rent is 500 (fictitious units). What was its value before the increase?",
+   "choices": [
+    "375, by subtracting 25% from 500",
+    "475, by simply subtracting 25 units from 500",
+    "625, by multiplying 500 by 1.25",
+    "400, by dividing 500 by 1.25"
+   ],
+   "explain": "After a 25% increase, value = initial × 1.25; so initial = 500 / 1.25 = 400. Subtracting 25% from 500 (375) applies the rate to the wrong base. Multiplying by 1.25 would make the value rise even further."
+  },
+  "min-donnees-tableaux-029": {
+   "q": "On the bar chart, revenue goes from 480 in 2022 to 720 in 2024. What is the compound annual growth rate over these two years?",
+   "choices": [
+    "25%, by halving the total increase of 50%",
+    "50% a year, because the total increase is repeated every year",
+    "22.5% a year, because the increases compound: 1.225 × 1.225 ≈ 1.5",
+    "12.2%, obtained by dividing the total increase by four"
+   ],
+   "explain": "Growth compounds: (720 / 480)^(1/2) − 1 = 1.5^0.5 − 1 ≈ 22.5%. Halving 50% (25%) ignores compounding; the increase is not 50% each year.",
+   "imgAlt": "Bar chart in FCFA millions from 2020 to 2024 (illustrative data). Revenue: 420, 510, 480, 640, 720. Net income: 35, 52, 41, 78, 95."
+  },
+  "min-donnees-tableaux-030": {
+   "q": "A report announces \"inspections up 50%\" when the number went from 4 to 6 inspections. Which presentation is the most honest in front of management?",
+   "choices": [
+    "Keep only +50%, more telling than a comparison of two small numbers",
+    "Give the absolute values with the percentage: 6 versus 4, i.e. +50% on a small sample",
+    "Remove any mention of the change, since a small sample allows no conclusion",
+    "Present the increase in percentage points, which makes it look more modest"
+   ],
+   "explain": "The calculation (6 − 4) / 4 = 50% is correct, but it impresses on a very small sample. Giving the absolute values lets the reader judge. Percentage points do not apply here (it is not a rate) and withholding the information would be just as misleading."
+  },
+  "min-donnees-tableaux-031": {
+   "q": "What should you check first before building a pivot table?",
+   "choices": [
+    "That the file is saved in a proprietary format to guarantee formula compatibility",
+    "That the table does not exceed one hundred rows, a limit beyond which it becomes unreadable",
+    "That all columns are color-formatted so as to quickly spot categories",
+    "That the data is a clean list: unique headers, one observation per row, no interspersed total"
+   ],
+   "explain": "A pivot table relies on a structured list. Interspersed totals or missing headers distort the result. There is no one-hundred-row limit, and colors or a proprietary format play no role in aggregation."
+  },
+  "min-donnees-tableaux-032": {
+   "q": "The source data of a pivot table was corrected yesterday. The table has not changed. What should you do?",
+   "choices": [
+    "Delete the pivot table and redo the whole analysis from a new blank sheet",
+    "Directly edit the figures displayed in the table to align them with the source",
+    "Refresh the pivot table so that it rereads the source data modified yesterday",
+    "Wait for the file to be closed: it updates automatically when reopened"
+   ],
+   "explain": "A pivot table keeps a copy of the data in memory; the refresh command rereads it. Manually editing the displayed figures must be avoided, and redoing all the work is not necessary."
+  },
+  "min-donnees-tableaux-033": {
+   "q": "What is the SUMIF function used for?",
+   "choices": [
+    "To add all the values in a range, whether or not they meet a criterion",
+    "To add the values in a range that meet a given condition",
+    "To count the number of cells in a range that meet a given condition",
+    "To calculate the average of the values in a range that meet a given condition"
+   ],
+   "explain": "SUMIF adds conditionally (for example the volume of the North region). COUNTIF counts, AVERAGEIF averages conditionally, SUM adds without a condition."
+  },
+  "min-donnees-tableaux-034": {
+   "q": "In the figure, the \"Volume\" field is placed in one of the four areas of the pivot table. What is the function of the area titled \"Values\"?",
+   "choices": [
+    "It holds the measure to aggregate (sum, count, average) for each intersection",
+    "It is used to choose the categories displayed as rows in the left margin of the table",
+    "It is used to limit the analysis to a period or a region through a selection menu",
+    "It is used to choose the colors and font used to format the table"
+   ],
+   "explain": "Rows and columns define the categories, the filter restricts the scope, and the Values area calculates the measure (sum, count, average). Formatting belongs to another menu.",
+   "imgAlt": "Pivot table, fictitious values: on the left the source list of four rows (Region, Quarter, Volume: North Q1 120, North Q2 140, South Q1 80, South Q2 60); in the center the four areas of the pivot table (Filters: Year; Rows: Region; Columns: Quarter; Values: Sum of Volume); on the right the result: North 120 and 140, total 260; South 80 and 60, total 140; totals Q1 200, Q2 200, grand total 400. A Refresh arrow links the source to the table."
+  },
+  "min-donnees-tableaux-035": {
+   "q": "On the pivot table in the figure (fictitious figures), what is North's share of the grand total?",
+   "choices": [
+    "65%, i.e. 260 for North relative to the grand total of 400",
+    "55%, obtained by relating North's first quarter to the quarter's total",
+    "60%, obtained by comparing North with South's second quarter alone",
+    "70%, obtained by dividing 280 by 400, i.e. twice the first quarter"
+   ],
+   "explain": "North = 120 + 140 = 260; South = 80 + 60 = 140; total = 400. North's share: 260 / 400 = 65%. In the spreadsheet, it is obtained with the \"% of grand total\" option.",
+   "imgAlt": "Pivot table, fictitious values: on the left the source list of four rows (Region, Quarter, Volume: North Q1 120, North Q2 140, South Q1 80, South Q2 60); in the center the four areas of the pivot table (Filters: Year; Rows: Region; Columns: Quarter; Values: Sum of Volume); on the right the result: North 120 and 140, total 260; South 80 and 60, total 140; totals Q1 200, Q2 200, grand total 400. A Refresh arrow links the source to the table."
+  },
+  "min-donnees-tableaux-036": {
+   "q": "You want to know the number of case files per region from a list where each row is a case file. Which aggregation should you choose?",
+   "choices": [
+    "Sum, applied to the case file number column",
+    "Average, applied to the case file number column",
+    "Maximum, applied to the case file number column",
+    "Count, applied to a column that identifies each case file"
+   ],
+   "explain": "To count, use the Count aggregation. Adding up case file numbers makes no sense, nor does their average or maximum: the result would be a meaningless figure."
+  },
+  "min-donnees-tableaux-037": {
+   "q": "The pivot table shows a grand total of 940, whereas the \"Volume\" column of the source totals 1,000 (fictitious figures). What is your first check?",
+   "choices": [
+    "Reduce the number of decimals displayed, which alone explain the gap of 60",
+    "Replace the Sum function with Average, more reliable when totals differ",
+    "Check whether a filter is active on the pivot table or whether some rows have an empty category",
+    "Treat the gap as normal: a pivot table can never match the source total"
+   ],
+   "explain": "A gap of 60 is not explained by rounding. The usual causes are a filter hiding rows or rows whose category is empty or misspelled. A correctly built pivot table must match the source total."
+  },
+  "min-donnees-tableaux-038": {
+   "q": "You have a list of officers with a department code and a list of departments with code and name. How do you display the department name in the officers list?",
+   "choices": [
+    "By copying each name by hand, which avoids having to manage a common code",
+    "With a lookup function (VLOOKUP or XLOOKUP) based on the department code",
+    "By sorting both lists in the same order, then pasting them side by side",
+    "By merging the two sheets into a single cell containing all the names"
+   ],
+   "explain": "Joining on the common code is reliable and reproducible. Manual copy-paste is error-prone, and pasting two sorted lists together assumes they have exactly the same rows, which is rarely the case."
+  },
+  "min-donnees-tableaux-039": {
+   "q": "Region A: 10 case files for a total of 500 units; region B: 40 case files for a total of 800 units (fictitious figures). What is the average per case file overall?",
+   "choices": [
+    "35 units, i.e. the simple mean of the averages of A (50) and B (20)",
+    "30 units, i.e. the mean of the totals divided by the number of regions",
+    "20 units, i.e. the average of the region with the most case files",
+    "26 units, i.e. 1,300 units in total divided by the 50 case files"
+   ],
+   "explain": "Total = 500 + 800 = 1,300; case files = 50; average = 26. Averaging 50 and 20 gives 35, but ignores that B weighs four times as much as A. Always start again from the totals and the sample sizes."
+  },
+  "min-donnees-tableaux-040": {
+   "q": "Your file contains daily transactions over two years. The director asks for a monthly summary. What do you do in the pivot table?",
+   "choices": [
+    "Group the dates by year and by month, so as not to mix months from two different years",
+    "Group the dates by month only, which is enough since the year appears in the title",
+    "Keep the dates to the day and let the director add up the rows for each month",
+    "Convert the dates to text, which avoids automatic grouping errors"
+   ],
+   "explain": "Grouping by month alone would add January of the first year to January of the second. You must group by years and months. Converting to text would prevent any grouping, and leaving the work to the reader contradicts the purpose of a summary."
+  },
+  "min-donnees-tableaux-041": {
+   "q": "You need to show the monthly change in production over two years. Which chart should you choose?",
+   "choices": [
+    "A line chart, which makes the trend and variations over time visible",
+    "A pie chart, which makes each month's share of the total visible",
+    "A scatter plot, which makes the relationships between two variables visible",
+    "A map, which makes the location of production sites visible"
+   ],
+   "explain": "The line chart is the classic form for a time series. Pies show shares of a whole, the scatter plot a relationship between two variables, the map a location."
+  },
+  "min-donnees-tableaux-042": {
+   "q": "According to the figure, which form is recommended for comparing the number of inspections in eight provinces?",
+   "choices": [
+    "A pie chart with eight slices of different colors",
+    "A line connecting the provinces in alphabetical order",
+    "A histogram grouping the provinces into value classes",
+    "Bars, preferably sorted, one bar per province"
+   ],
+   "explain": "To compare categories, the figure recommends bars; sorting them makes ranking easier. A line wrongly suggests continuity between provinces, a histogram is used for distributions, and eight slices would be hard to compare (limit of two to five slices).",
+   "imgAlt": "Five-row table matching a question to a chart: change over time, line; comparison of categories, bars; each element's share of a whole, pie (only two to five slices); distribution of a series' values, histogram; relationship between two variables, scatter plot."
+  },
+  "min-donnees-tableaux-043": {
+   "q": "Comparing the two charts in the figure, what must be respected for the vertical axis of a bar chart?",
+   "choices": [
+    "It must start at the smallest value, to better bring out the differences between bars",
+    "It must be hidden, so that only the title carries the message of the chart",
+    "It must start at zero, because the height of each bar directly represents the value",
+    "It must change scale from one bar to the next to keep bars of similar size"
+   ],
+   "explain": "The length of a bar is proportional to the value; if the axis is truncated, differences are exaggerated. Hiding the axis or changing scale deprives the reader of reliable reference points.",
+   "imgAlt": "Same fictitious data, two presentations: production goes from 500 to 520 million barrels (+4%). On the left, a misleading chart whose vertical axis starts at 490: the 2023 bar looks three times taller than the 2022 bar. On the right, a correct chart whose axis starts at 0: the two bars are almost the same height."
+  },
+  "min-donnees-tableaux-044": {
+   "q": "According to the figure, for which of these situations is a pie chart suitable?",
+   "choices": [
+    "Showing the share of four directorates in the total budget",
+    "Comparing twelve categories whose values are very close",
+    "Tracking a monthly series over several consecutive years",
+    "Showing the relationship between seniority and the number of errors for each officer"
+   ],
+   "explain": "Pies show the share of elements in a whole, with only two to five slices. Twelve similar slices are impossible to compare; tracking over time calls for a line, and the relationship between two variables for a scatter plot.",
+   "imgAlt": "Five-row table matching a question to a chart: change over time, line; comparison of categories, bars; each element's share of a whole, pie (only two to five slices); distribution of a series' values, histogram; relationship between two variables, scatter plot."
+  },
+  "min-donnees-tableaux-045": {
+   "q": "According to the figure, you have the processing times of 300 case files (many short times, a few very long ones) and want to see how they are distributed. Which chart should you choose?",
+   "choices": [
+    "A pie chart, with one slice per case file processed in the period",
+    "A histogram, which groups the times into classes and shows the shape of the distribution",
+    "A line, with the case files placed in order of their number",
+    "A scatter plot, with the case file number on the x-axis and the region on the y-axis"
+   ],
+   "explain": "The figure associates the distribution of a series' values with the histogram, which groups values into classes. Slices per case file would be unreadable (300 slices), and a line or scatter plot on case file number do not answer the question asked.",
+   "imgAlt": "Five-row table matching a question to a chart: change over time, line; comparison of categories, bars; each element's share of a whole, pie (only two to five slices); distribution of a series' values, histogram; relationship between two variables, scatter plot."
+  },
+  "min-donnees-tableaux-046": {
+   "q": "According to the figure, which chart is suitable for checking whether the most senior officers make fewer data entry errors?",
+   "choices": [
+    "A pie chart with a slice for each seniority level",
+    "A map colored according to each officer's place of assignment",
+    "A scatter plot: seniority on the x-axis, number of errors on the y-axis",
+    "A line connecting officers in alphabetical order of their names"
+   ],
+   "explain": "The relationship between two numeric variables is shown by a scatter plot, one variable on each axis. Pies only represent shares, the map only handles location, and the alphabetical order of names has no meaning for a line.",
+   "imgAlt": "Five-row table matching a question to a chart: change over time, line; comparison of categories, bars; each element's share of a whole, pie (only two to five slices); distribution of a series' values, histogram; relationship between two variables, scatter plot."
+  },
+  "min-donnees-tableaux-047": {
+   "q": "On the left-hand chart of the figure, the two bars are 500 and 520 and the vertical axis starts at 490. What does the reader see?",
+   "choices": [
+    "A second bar three times taller than the first, whereas the real gap is 4%",
+    "Two bars of almost identical height, as the real values show",
+    "A second bar fifty times taller than the first",
+    "A first bar taller than the second, since the axis is shifted"
+   ],
+   "explain": "Visible heights: 500 − 490 = 10 and 520 − 490 = 30, so 30 is three times 10. A real gap of 4% appears as a gap of 200%: this is the misleading effect of a truncated axis (right-hand chart: axis from zero, almost equal bars). The other readings are wrong.",
+   "imgAlt": "Same fictitious data, two presentations: production goes from 500 to 520 million barrels (+4%). On the left, a misleading chart whose vertical axis starts at 490: the 2023 bar looks three times taller than the 2022 bar. On the right, a correct chart whose axis starts at 0: the two bars are almost the same height."
+  },
+  "min-donnees-tableaux-048": {
+   "q": "You have to present an execution rate for twelve provincial directorates. Which presentation should you choose?",
+   "choices": [
+    "A pie chart with twelve slices, one per provincial directorate",
+    "A three-dimensional chart with one raised bar per directorate",
+    "A dual-axis chart mixing the rate and headcounts with no target marker",
+    "Sorted horizontal bars, with a line marking the target to be reached"
+   ],
+   "explain": "Sorted horizontal bars make it possible to read names and values, spot gaps to the target and rank. Twelve slices would be unreadable, 3D distorts heights and the dual axis blurs the message."
+  },
+  "min-donnees-tableaux-049": {
+   "q": "You want to show production (thousand barrels) and price (dollars) together over ten years, in a report for the director. What do you recommend?",
+   "choices": [
+    "A single dual-axis chart with freely adjusted scales so that the lines cross",
+    "A pie chart with one slice for production and one slice for price",
+    "A table of figures only, because no chart suits different units",
+    "Two charts aligned one below the other, sharing the same ten-year time axis"
+   ],
+   "explain": "Two series with different units cannot be overlaid without risk: free scales can suggest an artificial correlation. Two charts aligned on the same time axis make it possible to compare without misleading. Pies make no sense here."
+  },
+  "min-donnees-tableaux-050": {
+   "q": "At a committee meeting, you present the change in the budget execution rate (62% then 75%, fictitious figures). Which chart title is the most effective?",
+   "choices": [
+    "\"Chart 3: execution rate\", with no comment, to remain neutral",
+    "\"Remarkable change in the execution rate thanks to the directorate's action\"",
+    "\"The execution rate rises from 62% to 75% in one year, against a target of 80%\"",
+    "\"Budget execution rate of the Ministry's departments for the previous year\""
+   ],
+   "explain": "A good title states the message, with the figures, the period and the target. \"Chart 3\" informs nobody, the flattering title makes an unsupported judgment, and the last describes the subject without saying what to take away."
+  },
+  "min-donnees-tableaux-051": {
+   "q": "You are in charge of creating your directorate's dashboard. What is the first question to ask yourself?",
+   "choices": [
+    "Which visualization software is the most recent and offers the most chart types",
+    "How many indicators the directorate can display on a large screen",
+    "Who it is for, which decisions it must inform and how often",
+    "Which colors will give the main page the most attractive look"
+   ],
+   "explain": "A dashboard is a steering tool: audience and decisions determine the indicators. The tool, the maximum number of displayable items and the colors come afterward."
+  },
+  "min-donnees-tableaux-052": {
+   "q": "How many indicators should a steering dashboard generally contain?",
+   "choices": [
+    "Just one, to impose a single message at every level",
+    "Five to eight, so that the reader can retain the essentials",
+    "About twenty, so as not to omit anything about the department's activity",
+    "As many as there are rows in the department's tracking file"
+   ],
+   "explain": "Beyond eight indicators, attention scatters; a single indicator does not cover the diversity of an activity. The practical rule is to stay between five and eight."
+  },
+  "min-donnees-tableaux-053": {
+   "q": "What information should an indicator sheet contain?",
+   "choices": [
+    "Definition, calculation formula, data source, frequency, owner and unit",
+    "Only the name of the indicator and the color chosen for its display",
+    "The name, the previous year's value and a free comment from the department head",
+    "The list of officers who entered the data and the date of the last backup"
+   ],
+   "explain": "Without an explicit definition and formula, two departments may calculate the same indicator differently. The source, frequency, owner and unit complete the sheet and guarantee comparability from one edition to the next."
+  },
+  "min-donnees-tableaux-054": {
+   "q": "On the dashboard in the figure, no result (for example \"72%\") is presented alone. Why associate a target with each indicator?",
+   "choices": [
+    "Because the target replaces the measured value when it is more favorable",
+    "Because dashboard software requires a target to display a chart",
+    "Because the target avoids having to compare with previous periods",
+    "Because an isolated figure does not tell you whether it is good or bad"
+   ],
+   "explain": "To interpret a value, you need a reference: target, previous period, standard. The target does not replace the measurement, is not technically required by the tools, and does not exempt you from looking at the trend.",
+   "imgAlt": "Monthly dashboard of a department, fictitious values: case files processed on time 72% against a target of 90% (red); average processing time 11 days against a target of 10 days (amber); absenteeism rate 4% against a maximum of 5% (green); officers using the new tool 78% against a target of 80% (amber). Each row shows its green, amber and red thresholds."
+  },
+  "min-donnees-tableaux-055": {
+   "q": "The target for case-file processing time is 30 days and the actual is 34 days (fictitious figures). What is the gap as a percentage of the target?",
+   "choices": [
+    "+4 days, i.e. about 11.8% above target",
+    "+4%, i.e. about 1.2 days above target",
+    "−4 days, i.e. about 13.3% below target",
+    "+4 days, i.e. about 13.3% above target"
+   ],
+   "explain": "The gap is 34 − 30 = 4 days; relative to the target: 4 / 30 = 13.3%. Relating it to the actual value (34) would give 11.8%, but the gap to the objective is measured relative to the target. The time is higher, hence above."
+  },
+  "min-donnees-tableaux-056": {
+   "q": "45 inspections were carried out out of 60 scheduled (fictitious figures). Thresholds: green from 80%, amber from 60 to 79%, red below 60%. What color does the indicator show?",
+   "choices": [
+    "Amber, because the completion rate is 75%",
+    "Green, because more than two thirds of the inspections are done",
+    "Red, because fifteen inspections are missing compared with the schedule",
+    "Green, because the completion rate exceeds half of the schedule"
+   ],
+   "explain": "45 / 60 = 75%, which falls in the 60-79% range: amber. Written threshold rules avoid case-by-case judgments, which would lead here to an unjustified green or red."
+  },
+  "min-donnees-tableaux-057": {
+   "q": "Among these indicators, which one is an outcome indicator rather than an activity indicator?",
+   "choices": [
+    "The number of coordination meetings held in the quarter",
+    "The average processing time of authorization requests",
+    "The number of letters sent by the directorate's secretariat",
+    "The number of training sessions scheduled in the department's annual plan"
+   ],
+   "explain": "An outcome measures the effect obtained for users (speed of processing). Meetings, letters and scheduled training sessions describe what the department does, not what it produces: they are activity indicators."
+  },
+  "min-donnees-tableaux-058": {
+   "q": "Compare the dashboard in the figure with another dashboard that would display only \"34\" for an indicator, with no further detail. What is it missing?",
+   "choices": [
+    "Brighter colors, so that the figure catches the reader's eye",
+    "A higher number of decimals, to show the precision of the calculation",
+    "The unit, the period, the target or a comparison, so that the figure can be interpreted",
+    "A three-dimensional chart, which gives weight to the displayed value"
+   ],
+   "explain": "Without a unit (days? case files?), period and reference, a figure says nothing. Formatting, decimals or 3D add no interpretation.",
+   "imgAlt": "Monthly dashboard of a department, fictitious values: case files processed on time 72% against a target of 90% (red); average processing time 11 days against a target of 10 days (amber); absenteeism rate 4% against a maximum of 5% (green); officers using the new tool 78% against a target of 80% (amber). Each row shows its green, amber and red thresholds."
+  },
+  "min-donnees-tableaux-059": {
+   "q": "Your \"average processing time\" indicator is at 28 days against a target of 30 (green), but users are complaining. The analysis shows that 20% of case files wait more than 60 days (fictitious figures). What do you propose?",
+   "choices": [
+    "Add the median and the share of overdue case files, because the average hides extreme cases",
+    "Keep the indicator as is, because it is green and meets the set target",
+    "Raise the target to 40 days so that the average time becomes comfortable again",
+    "Remove the indicator from the dashboard, because it creates disagreements"
+   ],
+   "explain": "An average can remain satisfactory while a significant share of users suffer very long delays. Supplementing it with the median and with the percentage of case files exceeding a maximum time gives a faithful picture. Changing the target or removing the indicator does not solve the problem."
+  },
+  "min-donnees-tableaux-060": {
+   "q": "Three departments fill in their own file every month, and an officer consolidates the dashboard by hand. Gaps appear from one month to the next. What do you recommend?",
+   "choices": [
+    "Let each department keep its own method, asking the officer to correct case by case",
+    "Switch to a color dashboard, so that gaps are easier to spot",
+    "Ask the departments to send their files twice a month instead of once",
+    "A single centralized data source, protected formulas and an owner responsible for quality"
+   ],
+   "explain": "The gaps come from multiple entries and manual consolidation. Centralizing the source, locking the formulas and appointing an owner reduces errors. More color or frequency does not remove them."
+  },
+  "min-donnees-tableaux-061": {
+   "q": "If 180 records out of 240 contain a date, which quality dimension is measured by the ratio 180 / 240?",
+   "choices": [
+    "Accuracy, i.e. the proportion of dates that are correct",
+    "Uniqueness, i.e. the proportion of records that are not duplicates",
+    "Completeness, i.e. the proportion of fields filled in",
+    "Timeliness, i.e. the proportion of records updated recently"
+   ],
+   "explain": "The ratio of fields filled in to fields expected is completeness. Accuracy requires comparison with reality, uniqueness a search for duplicates, timeliness a look at update dates."
+  },
+  "min-donnees-tableaux-062": {
+   "q": "Two series have moved together for five years. What can be concluded?",
+   "choices": [
+    "That the first is the cause of the second, since both series move in step",
+    "That they are correlated, without being able to claim that one causes the other",
+    "That the second is the cause of the first, since it was published later",
+    "That one of the two series is wrong, because two distinct phenomena cannot move in the same way"
+   ],
+   "explain": "A correlation describes a joint movement; it may come from a third variable, a general trend or chance. Establishing causation requires further analysis. Two accurate series can perfectly well move together."
+  },
+  "min-donnees-tableaux-063": {
+   "q": "A satisfaction survey is sent only to users who requested follow-up by email. What risk is this?",
+   "choices": [
+    "A confirmation bias: the department retains only the answers that flatter it",
+    "A rounding bias: percentages were calculated with too few decimals",
+    "A calendar bias: the survey was sent at an unrepresentative time",
+    "A selection bias: respondents do not represent all users"
+   ],
+   "explain": "Selecting respondents on a criterion related to the subject distorts representativeness: this is a selection bias. The other three biases exist, but do not describe this sampling method."
+  },
+  "min-donnees-tableaux-064": {
+   "q": "You notice a value ten times higher than all the others in your series. What is the good practice?",
+   "choices": [
+    "Check it at the source before correcting or discarding it, and record the decision",
+    "Delete it immediately, because such a distant value is necessarily a data entry error",
+    "Keep it untouched, because any intervention on the data is forbidden",
+    "Replace it with the mean of the other values to smooth the series"
+   ],
+   "explain": "An extreme value may be an error or an important real fact. You check, correct if the error is established, and record the decision. Deleting or smoothing without checking distorts the analysis; never intervening lets errors through."
+  },
+  "min-donnees-tableaux-065": {
+   "q": "Out of 240 records, 180 contain the signature date (fictitious figures). What is the completeness rate of the field, and what do you do?",
+   "choices": [
+    "25%; you follow up with the source to complete it, this rate being that of the records filled in",
+    "75%; you fill in the 60 missing dates with today's date so that the field is complete",
+    "75%; you follow up with the source to obtain the 60 missing dates and mention it in the analysis",
+    "133%; you remove records to restore the expected balance between fields and records"
+   ],
+   "explain": "180 / 240 = 75% completeness; 25% is the missing share. Inventing the missing dates would be falsifying the data, and a completeness rate cannot exceed 100%. You must obtain the information at the source and flag the limitation."
+  },
+  "min-donnees-tableaux-066": {
+   "q": "One department reports a non-compliance rate of 75% across 4 inspected sites. Another reports the same rate across 800 sites (fictitious figures). How do you compare them?",
+   "choices": [
+    "Both rates have exactly the same reliability, since they are equal",
+    "The two rates are identical but the first is much less reliable, as it is calculated on only 4 cases",
+    "The first rate is more reliable, because a small number of cases is easier to verify",
+    "The two rates cannot be compared, because they are expressed as percentages"
+   ],
+   "explain": "A rate on 4 cases (3 out of 4) varies enormously with one site more or less; across 800 sites it is stable. Numerical equality hides a difference in reliability: always display the sample size. Percentages can of course be compared."
+  },
+  "min-donnees-tableaux-067": {
+   "q": "You are writing a one-page note for the director general based on your analyses. Which structure is the most effective?",
+   "choices": [
+    "The details of the method first, then the calculations, then the conclusion on the last page",
+    "A full history of the case first, then the recommendation at the end of the note",
+    "A table of all the figures collected over the period, left to the reader's interpretation",
+    "The recommendation first, then the key figures, the options, the limits of the data and the next step"
+   ],
+   "explain": "A decision-maker must find the conclusion first, then the elements that support it. Putting the conclusion at the end or leaving raw tables to be interpreted delays or prevents the decision. The limits of the data must remain visible."
+  },
+  "min-donnees-tableaux-068": {
+   "q": "You are asked to send a partner the complete tracking file, which contains officers' names, salaries and contact details, so that the partner can produce a dashboard. What do you do?",
+   "choices": [
+    "Send only aggregated or anonymized data, in line with the rules in force and with management's approval",
+    "Send the complete file, because a partner is de facto bound by confidentiality",
+    "Send the complete file protected by a password communicated in the same email",
+    "Remove only the salary column and keep names and contact details to make the work easier"
+   ],
+   "explain": "The partner does not need individual data for a dashboard: you minimize the data (aggregation, anonymization). A password in the same email protects nothing, and names and contact details are also personal data. The applicable rules should be confirmed with the competent departments."
+  },
+  "min-donnees-tableaux-069": {
+   "q": "The volumes of an activity are reported only by the operators concerned, with no independent check. A manager proposes to use them directly to settle a decision. What is your assessment?",
+   "choices": [
+    "There is a risk of self-reporting bias: cross-check with another source before any decision",
+    "The figures are reliable, because the operator is best placed to know its volumes",
+    "There is a risk of selection bias: remove the largest operators from the sample",
+    "The risk concerns only the file format, which just needs to be converted to a spreadsheet"
+   ],
+   "explain": "When figures are produced by those they concern, there may be under-reporting or error. You cross-check with readings, invoices or inspections. Removing the large operators would worsen the bias, and the file format is not the issue."
+  },
+  "min-donnees-tableaux-070": {
+   "q": "Option A: FCFA 120 million to gain 10 days of processing time. Option B: 80 million to gain 6 days (fictitious figures). Which decision note is the most accurate?",
+   "choices": [
+    "B costs less in total, so B is necessarily the most efficient option",
+    "A costs 12 million per day gained, B about 13.3: A is more efficient, but the budget envelope and the risks also count",
+    "A costs 12 million per day gained, B 14; the ratio is therefore enough to decide on its own",
+    "The two options are equivalent, because the cost difference is close to the gain difference"
+   ],
+   "explain": "A: 120 / 10 = 12; B: 80 / 6 ≈ 13.3. A is more efficient per day gained, but a ratio does not replace analysis of the available budget and of the risks. A lower total cost does not indicate efficiency, and 14 is a wrong calculation."
+  }
+ }
+}
